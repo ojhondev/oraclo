@@ -65,7 +65,10 @@ export function suggestionsFrom(found: Found[], seeds: Block[], img: Img, existi
     const fw = w.x1 - w.x0, fh = w.y1 - w.y0;
     const same = Math.abs(fw / seed.params.w - 1) <= 0.2 && Math.abs(fh / seed.params.h - 1) <= 0.2;
     const params = same ? { ...seed.params } : { ...seed.params, w: Math.round(fw * 100) / 100, h: Math.round(fh * 100) / 100 };
-    const b: Block = { id: newId(), layer, t: "block", type: seed.type, p: [cx - params.w / 2, cy - params.h / 2], params, own: same ? seed.own : true };
+    const b: Block = { id: newId(), layer, t: "block", type: seed.type, p: [cx - params.w / 2, cy - params.h / 2], params };
+    // medida própria só de largura e altura: o resto (verga, divisões, moldura...) segue o tipo
+    if (!same) Object.assign(b, { own: true, ownKeys: ["w", "h"] });
+    else if (seed.own) Object.assign(b, { own: true, ownKeys: seed.ownKeys });
     const box = openingBox(b);
     if (taken.some((t) => iou(t, box) > 0.25)) continue;
     taken.push(box);

@@ -43,7 +43,11 @@ export type BlockParams = {
 /** Tipo de bloco (como "J1" numa planta): mudar o tipo muda todas as cópias que não têm medida própria. */
 export type BlockType = { id: string; name: string; params: BlockParams };
 /** Bloco inserido: canto inferior esquerdo do vão em p. Guarda os parâmetros já resolvidos (própria ou do tipo). */
-export type Block = Base & { t: "block"; type: string; p: P; params: BlockParams; own?: boolean };
+/**
+ * Bloco (cópia de um tipo). own/ownKeys: medidas próprias desta cópia (ex.: só largura e altura);
+ * todo o resto continua seguindo o tipo. own sem ownKeys (desenhos antigos) vale como largura e altura.
+ */
+export type Block = Base & { t: "block"; type: string; p: P; params: BlockParams; own?: boolean; ownKeys?: (keyof BlockParams)[] };
 
 export type Entity = Line | Poly | Circle | Arc | Text | Dim | Img | Block;
 export type EntityType = Entity["t"];

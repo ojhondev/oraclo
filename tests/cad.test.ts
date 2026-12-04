@@ -210,6 +210,32 @@ describe("ArchRay CAD: blocos (janela e porta)", () => {
     expect(addBlockType(addBlockType(newDoc(), "janela").doc, "janela").doc.blockTypes!.map((t) => t.name)).toEqual(["Janela A", "Janela B"]);
   });
 
+  it("medida própria segura só as medidas mudadas: verga e divisões do tipo chegam a todas", () => {
+    let d = newDoc();
+    const r = addBlockType(d, "janela");
+    d = r.doc;
+    const a = makeBlock(d, r.id, [0, 0], d.current)!, b = makeBlock(d, r.id, [3, 0], d.current)!;
+    // como a IA traz uma janela maior: medida própria de largura e altura (desenho antigo: own sem ownKeys)
+    const legacy: Block = { ...b, own: true, params: { ...b.params, w: 1.6, h: 2.4 } };
+    d = { ...d, entities: [a, legacy] };
+    d = updateBlockType(d, r.id, { params: { top: "pleno", cols: 3 } });
+    const [A, B] = d.entities as Block[];
+    expect(A!.params.top).toBe("pleno");
+    expect(B!.params.top).toBe("pleno");
+    expect(B!.params.cols).toBe(3);
+    expect([B!.params.w, B!.params.h]).toEqual([1.6, 2.4]);
+    // mudar a largura do tipo não mexe na largura própria
+    d = updateBlockType(d, r.id, { params: { w: 1 } });
+    expect((d.entities[0] as Block).params.w).toBe(1);
+    expect((d.entities[1] as Block).params.w).toBe(1.6);
+    // "só esta" na verga: passa a ser própria também, e o tipo não a muda mais
+    d = updateBlockOwn(d, b.id, { top: "reta" });
+    expect((d.entities[1] as Block).ownKeys).toEqual(["w", "h", "top"]);
+    d = updateBlockType(d, r.id, { params: { top: "abatido", rows: 4 } });
+    expect((d.entities[1] as Block).params.top).toBe("reta");
+    expect((d.entities[1] as Block).params.rows).toBe(4);
+  });
+
   it("mover e espelhar bloco; DXF com BLOCK e INSERT", () => {
     const b: Block = { id: "b", layer: "L", t: "block", type: "T", p: [1, 0], params: janela };
     expect(translate(b, 2, 1).p).toEqual([3, 1]);
@@ -276,6 +302,7 @@ describe("ArchRay CAD: IA assistente (sugestões)", () => {
     // bem maior que o modelo: vem com a medida achada, como medida própria
     const big = suggestionsFrom([{ x0: 0.5, x1: 0.6, y0: 0.2, y1: 0.5, family: 0, score: 0.8 }], [seed], img, [seed], "SUG", nid)[0]!;
     expect(big.own).toBe(true);
+    expect(big.ownKeys).toEqual(["w", "h"]);
     expect(big.params.w).toBeCloseTo(2);
     expect(big.params.h).toBeCloseTo(3);
   });

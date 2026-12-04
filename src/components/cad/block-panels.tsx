@@ -4,6 +4,7 @@ import { DoorOpen, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { BLOCK_PRESETS } from "@/lib/cad/blocks";
+import { ownKeysOf } from "@/lib/cad/doc";
 import type { Block, BlockParams, BlockTop, CadDoc } from "@/lib/cad/types";
 import { NumField } from "./fields";
 
@@ -74,6 +75,13 @@ export function BlocksPanel({ doc, active, onPick, onAdd, onRemove }: {
   );
 }
 
+const OWN_LABEL: Partial<Record<keyof BlockParams, string>> = { w: "largura", h: "altura", top: "verga", rise: "flecha", frame: "caixilho", cols: "colunas", rows: "linhas", moldura: "moldura", peitoril: "peitoril" };
+/** "largura e altura", "largura, altura e verga"... */
+const ownLabel = (keys: (keyof BlockParams)[]) => {
+  const n = keys.map((k) => OWN_LABEL[k]).filter(Boolean) as string[];
+  return n.length <= 1 ? (n[0] ?? "medidas") : `${n.slice(0, -1).join(", ")} e ${n.at(-1)}`;
+};
+
 const TOPS: { v: BlockTop; label: string }[] = [
   { v: "reta", label: "Reta" },
   { v: "pleno", label: "Arco pleno" },
@@ -94,7 +102,7 @@ export function BlockProps({ doc, b, autoFocus, fk, onParams, onTypeName, onRese
 }) {
   const type = doc.blockTypes?.find((t) => t.id === b.type);
   const n = doc.entities.filter((e) => e.t === "block" && e.type === b.type).length;
-  const [scope, setScope] = useState<"tipo" | "esta">(b.own ? "esta" : "tipo");
+  const [scope, setScope] = useState<"tipo" | "esta">("tipo");
   const [name, setName] = useState(type?.name ?? "");
   const p = b.params;
   const set = (patch: Partial<BlockParams>) => onParams(patch, scope);
@@ -129,7 +137,7 @@ export function BlockProps({ doc, b, autoFocus, fk, onParams, onTypeName, onRese
         </div>
         {b.own && (
           <div className="flex items-center justify-between rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-[11.5px]">
-            Medida própria (não segue o tipo)
+            Própria: {ownLabel(ownKeysOf(b))}
             <button onClick={onReset} className="flex items-center gap-1 text-[11.5px] underline-offset-2 hover:underline">
               <RotateCcw className="size-3" /> Voltar ao tipo
             </button>

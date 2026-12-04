@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { BrandMark } from "@/components/brand";
 import type { Block, CadDoc, Entity, Layer, P } from "@/lib/cad/types";
 import {
-  addBlockType, makeBlock, removeBlockType, resetBlockToType, updateBlockOwn, updateBlockType,
+  addBlockType, makeBlock, ownKeysOf, removeBlockType, resetBlockToType, updateBlockOwn, updateBlockType,
   addEntities, addLayer, arrayEntities, copyEntities, editable, mirrorEntities, moveEntities, removeEntities, removeLayer, setEntitiesLayer, uid, updateEntity, updateLayer,
 } from "@/lib/cad/doc";
 import { distanceTo, extents, findSnap, offsetEntity, ortho, selectInBox, translate, type Snap, type SnapKind } from "@/lib/cad/geometry";
@@ -1005,9 +1005,11 @@ export function CadEditor({ drawing }: { drawing: Drawing }) {
           onArray={(cols, rows, dx, dy) => commit(arrayEntities(docRef.current, selRef.current, cols, rows, dx, dy))}
           onEditText={(e) => askText(e.p, e.id, e.s)}
           onBlockParams={(b, patch, scope) => {
-            // "todas do tipo" muda o tipo (e as cópias que o seguem); uma cópia com medida própria recebe a mudança também
+            // "todas do tipo" muda o tipo (e as cópias seguem, menos nas medidas próprias de cada uma);
+            // se a medida mudada é própria desta cópia, ela recebe a mudança também
             let d = scope === "tipo" ? updateBlockType(docRef.current, b.type, { params: patch }) : docRef.current;
-            if (scope === "esta" || b.own) d = updateBlockOwn(d, b.id, patch);
+            const own = ownKeysOf(b);
+            if (scope === "esta" || Object.keys(patch).some((k) => own.includes(k as keyof typeof patch))) d = updateBlockOwn(d, b.id, patch);
             commit(d);
           }}
           onBlockTypeName={(typeId, name) => commit(updateBlockType(docRef.current, typeId, { name }))}

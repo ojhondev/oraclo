@@ -124,7 +124,20 @@ export function makeBlock(d: CadDoc, typeId: string, p: P, layer: string): Block
   return t ? { id: uid(), layer, t: "block", type: t.id, p, params: { ...t.params } } : null;
 }
 
-/** Muda o tipo (nome e/ou medidas) e todas as cópias dele sem medida própria. */
+/** Medidas próprias da cópia (o resto segue o tipo). */
+export function ownKeysOf(b: Block): (keyof BlockParams)[] {
+  return b.ownKeys ?? (b.own ? ["w", "h"] : []);
+}
+
+/** Parâmetros do tipo com as medidas próprias da cópia por cima. */
+function followType(b: Block, typeParams: BlockParams): BlockParams {
+  const keys = ownKeysOf(b);
+  if (!keys.length) return { ...typeParams };
+  const mine = Object.fromEntries(keys.map((k) => [k, b.params[k]])) as Partial<BlockParams>;
+  return cleanParams({ ...typeParams, ...mine });
+}
+
+/** Muda o tipo (nome e/ou medidas) e todas as cópias dele; cada cópia guarda só as próprias medidas. */
 export function updateBlockType(d: CadDoc, typeId: string, patch: { name?: string; params?: Partial<BlockParams> }): CadDoc {
   const t = blockType(d, typeId);
   if (!t) return d;
@@ -132,13 +145,20 @@ export function updateBlockType(d: CadDoc, typeId: string, patch: { name?: strin
   return {
     ...d,
     blockTypes: (d.blockTypes ?? []).map((x) => (x.id === typeId ? { ...x, name: patch.name ?? x.name, params } : x)),
-    entities: d.entities.map((e) => (e.t === "block" && e.type === typeId && !e.own ? { ...e, params } : e)),
+    entities: d.entities.map((e) => (e.t === "block" && e.type === typeId ? { ...e, params: followType(e, params) } : e)),
   };
 }
 
-/** Medida própria só para este bloco (deixa de seguir o tipo). */
+/** Medida própria só para este bloco: as medidas mudadas deixam de seguir o tipo; o resto continua seguindo. */
 export function updateBlockOwn(d: CadDoc, id: string, params: Partial<BlockParams>): CadDoc {
-  return { ...d, entities: d.entities.map((e) => (e.t === "block" && e.id === id ? { ...e, own: true, params: cleanParams({ ...e.params, ...params }) } : e)) };
+  return {
+    ...d,
+    entities: d.entities.map((e) => {
+      if (e.t !== "block" || e.id !== id) return e;
+      const ownKeys = [...new Set([...ownKeysOf(e), ...(Object.keys(params) as (keyof BlockParams)[])])];
+      return { ...e, own: true, ownKeys, params: cleanParams({ ...e.params, ...params }) };
+    }),
+  };
 }
 
 /** Volta o bloco às medidas do tipo. */
@@ -148,7 +168,7 @@ export function resetBlockToType(d: CadDoc, id: string): CadDoc {
     entities: d.entities.map((e) => {
       if (e.t !== "block" || e.id !== id) return e;
       const t = blockType(d, e.type);
-      return t ? { ...e, own: false, params: { ...t.params } } : e;
+      return t ? { ...e, own: false, ownKeys: undefined, params: { ...t.params } } : e;
     }),
   };
 }

@@ -508,8 +508,8 @@ html:has(.site-theme.site-dark) {
   --site-btn2: transparent;
   --site-accent: #db7857;
   --eng-sand: #a8927c;
-  --eng-forest: #193a29;
-  --eng-iris: #79648c;
+  --eng-forest: #db7857;
+  --eng-iris: #db7857;
   --eng-slate: #839cb2;
   font-family: var(--font-sans);
   font-feature-settings: "ss02" on;

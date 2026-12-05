@@ -320,7 +320,7 @@ function Statement({ t }: { t: (typeof T)["pt"] }) {
   return (
     <section ref={ref} className="eng-dark relative bg-[#141413]" style={{ height: "260vh" }}>
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
-        <motion.div style={{ left: inset, borderRadius: radius }} className="absolute inset-y-[10svh] right-0 bg-[#1e1c28]">
+        <motion.div style={{ left: inset, borderRadius: radius }} className="absolute inset-y-[10svh] right-0 bg-[#1f1e1d]">
           <p className="absolute top-[10%] right-[6%] left-[6%] max-w-[24ch] text-[clamp(23px,3vw,46px)] leading-[1.14] tracking-[-0.02em] text-white">
             {words.map((w, i) => (
               <Word key={i} w={w} i={i} n={words.length} progress={scrollYProgress} />
@@ -410,12 +410,12 @@ function Gallery({ t }: { t: (typeof T)["pt"] }) {
 
 /** Cor e objeto de cada setor (mesma ordem de T.sectors). */
 const SECTOR_LOOK: { card: string; ink: string; obj: ObjectName }[] = [
-  { card: "bg-[#193a29] text-white", ink: "text-white/85", obj: "catedral" },
-  { card: "eng-light bg-[#d9d1e2]", ink: "text-black/80", obj: "notebook" },
+  { card: "bg-[#db7857] text-white", ink: "text-white/85", obj: "catedral" },
+  { card: "eng-light bg-[#f3d3c6]", ink: "text-black/80", obj: "notebook" },
   { card: "eng-light bg-[#a8927c]", ink: "text-black/80", obj: "torre" },
   { card: "bg-[#141413] text-white", ink: "text-white/85", obj: "fachada" },
   { card: "bg-(--eng-1)", ink: "text-(--eng-ink)", obj: "laudo" },
-  { card: "bg-[#79648c] text-white", ink: "text-white/85", obj: "igreja" },
+  { card: "bg-[#b4593c] text-white", ink: "text-white/85", obj: "igreja" },
 ];
 
 /**
@@ -534,12 +534,12 @@ function Latest({ t, guides }: { t: (typeof T)["pt"]; guides: GuideCard[] }) {
             <h3 className={`${title} relative text-[clamp(22px,2.2vw,32px)]`}>{t.caseTitle}</h3>
           </Link>
         </Drift>
-        {/* destaque grande verde, com a catedral */}
+        {/* destaque grande terracota, com a catedral */}
         <Drift speed={40} className="lg:col-span-7">
-          <Link href={`/index/${a.slug}`} className={`${card} h-[560px] flex-col justify-end bg-[#193a29] text-white`}>
+          <Link href={`/index/${a.slug}`} className={`${card} h-[560px] flex-col justify-end bg-[#db7857] text-white`}>
             <ContourObject names={["catedral"]} step={2} className="pointer-events-none absolute -top-4 right-[-4%] h-[86%] w-auto text-white/80" />
             {/* sombreado: a ilustração apaga atrás do texto */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#0c1f15] via-[#0c1f15]/85 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#8a3f28] via-[#8a3f28]/85 to-transparent" />
             <span className="relative">
               <Tag light>
                 {t.guideTag} · {a.category}
@@ -563,7 +563,7 @@ function Latest({ t, guides }: { t: (typeof T)["pt"]; guides: GuideCard[] }) {
           </Drift>
           {/* guia com a torre, em lilás */}
           <Drift speed={20}>
-            <Link href={c ? `/index/${c.slug}` : "/index"} className={`${card} eng-light h-[272px] flex-col bg-[#d9d1e2]`}>
+            <Link href={c ? `/index/${c.slug}` : "/index"} className={`${card} eng-light h-[272px] flex-col bg-[#f3d3c6]`}>
               <Tag>
                 {t.guideTag} · {c?.category}
               </Tag>

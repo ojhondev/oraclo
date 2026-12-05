@@ -234,7 +234,7 @@ function Word({ w, i, n, progress }: { w: string; i: number; n: number; progress
 }
 
 /** Painel escuro que cresce até a largura toda; a frase acende palavra a palavra com a rolagem. */
-export function EngStatement({ text, color = "#1e1c28", video, object = "catedral" }: { text: string; color?: string; video?: string; object?: ObjectName }) {
+export function EngStatement({ text, color = "#1f1e1d", video, object = "catedral" }: { text: string; color?: string; video?: string; object?: ObjectName }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
   const k = (v: number, a: number, b: number) => clamp01((v - a) / (b - a));

@@ -8,12 +8,12 @@ import { EXTRA_NAMES, ExtraArt, type ExtraName } from "./illo-extra";
 
 const C = {
   lilac: "#db7857",
-  olive: "#788c5d",
+  olive: "#b4593c",
   sky: "#6a9bcc",
   oat: "#e3dacc",
-  cactus: "#bcd1ca",
+  cactus: "#f3d3c6",
   heather: "#f0cbbd",
-  fig: "#c46686",
+  fig: "#e9a58b",
   coral: "#ebcece",
   ivory: "#faf9f5",
   sand: "#e8e6dc",

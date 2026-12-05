@@ -7,7 +7,7 @@ import type { Lang } from "@/lib/site/lang";
  * fotos de projeto e sem números: o contraste é de processo.
  */
 
-const C = { ink: "#141413", oat: "#e3dacc", ivory: "#faf9f5", lilac: "#db7857", heather: "#f0cbbd", fig: "#c46686", olive: "#788c5d", sky: "#6a9bcc" };
+const C = { ink: "#141413", oat: "#e3dacc", ivory: "#faf9f5", lilac: "#db7857", heather: "#f0cbbd", fig: "#e9a58b", olive: "#b4593c", sky: "#6a9bcc" };
 
 const COPY = {
   pt: {
@@ -216,7 +216,7 @@ function ArchRayArtVertical({ steps }: { steps: string[] }) {
       ))}
       <g>
         <path d="M-16 6 V-12 L0 -22 L16 -12 V6 Z" fill={C.ivory} stroke={C.ink} strokeWidth={1.3}>
-          <animate attributeName="fill" values={`${C.ivory};${C.oat};${C.heather};#bcd1ca;#ebcece;${C.ivory}`} dur={`${dur}s`} repeatCount="indefinite" />
+          <animate attributeName="fill" values={`${C.ivory};${C.oat};${C.heather};#f3d3c6;#ebcece;${C.ivory}`} dur={`${dur}s`} repeatCount="indefinite" />
         </path>
         <rect x={-5} y={-6} width={10} height={12} fill="none" stroke={C.ink} strokeWidth={1} />
         <animateMotion dur={`${dur}s`} repeatCount="indefinite" path={`M43 ${start + 8} L43 ${end + 8}`} />
@@ -250,7 +250,7 @@ function ArchRayArt({ steps }: { steps: string[] }) {
       {/* a fachada correndo na esteira, ganhando cor a cada etapa */}
       <g>
         <path d="M-16 6 V-12 L0 -22 L16 -12 V6 Z" fill={C.ivory} stroke={C.ink} strokeWidth={1.3}>
-          <animate attributeName="fill" values={`${C.ivory};${C.oat};${C.heather};#bcd1ca;#ebcece;${C.ivory}`} dur={`${dur}s`} repeatCount="indefinite" />
+          <animate attributeName="fill" values={`${C.ivory};${C.oat};${C.heather};#f3d3c6;#ebcece;${C.ivory}`} dur={`${dur}s`} repeatCount="indefinite" />
         </path>
         <rect x={-5} y={-6} width={10} height={12} fill="none" stroke={C.ink} strokeWidth={1} />
         <animateMotion dur={`${dur}s`} repeatCount="indefinite" path={`M${start} 160 L${end} 160`} />
@@ -272,7 +272,7 @@ function ArchRayArt({ steps }: { steps: string[] }) {
 export function HowItWorks({ lang }: { lang: Lang }) {
   const t = COPY[lang];
   return (
-    <section className="bg-[#b4b1cb] px-4 py-16 text-white sm:px-6 sm:py-24 lg:px-8" id="como-funciona" aria-label={t.eyebrow}>
+    <section className="bg-[#db7857] px-4 py-16 text-white sm:px-6 sm:py-24 lg:px-8" id="como-funciona" aria-label={t.eyebrow}>
       <div className="grid gap-5 xl:grid-cols-2">
         {/* hoje */}
         <div className="a-card overflow-hidden p-5 text-foreground sm:p-7" data-reveal>

@@ -262,10 +262,10 @@ function Phone({ tab, t }: { tab: TabId; t: Copy }) {
     return () => clearInterval(id);
   }, [tab]);
   return (
-    <div className="absolute bottom-[-20px] left-3 z-10 h-[300px] w-[142px] rounded-[26px] border-[4px] border-[#141413] bg-black shadow-2xl outline outline-1 outline-white/20 sm:left-6 sm:h-[400px] sm:w-[190px] sm:rounded-[32px] md:left-[212px]">
+    <div className="absolute bottom-[-20px] left-3 z-10 h-[300px] w-[142px] rounded-[26px] border-[4px] border-[#141413] bg-[#141413] shadow-2xl outline outline-1 outline-white/20 sm:left-6 sm:h-[400px] sm:w-[190px] sm:rounded-[32px] md:left-[212px]">
       <div className="relative size-full overflow-hidden rounded-[22px] bg-[#f7f6f2] text-[#141413] sm:rounded-[28px]">
         {tab === "captura" ? (
-          <div className="relative size-full bg-black text-white">
+          <div className="relative size-full bg-[#141413] text-white">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={PHOTO} alt="" className="a-pan absolute inset-0 size-full object-cover" />
             <span className="absolute inset-x-0 bottom-[86px] mx-auto w-fit rounded-full bg-black/60 px-2.5 py-1 text-[10px] sm:bottom-[100px]">{t.good}</span>

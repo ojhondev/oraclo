@@ -1,6 +1,6 @@
 /*
  * Site público do ArchRay — linguagem visual inspirada na Anthropic: fundo marfim, grafite,
- * cartões bege, títulos sem serifa em negrito, manchetes-manifesto em serifa, o lilás da marca como
+ * cartões bege, títulos sem serifa em negrito, manchetes-manifesto em serifa, o terracota da marca (#DB7857) como
  * destaque e rodapé quase preto. Escuro por padrão (.site-dark); claro só por escolha no botão de tema.
  * Os tokens valem só dentro de .site-theme (independem do tema escolhido no app).
  */
@@ -22,14 +22,14 @@
   --accent-foreground: #141413;
   --border: #e8e6dc;
   --input: #dedcd1;
-  --ring: #83809a;
+  --ring: #db7857;
   /* cartões, faixas e pílulas */
   --site-elev: #f5f4ed;
   --site-band: #f0eee6;
   --site-pill: #f0eee6;
   --site-pill-hover: #e8e6dc;
   --site-btn2: #e8e6dc;
-  --site-accent: #83809a;
+  --site-accent: #db7857;
   --site-grid: rgb(20 20 19 / 0.07);
   color-scheme: light;
   background: var(--background);
@@ -39,9 +39,9 @@
 .site-theme.site-dark {
   --background: #1f1e1d;
   --foreground: #faf9f5;
-  --card: #262624;
+  --card: #1f1e1d;
   --card-foreground: #faf9f5;
-  --popover: #262624;
+  --popover: #1f1e1d;
   --popover-foreground: #faf9f5;
   --primary: #faf9f5;
   --primary-foreground: #141413;
@@ -53,14 +53,14 @@
   --accent-foreground: #faf9f5;
   --border: #3d3d3a;
   --input: #4d4c48;
-  --ring: #a6a3bb;
-  --site-elev: #262624;
-  --site-band: #262624;
+  --ring: #db7857;
+  --site-elev: #1f1e1d;
+  --site-band: #1f1e1d;
   --site-pill: #30302e;
   --site-pill-hover: #3d3d3a;
   --site-btn2: #3d3d3a;
   --site-grid: rgb(250 249 245 / 0.07);
-  --site-accent: #a6a3bb;
+  --site-accent: #db7857;
   color-scheme: dark;
 }
 
@@ -69,12 +69,12 @@
   --background: #141413;
   --foreground: #faf9f5;
   --card: #1f1e1d;
-  --muted: #262624;
+  --muted: #1f1e1d;
   --muted-foreground: #b0aea5;
   --accent: #30302e;
   --border: #30302e;
   --site-elev: #1f1e1d;
-  --site-pill: #262624;
+  --site-pill: #1f1e1d;
   --site-pill-hover: #30302e;
   --site-btn2: #30302e;
   background: var(--background);
@@ -318,7 +318,7 @@ html:has(.site-theme.site-dark) {
   animation: site-marquee 38s linear infinite;
 }
 .site-marquee-mask {
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #141413 12%, #141413 88%, transparent);
 }
 
 /* ── zoom lento (efeito "vídeo") nas imagens de destaque ── */
@@ -405,12 +405,12 @@ html:has(.site-theme.site-dark) {
 
 /* fotos dos painéis claros: bordas esmaecidas para a foto se fundir ao fundo do painel */
 .site-edge-fade {
-  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 6%);
+  mask-image: linear-gradient(to right, transparent, #141413 9%, #141413 91%, transparent), linear-gradient(to bottom, transparent, #141413 6%);
   mask-composite: intersect;
 }
 
 .site-edge-fade-x {
-  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(to right, transparent, #141413 9%, #141413 91%, transparent);
 }
 
 /* ── logo do cabeçalho: ao rolar, o nome recolhe para trás do polvo e fica só o ícone ── */
@@ -445,12 +445,12 @@ html:has(.site-theme.site-dark) {
   transform: scale(1.18) rotate(-10deg);
 }
 
-/* logotipo em PNG preto: inverte no tema escuro do site e nas faixas escuras */
-.site-theme :is(.site-logo, .site-mark) {
+/* logotipo (palavra) em PNG preto: inverte no tema escuro do site e nas faixas escuras; o ícone é colorido e não inverte */
+.site-theme .site-logo {
   filter: none;
 }
-.site-theme.site-dark :is(.site-logo, .site-mark),
-.site-theme .site-ink :is(.site-logo, .site-mark) {
+.site-theme.site-dark .site-logo,
+.site-theme .site-ink .site-logo {
   filter: invert(1);
 }
 
@@ -493,7 +493,7 @@ html:has(.site-theme.site-dark) {
   --font-sans: "Satoshi", var(--font-eng), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-eng-mono), ui-monospace, monospace;
   --background: #ffffff;
-  --foreground: #000000;
+  --foreground: #141413;
   --card: #f2f2f2;
   --muted: #f2f2f2;
   --muted-foreground: #575757;
@@ -506,7 +506,7 @@ html:has(.site-theme.site-dark) {
   --site-pill: transparent;
   --site-pill-hover: #f2f2f2;
   --site-btn2: transparent;
-  --site-accent: #83809a;
+  --site-accent: #db7857;
   --eng-sand: #a8927c;
   --eng-forest: #193a29;
   --eng-iris: #79648c;
@@ -515,32 +515,32 @@ html:has(.site-theme.site-dark) {
   font-feature-settings: "ss02" on;
 }
 .site-theme.site-dark {
-  --background: #000000;
+  --background: #141413;
   --foreground: #ffffff;
-  --card: #111111;
-  --muted: #111111;
+  --card: #1f1e1d;
+  --muted: #1f1e1d;
   --muted-foreground: #a3a3a3;
-  --accent: #1c1c1c;
-  --border: #262626;
-  --site-elev: #111111;
-  --site-band: #0b0b0b;
-  --site-pill-hover: #1c1c1c;
+  --accent: #2a2927;
+  --border: #30302e;
+  --site-elev: #1f1e1d;
+  --site-band: #1a1918;
+  --site-pill-hover: #2a2927;
 }
 .site-theme .site-ink {
-  --background: #000000;
+  --background: #141413;
   --foreground: #ffffff;
-  --card: #111111;
-  --muted: #111111;
+  --card: #1f1e1d;
+  --muted: #1f1e1d;
   --muted-foreground: rgb(255 255 255 / 0.68);
-  --border: #262626;
-  --site-elev: #111111;
-  --site-pill-hover: #1c1c1c;
+  --border: #30302e;
+  --site-elev: #1f1e1d;
+  --site-pill-hover: #2a2927;
 }
 html:has(.site-theme) {
   background: #ffffff;
 }
 html:has(.site-theme.site-dark) {
-  background: #000000;
+  background: #141413;
 }
 
 .site-theme :is(h1, h2, h3, h4) {
@@ -587,12 +587,12 @@ html:has(.site-theme.site-dark) {
     font-weight: 400;
   }
   .site-theme .a-btn {
-    background: #000000;
+    background: #141413;
     color: #ffffff;
   }
   .site-theme .a-btn:hover {
     opacity: 1;
-    background: #212121;
+    background: #2a2927;
   }
   .site-theme .a-btn-2 {
     background: transparent;
@@ -607,7 +607,7 @@ html:has(.site-theme.site-dark) {
   .site-theme.site-dark .a-btn,
   .site-theme .eng-dark .a-btn {
     background: #ffffff;
-    color: #000000;
+    color: #141413;
   }
   .site-theme .site-ink .a-btn:hover,
   .site-theme.site-dark .a-btn:hover,
@@ -679,11 +679,11 @@ html.lenis body {
 }
 /* sobre seções escuras (.eng-dark ou a primeira dobra escurecida) o cabeçalho fica preto, como no Scale */
 .site-theme:is([data-nav-dark], [data-hero-dark]) .site-header {
-  background: #000000;
+  background: #141413;
   color: #ffffff;
   border-bottom-color: transparent;
 }
-.site-theme:is([data-nav-dark], [data-hero-dark]) .site-header :is(.site-logo, .site-mark) {
+.site-theme:is([data-nav-dark], [data-hero-dark]) .site-header .site-logo {
   filter: invert(1);
 }
 .site-theme:is([data-nav-dark], [data-hero-dark]) .site-header :is(.a-pill, .site-login) {
@@ -694,7 +694,7 @@ html.lenis body {
 }
 .site-theme:is([data-nav-dark], [data-hero-dark]) .site-header .a-btn {
   background: #ffffff;
-  color: #000000;
+  color: #141413;
 }
 
 /* ═════════════════════════════════════════════════════════════════════════════
@@ -709,27 +709,27 @@ html.lenis body {
   --eng-1: #f2f2f2;
   --eng-2: #eaeaea;
   --eng-3: #e5e5e5;
-  --eng-ink: #000000;
+  --eng-ink: #141413;
   --eng-mute: #575757;
   --eng-line: #e5e5e5;
   --eng-line2: #c7c7c7;
 }
 .site-theme.site-dark {
-  --eng-0: #000000;
-  --eng-h: #0d0d0d;
-  --eng-1: #111111;
-  --eng-2: #0b0b0b;
-  --eng-3: #1c1c1c;
+  --eng-0: #141413;
+  --eng-h: #181817;
+  --eng-1: #1f1e1d;
+  --eng-2: #1a1918;
+  --eng-3: #2a2927;
   --eng-ink: #ffffff;
   --eng-mute: #a3a3a3;
-  --eng-line: #262626;
-  --eng-line2: #3a3a3a;
+  --eng-line: #30302e;
+  --eng-line2: #3d3d3a;
 }
 .site-theme .eng-light {
-  color: #000;
+  color: #141413;
 }
 
 /* no tema escuro a primeira dobra já nasce preta (sem piscar branco antes da hidratação) */
 .site-theme.site-dark .eng-hero-bg {
-  background: #000 !important;
+  background: #141413 !important;
 }

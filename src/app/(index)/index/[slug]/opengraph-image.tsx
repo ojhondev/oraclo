@@ -7,7 +7,7 @@ export const contentType = "image/png";
 
 // cor de fundo por tema, da paleta das ilustrações
 const TONE: Record<string, string> = {
-  "Mapa de danos": "#cbcadb",
+  "Mapa de danos": "#f0cbbd",
   "Manifestações patológicas": "#ebcece",
   "Inspeção e laudo": "#e3dacc",
   Tecnologia: "#bcd1ca",
@@ -37,10 +37,10 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             color: "#141413",
           }}
         >
-          <div style={{ display: "flex", fontSize: 26, color: "#83809a", letterSpacing: 2 }}>{category.toUpperCase()}</div>
+          <div style={{ display: "flex", fontSize: 26, color: "#db7857", letterSpacing: 2 }}>{category.toUpperCase()}</div>
           <div style={{ display: "flex", fontSize: title.length > 52 ? 60 : 70, lineHeight: 1.06, fontWeight: 700, letterSpacing: -2, maxWidth: 1000 }}>{title}</div>
           <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 28 }}>
-            <div style={{ width: 26, height: 26, borderRadius: 13, background: "#83809a" }} />
+            <div style={{ width: 26, height: 26, borderRadius: 13, background: "#db7857" }} />
             <span style={{ fontWeight: 700 }}>ArchRay</span>
             <span style={{ color: "#6b6a65" }}>· Guias técnicos · archray.com.br</span>
           </div>

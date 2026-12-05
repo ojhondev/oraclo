@@ -7,7 +7,7 @@ import type { Lang } from "@/lib/site/lang";
  * fotos de projeto e sem números: o contraste é de processo.
  */
 
-const C = { ink: "#141413", oat: "#e3dacc", ivory: "#faf9f5", lilac: "#83809a", heather: "#cbcadb", fig: "#c46686", olive: "#788c5d", sky: "#6a9bcc" };
+const C = { ink: "#141413", oat: "#e3dacc", ivory: "#faf9f5", lilac: "#db7857", heather: "#f0cbbd", fig: "#c46686", olive: "#788c5d", sky: "#6a9bcc" };
 
 const COPY = {
   pt: {

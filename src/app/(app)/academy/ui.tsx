@@ -30,7 +30,7 @@ export function Rich({ text }: { text: string }) {
 /** Número das marcas dos prints (mesma cor do print). */
 export function MarkBadge({ n }: { n: number }) {
   return (
-    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#d97757] text-[11px] font-semibold text-white tabular-nums">{n}</span>
+    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#db7857] text-[11px] font-semibold text-white tabular-nums">{n}</span>
   );
 }
 

@@ -7,12 +7,12 @@ import { cn } from "@/lib/utils";
 import { EXTRA_NAMES, ExtraArt, type ExtraName } from "./illo-extra";
 
 const C = {
-  lilac: "#83809a",
+  lilac: "#db7857",
   olive: "#788c5d",
   sky: "#6a9bcc",
   oat: "#e3dacc",
   cactus: "#bcd1ca",
-  heather: "#cbcadb",
+  heather: "#f0cbbd",
   fig: "#c46686",
   coral: "#ebcece",
   ivory: "#faf9f5",

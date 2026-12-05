@@ -189,7 +189,7 @@ export function CompareView({
     <img src={a.url} alt={a.name} draggable={false} className="absolute top-0 left-0 max-w-none" style={{ width: a.width, height: a.height }} />
   );
   const imgB = (clip?: string) => (
-    <div className="absolute top-0 left-0 overflow-hidden bg-[#0a0a0a]" style={{ width: a.width, height: a.height, clipPath: clip }}>
+    <div className="absolute top-0 left-0 overflow-hidden bg-[#141413]" style={{ width: a.width, height: a.height, clipPath: clip }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={b.url}

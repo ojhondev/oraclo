@@ -47,7 +47,7 @@ export function EngPageHero({
   const fade = useTransform(scrollYProgress, (v) => 1 - clamp01(v / 0.7));
   const objY = useTransform(scrollYProgress, (v) => 60 * v);
   return (
-    <section ref={ref} className="eng-hero eng-dark relative -mt-[68px] overflow-hidden bg-black text-white">
+    <section ref={ref} className="eng-hero eng-dark relative -mt-[68px] overflow-hidden bg-[#141413] text-white">
       {video && (
         <video className="absolute inset-0 size-full object-cover opacity-30" autoPlay muted loop playsInline preload="none" poster={`/site/video/clip-${video}.jpg`} src={`/site/video/clip-${video}.mp4`} aria-hidden />
       )}
@@ -127,7 +127,7 @@ const TONE = {
   white: "bg-(--eng-0) text-(--eng-ink)",
   mist: "bg-(--eng-1) text-(--eng-ink)",
   stone: "bg-(--eng-2) text-(--eng-ink)",
-  dark: "eng-dark site-ink bg-black text-white",
+  dark: "eng-dark site-ink bg-[#141413] text-white",
 };
 
 export function EngBand({ tone = "white", id, className, children }: { tone?: keyof typeof TONE; id?: string; className?: string; children: ReactNode }) {
@@ -191,7 +191,7 @@ export function EngPinnedSteps({ steps, eyebrow, title, id }: { steps: Step[]; e
   useMotionValueEvent(scrollYProgress, "change", (v) => setActive(Math.min(n - 1, Math.floor(v * n))));
   const bar = useTransform(scrollYProgress, (v) => `${clamp01(v) * 100}%`);
   return (
-    <section ref={ref} id={id} className="eng-dark site-ink relative bg-black text-white" style={{ height: `${n * 90 + 60}vh` }}>
+    <section ref={ref} id={id} className="eng-dark site-ink relative bg-[#141413] text-white" style={{ height: `${n * 90 + 60}vh` }}>
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden px-4 pt-16 sm:px-6 lg:px-8">
         {(eyebrow || title) && (
           <div className="absolute top-[88px] left-4 sm:left-6 lg:left-8">
@@ -244,7 +244,7 @@ export function EngStatement({ text, color = "#1e1c28", video, object = "catedra
   const build = useTransform(scrollYProgress, (v) => 0.3 * k(v, 0.22, 0.92));
   const words = text.split(" ");
   return (
-    <section ref={ref} className="eng-dark relative bg-black" style={{ height: "230vh" }}>
+    <section ref={ref} className="eng-dark relative bg-[#141413]" style={{ height: "230vh" }}>
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
         <motion.div style={{ left: inset, borderRadius: radius, background: color }} className="absolute inset-y-[10svh] right-0">
           <p className="absolute top-[12%] right-[6%] left-[6%] max-w-[24ch] text-[clamp(26px,3.6vw,56px)] leading-[1.12] tracking-[-0.02em] text-white">
@@ -317,7 +317,7 @@ export function EngCta({ title, text, cta, object = "igreja" }: { title: string;
             {text}
           </p>
         )}
-        <Link href={cta.href} {...externalProps(cta.href)} className="mt-8 inline-flex h-12 items-center gap-3 rounded-[8px] bg-black pr-1.5 pl-[18px] text-[16px] text-white" data-reveal data-reveal-delay={160}>
+        <Link href={cta.href} {...externalProps(cta.href)} className="mt-8 inline-flex h-12 items-center gap-3 rounded-[8px] bg-[#141413] pr-1.5 pl-[18px] text-[16px] text-white" data-reveal data-reveal-delay={160}>
           {cta.label}
           <span className="grid size-9 place-items-center rounded-[6px] bg-white/15">
             <ArrowRight className="size-4" />

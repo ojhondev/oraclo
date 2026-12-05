@@ -187,7 +187,7 @@ function Hero({ t }: { t: (typeof T)["pt"] }) {
               <DeviceFrame />
             </motion.div>
             {/* o vídeo */}
-            <motion.div style={{ borderRadius: radius }} className="absolute inset-0 overflow-hidden bg-black">
+            <motion.div style={{ borderRadius: radius }} className="absolute inset-0 overflow-hidden bg-[#141413]">
               <motion.video style={{ opacity: videoDim }} className="size-full object-cover" autoPlay muted loop playsInline preload="metadata" poster="/site/video/hero-poster.jpg" aria-hidden>
                 <source src="/site/video/hero-854.mp4" type="video/mp4" media="(max-width: 767px)" />
                 <source src="/site/video/hero-1280.mp4" type="video/mp4" />
@@ -270,7 +270,7 @@ function Stages({ t }: { t: (typeof T)["pt"] }) {
   useMotionValueEvent(scrollYProgress, "change", (v) => setActive(Math.min(n - 1, Math.floor(v * n))));
   const bar = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
   return (
-    <section ref={ref} id="etapas" className="eng-dark relative bg-black text-white" style={{ height: `${n * 100 + 60}vh` }}>
+    <section ref={ref} id="etapas" className="eng-dark relative bg-[#141413] text-white" style={{ height: `${n * 100 + 60}vh` }}>
       <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-center overflow-hidden pt-16">
         <ContourObject names={STAGE_OBJECTS} progress={scrollYProgress} className="h-[30svh] w-auto max-w-[88vw] text-white sm:h-[50svh]" />
         <div className="relative mt-6 h-[340px] w-full sm:mt-8 sm:h-[250px]">
@@ -318,7 +318,7 @@ function Statement({ t }: { t: (typeof T)["pt"] }) {
   const build = useTransform(scrollYProgress, (v) => 0.3 * k(v, 0.32, 0.94));
   const words = t.statement.split(" ");
   return (
-    <section ref={ref} className="eng-dark relative bg-black" style={{ height: "260vh" }}>
+    <section ref={ref} className="eng-dark relative bg-[#141413]" style={{ height: "260vh" }}>
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
         <motion.div style={{ left: inset, borderRadius: radius }} className="absolute inset-y-[10svh] right-0 bg-[#1e1c28]">
           <p className="absolute top-[10%] right-[6%] left-[6%] max-w-[24ch] text-[clamp(23px,3vw,46px)] leading-[1.14] tracking-[-0.02em] text-white">
@@ -413,7 +413,7 @@ const SECTOR_LOOK: { card: string; ink: string; obj: ObjectName }[] = [
   { card: "bg-[#193a29] text-white", ink: "text-white/85", obj: "catedral" },
   { card: "eng-light bg-[#d9d1e2]", ink: "text-black/80", obj: "notebook" },
   { card: "eng-light bg-[#a8927c]", ink: "text-black/80", obj: "torre" },
-  { card: "bg-black text-white", ink: "text-white/85", obj: "fachada" },
+  { card: "bg-[#141413] text-white", ink: "text-white/85", obj: "fachada" },
   { card: "bg-(--eng-1)", ink: "text-(--eng-ink)", obj: "laudo" },
   { card: "bg-[#79648c] text-white", ink: "text-white/85", obj: "igreja" },
 ];
@@ -524,7 +524,7 @@ function Latest({ t, guides }: { t: (typeof T)["pt"]; guides: GuideCard[] }) {
         </Drift>
         {/* caso real com imagem */}
         <Drift speed={-20} className="lg:col-span-7">
-          <Link href="/historias/carmo-da-horta" className={`${card} h-[440px] flex-col justify-between bg-black text-white`}>
+          <Link href="/historias/carmo-da-horta" className={`${card} h-[440px] flex-col justify-between bg-[#141413] text-white`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/site/video/clip-fachada.jpg" alt="" className="absolute inset-0 size-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-[1.03]" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
@@ -552,7 +552,7 @@ function Latest({ t, guides }: { t: (typeof T)["pt"]; guides: GuideCard[] }) {
         <div className="grid gap-4 lg:col-span-5">
           {/* vídeo da tecnologia */}
           <Drift speed={-30}>
-            <Link href="/tecnologia#captura" className={`${card} h-[272px] flex-col justify-between bg-black text-white`}>
+            <Link href="/tecnologia#captura" className={`${card} h-[272px] flex-col justify-between bg-[#141413] text-white`}>
               <video className="absolute inset-0 size-full object-cover opacity-85" autoPlay muted loop playsInline preload="none" poster="/site/video/clip-planta.jpg" src="/site/video/clip-planta.mp4" aria-hidden />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
               <span className="relative">
@@ -594,7 +594,7 @@ function FinalCta({ t }: { t: (typeof T)["pt"] }) {
         <p className="mt-5 max-w-[42ch] text-[18px] leading-[1.5] text-(--eng-ink)/75" data-reveal data-reveal-delay={80}>
           {t.finalText}
         </p>
-        <Link href={t.wa} target="_blank" rel="noreferrer" className="mt-8 inline-flex h-12 items-center gap-3 rounded-[8px] bg-black pr-1.5 pl-[18px] text-[16px] text-white" data-reveal data-reveal-delay={160}>
+        <Link href={t.wa} target="_blank" rel="noreferrer" className="mt-8 inline-flex h-12 items-center gap-3 rounded-[8px] bg-[#141413] pr-1.5 pl-[18px] text-[16px] text-white" data-reveal data-reveal-delay={160}>
           {t.finalCta}
           <span className="grid size-9 place-items-center rounded-[6px] bg-white/15">
             <ArrowRight className="size-4" />

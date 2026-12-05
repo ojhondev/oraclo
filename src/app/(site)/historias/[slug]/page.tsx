@@ -101,7 +101,7 @@ export default async function StoryPage({ params }: PageProps<"/historias/[slug]
 
   return (
     <article className="pb-24">
-      <header className="eng-hero eng-dark site-ink -mt-[68px] bg-black px-4 pt-[140px] pb-16 text-white sm:px-6 lg:px-8">
+      <header className="eng-hero eng-dark site-ink -mt-[68px] bg-[#141413] px-4 pt-[140px] pb-16 text-white sm:px-6 lg:px-8">
         <Link href="/historias" className="inline-flex items-center gap-1.5 text-[14px] text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-3.5" /> {t.back}
         </Link>
@@ -157,13 +157,13 @@ export default async function StoryPage({ params }: PageProps<"/historias/[slug]
       {/* vistas */}
       <div className="mt-20 grid gap-6 px-4 sm:px-6 lg:grid-cols-[1.35fr_1fr] lg:px-8">
         <figure data-reveal="fade">
-          <div className="overflow-hidden rounded-lg bg-[#1a1a1a]">
+          <div className="overflow-hidden rounded-lg bg-[#1f1e1d]">
             <DamageMap {...convento} alt={t.conventAlt} className="block h-auto w-full" />
           </div>
           <figcaption className="mt-2 text-[13px] text-muted-foreground">{t.conventCap}</figcaption>
         </figure>
         <figure data-reveal="fade" data-reveal-delay={200}>
-          <div className="overflow-hidden rounded-lg bg-[#1a1a1a]">
+          <div className="overflow-hidden rounded-lg bg-[#1f1e1d]">
             <DamageMap {...igreja} alt={t.churchAlt} className="block h-auto w-full" />
           </div>
           <figcaption className="mt-2 text-[13px] text-muted-foreground">{t.churchCap}</figcaption>

@@ -360,7 +360,7 @@ export function CadastroEditor({ vista }: { vista: Vista }) {
 
       <div className="flex min-h-0 flex-1">
         {/* tela */}
-        <div className="relative min-w-0 flex-1 bg-neutral-900">
+        <div className="relative min-w-0 flex-1 bg-[#141413]">
           <svg
             ref={svgRef}
             viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}

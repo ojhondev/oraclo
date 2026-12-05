@@ -45,7 +45,7 @@ export default async function ContatoPage() {
   const lang = await getLang();
   const t = T[lang];
   return (
-    <section className="eng-hero eng-dark relative -mt-[68px] bg-black px-4 pt-[140px] pb-24 text-white sm:px-6 lg:px-8">
+    <section className="eng-hero eng-dark relative -mt-[68px] bg-[#141413] px-4 pt-[140px] pb-24 text-white sm:px-6 lg:px-8">
       <div className="grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div>
           <p className="eng-eyebrow text-white/60">{t.kicker}</p>

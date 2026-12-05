@@ -74,7 +74,7 @@ export default async function DocsPage() {
   return (
     <div className="px-4 pb-28 sm:px-6 lg:px-8">
       {/* abertura */}
-      <header className="eng-hero eng-dark site-ink -mx-4 -mt-[68px] bg-black px-4 pt-[150px] pb-20 text-center text-white sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+      <header className="eng-hero eng-dark site-ink -mx-4 -mt-[68px] bg-[#141413] px-4 pt-[150px] pb-20 text-center text-white sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
         <p className="site-fade-in eng-eyebrow text-white/60">{t.title}</p>
         <h1 className="site-fade-in mx-auto mt-5 max-w-[20ch] text-[clamp(38px,5.4vw,80px)] leading-[1.03] tracking-[-0.03em] text-balance" style={{ "--d": "120ms" } as React.CSSProperties}>
           {t.h1(STEPS.length)}

@@ -28,7 +28,7 @@ export default async function IndexPage() {
 
   return (
     <>
-    <section className="eng-hero eng-dark relative -mt-[68px] overflow-hidden bg-black px-4 pt-[140px] pb-20 text-white sm:px-6 lg:px-8">
+    <section className="eng-hero eng-dark relative -mt-[68px] overflow-hidden bg-[#141413] px-4 pt-[140px] pb-20 text-white sm:px-6 lg:px-8">
       <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div>
           <p className="eng-eyebrow text-white/60">Index</p>

@@ -1,14 +1,14 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Símbolo do ArchRay: cubos com "arch" (public/brand/icone.png, preto com as letras vazadas).
- * No tema escuro é invertido e vira exatamente a versão branca (icone-branco.png).
- * No site público a inversão é feita por .site-mark em site.css.
+ * Símbolo do ArchRay: cubos terracota (#DB7857) com "aray" em branco (public/brand/icone.png).
+ * É colorido e funciona igual nos temas claro e escuro, então não é invertido.
+ * Versão branca vazada, para fundos coloridos: icone-branco.png.
  */
 export function BrandMark({ className }: { className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/brand/icone.png" alt="" aria-hidden width={277} height={351} className={cn("h-7 w-auto shrink-0 dark:invert", className)} />
+    <img src="/brand/icone.png" alt="" aria-hidden width={359} height={449} className={cn("h-7 w-auto shrink-0", className)} />
   );
 }
 

@@ -137,7 +137,7 @@ export default async function PostPage({ params }: PageProps<"/index/[slug]">) {
     <article className="px-4 pb-24 sm:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       {/* cabeçalho centralizado */}
-      <header className="eng-hero eng-dark site-ink -mx-4 -mt-[68px] bg-black px-4 pt-[140px] pb-14 text-white sm:-mx-8 sm:px-8">
+      <header className="eng-hero eng-dark site-ink -mx-4 -mt-[68px] bg-[#141413] px-4 pt-[140px] pb-14 text-white sm:-mx-8 sm:px-8">
         <div className="mx-auto max-w-[1100px]">
         <p className="a-tag">
           <Link href="/index" className="hover:text-foreground">

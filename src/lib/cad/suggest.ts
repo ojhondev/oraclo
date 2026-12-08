@@ -1,5 +1,5 @@
 /**
- * IA assistente do ArchRay CAD: conversa entre o desenho (metros, Y para cima) e a foto de fundo
+ * IA assistente do RayCAD: conversa entre o desenho (metros, Y para cima) e a foto de fundo
  * (fração 0..1 da imagem, Y para baixo), para usar blocos como "janela-modelo" na busca de
  * parecidas e trazer o que foi achado como blocos sugeridos na camada "Sugestões".
  * Puro, testado em tests/cad.test.ts.

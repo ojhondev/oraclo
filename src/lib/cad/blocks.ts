@@ -1,5 +1,5 @@
 /**
- * Blocos paramétricos do ArchRay CAD: janela e porta geradas a partir de medidas (largura, altura,
+ * Blocos paramétricos do RayCAD: janela e porta geradas a partir de medidas (largura, altura,
  * verga reta / arco pleno / arco abatido, caixilho, divisões, moldura, peitoril). O bloco vira linhas
  * e arcos na hora de desenhar, encaixar e exportar. Puro (sem dependências do resto do CAD para não
  * criar ciclo de import), testado em tests/cad.test.ts.

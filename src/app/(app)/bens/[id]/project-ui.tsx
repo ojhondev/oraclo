@@ -11,6 +11,7 @@ export const TABS = [
   { id: "vistorias", label: "Vistorias" },
   { id: "areas", label: "Áreas" },
   { id: "laudo", label: "Laudo" },
+  { id: "desenhos", label: "Desenho técnico" },
   { id: "modelo3d", label: "Modelo 3D", beta: true },
   { id: "nuvem", label: "Nuvem de pontos", beta: true },
   { id: "ficha", label: "Ficha" },

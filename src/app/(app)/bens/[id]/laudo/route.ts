@@ -43,7 +43,22 @@ export async function GET(req: Request, ctx: RouteContext<"/bens/[id]/laudo">) {
   );
   const draft = await getLaudoDraft(id, dx.campaign?.id ?? null);
   const text = resolveLaudo(draft, { author, summaryFacts: { ...dx.kpis, vistas: dx.vistas.length } });
-  const bytes = await buildLaudo({ site, dx, author, orgName: user.orgName, images, text });
+  // marca e dados do escritório que emite (configurados em Equipe › Escritório)
+  const [org] = await db
+    .select({ name: schema.organizations.name, legalName: schema.organizations.legalName, document: schema.organizations.document, registry: schema.organizations.registry, contact: schema.organizations.contact, logoUrl: schema.organizations.logoUrl })
+    .from(schema.organizations)
+    .where(eq(schema.organizations.id, user.orgId))
+    .limit(1);
+  let logo: Uint8Array | null = null;
+  if (org?.logoUrl) {
+    try {
+      logo = await fetchImage(org.logoUrl);
+    } catch {
+      logo = null;
+    }
+  }
+  const office = org && (org.logoUrl || org.legalName || org.document || org.registry || org.contact) ? { ...org, logo } : undefined;
+  const bytes = await buildLaudo({ site, dx, author, orgName: user.orgName, office, images, text });
   const name = `${slug(`laudo-${site.name}${dx.campaign ? `-${dx.campaign.name}` : ""}`) || "laudo"}.pdf`;
   return new Response(Buffer.from(bytes), {
     headers: {

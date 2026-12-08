@@ -1,5 +1,5 @@
 /**
- * Ferramentas de desenho do ArchRay CAD como funções puras: o que cada clique faz, a prévia
+ * Ferramentas de desenho do RayCAD como funções puras: o que cada clique faz, a prévia
  * enquanto o cursor se move e a medida digitada (comprimento, deslocamento, largura × altura, raio).
  * Testado em tests/cad.test.ts.
  */

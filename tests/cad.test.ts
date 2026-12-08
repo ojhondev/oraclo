@@ -6,7 +6,7 @@ import type { Entity, Line, P, Poly } from "@/lib/cad/types";
 const line = (id: string, a: [number, number], b: [number, number]): Line => ({ id, layer: "L", t: "line", a, b });
 const rect = (id: string, x: number, y: number, w: number, h: number): Poly => ({ id, layer: "L", t: "poly", closed: true, pts: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] });
 
-describe("ArchRay CAD: geometria", () => {
+describe("RayCAD: geometria", () => {
   it("distância até linha, círculo e arco", () => {
     expect(distanceTo(line("a", [0, 0], [10, 0]), [5, 2])).toBeCloseTo(2);
     expect(distanceTo({ id: "c", layer: "L", t: "circle", c: [0, 0], r: 5 }, [8, 0])).toBeCloseTo(3);
@@ -65,7 +65,7 @@ describe("ArchRay CAD: geometria", () => {
   });
 });
 
-describe("ArchRay CAD: documento", () => {
+describe("RayCAD: documento", () => {
   it("desenho com foto: camada Foto travada e semitransparente, fora do que se edita", () => {
     const d = newDoc({ url: "x.jpg", w: 10, h: 8 });
     const foto = d.layers.find((l) => l.name === "Foto")!;
@@ -107,7 +107,7 @@ describe("ArchRay CAD: documento", () => {
 import { click, finishPoly, parsePair, preview, typedPoint } from "@/lib/cad/tools";
 import { cadToDxf, dxfLayerName } from "@/lib/cad/dxf";
 
-describe("ArchRay CAD: ferramentas", () => {
+describe("RayCAD: ferramentas", () => {
   it("linha em cadeia: cada clique cria uma linha a partir do último ponto", () => {
     let r = click("line", [], [0, 0], "L");
     expect(r.add).toBeUndefined();
@@ -147,7 +147,7 @@ describe("ArchRay CAD: ferramentas", () => {
   });
 });
 
-describe("ArchRay CAD: DXF", () => {
+describe("RayCAD: DXF", () => {
   it("uma camada DXF por camada (nome sem acento), entidades e cota como linhas + texto; foto fica de fora", () => {
     const d = newDoc({ url: "x.jpg", w: 10, h: 8 });
     const l = d.layers.find((x) => x.name === "Esquadrias")!.id;
@@ -165,7 +165,7 @@ import { addBlockType, makeBlock, removeBlockType, resetBlockToType, updateBlock
 import { offsetEntity } from "@/lib/cad/geometry";
 import type { Block } from "@/lib/cad/types";
 
-describe("ArchRay CAD: blocos (janela e porta)", () => {
+describe("RayCAD: blocos (janela e porta)", () => {
   const janela = BLOCK_PRESETS.find((p) => p.key === "janela")!.params;
 
   it("janela reta: vão, moldura, peitoril, caixilho e divisões; caixa inclui moldura e peitoril", () => {
@@ -250,7 +250,7 @@ describe("ArchRay CAD: blocos (janela e porta)", () => {
   });
 });
 
-describe("ArchRay CAD: deslocar (offset)", () => {
+describe("RayCAD: deslocar (offset)", () => {
   it("linha para o lado do clique, círculo para dentro/fora, retângulo cresce por igual", () => {
     expect(offsetEntity(line("a", [0, 0], [10, 0]), 0.5, [3, -2])).toMatchObject({ a: [0, -0.5], b: [10, -0.5] });
     const c = { id: "c", layer: "L", t: "circle" as const, c: [0, 0] as P, r: 2 };
@@ -270,7 +270,7 @@ describe("ArchRay CAD: deslocar (offset)", () => {
 
 import { acceptSuggestions, backgroundImage, blockToImage, ensureSuggestLayer, imageToWorld, suggestionIds, suggestionsFrom } from "@/lib/cad/suggest";
 
-describe("ArchRay CAD: IA assistente (sugestões)", () => {
+describe("RayCAD: IA assistente (sugestões)", () => {
   const img = { id: "i", layer: "F", t: "image" as const, url: "x.jpg", p: [0, 0] as P, w: 20, h: 10 };
   const janela = BLOCK_PRESETS.find((p) => p.key === "janela")!.params;
 
@@ -323,7 +323,7 @@ describe("ArchRay CAD: IA assistente (sugestões)", () => {
 import { clipSeg, fitScale, graphicScale, newSheet, paperDrawing, sheetLayout, sheetPaper } from "@/lib/cad/sheets";
 import { sheetsToPdf } from "@/lib/cad/sheets-pdf";
 
-describe("ArchRay CAD: pranchas", () => {
+describe("RayCAD: pranchas", () => {
   const doc = () => {
     const d = newDoc({ url: "x.jpg", w: 10, h: 8 });
     const l = d.layers.find((x) => x.name === "Contorno")!.id, c = d.layers.find((x) => x.name === "Cotas")!.id;

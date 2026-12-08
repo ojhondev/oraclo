@@ -1,5 +1,5 @@
 /**
- * PDF vetorial das pranchas do ArchRay CAD (roda no navegador, com pdf-lib): uma página por
+ * PDF vetorial das pranchas do RayCAD (roda no navegador, com pdf-lib): uma página por
  * prancha, no tamanho real da folha, com traços na espessura de pena, textos, carimbo e, se
  * pedido, a foto clareada por baixo (recortada à janela de desenho).
  */

@@ -1,5 +1,5 @@
 /**
- * Motor de desenho do ArchRay CAD: canvas 2D, mundo em metros (Y para cima) ↔ tela em pixels.
+ * Motor de desenho do RayCAD: canvas 2D, mundo em metros (Y para cima) ↔ tela em pixels.
  * Desenha grade, camadas (com opacidade), imagem de fundo, seleção com alças, prévia da ferramenta,
  * marcador de encaixe e caixa de seleção. Só roda no navegador.
  */

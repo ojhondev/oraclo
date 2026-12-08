@@ -152,3 +152,23 @@ export async function setTrainingConsent(consent: boolean) {
     .where(eq(organizations.id, me.orgId));
   revalidatePath("/equipe");
 }
+
+/** Marca e dados do escritório que saem no laudo (capa, identificação, assinatura e rodapé). */
+export async function updateOffice(_: Result, form: FormData): Promise<Result> {
+  const me = await admin();
+  const val = (k: string, max = 200) => {
+    const v = String(form.get(k) ?? "").trim().slice(0, max);
+    return v || null;
+  };
+  const name = val("name", 120);
+  if (!name) return { error: "Informe o nome do escritório." };
+  const logo = val("logoUrl", 1000);
+  // só aceita logo enviado pelo próprio upload (endereço https)
+  if (logo && !/^https:\/\//.test(logo)) return { error: "Logo inválido." };
+  await db
+    .update(organizations)
+    .set({ name, legalName: val("legalName"), document: val("document", 30), registry: val("registry", 80), contact: val("contact", 300), logoUrl: logo })
+    .where(eq(organizations.id, me.orgId));
+  revalidatePath("/equipe");
+  return { ok: "Dados do escritório salvos. Eles já saem no próximo laudo." };
+}

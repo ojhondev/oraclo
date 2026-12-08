@@ -7,6 +7,7 @@ import { daysUntil } from "@/lib/format";
 import { PageBody, PageHeader } from "@/components/page-header";
 import { InviteForm, InviteRow, MemberRow } from "./team";
 import { TrainingConsent } from "./training-consent";
+import { OfficeForm } from "./office-form";
 
 export const metadata: Metadata = { title: "Equipe" };
 
@@ -28,7 +29,16 @@ export default async function TeamPage() {
           .orderBy(desc(invitations.createdAt))
       : Promise.resolve([]),
     db
-      .select({ consent: organizations.trainingConsent, at: organizations.trainingConsentAt })
+      .select({
+        consent: organizations.trainingConsent,
+        at: organizations.trainingConsentAt,
+        name: organizations.name,
+        legalName: organizations.legalName,
+        document: organizations.document,
+        registry: organizations.registry,
+        contact: organizations.contact,
+        logoUrl: organizations.logoUrl,
+      })
       .from(organizations)
       .where(eq(organizations.id, me.orgId)),
   ]);
@@ -64,6 +74,14 @@ export default async function TeamPage() {
             ))}
           </ul>
         </section>
+
+        {org && (
+          <OfficeForm
+            orgId={me.orgId}
+            canManage={isAdmin}
+            office={{ name: org.name, legalName: org.legalName, document: org.document, registry: org.registry, contact: org.contact, logoUrl: org.logoUrl }}
+          />
+        )}
 
         <TrainingConsent
           consent={org?.consent ?? false}

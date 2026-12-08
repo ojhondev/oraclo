@@ -1,5 +1,5 @@
 /**
- * Pranchas do ArchRay CAD: folha ABNT (A4…A0), escala técnica, enquadramento do desenho e carimbo.
+ * Pranchas do RayCAD: folha ABNT (A4…A0), escala técnica, enquadramento do desenho e carimbo.
  * Converte o desenho (metros) em traços no papel (milímetros, origem no canto inferior esquerdo da
  * folha, Y para cima), já recortados à janela de desenho. A mesma lista alimenta a prévia (SVG) e o
  * PDF, então o que se vê é o que se imprime. Puro, testado em tests/cad.test.ts.

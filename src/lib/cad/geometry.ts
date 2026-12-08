@@ -1,5 +1,5 @@
 /**
- * Geometria do ArchRay CAD: caixas, distância de um ponto até cada entidade (seleção), pontos de
+ * Geometria do RayCAD: caixas, distância de um ponto até cada entidade (seleção), pontos de
  * encaixe (extremidade, meio, centro, quadrante, interseção, perpendicular) e seleção por janela /
  * cruzamento. Puro, testado em tests/cad.test.ts.
  */

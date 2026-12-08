@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-// IA assistente do ArchRay CAD: procura na foto as janelas/portas parecidas com os blocos-modelo
+// IA assistente do RayCAD: procura na foto as janelas/portas parecidas com os blocos-modelo
 // (correlação + bordas, como no laboratório), alinha em fiadas e devolve caixas em fração da foto.
 // Roda no navegador, sem custo de servidor.
 import { toGray } from "../cadastro/complete";

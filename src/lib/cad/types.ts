@@ -1,5 +1,5 @@
 /**
- * ArchRay CAD (laboratório): formato do desenho. Unidade = metro, Y para cima (convenção de CAD).
+ * RayCAD (laboratório): formato do desenho. Unidade = metro, Y para cima (convenção de CAD).
  * Puro e serializável (vai inteiro para o banco em JSON).
  */
 import type { Sheet } from "./sheets";

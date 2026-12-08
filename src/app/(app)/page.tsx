@@ -4,6 +4,8 @@ import { requireUser, editors } from "@/lib/auth";
 import { listSites } from "@/lib/sites";
 import { db, schema } from "@/lib/db";
 import { siteKinds } from "@/lib/labels";
+import { todayISO } from "@/lib/format";
+import { inspectionState } from "@/lib/next-step";
 import { HomeSearch, type HomeMap, type HomeSite } from "./home-search";
 import { DemoLauncher } from "@/components/demo-tour";
 
@@ -25,6 +27,13 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
       .orderBy(desc(o.createdAt)),
   ]);
 
+  const today = todayISO();
+  const inspectionBadge = (iso: string | null) => {
+    const st = inspectionState(iso, today);
+    if (st.kind === "atrasada") return { late: true, label: "Vistoria atrasada" };
+    if (st.kind === "perto") return { late: false, label: st.days === 0 ? "Vistoria hoje" : `Vistoria em ${st.days} ${st.days === 1 ? "dia" : "dias"}` };
+    return null;
+  };
   const sites: HomeSite[] = rows.map((r) => ({
     id: r.id,
     name: r.name,
@@ -32,6 +41,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
     city: r.city,
     state: r.state,
     protection: r.protection !== "nenhuma" ? r.protectionBody || "Tombado" : null,
+    inspection: inspectionBadge(r.nextInspectionAt),
     elementCount: r.elementCount,
     damageCount: r.damageCount,
   }));

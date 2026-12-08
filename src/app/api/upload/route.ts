@@ -14,11 +14,18 @@ type Rules = { allowedContentTypes?: string[]; maximumSizeInBytes: number };
  *  - { siteId }             → vista (JPG/PNG, até 200 MB, só editores)
  *  - { siteId, captureId }  → foto de campo da vistoria (até 60 MB, inclusive equipe de campo)
  *  - { siteId, captureId, kind: "resultado" } → modelo 3D importado (até 5 GB, editores)
+ *  - { kind: "logo" }       → logo do escritório para o laudo (PNG/JPG, até 5 MB, só admin)
  */
 async function authorize(pathname: string, clientPayload: string | null | undefined): Promise<Rules> {
   const user = await getUser();
   if (!user) throw new Error("Sessão expirada. Entre de novo.");
   const { siteId, captureId, kind } = JSON.parse(clientPayload || "{}") as { siteId?: string; captureId?: string; kind?: string };
+
+  if (kind === "logo") {
+    if (user.role !== "admin") throw new Error("Só o administrador muda a marca do escritório.");
+    if (!pathname.startsWith(`orgs/${user.orgId}/marca/`)) throw new Error("Caminho inválido.");
+    return { allowedContentTypes: ["image/jpeg", "image/png"], maximumSizeInBytes: 5 * 1024 * 1024 };
+  }
 
   if (!isUuid(siteId)) throw new Error("Bem inválido.");
   const [site] = await db

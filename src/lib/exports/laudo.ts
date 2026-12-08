@@ -25,6 +25,11 @@ export type LaudoInput = {
   dx: Diagnosis;
   author: { name: string; professionalId: string | null };
   orgName: string;
+  /**
+   * Escritório que emite o laudo (marca e dados do cliente do ArchRay). Com logo, ele vai na capa no
+   * lugar do ArchRay, que fica só como "gerado com ArchRay" no rodapé.
+   */
+  office?: { name: string; legalName?: string | null; document?: string | null; registry?: string | null; contact?: string | null; logo?: Uint8Array | null };
   /** Imagem de cada vista (id → bytes). Vistas sem imagem saem só com a tabela. */
   images: Map<string, Uint8Array>;
   /** Texto final do laudo (padrão + rascunho do profissional). */
@@ -40,7 +45,7 @@ const qtyText = (geometry: string, d: { areaM2: number | null; lengthM: number |
  * Laudo de estado de conservação (A4): capa, identificação, metodologia, resumo, vistas com
  * os danos desenhados, tabela de danos com prioridade GUT, orçamento estimado e assinatura.
  */
-export async function buildLaudo({ site, dx, author, orgName, images, text: t }: LaudoInput) {
+export async function buildLaudo({ site, dx, author, orgName, office, images, text: t }: LaudoInput) {
   const pdf = await PDFDocument.create();
   pdf.setTitle(`${t.title} — ${site.name}`);
   pdf.setAuthor(t.signerName || author.name);
@@ -48,7 +53,19 @@ export async function buildLaudo({ site, dx, author, orgName, images, text: t }:
   pdf.setProducer("ArchRay");
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
-  const logo = await pdf.embedPng(Buffer.from(LOGO_PNG_BASE64, "base64"));
+  const archrayLogo = await pdf.embedPng(Buffer.from(LOGO_PNG_BASE64, "base64"));
+  // logo do escritório (PNG ou JPG); ilegível ou ausente: o nome do escritório em texto
+  let officeLogo: PDFImage | null = null;
+  if (office?.logo) {
+    try {
+      const b = office.logo;
+      officeLogo = b[0] === 0x89 && b[1] === 0x50 ? await pdf.embedPng(b) : await pdf.embedJpg(b);
+    } catch {
+      officeLogo = null;
+    }
+  }
+  const officeName = office?.legalName || office?.name || orgName;
+  const officeLine = [officeName, office?.document && `CNPJ/CPF ${office.document}`, office?.registry].filter(Boolean).join(" · ");
   const [PW, PH] = A4;
   const CW = PW - 2 * M;
   const typeById = new Map(dx.types.map((t) => [t.id, t]));
@@ -108,8 +125,23 @@ export async function buildLaudo({ site, dx, author, orgName, images, text: t }:
 
   /* ───────────── Capa ───────────── */
   newPage();
-  const lh = 16;
-  page.drawImage(logo, { x: M, y: PH - M - lh, width: (logo.width / logo.height) * lh, height: lh });
+  if (officeLogo) {
+    // cabe numa caixa de 160×44 pt, sem distorcer
+    const s = Math.min(160 / officeLogo.width, 44 / officeLogo.height);
+    page.drawImage(officeLogo, { x: M, y: PH - M - officeLogo.height * s, width: officeLogo.width * s, height: officeLogo.height * s });
+  } else if (office) {
+    page.drawText(fit(bold, officeName, 14, CW), { x: M, y: PH - M - 14, size: 14, font: bold, color: INK });
+  } else {
+    const lh = 16;
+    page.drawImage(archrayLogo, { x: M, y: PH - M - lh, width: (archrayLogo.width / archrayLogo.height) * lh, height: lh });
+  }
+  if (office?.contact) page.drawText(fit(font, office.contact, 8, CW), { x: M, y: PH - M - 60, size: 8, font, color: MUTED });
+  // ArchRay como ferramenta: discreto, no pé da capa
+  if (office) {
+    const lh2 = 9;
+    page.drawText("Gerado com", { x: M, y: M - 2, size: 7.5, font, color: MUTED });
+    page.drawImage(archrayLogo, { x: M + font.widthOfTextAtSize("Gerado com ", 7.5), y: M - 3.5, width: (archrayLogo.width / archrayLogo.height) * lh2, height: lh2 });
+  }
   y = PH - 250;
   page.drawText(fit(bold, t.title.toUpperCase(), 11, CW), { x: M, y, size: 11, font: bold, color: MUTED });
   y -= 36;
@@ -143,7 +175,7 @@ export async function buildLaudo({ site, dx, author, orgName, images, text: t }:
       dx.campaign ? `${dx.campaign.name} · ${purposes[dx.campaign.purpose]} · ${fmtDate(dx.campaign.date)}` : "Todas as vistorias do projeto",
     ],
     [t.signerRole, [t.signerName, t.signerRegistry, t.artRrt && `ART/RRT ${t.artRrt}`].filter(Boolean).join(" · ")],
-    ["Organização", orgName],
+    ["Organização", officeLine],
     ["Emitido em", today],
   ];
   for (const [k, v] of coverRows) {
@@ -405,7 +437,7 @@ export async function buildLaudo({ site, dx, author, orgName, images, text: t }:
   y -= 13;
   text(t.signerName, { f: bold, size: 9.5 });
   y -= 12;
-  text([t.signerRegistry, t.artRrt && `ART/RRT ${t.artRrt}`, orgName].filter(Boolean).join(" · "), { color: MUTED, size: 8.5 });
+  text([t.signerRegistry, t.artRrt && `ART/RRT ${t.artRrt}`, officeName].filter(Boolean).join(" · "), { color: MUTED, size: 8.5 });
   y -= 12;
   text(`${t.signerRole} · ${today}`, { color: MUTED, size: 8.5 });
 
@@ -413,7 +445,7 @@ export async function buildLaudo({ site, dx, author, orgName, images, text: t }:
   const all = pdf.getPages();
   all.forEach((p, i) => {
     if (i === 0) return;
-    const foot = fit(font, `${site.name} · ${t.title} · ${today}`, 7.5, CW - 60);
+    const foot = fit(font, [office ? officeName : null, site.name, t.title, today].filter(Boolean).join(" · "), 7.5, CW - 60);
     p.drawLine({ start: { x: M, y: M - 6 }, end: { x: PW - M, y: M - 6 }, color: LINE, thickness: 0.5 });
     p.drawText(foot, { x: M, y: M - 18, size: 7.5, font, color: MUTED });
     const pn = `${i + 1} / ${all.length}`;

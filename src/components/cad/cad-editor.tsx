@@ -88,7 +88,7 @@ function applyGrip(e: Entity, key: string, p: P): Entity {
   }
 }
 
-export function CadEditor({ drawing }: { drawing: Drawing }) {
+export function CadEditor({ drawing, back }: { drawing: Drawing; back: { href: string; label: string } }) {
   // ── documento e histórico ─────────────────────────────────────────────
   const [doc, setDoc] = useState<CadDoc>(drawing.doc);
   const docRef = useRef(doc); // sempre atualizado junto com setDoc
@@ -814,7 +814,7 @@ export function CadEditor({ drawing }: { drawing: Drawing }) {
     <div className="flex h-full select-none">
       {/* ferramentas (substitui a barra da plataforma) */}
       <aside className="flex w-12 shrink-0 flex-col items-center gap-1 border-r bg-card py-2">
-        <Link href="/lab/cadastro" title="Voltar ao laboratório" className="mb-1 grid size-9 place-items-center rounded-md hover:bg-muted">
+        <Link href={back.href} title={`Voltar: ${back.label}`} className="mb-1 grid size-9 place-items-center rounded-md hover:bg-muted">
           <BrandMark className="h-5" />
         </Link>
         {tools.map((t, i) => (
@@ -845,8 +845,8 @@ export function CadEditor({ drawing }: { drawing: Drawing }) {
       <div className="flex min-w-0 flex-1 flex-col">
         {/* topo */}
         <header className="flex h-11 shrink-0 items-center gap-3 border-b px-3">
-          <Link href="/lab/cadastro" className="flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="size-4" /> Laboratório
+          <Link href={back.href} className="flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="size-4" /> {back.label}
           </Link>
           <input
             value={name}

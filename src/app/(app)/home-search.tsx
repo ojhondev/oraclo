@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Building2, ImageIcon, MapPin, Plus, Search, ShieldCheck } from "lucide-react";
+import { ArrowRight, Building2, CalendarClock, ImageIcon, MapPin, Plus, Search, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
@@ -14,6 +14,7 @@ export type HomeSite = {
   city: string | null;
   state: string | null;
   protection: string | null;
+  inspection: { late: boolean; label: string } | null;
   elementCount: number;
   damageCount: number;
 };
@@ -34,11 +35,11 @@ export function HomeSearch({ sites, maps, canEdit, autoFocus }: { sites: HomeSit
     if (mode === "bens") {
       return sites
         .filter((s) => !t || norm(`${s.name} ${s.kind} ${s.city ?? ""} ${s.state ?? ""} ${s.protection ?? ""}`).includes(t))
-        .map((s) => ({ key: s.id, href: `/bens/${s.id}`, title: s.name, sub: [s.kind, [s.city, s.state].filter(Boolean).join(" · ")].filter(Boolean).join(" — "), meta: `${s.damageCount} ${s.damageCount === 1 ? "dano" : "danos"}`, protection: s.protection }));
+        .map((s) => ({ key: s.id, href: `/bens/${s.id}`, title: s.name, sub: [s.kind, [s.city, s.state].filter(Boolean).join(" · ")].filter(Boolean).join(" — "), meta: `${s.damageCount} ${s.damageCount === 1 ? "dano" : "danos"}`, protection: s.protection, inspection: s.inspection }));
     }
     return maps
       .filter((m) => !t || norm(`${m.name} ${m.siteName}`).includes(t))
-      .map((m) => ({ key: m.id, href: `/bens/${m.siteId}/ortofotos/${m.id}`, title: m.name, sub: m.siteName, meta: `${m.damageCount} ${m.damageCount === 1 ? "dano" : "danos"}`, protection: null }));
+      .map((m) => ({ key: m.id, href: `/bens/${m.siteId}/ortofotos/${m.id}`, title: m.name, sub: m.siteName, meta: `${m.damageCount} ${m.damageCount === 1 ? "dano" : "danos"}`, protection: null, inspection: null }));
   }, [q, mode, sites, maps]);
 
   function submit() {
@@ -127,6 +128,11 @@ export function HomeSearch({ sites, maps, canEdit, autoFocus }: { sites: HomeSit
                     {r.protection && (
                       <span className="hidden items-center gap-1 rounded-full bg-brand-soft px-2 py-0.5 text-[12px] text-brand sm:inline-flex">
                         <ShieldCheck className="size-3" /> {r.protection}
+                      </span>
+                    )}
+                    {r.inspection && (
+                      <span className={`hidden items-center gap-1 rounded-full px-2 py-0.5 text-[12px] sm:inline-flex ${r.inspection.late ? "bg-destructive/10 text-destructive" : "bg-muted text-foreground"}`}>
+                        <CalendarClock className="size-3" /> {r.inspection.label}
                       </span>
                     )}
                     <span className="text-[13px] text-muted-foreground tabular-nums">{r.meta}</span>

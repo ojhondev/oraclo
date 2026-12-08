@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { and, eq, sql } from "drizzle-orm";
-import { requireUser } from "@/lib/auth";
+import { editors, requireUser } from "@/lib/auth";
 import { db, schema } from "@/lib/db";
 import { newDoc, normalizeDoc } from "@/lib/cad/doc";
 import type { CadDoc } from "@/lib/cad/types";
@@ -12,7 +12,7 @@ const MAX_BYTES = 6 * 1024 * 1024;
 
 /** Novo desenho a partir de uma vista em escala: a imagem entra na camada "Foto", em metros. */
 export async function createDrawingFromVista(orthophotoId: string) {
-  const user = await requireUser(["admin"]);
+  const user = await requireUser(editors);
   const [v] = await db
     .select({ id: orthophotos.id, name: orthophotos.name, url: orthophotos.url, mm: orthophotos.mmPerPixel, w: orthophotos.widthPx, h: orthophotos.heightPx })
     .from(orthophotos)
@@ -27,7 +27,7 @@ export async function createDrawingFromVista(orthophotoId: string) {
 
 /** Novo desenho em branco. */
 export async function createBlankDrawing() {
-  const user = await requireUser(["admin"]);
+  const user = await requireUser(editors);
   const [row] = await db.insert(drawings).values({ orgId: user.orgId, name: "Desenho sem título", doc: newDoc(), createdBy: user.id }).returning({ id: drawings.id });
   redirect(`/editor/${row!.id}`);
 }
@@ -37,7 +37,7 @@ export async function createBlankDrawing() {
  * Devolve a nova versão.
  */
 export async function saveDrawing(id: string, doc: CadDoc, rev: number): Promise<{ rev: number } | { conflict: true; rev: number } | { error: string }> {
-  const user = await requireUser(["admin"]);
+  const user = await requireUser(editors);
   const clean = normalizeDoc(doc);
   if (JSON.stringify(clean).length > MAX_BYTES) return { error: "Desenho grande demais para salvar (limite de 6 MB)." };
   const [row] = await db
@@ -51,14 +51,14 @@ export async function saveDrawing(id: string, doc: CadDoc, rev: number): Promise
 }
 
 export async function renameDrawing(id: string, name: string) {
-  const user = await requireUser(["admin"]);
+  const user = await requireUser(editors);
   const n = name.trim().slice(0, 120);
   if (!n) return;
   await db.update(drawings).set({ name: n }).where(and(eq(drawings.id, id), eq(drawings.orgId, user.orgId)));
 }
 
 export async function deleteDrawing(id: string) {
-  const user = await requireUser(["admin"]);
+  const user = await requireUser(editors);
   await db.delete(drawings).where(and(eq(drawings.id, id), eq(drawings.orgId, user.orgId)));
   redirect("/lab/cadastro");
 }

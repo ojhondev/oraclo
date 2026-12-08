@@ -1,5 +1,5 @@
 /**
- * Exporta o desenho do ArchRay CAD para DXF (metros), com uma camada DXF por camada do desenho e a
+ * Exporta o desenho do RayCAD para DXF (metros), com uma camada DXF por camada do desenho e a
  * cor de cada uma. Imagens (foto de fundo) não vão no DXF. Cotas saem como linhas + texto (abrem
  * iguais em qualquer CAD). Roda no navegador. Testado em tests/cad.test.ts.
  */

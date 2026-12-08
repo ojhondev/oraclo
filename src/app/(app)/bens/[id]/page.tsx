@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Box, Camera, Download, Orbit, FileText, GitCompareArrows, ImagePlus, MapPin, Pencil, ShieldCheck, Video } from "lucide-react";
+import { ArrowRight, Box, CalendarClock, Camera, Download, Orbit, FileText, GitCompareArrows, ImagePlus, MapPin, Pencil, PenTool, ShieldCheck, Sparkles, Video } from "lucide-react";
 import { capturers, editors, requireUser } from "@/lib/auth";
 import { getSite, getSiteDetail } from "@/lib/sites";
 import { loadDiagnosis } from "@/lib/diagnosis";
 import { fmtArea, fmtLength, fmtMmPerPixel } from "@/lib/geometry";
 import { fmtBRL } from "@/lib/pricing";
-import { nextStep, STEP_LABELS } from "@/lib/next-step";
+import { canModel, inspectionState, journey } from "@/lib/next-step";
+import { listSiteDrawings } from "@/lib/cad/queries";
+import { createDrawingFromVista } from "@/app/(editor)/editor/actions";
 import { getLaudoDraft } from "@/lib/laudo-draft";
 import { laudoDefaults, resolveLaudo } from "@/lib/laudo-text";
 import { db, schema } from "@/lib/db";
@@ -27,6 +29,8 @@ import { LaudoEditor } from "./laudo-editor";
 import { Bar, Kpi, PriorityBar, Section, TabBar, parseTab, tabHref, type TabId } from "./project-ui";
 import { quickCapture, startCapture } from "./capturas/actions";
 import { OptimizeCloud } from "./modelos/optimize-cloud";
+import { Journey } from "./journey";
+import { InspectionForm } from "./inspection-form";
 
 export async function generateMetadata({ params }: PageProps<"/bens/[id]">): Promise<Metadata> {
   const { id } = await params;
@@ -85,10 +89,25 @@ export default async function SitePage({ params, searchParams }: PageProps<"/ben
         )
       : new Set<string | null>();
   const vistoriaId = dx.campaign?.id ?? null;
-  const captureCount = campaigns.reduce((n, c) => n + c.captures.filter((k) => k.mode !== "laser").length, 0);
-  const lastCapture = campaigns.flatMap((c) => c.captures).filter((k) => k.mode !== "laser").at(-1);
-  const step = nextStep({ captures: captureCount, models: models.length, vistas: dx.vistas.length, damages: dx.kpis.damages });
   const link = (t: TabId) => tabHref(site.id, t, vistoriaId);
+  // jornada: precisa saber se já há laudo começado e desenhos técnicos (RayCAD) do projeto
+  const [siteDrawings, laudoDraft] = await Promise.all([
+    listSiteDrawings(user.orgId, site.id),
+    tab === "resumo" ? getLaudoDraft(site.id, vistoriaId) : Promise.resolve(null),
+  ]);
+  const allCaptures = campaigns.flatMap((c) => c.captures);
+  const jr = journey({
+    captures: allCaptures,
+    models: models.length,
+    vistas: dx.vistas.length,
+    damages: dx.kpis.damages,
+    missingCosts: dx.kpis.missing,
+    laudo: !!laudoDraft,
+    drawings: siteDrawings.length,
+    nextInspection: site.nextInspectionAt,
+  });
+  const insp = inspectionState(site.nextInspectionAt, todayISO());
+  const modelCapture = allCaptures.filter(canModel).at(-1);
 
   const facts: [string, string | null][] = [
     ["Tipo", siteKinds[site.kind]],
@@ -118,16 +137,75 @@ export default async function SitePage({ params, searchParams }: PageProps<"/ben
     </div>
   );
 
-  /** Ação do "próximo passo". */
-  const stepAction: Record<typeof step.id, { label: string; href: string; hidden?: boolean }> = {
-    capturar: { label: "Filmar a fachada", href: "", hidden: !canCapture },
+  /** Vista com escala: a que o RayCAD usa para o desenho técnico. */
+  const scaledVista = dx.vistas.find((v) => v.mmPerPixel);
+  const drawingButton = (label = "Gerar desenho técnico", variant: "default" | "outline" = "default") =>
+    scaledVista && canEdit ? (
+      <form action={createDrawingFromVista.bind(null, scaledVista.id)}>
+        <Button type="submit" size="lg" variant={variant} className="h-12 w-full sm:w-auto">
+          <PenTool /> {label}
+        </Button>
+      </form>
+    ) : null;
+  const go = (href: string, label: string, icon?: React.ReactNode) => (
+    <Button size="lg" className="h-12 w-full sm:w-fit" asChild>
+      <Link href={href}>
+        {icon} {label} {!icon && <ArrowRight />}
+      </Link>
+    </Button>
+  );
+  const goOutline = (href: string, label: string) => (
+    <Button size="lg" variant="outline" className="h-12 w-full sm:w-fit" asChild>
+      <Link href={href}>{label}</Link>
+    </Button>
+  );
+
+  /** Ação do próximo passo da jornada (um botão principal; às vezes um alternativo). */
+  const stepAction: Record<typeof jr.current, React.ReactNode> = {
+    levantamento: (
+      <div className="flex flex-wrap gap-2">
+        {canCapture && (
+          <form action={quickCapture.bind(null, site.id)}>
+            <Button type="submit" size="lg" className="h-12 w-full sm:w-auto">
+              <Video /> Filmar a fachada
+            </Button>
+          </form>
+        )}
+        {canEdit && goOutline(`/bens/${site.id}/ortofotos/nova${qs}`, "Usar uma foto de frente")}
+      </div>
+    ),
+    modelo3d: modelCapture ? go(`/bens/${site.id}/capturas/${modelCapture.id}`, "Abrir a captura para gerar o 3D") : null,
     vista: models[0]
-      ? { label: "Abrir o modelo 3D", href: `/bens/${site.id}/modelos/${models[0].id}` }
-      : lastCapture
-        ? { label: "Abrir a captura", href: `/bens/${site.id}/capturas/${lastCapture.id}` }
-        : { label: "Preparar a imagem", href: `/bens/${site.id}/ortofotos/nova${qs}`, hidden: !canEdit },
-    danos: { label: "Abrir a imagem", href: firstVista ? `/bens/${site.id}/ortofotos/${firstVista.id}` : link("vistas") },
-    laudo: { label: "Gerar laudo", href: `/bens/${site.id}/laudo${qs}` },
+      ? go(`/bens/${site.id}/modelos/${models[0].id}`, "Tirar a vista do modelo 3D")
+      : canEdit
+        ? go(`/bens/${site.id}/ortofotos/nova${qs}`, "Preparar a vista")
+        : null,
+    danos: go(firstVista ? `/bens/${site.id}/ortofotos/${firstVista.id}` : link("vistas"), "Procurar danos com IA", <Sparkles />),
+    orcamento: (
+      <div className="flex flex-wrap gap-2">
+        {go(link("danos"), "Revisar orçamento e prioridades")}
+        {goOutline("/biblioteca", "Danos e preços do escritório")}
+      </div>
+    ),
+    laudo: go(link("laudo"), "Revisar e gerar o laudo", <FileText />),
+    desenho: drawingButton() ?? <p className="text-[13px] text-muted-foreground">Calibre a escala de uma vista para gerar o desenho técnico.</p>,
+    revistoria: (
+      <div className="grid gap-3">
+        {site.nextInspectionAt && (
+          <p className={cn("flex items-center gap-2 text-[14px]", insp.kind === "atrasada" && "text-destructive")}>
+            <CalendarClock className="size-4" />
+            Próxima vistoria em {fmtDate(site.nextInspectionAt)}
+            {insp.kind === "atrasada" ? ` · atrasada há ${-insp.days} dia${insp.days === -1 ? "" : "s"}` : insp.kind === "perto" ? ` · em ${insp.days} dia${insp.days === 1 ? "" : "s"}` : ""}
+          </p>
+        )}
+        {canEdit && <InspectionForm siteId={site.id} current={site.nextInspectionAt} interval={site.inspectionIntervalMonths} />}
+        {campaigns.length > 1 && (
+          <Link href={`/bens/${site.id}/comparar`} className="inline-flex w-fit items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground">
+            <GitCompareArrows className="size-4" /> Comparar vistorias
+          </Link>
+        )}
+      </div>
+    ),
   };
 
   const typeBars = dx.byType.map((r) => (
@@ -277,35 +355,24 @@ export default async function SitePage({ params, searchParams }: PageProps<"/ben
         {/* ───────── Resumo ───────── */}
         {tab === "resumo" && (
           <>
-            {/* o caminho do projeto: quatro passos, e um único botão com a próxima ação */}
-            <section className="grid gap-4 rounded-2xl border bg-card p-5">
-              <ol className="grid grid-cols-4 gap-1.5">
-                {STEP_LABELS.map((s, i) => (
-                  <li key={s.id} className="grid gap-1.5">
-                    <span className={cn("h-1 rounded-full", i < step.done ? "bg-foreground" : i === step.done ? "bg-brand" : "bg-muted")} />
-                    <span className={cn("text-[11.5px] leading-tight", i === step.done ? "font-medium" : "text-muted-foreground")}>{s.label}</span>
-                  </li>
-                ))}
-              </ol>
-              <div>
-                <h2 className="text-[19px] leading-snug font-medium">{step.title}</h2>
-                <p className="mt-1 text-[14px] text-muted-foreground">{step.body}</p>
-              </div>
-              {!stepAction[step.id].hidden &&
-                (step.id === "capturar" ? (
-                  <form action={quickCapture.bind(null, site.id)}>
-                    <Button type="submit" size="lg" className="h-12 w-full sm:w-auto">
-                      <Video /> {stepAction.capturar.label}
-                    </Button>
-                  </form>
-                ) : (
-                  <Button size="lg" className="h-12 w-full sm:w-fit" asChild>
-                    <Link href={stepAction[step.id].href}>
-                      {stepAction[step.id].label} <ArrowRight />
-                    </Link>
-                  </Button>
-                ))}
-            </section>
+            {/* jornada: as 8 etapas sempre visíveis e um único botão com o próximo passo */}
+            <Journey
+              steps={jr.steps}
+              current={jr.current}
+              done={jr.done}
+              links={{
+                levantamento: link("vistorias"),
+                modelo3d: link("modelo3d"),
+                vista: link("vistas"),
+                danos: link("danos"),
+                orcamento: link("danos"),
+                laudo: link("laudo"),
+                desenho: link("desenhos"),
+                revistoria: link("vistorias"),
+              }}
+            >
+              {stepAction[jr.current]}
+            </Journey>
 
             {dx.kpis.damages > 0 && (
             <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5" data-tour="kpis">
@@ -579,6 +646,53 @@ export default async function SitePage({ params, searchParams }: PageProps<"/ben
         )}
 
         {/* ───────── Modelo 3D (beta) ───────── */}
+        {/* ───────── Desenho técnico (RayCAD) ───────── */}
+        {tab === "desenhos" && (
+          <Section
+            title="Desenho técnico"
+            description="O RayCAD desenha a fachada por cima da vista em escala: janelas e portas em blocos que mudam juntos, IA que acha as parecidas e pranchas com carimbo em PDF ou DXF."
+          >
+            {siteDrawings.length > 0 && (
+              <ul className="grid divide-y rounded-lg border">
+                {siteDrawings.map((d) => (
+                  <li key={d.id}>
+                    <Link href={`/editor/${d.id}`} className="flex min-w-0 items-center gap-3 px-3 py-2.5 text-[13.5px] hover:bg-muted/50">
+                      <PenTool className="size-4 shrink-0 text-muted-foreground" />
+                      <span className="min-w-0 flex-1 truncate font-medium">{d.name}</span>
+                      <span className="hidden shrink-0 truncate text-[12.5px] text-muted-foreground sm:inline">sobre {d.vista}</span>
+                      <span className="shrink-0 text-[12.5px] text-muted-foreground">{fmtDate(d.updatedAt.toISOString())}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {canEdit &&
+              (dx.vistas.some((v) => v.mmPerPixel) ? (
+                <div className="grid gap-2">
+                  <span className="label">Gerar desenho técnico a partir de uma vista</span>
+                  <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                    {dx.vistas
+                      .filter((v) => v.mmPerPixel)
+                      .map((v) => (
+                        <li key={v.id} className="flex min-w-0 items-center gap-3 rounded-lg border p-2">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={v.url} alt="" loading="lazy" className="size-12 shrink-0 rounded bg-canvas object-contain" />
+                          <span className="min-w-0 flex-1 truncate text-[13px]">{v.name}</span>
+                          <form action={createDrawingFromVista.bind(null, v.id)}>
+                            <Button type="submit" size="sm" variant="outline">
+                              <PenTool /> Gerar
+                            </Button>
+                          </form>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              ) : (
+                <p className="text-[13px] text-muted-foreground">Calibre a escala de uma vista para gerar o desenho técnico.</p>
+              ))}
+          </Section>
+        )}
+
         {tab === "modelo3d" && (
           <>
             <Section

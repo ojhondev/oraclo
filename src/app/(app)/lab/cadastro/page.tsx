@@ -35,7 +35,7 @@ export default async function LabCadastroPage() {
         <section className="mb-8 grid gap-3">
           <div className="flex items-center justify-between gap-3">
             <h2 className="flex items-center gap-2 text-[15px] font-medium">
-              <PenTool className="size-4" /> Desenhos (ArchRay CAD)
+              <PenTool className="size-4" /> Desenhos (RayCAD)
             </h2>
             <form action={createBlankDrawing}>
               <button className="flex h-8 items-center gap-1.5 rounded-md border px-3 text-[13px] hover:bg-muted">

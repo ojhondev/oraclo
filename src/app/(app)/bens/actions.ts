@@ -213,3 +213,26 @@ export async function duplicateSite(id: string): Promise<{ error?: string; id?: 
   revalidatePath("/", "layout");
   return { id: copy!.id };
 }
+
+/**
+ * Próxima vistoria do projeto (etapa final da jornada). Data explícita, ou periodicidade em meses a
+ * partir de hoje; "limpar" desmarca.
+ */
+export async function setNextInspection(siteId: string, _: State, form: FormData): Promise<State> {
+  const user = await requireUser(editors);
+  await getSite(user.orgId, siteId);
+  const { addMonthsISO } = await import("@/lib/next-step");
+  const clear = form.get("clear") === "1";
+  const months = Number(form.get("months")) || null;
+  const raw = String(form.get("date") ?? "").trim();
+  // o botão de periodicidade clicado vale mais que a data que já estava no campo
+  const date = clear ? null : months ? addMonthsISO(todayISO(), months) : /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : null;
+  if (!clear && !date) return { error: "Escolha uma data ou uma periodicidade." };
+  await db
+    .update(sites)
+    .set({ nextInspectionAt: date, inspectionIntervalMonths: clear ? null : months, updatedAt: new Date() })
+    .where(and(eq(sites.id, siteId), eq(sites.orgId, user.orgId)));
+  revalidatePath(`/bens/${siteId}`);
+  revalidatePath("/bens");
+  return null;
+}

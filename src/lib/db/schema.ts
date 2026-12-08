@@ -35,6 +35,15 @@ export const organizations = pgTable("organizations", {
   /** Autoriza o ArchRay a usar os danos revisados (imagens + contornos) para treinar a IA de detecção. */
   trainingConsent: boolean("training_consent").notNull().default(false),
   trainingConsentAt: timestamp("training_consent_at", { withTimezone: true }),
+  /** Marca e dados do escritório que saem no laudo (quem assina é o escritório do cliente, não o ArchRay). */
+  logoUrl: text("logo_url"),
+  legalName: text("legal_name"),
+  /** CNPJ ou CPF. */
+  document: text("document"),
+  /** Registro da empresa no CREA/CAU. */
+  registry: text("registry"),
+  /** Telefone, e-mail, site e endereço numa linha. */
+  contact: text("contact"),
   createdAt: createdAt(),
 });
 
@@ -85,6 +94,10 @@ export const sites = pgTable("sites", {
   description: text("description"),
   /** Projeto de demonstração do tour guiado (caso Carmo): pode ser apagado e recriado a qualquer momento. */
   isDemo: boolean("is_demo").notNull().default(false),
+  /** Próxima vistoria marcada (fecha o ciclo da jornada: comparar com a atual). */
+  nextInspectionAt: date("next_inspection_at"),
+  /** Periodicidade sugerida em meses (para remarcar sozinho a partir da última vistoria). */
+  inspectionIntervalMonths: integer("inspection_interval_months"),
   createdAt: createdAt(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index("sites_org_idx").on(t.orgId)]);
@@ -477,7 +490,7 @@ export const academyProgress = pgTable("academy_progress", {
 }, (t) => [uniqueIndex("academy_progress_user_lesson_idx").on(t.userId, t.lessonId)]);
 
 /**
- * Desenhos do ArchRay CAD (laboratório): o documento inteiro em JSON (camadas + entidades, metros).
+ * Desenhos do RayCAD (laboratório): o documento inteiro em JSON (camadas + entidades, metros).
  * `rev` cresce a cada salvamento (evita sobrescrever uma versão mais nova aberta em outra aba).
  */
 export const drawings = pgTable("drawings", {

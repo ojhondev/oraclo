@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Mesma paleta do ArchRay: marfim, grafite e o terracota da marca. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-destructive: var(--destructive);
+  --color-canvas: var(--canvas);
+  --font-sans: "Instrument Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, ui-serif, serif;
+}
+
+:root {
+  --background: #faf9f5;
+  --foreground: #141413;
+  --card: #ffffff;
+  --muted: #f0eee6;
+  --muted-foreground: #5e5d59;
+  --border: #e8e6dc;
+  --brand: #db7857;
+  --brand-soft: #fbeee8;
+  --destructive: #b5432f;
+  --canvas: #1f1e1d;
+  color-scheme: light;
+}
+.dark {
+  --background: #141413;
+  --foreground: #faf9f5;
+  --card: #1f1e1d;
+  --muted: #1f1e1d;
+  --muted-foreground: #b0aea5;
+  --border: #30302e;
+  --brand: #db7857;
+  --brand-soft: #33231d;
+  --destructive: #e07a63;
+  --canvas: #141413;
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-background text-foreground font-sans antialiased; }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-[14px] font-medium transition-colors disabled:pointer-events-none disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-foreground text-background hover:opacity-90; }
+@utility btn-brand { @apply btn bg-brand text-white hover:opacity-90; }
+@utility btn-ghost { @apply btn border border-border hover:bg-muted; }
+@utility field { @apply w-full rounded-lg border border-border bg-card px-3 py-2 text-[14px] outline-none focus:border-brand; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px]; }

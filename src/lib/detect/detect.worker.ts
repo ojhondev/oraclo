@@ -32,8 +32,9 @@ async function loadCard(): Promise<ModelCard | null> {
 
 /** Modelo ONNX (fica na Cache Storage: baixa uma vez por versão). */
 async function loadModel(card: ModelCard): Promise<{ ort: typeof Ort; session: Ort.InferenceSession }> {
-  // webpackIgnore/turbopackIgnore: o runtime é servido como arquivo estático, não empacotado
-  const ort = (await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ "/ort/ort.wasm.min.mjs" as string)) as typeof Ort;
+  // webpackIgnore/turbopackIgnore/@vite-ignore (app de campo): o runtime é servido como arquivo estático, não empacotado
+  const runtime: string = "/ort/ort.wasm.min.mjs";
+  const ort = (await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ /* @vite-ignore */ runtime)) as typeof Ort;
   ort.env.wasm.wasmPaths = "/ort/";
   ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)) : 1;
   ort.env.logLevel = "error";

@@ -91,6 +91,8 @@ As rotas continuam em `/bens/...` e `/ortofotos/...` (nomes internos antigos).
 - **Escritório no laudo**: `organizations.logo_url/legal_name/document/registry/contact` (SQL direcionado), form "Escritório no laudo" em /equipe (`updateOffice`, só admin; upload `{kind:"logo"}` em `orgs/<org>/marca/`, PNG/JPG até 5 MB). O laudo usa logo/nome do escritório na capa, contato, assinatura e rodapé, com "Gerado com ArchRay" no pé da capa; sem dados, sai com a marca ArchRay.
 - **Próxima vistoria**: `sites.next_inspection_at` + `inspection_interval_months`; `setNextInspection` (6/12/24/60 meses ou data; meses vence a data). `inspectionState()`: atrasada / perto (≤30 dias) / marcada. Selo "Vistoria atrasada" / "Vistoria em N dias" na lista da página inicial. Sem cron nem e-mail (aviso só na tela).
 
+- **ArchRay Campo (app Windows offline, 2026-12-08)**: pasta `desktop/` (Vite + React + Tailwind v4, Tauri v2 em `desktop/src-tauri`), reaproveita o motor de `src/lib` pelo alias `@` (por isso os workers importam o onnxruntime por variável com `/* @vite-ignore */`). Projetos em IndexedDB; pacote `.archray` (zip: manifest + fotos + vistas, formato `archray-campo` v1). Fora do tsc/eslint/deploy do site (`tsconfig` exclude, `globalIgnores`, `.vercelignore`). O .exe sai pelo GitHub Actions (`.github/workflows/campo-windows.yml`, manual ou tag `campo-v*`); a máquina local não tem Rust/MSVC. Preview "archray-campo" na porta 3031. Etapas seguintes em `desktop/README.md`.
+
 ## Env (Vercel + `.env.local`)
 `DATABASE_URL` (+ vars Neon), `AUTH_SECRET`, `BLOB_READ_WRITE_TOKEN`. (`PLATFORM_OPERATORS` era do fluxo BIM e não é mais usado.)
 E-mail (convites e nova senha): `RESEND_API_KEY` + `EMAIL_FROM` (ex.: "ArchRay <nao-responda@dominio>"); sem eles roda em

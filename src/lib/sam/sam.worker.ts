@@ -69,7 +69,7 @@ async function init(want: Backend, maxThreads: number) {
   backend = want;
   // webpackIgnore/turbopackIgnore: o runtime é servido como arquivo estático, não empacotado
   const file = want === "webgpu" ? "/ort/ort.webgpu.min.mjs" : "/ort/ort.wasm.min.mjs";
-  ort = (await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ file)) as typeof Ort;
+  ort = (await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ /* @vite-ignore */ file)) as typeof Ort;
   ort.env.wasm.wasmPaths = "/ort/";
   // núcleos − 1: com todos os núcleos as threads aninhadas no worker às vezes não sobem (trava)
   ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.max(1, Math.min(maxThreads, (navigator.hardwareConcurrency || 2) - 1)) : 1;

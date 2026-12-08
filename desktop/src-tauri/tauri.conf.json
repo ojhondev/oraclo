@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ArchRay Campo",
+  "version": "0.1.0",
+  "identifier": "br.com.archray.campo",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:3031",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build:app"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "ArchRay Campo",
+        "width": 1366,
+        "height": 860,
+        "minWidth": 960,
+        "minHeight": 640,
+        "maximized": true
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "ArchRay",
+    "shortDescription": "Retificação e mapa de danos com IA, sem internet",
+    "category": "Productivity",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico", "icons/icon.png"],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": { "languages": ["PortugueseBR"], "installMode": "currentUser" }
+    }
+  }
+}

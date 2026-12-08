@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     ".tmp/**",
     // runtime do onnxruntime-web copiado por scripts/copy-ort.mjs
     "public/ort/**",
+    // app de campo (Vite + Tauri), com config própria
+    "desktop/**",
   ]),
 ]);
 

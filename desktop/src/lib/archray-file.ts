@@ -76,23 +76,25 @@ const slug = (s: string) =>
  * em navegadores sem essa API, baixa o arquivo.
  */
 export async function saveArchray(p: Project) {
-  const data = await packProject(p);
   const name = `${slug(p.name)}.archray`;
   const w = window as unknown as { showSaveFilePicker?: (o: unknown) => Promise<FileSystemFileHandle> };
   if (w.showSaveFilePicker) {
     try {
+      // a janela abre antes de montar o pacote: ela só é permitida logo após o clique, e um
+      // projeto com muitas fotos demora mais que isso para empacotar
       const h = await w.showSaveFilePicker({ suggestedName: name, types: [{ description: "Projeto ArchRay", accept: { "application/zip": [".archray"] } }] });
+      const data = await packProject(p);
       const ws = await h.createWritable();
       await ws.write(data);
       await ws.close();
-      return name;
+      return h.name;
     } catch (e) {
       if ((e as Error).name === "AbortError") return null;
       throw e;
     }
   }
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(data);
+  a.href = URL.createObjectURL(await packProject(p));
   a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10_000);

@@ -82,7 +82,7 @@ export function ProjectView({ id, go }: { id: string; go: (r: Route) => void }) 
     setMsg(null);
     try {
       const name = await saveArchray(p);
-      if (name) setMsg({ ok: true, text: `Arquivo ${name} salvo. Leve-o para o ArchRay no site quando tiver internet.` });
+      if (name) setMsg({ ok: true, text: `Arquivo ${name} salvo. Quando tiver internet, abra-o em archray.com.br/bens/importar.` });
     } catch (e) {
       setMsg({ ok: false, text: (e as Error).message });
     } finally {

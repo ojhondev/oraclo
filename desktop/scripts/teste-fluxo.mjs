@@ -1,6 +1,7 @@
 // Teste de ponta a ponta do ArchRay Campo pela porta de depuração (WebView2 instalado ou Edge).
 // Uso: node scripts/teste-fluxo.mjs <porta>
-// projeto → foto → 4 cantos → vista → danos → fecha/abre a página → o projeto continua lá.
+// projeto → foto → 4 cantos → vista → danos → contorno assistido → recarrega → salva o .archray.
+// Grava teste.archray (serve para testar a importação no site) e imagens teste-*.png.
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -14,15 +15,30 @@ async function until(what, fn, ms = 60_000) {
     try {
       const v = await fn();
       if (v) return v;
-    } catch { /* ainda não */ }
+    } catch (e) {
+      if (e.fatal) throw e; // o programa já disse o que houve: não adianta esperar
+    }
     await sleep(300);
   }
   throw new Error(`tempo esgotado: ${what}`);
 }
 
+/** Mostra o motivo. No GitHub vira anotação da execução, visível sem baixar o log. */
+function report(msg) {
+  console.error("FALHOU:", msg);
+  if (process.env.GITHUB_ACTIONS) console.log(`::error title=Teste do programa::${msg.replaceAll("%", "%25").replaceAll("\n", "%0A")}`);
+  process.exitCode = 1;
+}
+
+let seen = "porta de depuração sem resposta";
 const target = await until("abrir o programa", async () => {
   const list = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
-  return list.find((t) => t.type === "page" && t.title.includes("ArchRay Campo"));
+  seen = JSON.stringify(list.map((t) => ({ type: t.type, title: t.title, url: t.url })));
+  // com a janela recém-aberta o título ainda pode ser o endereço
+  return list.find((t) => t.type === "page" && (t.title.includes("ArchRay Campo") || t.url.includes("tauri.localhost")));
+}).catch((e) => {
+  report(`${e.message} (${seen})`);
+  process.exit(1);
 });
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((res, rej) => ((ws.onopen = res), (ws.onerror = rej)));
@@ -81,17 +97,41 @@ try {
   await press("Procurar danos com IA");
   await until("danos", () => has("para revisar"), 120_000);
   await shot("3-danos");
-  console.log("danos:", await js("document.querySelectorAll('aside li').length"));
+  const count = () => js("document.querySelectorAll('[data-danos] li').length");
+  const found = await count();
+  console.log("danos da busca:", found);
+
+  // contorno assistido: um clique na vista, a IA contorna, salva
+  await press("Contornar dano");
+  const vb = await js(`(() => { const s = document.querySelector("svg[data-vista]"); const m = s.getScreenCTM(); const i = s.querySelector("image").getBBox(); return { x: m.e + m.a * i.width * 0.335, y: m.f + m.d * i.height * 0.69 }; })()`);
+  const t0 = Date.now();
+  await cdp("Input.dispatchMouseEvent", { type: "mousePressed", ...vb, button: "left", buttons: 1, clickCount: 1 });
+  await cdp("Input.dispatchMouseEvent", { type: "mouseReleased", ...vb, button: "left", clickCount: 1 });
+  await until("contorno", async () => {
+    const wrong = await js("document.querySelector('aside .text-destructive')?.innerText ?? null");
+    if (wrong) throw Object.assign(new Error(wrong), { fatal: true });
+    return has("Salvar dano");
+  }, 150_000);
+  console.log("contorno em", ((Date.now() - t0) / 1000).toFixed(1), "s; várias threads:", await js("crossOriginIsolated"));
+  await shot("4-contorno");
+  await press("Salvar dano");
+  await until("contorno salvo", async () => (await count()) === found + 1);
 
   await cdp("Page.reload");
   await sleep(1500);
   await press("Abrir Teste do instalador");
   await until("projeto guardado", () => has("Revisar"));
-  await shot("4-reaberto");
+  await shot("5-reaberto");
+
+  // a janela "Salvar como" é do Windows: aqui ela é trocada por uma que guarda os bytes
+  await js(`window.showSaveFilePicker = async (o) => ({ name: o.suggestedName, createWritable: async () => ({ write: async (b) => { window.__pacote = b; }, close: async () => {} }) }); true`);
+  await press("Salvar .archray");
+  await until("aviso de salvo", () => has("Arquivo teste-do-instalador.archray salvo"));
+  const b64 = await js(`new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result.split(",")[1]); f.readAsDataURL(window.__pacote); })`);
+  writeFileSync("teste.archray", Buffer.from(b64, "base64"));
   console.log("OK: fluxo completo e projeto guardado no computador");
 } catch (e) {
   await shot("erro").catch(() => {});
-  console.error("FALHOU:", e.message);
-  process.exitCode = 1;
+  report(`${e.message}\nna tela: ${await js("document.body.innerText.slice(0, 600)").catch(() => "?")}`);
 }
 ws.close();

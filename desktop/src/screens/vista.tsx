@@ -1,14 +1,16 @@
-import { Check, Loader2, RotateCcw, Ruler, Sparkles, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { Check, Loader2, PenTool, RotateCcw, Ruler, Sparkles, Trash2, Undo2, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RectifyEngine } from "@/lib/rectify-client";
 import { runDetection } from "@/lib/detect/client";
 import { fmtPrecision, type Pt } from "@/lib/rectify";
 import type { Route } from "../App";
 import { CornerPicker } from "../components/corner-picker";
 import { Header } from "../components/header";
-import { DAMAGE, fmt, measure } from "../lib/damages";
+import { VistaCanvas, type CanvasHandle } from "../components/vista-canvas";
+import { AREA_TYPES, damageType, fmt, measure } from "../lib/damages";
 import { planRectification } from "../lib/rect";
 import { getProject, saveProject } from "../lib/store";
+import { useContour } from "../lib/use-contour";
 import { useObjectUrl } from "../lib/use-object-url";
 import { uid, type Damage, type DamageStatus, type Project, type Vista } from "../lib/types";
 
@@ -43,7 +45,7 @@ export function VistaFlow({ projectId, vistaId, go }: { projectId: string; vista
   }
 
   if (!p || !v || !step) return null;
-  const enabled = (s: Step) => s === "medidas" || (s === "vista" && !!v.rect) || (s === "danos" && v.detectedAt !== null);
+  const enabled = (s: Step) => s === "medidas" || (s === "vista" && !!v.rect) || (s === "danos" && !!v.rect);
 
   return (
     <div className="min-h-full">
@@ -61,7 +63,7 @@ export function VistaFlow({ projectId, vistaId, go }: { projectId: string; vista
         ))}
       </nav>
       {step === "medidas" && <Medidas v={v} onDone={async (patch) => (await update(patch), setStep("vista"))} />}
-      {step === "vista" && <VistaStep v={v} onRedo={() => setStep("medidas")} onDetected={async (patch) => (await update(patch), setStep("danos"))} />}
+      {step === "vista" && <VistaStep v={v} onRedo={() => setStep("medidas")} onManual={() => setStep("danos")} onDetected={async (patch) => (await update(patch), setStep("danos"))} />}
       {step === "danos" && <Danos v={v} update={update} onFinish={() => go({ screen: "project", id: p.id })} onRedetect={() => setStep("vista")} />}
     </div>
   );
@@ -91,7 +93,7 @@ function Medidas({ v, onDone }: { v: Vista; onDone: (patch: Partial<Vista>) => P
 
   async function rectify() {
     if (!plan) return;
-    if (v.detectedAt !== null && !confirm("Refazer a vista apaga os danos já marcados nela. Continuar?")) return;
+    if (v.damages.length > 0 && !confirm("Refazer a vista apaga os danos já marcados nela. Continuar?")) return;
     setBusy(0);
     setError(null);
     const engine = new RectifyEngine();
@@ -171,7 +173,7 @@ function Medidas({ v, onDone }: { v: Vista; onDone: (patch: Partial<Vista>) => P
 
 /* ───────────── 2. vista ───────────── */
 
-function VistaStep({ v, onRedo, onDetected }: { v: Vista; onRedo: () => void; onDetected: (patch: Partial<Vista>) => Promise<void> }) {
+function VistaStep({ v, onRedo, onManual, onDetected }: { v: Vista; onRedo: () => void; onManual: () => void; onDetected: (patch: Partial<Vista>) => Promise<void> }) {
   const url = useObjectUrl(v.rectified);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -179,13 +181,15 @@ function VistaStep({ v, onRedo, onDetected }: { v: Vista; onRedo: () => void; on
 
   async function detect() {
     if (!url) return;
-    if (v.damages.length && !confirm("Procurar de novo substitui os danos desta vista. Continuar?")) return;
+    // os contornos feitos à mão ficam; só o que a busca trouxe é trocado
+    const kept = v.damages.filter((d) => d.source === "ia_contorno");
+    if (kept.length < v.damages.length && !confirm("Procurar de novo troca as sugestões anteriores, inclusive as já confirmadas. Os contornos que você fez continuam. Continuar?")) return;
     setError(null);
     setBusy("Preparando");
     try {
       const out = await runDetection(url, setBusy);
-      const damages: Damage[] = out.detections.map((d) => ({ id: uid(), code: d.code, kind: d.kind, points: d.points, confidence: d.confidence, detector: d.detector, reason: d.reason, status: "sugerido" as DamageStatus }));
-      await onDetected({ damages, detectedAt: Date.now(), engines: out.engines });
+      const damages: Damage[] = out.detections.map((d) => ({ id: uid(), code: d.code, kind: d.kind, points: d.points, confidence: d.confidence, detector: d.detector, reason: d.reason, status: "sugerido" as DamageStatus, source: "ia_deteccao" as const }));
+      await onDetected({ damages: [...kept, ...damages], detectedAt: Date.now(), engines: out.engines });
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -231,6 +235,9 @@ function VistaStep({ v, onRedo, onDetected }: { v: Vista; onRedo: () => void; on
               </>
             )}
           </button>
+          <button className="btn-ghost mt-2 w-full" disabled={!!busy} onClick={onManual}>
+            <PenTool className="size-4" /> Contornar eu mesmo
+          </button>
         </div>
       </aside>
     </main>
@@ -239,9 +246,9 @@ function VistaStep({ v, onRedo, onDetected }: { v: Vista; onRedo: () => void; on
 
 /* ───────────── 3. danos ───────────── */
 
-function Shape({ d, mm, selected }: { d: Damage; mm: number; selected: boolean }) {
-  const color = DAMAGE[d.code].color;
-  const sw = Math.max(2, 4 / Math.max(0.2, mm / 5));
+function Shape({ d, unit, selected }: { d: Damage; unit: number; selected: boolean }) {
+  const color = damageType(d.code).color;
+  const sw = unit * 1.5;
   const pts = d.points.map((p) => p.join(",")).join(" ");
   const style = { opacity: d.status === "recusado" ? 0.15 : 1 };
   if (d.kind === "linha") return <polyline points={pts} fill="none" stroke={color} strokeWidth={selected ? sw * 2.5 : sw * 1.5} strokeLinecap="round" style={style} />;
@@ -249,34 +256,136 @@ function Shape({ d, mm, selected }: { d: Damage; mm: number; selected: boolean }
   return <polygon points={pts} fill={color} fillOpacity={selected ? 0.55 : 0.32} stroke={color} strokeWidth={selected ? sw * 2 : sw} strokeDasharray={d.status === "sugerido" ? `${sw * 4} ${sw * 3}` : undefined} style={style} />;
 }
 
+const SIZES: Record<number, string[]> = { 2: ["Menor", "Maior"], 3: ["Menor", "Médio", "Maior"] };
+
 function Danos({ v, update, onFinish, onRedetect }: { v: Vista; update: (p: Partial<Vista>) => Promise<void>; onFinish: () => void; onRedetect: () => void }) {
   const url = useObjectUrl(v.rectified);
+  const canvas = useRef<CanvasHandle>(null);
   const [sel, setSel] = useState<string | null>(null);
+  const [drawing, setDrawing] = useState(v.detectedAt === null && !v.damages.length);
+  const [subtract, setSubtract] = useState(false);
+  const [code, setCode] = useState(AREA_TYPES.find((t) => t.code === "PRB")!.code);
+  const visible = useCallback(() => canvas.current?.visible(), []);
+  const ai = useContour(url, visible);
   const r = v.rect!;
+
   const setStatus = (ids: string[], status: DamageStatus) => update({ damages: v.damages.map((d) => (ids.includes(d.id) ? { ...d, status } : d)) });
   const pending = v.damages.filter((d) => d.status === "sugerido");
   const sorted = [...v.damages].sort((a, b) => (a.status === "recusado" ? 1 : 0) - (b.status === "recusado" ? 1 : 0) || b.confidence - a.confidence);
+  const draft = ai.mask ? measure("area", ai.mask.points, r.mmPerPixel) : null;
+
+  async function save() {
+    if (!ai.mask) return;
+    const points = ai.mask.points.map(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10] as [number, number]);
+    const d: Damage = { id: uid(), code, kind: "area", points, confidence: Math.max(0, Math.min(1, ai.mask.score)), detector: "slimsam-77", status: "aceito", source: "ia_contorno" };
+    ai.clear();
+    setSubtract(false);
+    setSel(d.id);
+    // quem marcou à mão já olhou a vista: o projeto não pede mais a busca automática nela
+    await update({ damages: [...v.damages, d], detectedAt: v.detectedAt ?? Date.now() });
+  }
+
+  function stop() {
+    ai.clear();
+    setSubtract(false);
+    setDrawing(false);
+  }
 
   return (
     <main className="grid gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:px-10">
       <div className="min-w-0">
         {url && (
-          <div className="relative inline-block max-w-full">
-            <img src={url} alt="Vista com danos" className="block max-h-[calc(100svh-15rem)] max-w-full rounded-xl bg-canvas" />
-            <svg viewBox={`0 0 ${r.size[0]} ${r.size[1]}`} className="absolute inset-0 size-full">
-              {v.damages.map((d) => (
-                <g key={d.id} onClick={() => setSel(d.id)} className="cursor-pointer">
-                  <Shape d={d} mm={r.mmPerPixel} selected={sel === d.id} />
-                </g>
-              ))}
-            </svg>
-          </div>
+          <VistaCanvas ref={canvas} url={url} size={r.size} cross={drawing} onPoint={drawing ? (p, right) => ai.run([...ai.points, { p, add: !(subtract || right) }]) : undefined}>
+            {(unit) => (
+              <>
+                {v.damages.map((d) => (
+                  <g key={d.id} onClick={() => !drawing && setSel(d.id)} className={drawing ? "" : "cursor-pointer"}>
+                    <Shape d={d} unit={unit} selected={sel === d.id} />
+                  </g>
+                ))}
+                {ai.mask && <polygon points={ai.mask.points.map((p) => p.join(",")).join(" ")} fill={damageType(code).color} fillOpacity={0.45} stroke="white" strokeWidth={unit * 2} strokeLinejoin="round" />}
+                {ai.points.map((q, i) => (
+                  <circle key={i} cx={q.p[0]} cy={q.p[1]} r={unit * 6} fill={q.add ? "#db7857" : "#141413"} stroke="white" strokeWidth={unit * 2} />
+                ))}
+              </>
+            )}
+          </VistaCanvas>
         )}
       </div>
       <aside className="grid content-start gap-4">
+        {drawing ? (
+          <div className="grid gap-4 rounded-2xl border border-border bg-card p-5">
+            <div className="flex items-center gap-2">
+              <p className="flex flex-1 items-center gap-2 text-[15px] font-medium">
+                <PenTool className="size-4 text-brand" /> Contornar dano
+              </p>
+              <button className="rounded-full p-1.5 text-muted-foreground hover:bg-muted" title="Fechar o contorno" onClick={stop}>
+                <X className="size-4" />
+              </button>
+            </div>
+            <p className="text-[14px] text-muted-foreground">
+              {ai.mask ? "Faltou um pedaço? Clique nele. Pegou demais? Use “Tirar trecho”." : "Aproxime com a rodinha do mouse e clique no meio do dano. A IA faz o contorno."}
+            </p>
+            {ai.status && (
+              <p className="flex items-center gap-2 text-[14px]">
+                <Loader2 className="size-4 animate-spin text-brand" /> {ai.status}…
+              </p>
+            )}
+            {ai.message && <p className="text-[14px] text-destructive">{ai.message}</p>}
+            {ai.points.length > 0 && (
+              <div className="flex gap-2">
+                <button className={`btn flex-1 border py-1.5 ${subtract ? "border-brand bg-brand-soft text-brand" : "border-border hover:bg-muted"}`} aria-pressed={subtract} onClick={() => setSubtract(!subtract)}>
+                  Tirar trecho
+                </button>
+                <button className="btn-ghost flex-1 py-1.5" onClick={() => ai.run(ai.points.slice(0, -1))}>
+                  <Undo2 className="size-4" /> Desfazer
+                </button>
+              </div>
+            )}
+            {ai.masks.length > 1 && (
+              <div className="grid gap-1.5">
+                <span className="text-[13px] text-muted-foreground">Tamanho do contorno</span>
+                <div className="flex rounded-full bg-muted p-1">
+                  {ai.masks.map((_, i) => (
+                    <button key={i} onClick={() => ai.setIndex(i)} className={`flex-1 rounded-full py-1 text-[13px] ${ai.index === i ? "bg-foreground text-background" : "text-muted-foreground"}`}>
+                      {SIZES[ai.masks.length]?.[i] ?? i + 1}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {ai.mask && (
+              <>
+                <label className="grid gap-1.5 text-[13px] text-muted-foreground">
+                  Tipo de dano
+                  <select className="field" value={code} onChange={(e) => setCode(e.target.value)}>
+                    {AREA_TYPES.map((t) => (
+                      <option key={t.code} value={t.code}>
+                        {t.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <button className="btn-brand" disabled={!!ai.status} onClick={() => void save()}>
+                  <Check className="size-4" /> Salvar dano{draft ? ` (${fmt(draft.value)} m²)` : ""}
+                </button>
+              </>
+            )}
+          </div>
+        ) : (
+          <button className="btn-ghost" onClick={() => (setSel(null), setDrawing(true))}>
+            <PenTool className="size-4" /> Contornar dano
+          </button>
+        )}
         <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-card p-4">
           <p className="min-w-0 flex-1 text-[14px]">
-            {pending.length ? `${pending.length} ${pending.length === 1 ? "sugestão para revisar" : "sugestões para revisar"}` : v.damages.length ? "Tudo revisado" : "A IA não encontrou danos nesta vista"}
+            {pending.length
+              ? `${pending.length} ${pending.length === 1 ? "sugestão para revisar" : "sugestões para revisar"}`
+              : v.damages.length
+                ? "Tudo revisado"
+                : v.detectedAt === null
+                  ? "Nenhum dano marcado ainda"
+                  : "A IA não encontrou danos nesta vista"}
           </p>
           {pending.length > 0 ? (
             <button className="btn-brand py-1.5" onClick={() => void setStatus(pending.map((d) => d.id), "aceito")}>
@@ -288,42 +397,59 @@ function Danos({ v, update, onFinish, onRedetect }: { v: Vista; update: (p: Part
             </button>
           )}
         </div>
-        <ul className="grid max-h-[calc(100svh-17rem)] gap-2 overflow-y-auto pr-1">
+        <ul data-danos className="grid max-h-[calc(100svh-17rem)] gap-2 overflow-y-auto pr-1">
           {sorted.map((d) => {
             const m = measure(d.kind, d.points, r.mmPerPixel);
+            const type = damageType(d.code);
+            const mine = d.source === "ia_contorno";
             return (
               <li
                 key={d.id}
                 onClick={() => setSel(d.id)}
                 className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 ${sel === d.id ? "border-brand" : "border-border"} ${d.status === "recusado" ? "opacity-50" : ""} bg-card`}
               >
-                <span className="size-3.5 shrink-0 rounded-sm" style={{ background: DAMAGE[d.code].color }} />
+                <span className="size-3.5 shrink-0 rounded-sm" style={{ background: type.color }} />
                 <span className="grid min-w-0 flex-1 leading-tight">
-                  <span className="truncate text-[14px]">{DAMAGE[d.code].name}</span>
+                  <span className="truncate text-[14px]">{type.name}</span>
                   <span className="truncate text-[12px] text-muted-foreground">
-                    {m.unit === "un" ? "1 un" : `${fmt(m.value)} ${m.unit}`} · {Math.round(d.confidence * 100)}% de confiança
+                    {m.unit === "un" ? "1 un" : `${fmt(m.value)} ${m.unit}`} · {mine ? "contornado por você" : `${Math.round(d.confidence * 100)}% de confiança`}
                   </span>
                 </span>
-                <button
-                  title="Confirmar"
-                  onClick={(e) => (e.stopPropagation(), void setStatus([d.id], "aceito"))}
-                  className={`rounded-full p-1.5 ${d.status === "aceito" ? "bg-brand text-white" : "text-muted-foreground hover:bg-muted"}`}
-                >
-                  <Check className="size-4" />
-                </button>
-                <button
-                  title="Descartar"
-                  onClick={(e) => (e.stopPropagation(), void setStatus([d.id], "recusado"))}
-                  className={`rounded-full p-1.5 ${d.status === "recusado" ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted"}`}
-                >
-                  <X className="size-4" />
-                </button>
+                {mine ? (
+                  <button
+                    title="Apagar"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (confirm("Apagar este contorno?")) void update({ damages: v.damages.filter((x) => x.id !== d.id) });
+                    }}
+                    className="rounded-full p-1.5 text-muted-foreground hover:bg-muted hover:text-destructive"
+                  >
+                    <Trash2 className="size-4" />
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      title="Confirmar"
+                      onClick={(e) => (e.stopPropagation(), void setStatus([d.id], "aceito"))}
+                      className={`rounded-full p-1.5 ${d.status === "aceito" ? "bg-brand text-white" : "text-muted-foreground hover:bg-muted"}`}
+                    >
+                      <Check className="size-4" />
+                    </button>
+                    <button
+                      title="Descartar"
+                      onClick={(e) => (e.stopPropagation(), void setStatus([d.id], "recusado"))}
+                      className={`rounded-full p-1.5 ${d.status === "recusado" ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted"}`}
+                    >
+                      <X className="size-4" />
+                    </button>
+                  </>
+                )}
               </li>
             );
           })}
         </ul>
         <button className="justify-self-start text-[13px] text-brand hover:underline" onClick={onRedetect}>
-          Procurar danos de novo
+          {v.detectedAt === null ? "Procurar danos com IA" : "Procurar danos de novo"}
         </button>
       </aside>
     </main>

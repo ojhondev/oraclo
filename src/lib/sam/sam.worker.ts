@@ -35,7 +35,13 @@ function polyArea(p: XY[]) {
   return Math.abs(a / 2);
 }
 
-async function download(file: string, label: string): Promise<ArrayBuffer> {
+async function download(file: string, label: string, base?: string): Promise<ArrayBuffer> {
+  if (base) {
+    // modelo local (app de campo): já está no computador, não precisa de cache nem de internet
+    const res = await fetch(base + file);
+    if (!res.ok || res.headers.get("content-type")?.includes("text/html")) throw new Error("O modelo da IA não veio nesta instalação.");
+    return res.arrayBuffer();
+  }
   const url = REPO + file;
   let cache: Cache | null = null;
   try {
@@ -65,7 +71,7 @@ async function download(file: string, label: string): Promise<ArrayBuffer> {
   return buf.buffer;
 }
 
-async function init(want: Backend, maxThreads: number) {
+async function init(want: Backend, maxThreads: number, models?: string) {
   backend = want;
   // webpackIgnore/turbopackIgnore: o runtime é servido como arquivo estático, não empacotado
   const file = want === "webgpu" ? "/ort/ort.webgpu.min.mjs" : "/ort/ort.wasm.min.mjs";
@@ -81,8 +87,8 @@ async function init(want: Backend, maxThreads: number) {
   // WebGPU não roda bem modelos quantizados (int8): usa o encoder fp32; o decoder é leve e fica na CPU
   const encFile = want === "webgpu" ? "vision_encoder.onnx" : "vision_encoder_quantized.onnx";
   const [encBuf, decBuf] = await Promise.all([
-    download(encFile, "codificador"),
-    download("prompt_encoder_mask_decoder_quantized.onnx", "decodificador"),
+    download(encFile, "codificador", models),
+    download("prompt_encoder_mask_decoder_quantized.onnx", "decodificador", models),
   ]);
   post({ type: "progress", label: "iniciando", loaded: 0, total: 0 });
   encoder = await ort.InferenceSession.create(new Uint8Array(encBuf), {
@@ -218,7 +224,7 @@ self.onmessage = async (e: MessageEvent<SamRequest>) => {
   const msg = e.data;
   try {
     if (msg.type === "init") {
-      const { threads } = await init(msg.backend, msg.maxThreads);
+      const { threads } = await init(msg.backend, msg.maxThreads, msg.models);
       post({ type: "ready", id: msg.id, backend, threads });
     } else if (msg.type === "encode") {
       const ms = await encode(msg.url, msg.region);

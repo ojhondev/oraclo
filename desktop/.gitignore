@@ -3,3 +3,8 @@ dist
 src-tauri/target
 src-tauri/gen
 teste-*.png
+# copiados/baixados por scripts/recursos.mjs
+public/ort
+public/modelos
+.recursos
+teste.archray

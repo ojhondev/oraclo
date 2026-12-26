@@ -1,13 +1,14 @@
 {
   "name": "archray-campo",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/recursos.mjs",
     "dev": "vite",
     "check": "tsc --noEmit -p .",
-    "build:app": "vite build",
-    "build": "tsc --noEmit -p . && vite build",
+    "build:app": "node scripts/recursos.mjs && vite build",
+    "build:instalador": "node scripts/recursos.mjs --baixar && vite build",
     "preview": "vite preview",
     "tauri": "tauri"
   },

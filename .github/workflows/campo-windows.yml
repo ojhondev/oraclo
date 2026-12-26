@@ -8,7 +8,7 @@ on:
   push:
     branches: [main]
     tags: ["campo-v*"]
-    paths: ["desktop/**", "src/lib/rectify*", "src/lib/detect/**", ".github/workflows/campo-windows.yml"]
+    paths: ["desktop/**", "src/lib/rectify*", "src/lib/detect/**", "src/lib/sam/**", "src/lib/campo/**", "src/lib/damage-defaults.ts", ".github/workflows/campo-windows.yml"]
 
 permissions:
   contents: write
@@ -45,9 +45,11 @@ jobs:
           path: desktop/src-tauri/target/release/bundle/nsis/*.exe
           if-no-files-found: error
 
-      - name: Instala e testa o programa
+      - name: Instala e testa o programa (sem acesso ao site dos modelos)
         shell: pwsh
         run: |
+          # o contorno precisa funcionar só com o que veio no instalador
+          Add-Content "$env:SystemRoot/System32/drivers/etc/hosts" "`n127.0.0.1 huggingface.co"
           $setup = Get-ChildItem src-tauri/target/release/bundle/nsis/*.exe | Select-Object -First 1
           Start-Process $setup.FullName -ArgumentList "/S" -Wait
           $exe = Get-ChildItem "$env:LOCALAPPDATA/ArchRay Campo/*.exe" | Where-Object Name -notlike "unins*" | Select-Object -First 1
@@ -55,13 +57,21 @@ jobs:
           $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=9222"
           Start-Process $exe.FullName
           node scripts/teste-fluxo.mjs 9222
-          if ($LASTEXITCODE -ne 0) { throw "o teste do programa falhou" }
+          if ($LASTEXITCODE -ne 0) {
+            $procs = Get-Process | Where-Object { $_.Name -like "*archray*" -or $_.Name -eq "msedgewebview2" } | ForEach-Object { "$($_.Name) $($_.Id)" }
+            $cmd = Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | Select-Object -First 1 -ExpandProperty CommandLine
+            $evt = Get-WinEvent -FilterHashtable @{ LogName = "Application"; Level = 2 } -MaxEvents 3 -ErrorAction SilentlyContinue | ForEach-Object { $_.Message.Substring(0, [Math]::Min(300, $_.Message.Length)) -replace "\s+", " " }
+            Write-Output "::error title=Diagnóstico::exe=$($exe.FullName)%0Aprocessos=$($procs -join '; ')%0Awebview=$cmd%0Aeventos=$($evt -join ' | ')"
+            throw "o teste do programa falhou"
+          }
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: teste-telas
-          path: desktop/teste-*.png
+          path: |
+            desktop/teste-*.png
+            desktop/teste.archray
           if-no-files-found: ignore
 
       - name: Release (só em tag campo-v*)

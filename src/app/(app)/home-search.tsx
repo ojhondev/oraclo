@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Building2, CalendarClock, ImageIcon, MapPin, Plus, Search, ShieldCheck } from "lucide-react";
+import { ArrowRight, Building2, CalendarClock, FolderOpen, ImageIcon, MapPin, Plus, Search, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
@@ -78,6 +78,16 @@ export function HomeSearch({ sites, maps, canEdit, autoFocus }: { sites: HomeSit
                 </Link>
               </TooltipTrigger>
               <TooltipContent>Novo projeto</TooltipContent>
+            </Tooltip>
+          )}
+          {canEdit && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Link href="/bens/importar" aria-label="Abrir arquivo do ArchRay Campo" className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
+                  <FolderOpen className="size-[18px]" />
+                </Link>
+              </TooltipTrigger>
+              <TooltipContent>Abrir arquivo do ArchRay Campo (.archray)</TooltipContent>
             </Tooltip>
           )}
           <div className="flex items-center rounded-full bg-muted p-0.5">

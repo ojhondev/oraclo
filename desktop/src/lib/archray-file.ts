@@ -1,29 +1,15 @@
-import { strFromU8, strToU8, unzip, zip, type Unzipped, type Zippable } from "fflate";
+import { strToU8, zip, type Zippable } from "fflate";
+import { FORMAT, FORMAT_VERSION, readPackage, type CampoManifest, type CampoVista } from "@/lib/campo/format";
 import type { Project, Vista } from "./types";
 
-/**
- * Pacote .archray: um zip com manifest.json + fotos originais + vistas retificadas.
- * É o que sai do campo e entra no site (sincronização na etapa 3). Formato versionado.
- */
-export const FORMAT = "archray-campo";
-export const FORMAT_VERSION = 1;
-export const APP_VERSION = "0.1.0";
-
-type VistaManifest = Omit<Vista, "photo" | "rectified"> & { files: { photo: string; rectified: string | null } };
-export type Manifest = {
-  format: typeof FORMAT;
-  version: number;
-  app: string;
-  exportedAt: string;
-  project: Omit<Project, "vistas"> & { vistas: VistaManifest[] };
-};
+/** Grava e abre o pacote .archray. O formato e a leitura são os mesmos do site (src/lib/campo/format.ts). */
+export const APP_VERSION = "0.2.0";
 
 const ext = (b: Blob) => (b.type === "image/png" ? "png" : b.type === "image/webp" ? "webp" : "jpg");
-const mimeOf = (path: string) => (path.endsWith(".png") ? "image/png" : path.endsWith(".webp") ? "image/webp" : "image/jpeg");
 
 export async function packProject(p: Project): Promise<Blob> {
   const files: Zippable = {};
-  const vistas: VistaManifest[] = [];
+  const vistas: CampoVista[] = [];
   for (const v of p.vistas) {
     const photo = `fotos/${v.id}.${ext(v.photo)}`;
     // fotos já são comprimidas: guardar sem recompactar (level 0) é muito mais rápido
@@ -40,27 +26,16 @@ export async function packProject(p: Project): Promise<Blob> {
   }
   const { vistas: _v, ...meta } = p;
   void _v;
-  const manifest: Manifest = { format: FORMAT, version: FORMAT_VERSION, app: `ArchRay Campo ${APP_VERSION}`, exportedAt: new Date().toISOString(), project: { ...meta, vistas } };
+  const manifest: CampoManifest = { format: FORMAT, version: FORMAT_VERSION, app: `ArchRay Campo ${APP_VERSION}`, exportedAt: new Date().toISOString(), project: { ...meta, vistas } };
   files["manifest.json"] = strToU8(JSON.stringify(manifest, null, 2));
   const out = await new Promise<Uint8Array>((res, rej) => zip(files, (err, data) => (err ? rej(err) : res(data))));
   return new Blob([out as BlobPart], { type: "application/zip" });
 }
 
-export async function unpackProject(file: Blob): Promise<Project> {
-  const buf = new Uint8Array(await file.arrayBuffer());
-  const entries = await new Promise<Unzipped>((res, rej) => unzip(buf, (err, data) => (err ? rej(err) : res(data))));
-  const raw = entries["manifest.json"];
-  if (!raw) throw new Error("Este arquivo não é um pacote ArchRay (falta o manifest.json).");
-  const m = JSON.parse(strFromU8(raw)) as Manifest;
-  if (m.format !== FORMAT) throw new Error("Este arquivo não é um pacote ArchRay Campo.");
-  if (m.version > FORMAT_VERSION) throw new Error("Pacote feito numa versão mais nova do ArchRay Campo. Atualize o programa.");
-  const blob = (path: string) => {
-    const data = entries[path];
-    if (!data) throw new Error(`Pacote incompleto: falta ${path}.`);
-    return new Blob([data as BlobPart], { type: mimeOf(path) });
-  };
-  const vistas: Vista[] = m.project.vistas.map(({ files, ...v }) => ({ ...v, photo: blob(files.photo), rectified: files.rectified ? blob(files.rectified) : null }));
-  return { ...m.project, vistas };
+export async function unpackProject(source: Blob): Promise<Project> {
+  const { manifest, file } = await readPackage(source);
+  const vistas: Vista[] = manifest.project.vistas.map(({ files, ...v }) => ({ ...v, photo: file(files.photo), rectified: files.rectified ? file(files.rectified) : null }));
+  return { ...manifest.project, vistas };
 }
 
 const slug = (s: string) =>

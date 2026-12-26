@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { DAMAGE_OVERLAY, blob, crack } from "@/components/eng/damage-overlay-data";
 
 // a biblioteca é server-only: comparamos com o código-fonte dela
-const lib = readFileSync("src/lib/damage-library.ts", "utf8");
+const lib = readFileSync("src/lib/damage-defaults.ts", "utf8");
 
 describe("mapa de danos da primeira dobra", () => {
   it("usa as mesmas siglas, cores e padrões da biblioteca de danos", () => {

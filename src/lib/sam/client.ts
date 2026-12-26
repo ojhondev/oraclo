@@ -8,6 +8,12 @@ export type SamProgress = { label: string; loaded: number; total: number };
 type Pending = { resolve: (m: SamResponse) => void; reject: (e: Error) => void };
 type Omit2<T> = T extends unknown ? Omit<T, "id"> : never;
 
+let modelsBase: string | undefined;
+/** Pasta dos modelos (ex.: "/modelos/sam/", dentro do app de campo). Sem isso, vêm do Hugging Face. */
+export function configureSam(o: { models: string }) {
+  modelsBase = o.models;
+}
+
 // Se o WebGPU já falhou neste navegador, vai direto para a CPU (evita baixar o modelo fp32 à toa)
 const GPU_KEY = "archray-sam-webgpu-falhou";
 function gpuFailed() {
@@ -77,7 +83,7 @@ class SamClient {
       };
     });
     try {
-      const r = await Promise.race([this.call<"ready">({ type: "init", backend, maxThreads }), stuck]);
+      const r = await Promise.race([this.call<"ready">({ type: "init", backend, maxThreads, models: modelsBase }), stuck]);
       this.backend = r.backend;
       this.threads = r.threads;
       return { backend: r.backend, threads: r.threads };

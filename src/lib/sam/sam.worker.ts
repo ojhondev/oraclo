@@ -39,8 +39,10 @@ async function download(file: string, label: string, base?: string): Promise<Arr
   if (base) {
     // modelo local (app de campo): já está no computador, não precisa de cache nem de internet
     const res = await fetch(base + file);
-    if (!res.ok || res.headers.get("content-type")?.includes("text/html")) throw new Error("O modelo da IA não veio nesta instalação.");
-    return res.arrayBuffer();
+    const data = res.ok ? await res.arrayBuffer() : null;
+    // arquivo ausente vira a página inicial ("<…"). O tipo não serve para saber: o Tauri diz text/html para .onnx
+    if (!data?.byteLength || new Uint8Array(data, 0, 1)[0] === 0x3c) throw new Error("O modelo da IA não veio nesta instalação.");
+    return data;
   }
   const url = REPO + file;
   let cache: Cache | null = null;

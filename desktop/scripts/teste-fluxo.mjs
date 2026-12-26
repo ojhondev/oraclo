@@ -44,8 +44,11 @@ const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((res, rej) => ((ws.onopen = res), (ws.onerror = rej)));
 let seq = 0;
 const waiting = new Map();
+const problems = []; // erros do próprio programa, para explicar uma falha
 ws.onmessage = (e) => {
   const m = JSON.parse(e.data);
+  if (m.method === "Runtime.exceptionThrown") problems.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text);
+  if (m.method === "Log.entryAdded" && m.params.entry.level === "error") problems.push(`${m.params.entry.text} ${m.params.entry.url ?? ""}`);
   if (m.id) (waiting.get(m.id)?.(m), waiting.delete(m.id));
 };
 const cdp = (method, params = {}) =>
@@ -68,10 +71,16 @@ const type = async (selector, text) => {
   await cdp("Input.insertText", { text });
 };
 
+const ENV = "({ url: location.href, seguro: isSecureContext, salvar: typeof showSaveFilePicker, offscreen: typeof OffscreenCanvas })";
 try {
-  const env = await js("({ url: location.href, seguro: isSecureContext, salvar: typeof showSaveFilePicker, offscreen: typeof OffscreenCanvas })");
+  await cdp("Runtime.enable");
+  await cdp("Log.enable");
+  // a janela responde antes de carregar o programa: só vale olhar depois da tela inicial
+  await until("tela inicial", () => has("Novo projeto"));
+  const env = await js(ENV);
   console.log("ambiente", env);
-  if (!env.seguro || env.salvar !== "function") throw new Error("a janela de salvar não existe neste ambiente");
+  if (!env.seguro) throw new Error("o programa não abriu em ambiente seguro");
+  if (env.salvar !== "function" && process.env.GITHUB_ACTIONS) console.log("::warning title=Salvar::sem a janela Salvar como: o arquivo vai para Downloads");
 
   await press("Novo projeto");
   await type("input[placeholder^='Ex.']", "Teste do instalador");
@@ -132,6 +141,8 @@ try {
   console.log("OK: fluxo completo e projeto guardado no computador");
 } catch (e) {
   await shot("erro").catch(() => {});
-  report(`${e.message}\nna tela: ${await js("document.body.innerText.slice(0, 600)").catch(() => "?")}`);
+  const env = JSON.stringify(await js(ENV).catch(() => null));
+  const text = await js("document.body.innerText.slice(0, 600)").catch(() => "?");
+  report(`${e.message}\nambiente: ${env}\nerros: ${problems.slice(0, 5).join(" | ").slice(0, 1200)}\nna tela: ${text}`);
 }
 ws.close();

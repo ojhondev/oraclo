@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { editors, requireUser } from "@/lib/auth";
 import { listSites } from "@/lib/sites";
 import { PageBody, PageHeader } from "@/components/page-header";
@@ -14,6 +15,12 @@ export default async function ImportPage() {
       <PageHeader eyebrow="Projetos" title="Abrir arquivo .archray" description="Traz para a plataforma o levantamento feito no ArchRay Campo: fotos, vistas em escala e danos." />
       <PageBody>
         <ImportForm sites={sites} />
+        <p className="mt-5 text-[13px] text-muted-foreground">
+          Ainda não tem o programa?{" "}
+          <Link href="/campo" className="font-medium text-foreground underline underline-offset-4">
+            Baixar o ArchRay Campo para Windows
+          </Link>
+        </p>
       </PageBody>
     </>
   );

@@ -1,6 +1,6 @@
 [package]
 name = "archray-campo"
-version = "0.2.0"
+version = "0.3.0"
 description = "ArchRay Campo: motor offline de retificação e mapa de danos"
 edition = "2021"
 

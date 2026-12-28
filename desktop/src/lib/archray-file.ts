@@ -3,7 +3,7 @@ import { FORMAT, FORMAT_VERSION, readPackage, type CampoManifest, type CampoVist
 import type { Project, Vista } from "./types";
 
 /** Grava e abre o pacote .archray. O formato e a leitura são os mesmos do site (src/lib/campo/format.ts). */
-export const APP_VERSION = "0.2.0";
+export const APP_VERSION = "0.3.0";
 
 const ext = (b: Blob) => (b.type === "image/png" ? "png" : b.type === "image/webp" ? "webp" : "jpg");
 

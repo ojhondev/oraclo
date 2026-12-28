@@ -75,10 +75,12 @@ const ENV = "({ url: location.href, seguro: isSecureContext, salvar: typeof show
 try {
   await cdp("Runtime.enable");
   await cdp("Log.enable");
+  if (process.env.TEMA) await js(`localStorage.setItem("archray-tema", ${JSON.stringify(process.env.TEMA)}); location.reload(); true`);
   // a janela responde antes de carregar o programa: só vale olhar depois da tela inicial
-  await until("tela inicial", () => has("Novo projeto"));
+  await until("tela inicial", () => has("Qual imóvel vamos diagnosticar?"));
   const env = await js(ENV);
   console.log("ambiente", env);
+  await shot("0-inicio");
   if (!env.seguro) throw new Error("o programa não abriu em ambiente seguro");
   if (env.salvar !== "function" && process.env.GITHUB_ACTIONS) console.log("::warning title=Salvar::sem a janela Salvar como: o arquivo vai para Downloads");
 
@@ -86,6 +88,7 @@ try {
   await type("input[placeholder^='Ex.']", "Teste do instalador");
   await press("Criar e adicionar fotos");
   await until("tela do projeto", () => has("Adicione as fotos"));
+  await shot("1-projeto");
   const { root } = await cdp("DOM.getDocument");
   const { nodeId } = await cdp("DOM.querySelector", { nodeId: root.nodeId, selector: "input[type=file]" });
   await cdp("DOM.setFileInputFiles", { nodeId, files: [photo] });
@@ -100,8 +103,9 @@ try {
   await until("4 cantos", () => has("4/4"));
   await type("input[placeholder='1,20']", "16,5");
   await type("input[placeholder='2,10']", "10");
-  await press("Gerar vista retificada");
-  await until("vista retificada", () => has("Vista em escala"));
+  await shot("1-medidas");
+  await press("Gerar vista em escala");
+  await until("vista retificada", () => has("A vista está em escala"));
   await shot("2-vista");
   await press("Procurar danos com IA");
   await until("danos", () => has("para revisar"), 120_000);
@@ -117,9 +121,9 @@ try {
   await cdp("Input.dispatchMouseEvent", { type: "mousePressed", ...vb, button: "left", buttons: 1, clickCount: 1 });
   await cdp("Input.dispatchMouseEvent", { type: "mouseReleased", ...vb, button: "left", clickCount: 1 });
   await until("contorno", async () => {
-    const wrong = await js("document.querySelector('aside .text-destructive')?.innerText ?? null");
+    const wrong = await js("document.querySelector('[data-erro]')?.innerText ?? null");
     if (wrong) throw Object.assign(new Error(wrong), { fatal: true });
-    return has("Salvar dano");
+    return has("Salvar dano (");
   }, 150_000);
   console.log("contorno em", ((Date.now() - t0) / 1000).toFixed(1), "s; várias threads:", await js("crossOriginIsolated"));
   await shot("4-contorno");

@@ -1,9 +1,15 @@
-import { Maximize, ZoomIn, ZoomOut } from "lucide-react";
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState, type ReactNode } from "react";
 import type { SamRegion } from "@/lib/sam/protocol";
 
 type View = { x: number; y: number; w: number; h: number };
-export type CanvasHandle = { visible: () => SamRegion };
+export type CanvasHandle = {
+  /** Trecho da imagem que está na tela. */
+  visible: () => SamRegion;
+  zoom: (f: number) => void;
+  fit: () => void;
+  /** Enquadra um dano, com folga em volta. */
+  focus: (pts: [number, number][]) => void;
+};
 
 /**
  * Vista com zoom (rodinha do mouse) e arraste. O que for desenhado em `children` usa pixels da imagem.
@@ -57,6 +63,17 @@ export const VistaCanvas = forwardRef<CanvasHandle, { url: string; size: [number
     }, [view]);
 
     useImperativeHandle(ref, () => ({
+      zoom: (f) => zoomAt([view.x + view.w / 2, view.y + view.h / 2], f),
+      fit: () => setView({ x: 0, y: 0, w: W, h: H }),
+      focus: (pts) => {
+        const xs = pts.map((p) => p[0]);
+        const ys = pts.map((p) => p[1]);
+        const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+        const w = Math.min(W, Math.max(W / 5, (x1 - x0) * 2.5, ((y1 - y0) * 2.5 * W) / H));
+        const h = (w * H) / W;
+        const clamp = (v: number, max: number) => Math.min(max, Math.max(0, v));
+        setView({ x: clamp((x0 + x1) / 2 - w / 2, W - w), y: clamp((y0 + y1) / 2 - h / 2, H - h), w, h });
+      },
       visible: () => {
         const r = svg.current!.getBoundingClientRect();
         const [ax, ay] = toImage(r.left, r.top);
@@ -67,50 +84,36 @@ export const VistaCanvas = forwardRef<CanvasHandle, { url: string; size: [number
       },
     }));
 
-    const center = (f: number) => zoomAt([view.x + view.w / 2, view.y + view.h / 2], f);
-    const tool = "grid size-9 place-items-center rounded-full bg-background/90 text-foreground shadow hover:bg-muted";
     return (
-      <div className="relative">
-        <svg
-          ref={svg}
-          data-vista
-          viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
-          className={`block h-[calc(100svh-10rem)] min-h-80 w-full touch-none rounded-xl bg-canvas select-none ${cross ? "cursor-crosshair" : "cursor-grab"}`}
-          onContextMenu={(e) => e.preventDefault()}
-          onPointerDown={(e) => (press.current = { x: e.clientX, y: e.clientY, view, moved: false })}
-          onPointerMove={(e) => {
-            const p = press.current;
-            if (!p || !(e.buttons & 1)) return;
-            const dx = e.clientX - p.x;
-            const dy = e.clientY - p.y;
-            if (!p.moved && Math.hypot(dx, dy) < 5) return;
-            p.moved = true;
-            setView({ ...p.view, x: Math.min(W - p.view.w, Math.max(0, p.view.x - dx * unit)), y: Math.min(H - p.view.h, Math.max(0, p.view.y - dy * unit)) });
-          }}
-          onPointerUp={(e) => {
-            const p = press.current;
-            press.current = null;
-            if (!p || p.moved || !onPoint) return;
-            const [x, y] = toImage(e.clientX, e.clientY);
-            if (x >= 0 && y >= 0 && x <= W && y <= H) onPoint([x, y], e.button === 2);
-          }}
-          onPointerLeave={() => (press.current = null)}
-        >
-          <image href={url} width={W} height={H} />
-          {typeof children === "function" ? children(unit) : children}
-        </svg>
-        <div className="absolute right-3 bottom-3 flex gap-1.5">
-          <button className={tool} title="Afastar" onClick={() => center(1.5)}>
-            <ZoomOut className="size-4" />
-          </button>
-          <button className={tool} title="Aproximar" onClick={() => center(1 / 1.5)}>
-            <ZoomIn className="size-4" />
-          </button>
-          <button className={tool} title="Ver a vista inteira" onClick={() => setView({ x: 0, y: 0, w: W, h: H })}>
-            <Maximize className="size-4" />
-          </button>
-        </div>
-      </div>
+      <svg
+        ref={svg}
+        data-vista
+        viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
+        className={`absolute inset-0 size-full touch-none select-none ${cross ? "cursor-crosshair" : "cursor-grab active:cursor-grabbing"}`}
+        onContextMenu={(e) => e.preventDefault()}
+        onPointerDown={(e) => (press.current = { x: e.clientX, y: e.clientY, view, moved: false })}
+        onPointerMove={(e) => {
+          const p = press.current;
+          if (!p || !(e.buttons & 1)) return;
+          const dx = e.clientX - p.x;
+          const dy = e.clientY - p.y;
+          if (!p.moved && Math.hypot(dx, dy) < 5) return;
+          p.moved = true;
+          setView({ ...p.view, x: Math.min(W - p.view.w, Math.max(0, p.view.x - dx * unit)), y: Math.min(H - p.view.h, Math.max(0, p.view.y - dy * unit)) });
+        }}
+        onPointerUp={(e) => {
+          const p = press.current;
+          press.current = null;
+          if (!p || p.moved || !onPoint) return;
+          const [x, y] = toImage(e.clientX, e.clientY);
+          if (x >= 0 && y >= 0 && x <= W && y <= H) onPoint([x, y], e.button === 2);
+        }}
+        onPointerLeave={() => (press.current = null)}
+      >
+        <image href={url} width={W} height={H} />
+        <rect width={W} height={H} fill="none" stroke="#fff" strokeOpacity={0.25} vectorEffect="non-scaling-stroke" />
+        {typeof children === "function" ? children(unit) : children}
+      </svg>
     );
   },
 );

@@ -29,7 +29,7 @@ export function CornerPicker({ url, size, corners, onChange }: { url: string; si
 
   return (
     <div className="relative inline-block max-w-full select-none">
-      <img src={url} alt="Foto da fachada" draggable={false} className="block max-h-[calc(100svh-15rem)] max-w-full rounded-xl bg-canvas" />
+      <img src={url} alt="Foto da fachada" draggable={false} className="block max-h-[calc(100svh-7rem)] max-w-full" />
       <svg
         ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}

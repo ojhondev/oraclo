@@ -2,55 +2,190 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Mesma paleta do ArchRay: marfim, grafite e o terracota da marca. */
+/* Fontes do site, dentro do programa: em campo não há internet para buscá-las. */
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("./fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: block;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("./fonts/source-serif-4.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: block;
+}
+
+/* Cores, raios e sombras copiados de ../../src/app/globals.css: mudou lá, mude aqui. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-heading: var(--font-sans);
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
-  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-canvas: var(--canvas);
-  --font-sans: "Instrument Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Source Serif 4", Georgia, ui-serif, serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 :root {
   --background: #faf9f5;
   --foreground: #141413;
   --card: #ffffff;
+  --card-foreground: #141413;
+  --popover: #ffffff;
+  --popover-foreground: #141413;
+  --primary: #141413;
+  --primary-foreground: #faf9f5;
+  --secondary: #f0eee6;
+  --secondary-foreground: #141413;
   --muted: #f0eee6;
   --muted-foreground: #5e5d59;
+  --accent: #e8e6dc;
+  --accent-foreground: #141413;
+  --destructive: #b5432f;
   --border: #e8e6dc;
+  --input: #dedcd1;
+  --ring: #db7857;
   --brand: #db7857;
   --brand-soft: #fbeee8;
-  --destructive: #b5432f;
+  --success: #b4593c;
+  --warning: #c48a2c;
   --canvas: #1f1e1d;
+  --chart-1: #db7857;
+  --chart-2: #b4593c;
+  --chart-3: #6a9bcc;
+  --chart-4: #e9a58b;
+  --chart-5: #b0aea5;
+  --radius: 0.625rem;
+  --sidebar: #f5f4ed;
+  --sidebar-foreground: #141413;
+  --sidebar-primary: #141413;
+  --sidebar-primary-foreground: #faf9f5;
+  --sidebar-accent: #e8e6dc;
+  --sidebar-accent-foreground: #141413;
+  --sidebar-border: #e8e6dc;
+  --sidebar-ring: #db7857;
+  --shadow-soft: 0 1px 2px rgb(20 20 19 / 0.04), 0 4px 16px rgb(20 20 19 / 0.05);
+  --shadow-focus: 0 2px 24px rgb(20 20 19 / 0.08);
   color-scheme: light;
 }
+
 .dark {
   --background: #141413;
   --foreground: #faf9f5;
   --card: #1f1e1d;
+  --card-foreground: #faf9f5;
+  --popover: #1f1e1d;
+  --popover-foreground: #faf9f5;
+  --primary: #faf9f5;
+  --primary-foreground: #141413;
+  --secondary: #1f1e1d;
+  --secondary-foreground: #faf9f5;
   --muted: #1f1e1d;
   --muted-foreground: #b0aea5;
+  --accent: #30302e;
+  --accent-foreground: #faf9f5;
+  --destructive: #e07a63;
   --border: #30302e;
+  --input: #3d3d3a;
+  --ring: #db7857;
   --brand: #db7857;
   --brand-soft: #33231d;
-  --destructive: #e07a63;
+  --success: #e9a58b;
+  --warning: #e0a84a;
   --canvas: #141413;
+  --chart-1: #db7857;
+  --chart-2: #e9a58b;
+  --chart-3: #90c3f6;
+  --chart-4: #f0cbbd;
+  --chart-5: #87867f;
+  --sidebar: #1f1e1d;
+  --sidebar-foreground: #faf9f5;
+  --sidebar-primary: #faf9f5;
+  --sidebar-primary-foreground: #141413;
+  --sidebar-accent: #30302e;
+  --sidebar-accent-foreground: #faf9f5;
+  --sidebar-border: #30302e;
+  --sidebar-ring: #db7857;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-focus: 0 0 0 1px rgb(255 255 255 / 0.06);
   color-scheme: dark;
 }
 
-html, body, #root { height: 100%; }
-body { @apply bg-background text-foreground font-sans antialiased; }
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html, body, #root {
+    height: 100%;
+  }
+  html {
+    @apply font-sans antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), select:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-[14px] font-medium transition-colors disabled:pointer-events-none disabled:opacity-50; }
-@utility btn-primary { @apply btn bg-foreground text-background hover:opacity-90; }
-@utility btn-brand { @apply btn bg-brand text-white hover:opacity-90; }
-@utility btn-ghost { @apply btn border border-border hover:bg-muted; }
-@utility field { @apply w-full rounded-lg border border-border bg-card px-3 py-2 text-[14px] outline-none focus:border-brand; }
-@utility chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px]; }
+::selection {
+  background: #f3d3c6;
+  color: #141413;
+}
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--input) transparent;
+}
+.h-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.label {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}

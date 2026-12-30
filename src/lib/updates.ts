@@ -1,5 +1,5 @@
 /**
- * Index: publicações sobre o ArchRay (novidades da plataforma). O post mais recente
+ * Index: publicações sobre o HubScan (novidades da plataforma). O post mais recente
  * também alimenta o banner de atualizações dentro do app.
  */
 
@@ -56,7 +56,7 @@ export const POSTS: Post[] = [
         id: "alinhar",
         title: "Alinhar fotos tiradas de jeitos diferentes",
         blocks: [
-          { p: "Duas vistorias raramente têm a foto do mesmo ponto, com a mesma lente e a mesma luz. Por isso a comparação começa pelo alinhamento: você marca o mesmo ponto nas duas imagens (o canto de uma janela, de uma porta, de uma cornija), pelo menos quatro vezes, e o ArchRay calcula a correção de perspectiva que leva a vista nova para cima da antiga." },
+          { p: "Duas vistorias raramente têm a foto do mesmo ponto, com a mesma lente e a mesma luz. Por isso a comparação começa pelo alinhamento: você marca o mesmo ponto nas duas imagens (o canto de uma janela, de uma porta, de uma cornija), pelo menos quatro vezes, e o HubScan calcula a correção de perspectiva que leva a vista nova para cima da antiga." },
           { p: "Com cinco pares ou mais, cada ponto mostra o próprio erro. Um par marcado no lugar errado fica destacado e pode ser removido. O alinhamento fica salvo para as próximas consultas." },
           { callout: "Tudo roda no navegador. A deformação da imagem é feita pela própria tela, sem processamento em servidor e sem custo." },
         ],
@@ -101,7 +101,7 @@ export const POSTS: Post[] = [
         ],
       },
     ],
-    author: "Equipe ArchRay",
+    author: "Equipe HubScan",
   },
   {
     slug: "deteccao-automatica-de-danos",
@@ -112,7 +112,7 @@ export const POSTS: Post[] = [
     category: "Produto",
     banner: "Novo: detecção automática de danos — a IA sugere, você aceita ou rejeita.",
     intro: [
-      "Até aqui, a IA do ArchRay trabalhava a pedido: você clicava numa mancha e ela contornava. Agora ela também faz a primeira passada sozinha. Com um clique, percorre a vista inteira e devolve sugestões tracejadas sobre a imagem.",
+      "Até aqui, a IA do HubScan trabalhava a pedido: você clicava numa mancha e ela contornava. Agora ela também faz a primeira passada sozinha. Com um clique, percorre a vista inteira e devolve sugestões tracejadas sobre a imagem.",
       "O princípio não muda: a IA propõe, o profissional decide. Nenhuma sugestão entra no orçamento, nos quantitativos ou no laudo sem ser aceita por alguém da equipe.",
     ],
     sections: [
@@ -175,34 +175,25 @@ export const POSTS: Post[] = [
         ],
       },
     ],
-    author: "Equipe ArchRay",
+    author: "Equipe HubScan",
     notes: [
       "A detecção automática é uma ferramenta de apoio. Revise cada sugestão antes de aceitar; o que for aceito entra no orçamento e no laudo.",
       "A autorização de treino pode ser revogada a qualquer momento em Equipe, e a partir daí os dados da organização deixam de entrar na base.",
     ],
   },
   {
-    slug: "archray-mapa-de-danos-com-ia",
-    title: "ArchRay: do dano apontado ao laudo pronto",
+    slug: "do-dano-ao-laudo",
+    title: "Do dano apontado ao laudo pronto",
     summary:
-      "O Oraclo agora é ArchRay. Fachada retificada a partir de uma foto, orçamento automático, prioridade GUT, painel do projeto, laudo em PDF e uma área de trabalho mais limpa.",
+      "Fachada retificada a partir de uma foto, orçamento automático, prioridade GUT, painel do projeto, laudo em PDF e uma área de trabalho mais limpa.",
     date: "2026-10-15",
     category: "Produto",
-    banner: "O Oraclo agora é ArchRay — veja tudo o que mudou na plataforma.",
+    banner: "Do dano apontado ao laudo pronto: veja o que mudou na plataforma.",
     intro: [
       "Montar um mapa de danos com quantitativos, orçamento e laudo costuma levar dias: fotos numa pasta, desenho no CAD, contas numa planilha e o texto final num editor. Cada passagem de um programa para outro é uma chance de erro e de retrabalho.",
-      "Nas últimas semanas reconstruímos a plataforma em torno de uma ideia simples: o imóvel aparece na tela, você aponta os danos em cima dele, e o resto — medidas, custo, prioridade e laudo — sai sozinho. Junto com essa mudança, o produto ganhou um novo nome: ArchRay.",
+      "Nas últimas semanas reconstruímos a plataforma em torno de uma ideia simples: o imóvel aparece na tela, você aponta os danos em cima dele, e o resto — medidas, custo, prioridade e laudo — sai sozinho.",
     ],
     sections: [
-      {
-        id: "novo-nome",
-        title: "Um novo nome para um novo foco",
-        blocks: [
-          { p: "O Oraclo nasceu como uma plataforma de levantamento 3D e modelagem BIM. Ao longo dos testes ficou claro que o valor estava em outro lugar: no diagnóstico. Quem trabalha com restauro, retrofit e inspeção predial precisa saber o que está danificado, quanto custa tratar e o que fazer primeiro — e precisa disso num documento que o cliente entenda." },
-          { p: "ArchRay junta arquitetura (arch) e o olhar que atravessa a superfície (ray). O endereço e a sua conta continuam os mesmos; nada precisa ser refeito." },
-          { callout: "O ArchRay é uma central visual de diagnóstico de edificações existentes: você aponta, a plataforma mede, orça, prioriza e documenta." },
-        ],
-      },
       {
         id: "fachada-retificada",
         title: "Fachada em escala a partir de uma foto comum",
@@ -306,7 +297,7 @@ export const POSTS: Post[] = [
         ],
       },
     ],
-    author: "Equipe ArchRay",
+    author: "Equipe HubScan",
     notes: [
       "Os preços sugeridos de fábrica são estimativas para começar a usar a plataforma, não uma tabela de referência. Revise-os em Danos e preços antes de enviar orçamentos a clientes.",
       "A retificação por quatro pontos corrige o plano da parede. Marquises, beirais e outros elementos salientes podem aparecer levemente deslocados.",

@@ -1,5 +1,5 @@
 /**
- * Documentação do ArchRay (página /docs): o fluxo inteiro em etapas, em linguagem simples,
+ * Documentação do HubScan (página /docs): o fluxo inteiro em etapas, em linguagem simples,
  * com prints reais das telas (public/docs, gerados do projeto de demonstração).
  */
 
@@ -23,13 +23,13 @@ export const DOC_STEPS: DocStep[] = [
   {
     id: "conta",
     title: "Receba o convite e entre",
-    lead: "Por enquanto o ArchRay é de uso interno do Estúdio Restaura: cada pessoa entra por convite de um administrador da equipe.",
+    lead: "Nesta fase a entrada no HubScan é por convite: quem administra o escritório chama cada pessoa da equipe.",
     steps: [
       "Abra o link do convite que chegou por e-mail ou WhatsApp.",
-      "Crie a sua senha. Nas próximas vezes, entre por Área do cliente, no topo do site.",
+      "Crie a sua senha. Nas próximas vezes, use o botão Entrar, no topo do site.",
       "Pronto: você cai na tela inicial, com a busca de projetos e o atalho para a demonstração guiada.",
     ],
-    shot: { src: "/docs/01-inicio.jpg", alt: "Tela inicial do ArchRay com a busca de projetos e o cartão da demonstração guiada", caption: "Tela inicial: busque um projeto, crie um novo ou comece a demonstração guiada." },
+    shot: { src: "/docs/01-inicio.jpg", alt: "Tela inicial do HubScan com a busca de projetos e o cartão da demonstração guiada", caption: "Tela inicial: busque um projeto, crie um novo ou comece a demonstração guiada." },
     tips: ["Foi convidado por alguém? Use o link do convite: a conta já entra na organização certa.", "Esqueceu a senha? Use Esqueci minha senha na tela de entrada."],
   },
   {
@@ -138,7 +138,7 @@ export const DOC_STEPS: DocStep[] = [
     steps: [
       "Clique num dano (na imagem ou na lista à direita).",
       "Escolha a Gravidade (baixa a crítica), a Urgência (1 a 5) e a Tendência (1 a 5).",
-      "O ArchRay calcula a nota de 1 a 125 e a faixa: de 64 para cima é prioridade 1 (imediata); de 27 a 63, curto prazo; de 12 a 26, médio prazo; abaixo de 12, monitorar.",
+      "O HubScan calcula a nota de 1 a 125 e a faixa: de 64 para cima é prioridade 1 (imediata); de 27 a 63, curto prazo; de 12 a 26, médio prazo; abaixo de 12, monitorar.",
     ],
     shot: { src: "/docs/06-dano-gut.jpg", alt: "Painel de um dano com gravidade, urgência, tendência, GUT e custo", caption: "Dano selecionado: GUT 64 = prioridade 1, com o custo do tratamento logo abaixo." },
     tips: ["A lista de prioridades do painel do projeto e a tabela do laudo seguem a nota GUT, da maior para a menor."],
@@ -212,7 +212,7 @@ export const DOC_STEPS: DocStep[] = [
     lead: "A melhor forma de aprender é fazendo. A demonstração guiada leva você pelo fluxo inteiro num caso real — a Igreja do Carmo, na Horta (Açores) — em 13 missões.",
     steps: [
       "Na tela inicial do app, clique em Aprenda na prática: demonstração guiada (ou em Ajuda › Demonstração guiada).",
-      "O ArchRay cria um projeto de demonstração com a foto real de 2010. Um painel mostra a missão atual e destaca o botão certo em cada tela.",
+      "O HubScan cria um projeto de demonstração com a foto real de 2010. Um painel mostra a missão atual e destaca o botão certo em cada tela.",
       "Cada missão só conta quando você faz a ação de verdade: marcar os cantos, corrigir a lente, conferir a escala na porta central, retificar, apontar danos, usar a IA, ajustar a GUT, ver os preços e gerar o laudo. Cada uma vale XP.",
       "No fim, clique em Refazer do zero: tudo o que foi feito na demonstração é apagado e você recomeça da missão 1 — quantas vezes quiser.",
     ],
@@ -234,7 +234,7 @@ export const DOC_GLOSSARY: { term: string; def: string }[] = [
 ];
 
 export const DOC_FAQ: { q: string; a: string }[] = [
-  { q: "Preciso instalar alguma coisa?", a: "Não. O ArchRay roda no navegador, no computador e no celular — inclusive a IA de contorno." },
+  { q: "Preciso instalar alguma coisa?", a: "Não. O HubScan roda no navegador, no computador e no celular — inclusive a IA de contorno." },
   { q: "Preciso de drone ou laser?", a: "Não. Uma foto de celular e uma trena bastam para a fachada retificada. Se você já tem ortofoto ou modelo 3D, também dá para usar." },
   { q: "As medidas são confiáveis?", a: "Elas dependem da foto e da medida de trena usada na retificação. Para orçamento, confira uma medida conhecida no editor (botão de escala) antes de enviar ao cliente." },
   { q: "Os preços sugeridos são uma tabela oficial?", a: "Não. São valores de partida para você começar. Ajuste em Danos e preços para a sua região e o seu método." },

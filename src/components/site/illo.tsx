@@ -7,17 +7,17 @@ import { cn } from "@/lib/utils";
 import { EXTRA_NAMES, ExtraArt, type ExtraName } from "./illo-extra";
 
 const C = {
-  lilac: "#db7857",
-  olive: "#b4593c",
-  sky: "#6a9bcc",
-  oat: "#e3dacc",
-  cactus: "#f3d3c6",
-  heather: "#f0cbbd",
-  fig: "#e9a58b",
-  coral: "#ebcece",
-  ivory: "#faf9f5",
-  sand: "#e8e6dc",
-  ink: "#141413",
+  lilac: "#ff4400",
+  olive: "#c93600",
+  sky: "#7db4d6",
+  oat: "#f4eae0",
+  cactus: "#ffe3d6",
+  heather: "#ffd5c2",
+  fig: "#ff9a73",
+  coral: "#ffd5c2",
+  ivory: "#ffffff",
+  sand: "#e0e5e7",
+  ink: "#142127",
 };
 
 type BaseName =

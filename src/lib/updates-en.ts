@@ -19,7 +19,7 @@ export const POSTS_EN: Post[] = [
         id: "alinhar",
         title: "Aligning photos taken differently",
         blocks: [
-          { p: "Two surveys rarely have the photo from the same spot, with the same lens and the same light. So the comparison starts with alignment: you mark the same point on both images (the corner of a window, a door, a cornice) at least four times, and ArchRay computes the perspective correction that brings the new view on top of the old one." },
+          { p: "Two surveys rarely have the photo from the same spot, with the same lens and the same light. So the comparison starts with alignment: you mark the same point on both images (the corner of a window, a door, a cornice) at least four times, and HubScan computes the perspective correction that brings the new view on top of the old one." },
           { p: "With five pairs or more, each point shows its own error. A pair marked in the wrong place is highlighted and can be removed. The alignment is saved for next time." },
           { callout: "Everything runs in the browser. The image is warped by the screen itself, with no server processing and no cost." },
         ],
@@ -64,7 +64,7 @@ export const POSTS_EN: Post[] = [
         ],
       },
     ],
-    author: "The ArchRay team",
+    author: "The HubScan team",
   },
   {
     slug: "deteccao-automatica-de-danos",
@@ -75,7 +75,7 @@ export const POSTS_EN: Post[] = [
     category: "Product",
     banner: "New: automatic damage detection — the AI suggests, you accept or reject.",
     intro: [
-      "Until now ArchRay's AI worked on request: you clicked a stain and it traced the outline. Now it can also make the first pass on its own. One click scans the whole view and returns dashed suggestions over the image.",
+      "Until now HubScan's AI worked on request: you clicked a stain and it traced the outline. Now it can also make the first pass on its own. One click scans the whole view and returns dashed suggestions over the image.",
       "The principle stays the same: the AI proposes, the professional decides. No suggestion reaches the budget, the quantities or the report until someone on the team accepts it.",
     ],
     sections: [
@@ -138,7 +138,7 @@ export const POSTS_EN: Post[] = [
         ],
       },
     ],
-    author: "The ArchRay team",
+    author: "The HubScan team",
     notes: [
       "Automatic detection is a support tool. Review every suggestion before accepting it; whatever is accepted goes into the budget and the report.",
       "Training permission can be revoked at any time under Team; from then on the organisation's data stops entering the training base.",
@@ -146,15 +146,15 @@ export const POSTS_EN: Post[] = [
   },
   {
     slug: "archray-mapa-de-danos-com-ia",
-    title: "ArchRay: from damage pointed out to report ready",
+    title: "HubScan: from damage pointed out to report ready",
     summary:
-      "Oraclo is now ArchRay. Rectified facades from a single photo, automatic budgets, GUT priority, a project dashboard, PDF reports and a cleaner workspace.",
+      "Oraclo is now HubScan. Rectified facades from a single photo, automatic budgets, GUT priority, a project dashboard, PDF reports and a cleaner workspace.",
     date: "2026-10-15",
     category: "Product",
-    banner: "Oraclo is now ArchRay — see everything that changed on the platform.",
+    banner: "Oraclo is now HubScan — see everything that changed on the platform.",
     intro: [
       "Putting together a damage map with quantities, a budget and a report usually takes days: photos in a folder, drawings in CAD, sums in a spreadsheet and the final text in a word processor. Every hand-off from one program to the next is a chance for errors and rework.",
-      "Over the last few weeks we rebuilt the platform around a simple idea: the building appears on screen, you point out the damage on top of it, and the rest — measurements, cost, priority and report — comes out on its own. Along with this change, the product got a new name: ArchRay.",
+      "Over the last few weeks we rebuilt the platform around a simple idea: the building appears on screen, you point out the damage on top of it, and the rest — measurements, cost, priority and report — comes out on its own. Along with this change, the product got a new name: HubScan.",
     ],
     sections: [
       {
@@ -162,8 +162,8 @@ export const POSTS_EN: Post[] = [
         title: "A new name for a new focus",
         blocks: [
           { p: "Oraclo started as a 3D survey and BIM modelling platform. Testing made it clear that the value was somewhere else: in the diagnosis. People working in restoration, retrofit and building inspection need to know what is damaged, how much it costs to treat and what to do first — and they need it in a document the client understands." },
-          { p: "ArchRay brings together architecture (arch) and the gaze that goes beneath the surface (ray). Your address and your account stay the same; nothing needs to be redone." },
-          { callout: "ArchRay is a visual diagnosis hub for existing buildings: you point, the platform measures, prices, prioritises and documents." },
+          { p: "HubScan brings together architecture (arch) and the gaze that goes beneath the surface (ray). Your address and your account stay the same; nothing needs to be redone." },
+          { callout: "HubScan is a visual diagnosis hub for existing buildings: you point, the platform measures, prices, prioritises and documents." },
         ],
       },
       {
@@ -269,7 +269,7 @@ export const POSTS_EN: Post[] = [
         ],
       },
     ],
-    author: "The ArchRay team",
+    author: "The HubScan team",
     notes: [
       "The default suggested prices are estimates to get you started with the platform, not a reference table. Review them in Damage and prices before sending budgets to clients.",
       "Four-point rectification corrects the plane of the wall. Canopies, eaves and other projecting elements may appear slightly shifted.",

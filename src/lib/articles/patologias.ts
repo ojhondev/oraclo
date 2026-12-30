@@ -407,7 +407,7 @@ export const PATOLOGIAS = [
         id: "mapear",
         title: "No mapa de danos",
         blocks: [
-          { p: "Biodeterioração e vegetação são registradas por área, com códigos próprios na [legenda](/index/legenda-mapa-de-danos). Mapeadas junto com as manchas de umidade, elas ajudam a encontrar a origem da água. A detecção automática do ArchRay identifica regiões esverdeadas como sugestão, para o profissional confirmar." },
+          { p: "Biodeterioração e vegetação são registradas por área, com códigos próprios na [legenda](/index/legenda-mapa-de-danos). Mapeadas junto com as manchas de umidade, elas ajudam a encontrar a origem da água. A detecção automática do HubScan identifica regiões esverdeadas como sugestão, para o profissional confirmar." },
         ],
       },
     ],

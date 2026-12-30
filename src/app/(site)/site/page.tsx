@@ -1,26 +1,19 @@
 import type { Metadata } from "next";
-import { getLang } from "@/lib/site/get-lang";
-import { SITE } from "@/lib/site/site-copy";
-import { getArticles } from "@/lib/updates";
-import { EngHome } from "@/components/eng/home";
+import { HubHome } from "@/components/hub/home";
+
+const title = "HubScan | Vistoria, mapa de danos e laudo num só lugar";
+const description =
+  "Plataforma para arquitetos e engenheiros que diagnosticam fachadas: vista em escala a partir de foto, mapa de danos com IA, orçamento do tratamento e laudo em PDF.";
 
 // Servida em "/" para quem não está logado (reescrita em src/proxy.ts).
-export async function generateMetadata(): Promise<Metadata> {
-  const t = SITE[await getLang()].home;
-  return {
-    title: { absolute: t.metaTitle },
-    description: t.metaDescription,
-    alternates: { canonical: "/" },
-    openGraph: { title: t.metaTitle, description: t.metaDescription, url: "/" },
-    twitter: { title: t.metaTitle, description: t.metaDescription },
-  };
-}
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/" },
+  twitter: { title, description },
+};
 
-/** Home do site (v2, 2026-11-17): linguagem de engenharia, rolagem contínua e ilustrações em curvas de nível. */
-export default async function SitePage() {
-  const lang = await getLang();
-  const guides = getArticles()
-    .slice(0, 5)
-    .map((a) => ({ slug: a.slug, title: a.title, category: a.category, summary: a.summary }));
-  return <EngHome lang={lang} guides={guides} />;
+export default function SitePage() {
+  return <HubHome />;
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { WHATSAPP_LABEL, externalProps, whatsappUrl } from "@/lib/site/whatsapp";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Lightbulb, Play, Wrench } from "lucide-react";
 import { getUser } from "@/lib/auth";
@@ -11,8 +10,8 @@ import { DocsToc } from "@/components/site/docs-toc";
 const T = {
   pt: {
     title: "Documentação",
-    description: "Aprenda o ArchRay passo a passo: da foto da fachada ao laudo, com prints de cada tela — retificação, danos, Contorno IA, GUT, orçamento e laudo.",
-    h1: (n: number) => `Aprenda o ArchRay em ${n} etapas`,
+    description: "Aprenda o HubScan passo a passo: da foto da fachada ao laudo, com prints de cada tela — retificação, danos, Contorno IA, GUT, orçamento e laudo.",
+    h1: (n: number) => `Aprenda o HubScan em ${n} etapas`,
     lead: "Do cadastro do imóvel ao laudo pronto, com as telas reais de cada passo. Sem jargão: se é a sua primeira vez, comece pela etapa 1.",
     note: null as string | null,
     demo: "Fazer a demonstração guiada",
@@ -26,12 +25,12 @@ const T = {
     readyTitle: "Pronto para praticar?",
     readyText: "A demonstração guiada repete todas estas etapas num caso real, em 13 missões — e pode ser refeita do zero quantas vezes você quiser.",
     readyCta: "Começar a demonstração",
-    readySignup: WHATSAPP_LABEL.pt,
+    readySignup: "Pedir acesso",
   },
   en: {
     title: "Docs",
-    description: "Learn ArchRay step by step: from the facade photo to the report, with screenshots of every screen — rectification, damage, AI outlining, GUT, budget and report.",
-    h1: (n: number) => `Learn ArchRay in ${n} steps`,
+    description: "Learn HubScan step by step: from the facade photo to the report, with screenshots of every screen — rectification, damage, AI outlining, GUT, budget and report.",
+    h1: (n: number) => `Learn HubScan in ${n} steps`,
     lead: "From registering the building to a finished report, with the real screens for each step. No jargon: if this is your first time, start with step 1.",
     note: "The site and these docs are in English; the app itself is currently in Portuguese. Button names appear as they are on screen, with the English meaning in parentheses." as string | null,
     demo: "Try the guided demo",
@@ -45,7 +44,7 @@ const T = {
     readyTitle: "Ready to practise?",
     readyText: "The guided demo repeats all of these steps on a real case, in 13 missions — and you can start over from scratch as many times as you like.",
     readyCta: "Start the demo",
-    readySignup: WHATSAPP_LABEL.en,
+    readySignup: "Request access",
   },
 };
 
@@ -72,22 +71,22 @@ export default async function DocsPage() {
   ];
 
   return (
-    <div className="px-4 pb-28 sm:px-6 lg:px-8">
+    <div className="hub-prose px-5 pb-28 sm:px-6 lg:px-8">
       {/* abertura */}
-      <header className="eng-hero eng-dark site-ink -mx-4 -mt-[68px] bg-[#141413] px-4 pt-[150px] pb-20 text-center text-white sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-        <p className="site-fade-in eng-eyebrow text-white/60">{t.title}</p>
-        <h1 className="site-fade-in mx-auto mt-5 max-w-[20ch] text-[clamp(38px,5.4vw,80px)] leading-[1.03] tracking-[-0.03em] text-balance" style={{ "--d": "120ms" } as React.CSSProperties}>
+      <header className="-mx-5 -mt-[14px] bg-(--hub-orange) px-5 pt-20 pb-20 text-center sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <p className="hub-eyebrow">{t.title}</p>
+        <h1 className="hub-serif hub-h1 mx-auto mt-5 max-w-[18ch]" style={{ "--d": "120ms" } as React.CSSProperties}>
           {t.h1(STEPS.length)}
         </h1>
-        <p className="site-fade-in mx-auto mt-6 max-w-[620px] text-[17px] leading-7 text-balance text-muted-foreground" style={{ "--d": "240ms" } as React.CSSProperties}>
+        <p className="mx-auto mt-6 max-w-[620px] text-[18px] leading-[1.45] font-medium text-balance sm:text-[20px]" style={{ "--d": "240ms" } as React.CSSProperties}>
           {t.lead}
         </p>
         {t.note && <p className="site-fade-in mx-auto mt-4 max-w-[620px] rounded-xl border bg-card px-4 py-2.5 text-[13.5px] leading-6 text-muted-foreground">{t.note}</p>}
         <div className="site-fade-in mt-8 flex flex-wrap justify-center gap-3" style={{ "--d": "340ms" } as React.CSSProperties}>
-          <Link href={demoHref} className="a-btn">
+          <Link href={demoHref} className="hub-btn">
             <Play className="size-4" /> {user ? t.demo : t.signup}
           </Link>
-          <a href="#conta" className="a-btn-2">
+          <a href="#conta" className="hub-btn hub-btn-ghost">
             {t.first} <ArrowRight className="size-4" />
           </a>
         </div>
@@ -96,11 +95,11 @@ export default async function DocsPage() {
         <ol className="mx-auto mt-14 flex max-w-[860px] flex-wrap items-center justify-center gap-x-1.5 gap-y-2 text-[13.5px]" data-reveal>
           {FLOW.map((f, i) => (
             <li key={f} className="flex items-center gap-1.5">
-              <span className="rounded-full border bg-card px-3 py-1.5">
+              <span className="rounded-full bg-white px-3.5 py-2 font-semibold">
                 <span className="mr-1.5 text-muted-foreground tabular-nums">{i + 1}</span>
                 {f}
               </span>
-              {i < FLOW.length - 1 && <ChevronRight className="size-3.5 text-muted-foreground" />}
+              {i < FLOW.length - 1 && <ChevronRight className="size-3.5" />}
             </li>
           ))}
         </ol>
@@ -132,7 +131,7 @@ export default async function DocsPage() {
 
               {s.shot && (
                 <figure className="mt-9" data-reveal="scale">
-                  <a href={s.shot.src} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-2xl border bg-card shadow-2xl shadow-black/30 transition-transform hover:scale-[1.005]">
+                  <a href={s.shot.src} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-[20px] border bg-card">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={s.shot.src} alt={s.shot.alt} loading="lazy" className="block h-auto w-full" />
                   </a>
@@ -197,12 +196,12 @@ export default async function DocsPage() {
             </div>
           </section>
 
-          <section className="mt-6 rounded-3xl border bg-card px-6 py-12 text-center sm:px-12" data-reveal>
+          <section className="mt-6 rounded-[20px] bg-(--hub-peach) px-6 py-14 text-center sm:px-12" data-reveal>
             <h2 className="a-fluid [--a:26] [--b:34] leading-tight font-medium tracking-[-0.02em] text-balance">{t.readyTitle}</h2>
             <p className="mx-auto mt-3 max-w-[520px] text-[16px] leading-7 text-muted-foreground">
               {t.readyText}
             </p>
-            <Link href={user ? demoHref : whatsappUrl(lang)} {...externalProps(user ? demoHref : "http")} className="mt-7 a-btn">
+            <Link href={user ? demoHref : "/contato"} className="hub-btn mt-7">
               <Play className="size-4" /> {user ? t.readyCta : t.readySignup}
             </Link>
           </section>

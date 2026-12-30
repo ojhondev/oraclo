@@ -1,5 +1,17 @@
 @AGENTS.md
 
+> **HubScan (branch `hubscan`, desde 2026-12-30).** O ArchRay vai virar SaaS com o nome HubScan. Esta pasta
+> (`A:\Claude Code\HubScan`) é uma worktree do repositório do ArchRay, porta **3035**. **Só local: não fazer push nem deploy sem o usuário pedir.**
+> O site público já foi refeito; a plataforma logada ainda é a do ArchRay e será refeita depois.
+> - Linguagem visual: referência HoneyBook, com laranja `#FF4400` no lugar do amarelo. Tokens e classes em `src/components/hub/hub.css`
+>   (`hub-btn`, `hub-serif`, `hub-h1`…). Blocos chapados, pílulas escuras, borda fina, sem sombra em cartão e sem degradê.
+>   Texto pequeno sobre laranja é sempre `#142127` (branco só em texto grande). Fontes: Newsreader, Host Grotesk e Geist Mono.
+> - Código do site: `src/components/hub` (casca, blocos, telas do produto em HTML/SVG) e `src/lib/hub` (menus, planos, públicos, dados).
+> - As telas mostradas usam os dados reais do caso Carmo (`src/lib/hub/demo.ts`). Nunca inventar métricas, clientes ou depoimentos.
+> - `src/lib/hub/plans.ts` é PROPOSTA: nomes, recursos e preços ainda não foram decididos.
+> - As regras abaixo sobre "site v2", "Anthropic" e "site vende o serviço" valem para o ArchRay no ar, não para o HubScan.
+> - `.env.local` daqui tem um banco falso de propósito: login e envio de formulário não funcionam nesta cópia.
+
 # ArchRay (ex-Oraclo) — mapa de danos com IA
 
 Nome do produto: **ArchRay** (logotipo em `public/brand`). Pasta, repositório GitHub (ojhondev/oraclo), projeto Vercel e identificadores internos (cookies `oraclo_*`, IndexedDB `oraclo-capturas`) continuam com o nome antigo de propósito.

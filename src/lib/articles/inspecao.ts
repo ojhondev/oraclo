@@ -128,7 +128,7 @@ export const INSPECAO = [
         id: "ferramentas",
         title: "Como a tecnologia ajuda",
         blocks: [
-          { p: "No ArchRay, o laudo é montado a partir do próprio mapa: os danos confirmados viram quantitativos, o orçamento usa a tabela de preços do escritório, as prioridades são calculadas pela GUT e o PDF sai com pranchas, tabelas e textos editáveis. O profissional revisa e assina." },
+          { p: "No HubScan, o laudo é montado a partir do próprio mapa: os danos confirmados viram quantitativos, o orçamento usa a tabela de preços do escritório, as prioridades são calculadas pela GUT e o PDF sai com pranchas, tabelas e textos editáveis. O profissional revisa e assina." },
           { p: "Para modelos de texto e estrutura, veja também [laudo técnico de patologias: estrutura e modelo](/index/laudo-tecnico-patologias-modelo)." },
         ],
       },
@@ -205,7 +205,7 @@ export const INSPECAO = [
         id: "gerar",
         title: "Gerar o laudo a partir do mapa",
         blocks: [
-          { p: "No ArchRay, cada seção do laudo já vem com um texto padrão editável, preenchido com os dados do projeto: quantitativos, prioridades e orçamento. Só o que você muda fica salvo. Veja o que não pode faltar em [laudo de fachada](/index/laudo-de-fachada)." },
+          { p: "No HubScan, cada seção do laudo já vem com um texto padrão editável, preenchido com os dados do projeto: quantitativos, prioridades e orçamento. Só o que você muda fica salvo. Veja o que não pode faltar em [laudo de fachada](/index/laudo-de-fachada)." },
           { p: "Para patrimônio histórico, o laudo dialoga com o projeto de restauro. Exemplos de trabalhos estão nos [projetos do Estúdio Restaura](" + ER.projetos + ")." },
         ],
       },
@@ -279,9 +279,9 @@ export const INSPECAO = [
       },
       {
         id: "no-archray",
-        title: "GUT automática no ArchRay",
+        title: "GUT automática no HubScan",
         blocks: [
-          { p: "No ArchRay, cada tipo de dano já vem com notas G, U e T sugeridas, que podem ser ajustadas por projeto. A prioridade aparece no mapa, nas tabelas e no [laudo](/index/laudo-de-fachada)." },
+          { p: "No HubScan, cada tipo de dano já vem com notas G, U e T sugeridas, que podem ser ajustadas por projeto. A prioridade aparece no mapa, nas tabelas e no [laudo](/index/laudo-de-fachada)." },
         ],
       },
     ],
@@ -356,7 +356,7 @@ export const INSPECAO = [
         id: "automatico",
         title: "Do mapa ao orçamento, automaticamente",
         blocks: [
-          { p: "No ArchRay, cada dano da biblioteca tem um preço de tratamento editável. Ao marcar os danos sobre a fachada em escala, o orçamento se monta sozinho, por tipo e por prioridade, e entra no [laudo](/index/laudo-de-fachada). Os preços de fábrica são só um ponto de partida: devem ser revisados com os valores reais do escritório." },
+          { p: "No HubScan, cada dano da biblioteca tem um preço de tratamento editável. Ao marcar os danos sobre a fachada em escala, o orçamento se monta sozinho, por tipo e por prioridade, e entra no [laudo](/index/laudo-de-fachada). Os preços de fábrica são só um ponto de partida: devem ser revisados com os valores reais do escritório." },
         ],
       },
     ],
@@ -462,7 +462,7 @@ export const INSPECAO = [
         title: "E as ferramentas digitais?",
         blocks: [
           { p: "Softwares de levantamento, [fotogrametria](/index/fotogrametria-arquitetura), detecção automática de danos e geração de laudos aceleram o trabalho, mas não assumem a responsabilidade técnica. Quem revisa o [mapa de danos](/index/mapa-de-danos), interpreta os dados e assina o laudo é o profissional." },
-          { p: "No ArchRay, toda sugestão automática precisa ser aceita pelo profissional antes de virar dano, e o laudo registra o método usado, inclusive quando houve apoio de visão computacional. Assim a tecnologia fica transparente para quem lê." },
+          { p: "No HubScan, toda sugestão automática precisa ser aceita pelo profissional antes de virar dano, e o laudo registra o método usado, inclusive quando houve apoio de visão computacional. Assim a tecnologia fica transparente para quem lê." },
         ],
       },
     ],

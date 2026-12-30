@@ -28,4 +28,4 @@ export const ER = {
 type ArticleInput = Omit<Post, "banner" | "author" | "date"> & Partial<Pick<Post, "date" | "author">>;
 
 /** Monta um guia com os campos fixos (data, autor, sem banner no app). */
-export const article = (a: ArticleInput): Post => ({ date: DATE, updated: DATE, author: "Equipe ArchRay", banner: "", ...a });
+export const article = (a: ArticleInput): Post => ({ date: DATE, updated: DATE, author: "Equipe HubScan", banner: "", ...a });

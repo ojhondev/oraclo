@@ -5,7 +5,7 @@ import { ARTICLES } from "@/lib/articles";
 import { POSTS } from "@/lib/updates";
 import { STORIES } from "@/lib/site/stories";
 
-const SITE_ROUTES = ["/", "/tecnologia", "/empresas", "/empresa", "/contato", "/compromissos", "/docs", "/historias", "/index", "/marcador", "/cadastro"];
+const SITE_ROUTES = ["/", "/plataforma", "/para-quem", "/planos", "/sobre", "/contato", "/docs", "/historias", "/index", "/marcador", "/cadastro"];
 
 function allText(a: (typeof ARTICLES)[number]) {
   const parts: string[] = [a.summary, ...a.intro, ...(a.faq ?? []).flatMap((f) => [f.q, f.a])];

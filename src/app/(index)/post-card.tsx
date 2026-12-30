@@ -9,7 +9,7 @@ import { ARTICLE_ILLO } from "@/lib/articles/illos";
 const POST_ILLO: Record<string, IlloName> = {
   "comparar-vistorias": "comparar",
   "deteccao-automatica-de-danos": "deteccao",
-  "archray-mapa-de-danos-com-ia": "retifica",
+  "do-dano-ao-laudo": "retifica",
 };
 export const postIllo = (slug: string): IlloName => {
   const a = ARTICLE_ILLO[slug];

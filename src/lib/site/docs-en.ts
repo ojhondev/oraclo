@@ -11,13 +11,13 @@ export const DOC_STEPS_EN: DocStep[] = [
   {
     id: "conta",
     title: "Accept the invitation and log in",
-    lead: "For now ArchRay is for Estúdio Restaura's internal use: each person joins through an invitation from a team administrator.",
+    lead: "For now HubScan is for Estúdio Restaura's internal use: each person joins through an invitation from a team administrator.",
     steps: [
       "Open the invitation link you received by email or WhatsApp.",
       "Create your password. Next time, log in through Client area at the top of the site.",
       "Done: you land on the home screen, with the project search and the shortcut to the guided demo.",
     ],
-    shot: { src: "/docs/01-inicio.jpg", alt: "ArchRay home screen with the project search and the guided demo card", caption: "Home screen: search for a project, create a new one or start the guided demo." },
+    shot: { src: "/docs/01-inicio.jpg", alt: "HubScan home screen with the project search and the guided demo card", caption: "Home screen: search for a project, create a new one or start the guided demo." },
     tips: ["Were you invited? Use the invitation link: the account joins the right organisation automatically.", "Forgot your password? Use Esqueci minha senha (Forgot my password) on the login screen."],
   },
   {
@@ -123,7 +123,7 @@ export const DOC_STEPS_EN: DocStep[] = [
     steps: [
       "Click a damage (on the image or in the list on the right).",
       "Choose the severity (Gravidade, low to critical), the urgency (Urgência, 1 to 5) and the trend (Tendência, 1 to 5).",
-      "ArchRay computes a score from 1 to 125 and its band: 64 and above is priority 1 (immediate); 27 to 63, short term; 12 to 26, medium term; below 12, monitor.",
+      "HubScan computes a score from 1 to 125 and its band: 64 and above is priority 1 (immediate); 27 to 63, short term; 12 to 26, medium term; below 12, monitor.",
     ],
     shot: { src: "/docs/06-dano-gut.jpg", alt: "A damage's panel with severity, urgency, trend, GUT and cost", caption: "Selected damage: GUT 64 = priority 1, with the treatment cost just below." },
     tips: ["The dashboard's priority list and the report's table follow the GUT score, highest first."],
@@ -197,7 +197,7 @@ export const DOC_STEPS_EN: DocStep[] = [
     lead: "The best way to learn is by doing. The guided demo takes you through the whole workflow on a real case — the Carmo Church in Horta (Azores) — in 13 missions.",
     steps: [
       "On the app's home screen, click Aprenda na prática: demonstração guiada (Learn by doing: guided demo) — or Ajuda › Demonstração guiada.",
-      "ArchRay creates a demo project with the real 2010 photo. A panel shows the current mission and highlights the right button on each screen.",
+      "HubScan creates a demo project with the real 2010 photo. A panel shows the current mission and highlights the right button on each screen.",
       "Each mission only counts when you actually do it: place the corners, correct the lens, check the scale on the central door, rectify, mark damage, use the AI, set the GUT, look at the prices and generate the report. Each one is worth XP.",
       "At the end, click Refazer do zero (Start over): everything done in the demo is erased and you start again from mission 1 — as many times as you like.",
     ],
@@ -219,7 +219,7 @@ export const DOC_GLOSSARY_EN: { term: string; def: string }[] = [
 ];
 
 export const DOC_FAQ_EN: { q: string; a: string }[] = [
-  { q: "Do I need to install anything?", a: "No. ArchRay runs in the browser, on computers and phones — including the AI outlining." },
+  { q: "Do I need to install anything?", a: "No. HubScan runs in the browser, on computers and phones — including the AI outlining." },
   { q: "Do I need a drone or a laser scanner?", a: "No. A phone photo and a tape measure are enough for a rectified facade. If you already have an orthophoto or a 3D model, you can use those too." },
   { q: "Are the measurements reliable?", a: "They depend on the photo and the tape measurement used for rectification. Add a check measurement: the real error appears in cm, and the precision goes into the report." },
   { q: "Are the suggested prices an official table?", a: "No. They are starting values to get you going. Adjust them in Damage and prices for your region and your method." },

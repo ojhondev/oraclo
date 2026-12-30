@@ -11,6 +11,15 @@ const isolation = [
 ];
 
 const nextConfig: NextConfig = {
+  // endereços do site antigo (ArchRay) que mudaram no HubScan
+  async redirects() {
+    return [
+      { source: "/tecnologia", destination: "/plataforma", permanent: false },
+      { source: "/empresas", destination: "/para-quem", permanent: false },
+      { source: "/empresa", destination: "/sobre", permanent: false },
+      { source: "/compromissos", destination: "/plataforma#confianca", permanent: false },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: isolation },

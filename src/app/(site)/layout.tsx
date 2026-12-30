@@ -1,6 +1,15 @@
-import { SiteShell } from "@/components/site/site-shell";
+import type { Metadata } from "next";
+import { HubShell } from "@/components/hub/shell";
 
-/** Site público do ArchRay (home para visitantes, empresas e histórias). */
+/** Metadados do HubScan; o app logado ainda usa os do layout raiz (ArchRay) até ser refeito. */
+export const metadata: Metadata = {
+  title: { default: "HubScan", template: "%s | HubScan" },
+  applicationName: "HubScan",
+  appleWebApp: { capable: true, title: "HubScan", statusBarStyle: "default" },
+  openGraph: { type: "website", siteName: "HubScan", locale: "pt_BR", images: ["/hub/convento.webp"] },
+};
+
+/** Site público do HubScan. */
 export default function SiteLayout({ children }: LayoutProps<"/">) {
-  return <SiteShell>{children}</SiteShell>;
+  return <HubShell>{children}</HubShell>;
 }

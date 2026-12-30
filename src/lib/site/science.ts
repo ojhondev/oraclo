@@ -1,6 +1,6 @@
 /**
  * Conteúdo de comparação do site (Nossa Tecnologia), em PT e EN: levantamento tradicional × serviço
- * ArchRay e diferenciais. Não publicar aqui método interno (bibliotecas, algoritmos, fórmulas).
+ * HubScan e diferenciais. Não publicar aqui método interno (bibliotecas, algoritmos, fórmulas).
  */
 import type { Lang } from "./lang";
 
@@ -21,10 +21,10 @@ type Science = {
 
 const pt: Science = {
   home: {
-    label: "O que é o ArchRay",
+    label: "O que é o HubScan",
     title: "Um serviço de levantamento e laudo, com tecnologia própria",
     text:
-      "O ArchRay é o serviço de diagnóstico de fachadas do Estúdio Restaura. Em vez de mobilizar laser scanner e drone com LiDAR, nossa equipe grava a edificação com o celular e o nosso software transforma o vídeo em modelo 3D, nuvem de pontos, imagem em escala, mapa de danos e laudo. Você recebe o diagnóstico pronto.",
+      "O HubScan é o serviço de diagnóstico de fachadas do Estúdio Restaura. Em vez de mobilizar laser scanner e drone com LiDAR, nossa equipe grava a edificação com o celular e o nosso software transforma o vídeo em modelo 3D, nuvem de pontos, imagem em escala, mapa de danos e laudo. Você recebe o diagnóstico pronto.",
     steps: [
       { title: "Vistoria", text: "Nossa equipe vai ao imóvel e grava a fachada com o celular e o marcador de escala." },
       { title: "Modelo 3D e nuvem de pontos", text: "A fotogrametria reconstrói a edificação em três dimensões." },
@@ -33,7 +33,7 @@ const pt: Science = {
       { title: "Laudo e orçamento", text: "Quantitativos, prioridades, orçamento, pranchas e laudo assinado." },
     ],
     beforeLabel: "Levantamento tradicional",
-    afterLabel: "Serviço ArchRay",
+    afterLabel: "Serviço HubScan",
     compare: [
       ["Laser scanner e drone com LiDAR em campo", "Celular e marcador de escala"],
       ["Entrega uma nuvem de pontos para alguém interpretar", "Entrega mapa de danos, orçamento e laudo"],
@@ -44,10 +44,10 @@ const pt: Science = {
   },
   transform: {
     label: "A diferença",
-    title: "Levantamento tradicional × serviço ArchRay",
+    title: "Levantamento tradicional × serviço HubScan",
     text: "Laser scanner e drone continuam ótimos quando o projeto exige precisão milimétrica. Para diagnosticar e orçar a recuperação de uma fachada, o nosso caminho é mais curto.",
     before: "Levantamento tradicional",
-    after: "Serviço ArchRay",
+    after: "Serviço HubScan",
     rows: [
       ["Em campo", "Laser scanner terrestre e drone com LiDAR, com equipe especializada", "Nossa equipe com celular, app de captura e marcador de escala"],
       ["Mobilização", "Equipamento caro, transporte e, no caso do drone, autorização de voo", "Leve: o que cabe numa mochila"],
@@ -62,7 +62,7 @@ const pt: Science = {
     label: "Diferenciais",
     title: "Outros fornecedores entregam uma parte. Nós entregamos o diagnóstico inteiro.",
     text: "Do campo ao laudo, com uma só equipe. O quadro compara por tipo de fornecedor e mostra o padrão mais comum.",
-    headers: ["Aspecto", "Levantamento com laser scanner ou drone", "Vistoria tradicional", "Serviço ArchRay"],
+    headers: ["Aspecto", "Levantamento com laser scanner ou drone", "Vistoria tradicional", "Serviço HubScan"],
     rows: [
       ["Em campo", "Laser scanner terrestre e drone com LiDAR", "Trena, croqui e fotos soltas", "Celular, app de captura e marcador de escala"],
       ["Base em escala", "Nuvem de pontos precisa, mas bruta", "Desenho cadastral e foto ajustada no olho", "Modelo 3D e imagem em escala, com precisão declarada"],
@@ -80,10 +80,10 @@ const pt: Science = {
 
 const enCopy: Science = {
   home: {
-    label: "What ArchRay is",
+    label: "What HubScan is",
     title: "A survey and report service, built on in-house technology",
     text:
-      "ArchRay is Estúdio Restaura's façade diagnosis service. Instead of mobilising a laser scanner and a LiDAR drone, our team records the building on a phone and our software turns the video into a 3D model, point cloud, scaled image, damage map and report. You receive a finished diagnosis.",
+      "HubScan is Estúdio Restaura's façade diagnosis service. Instead of mobilising a laser scanner and a LiDAR drone, our team records the building on a phone and our software turns the video into a 3D model, point cloud, scaled image, damage map and report. You receive a finished diagnosis.",
     steps: [
       { title: "Site visit", text: "Our team goes to the building and records the façade with a phone and the scale marker." },
       { title: "3D model and point cloud", text: "Photogrammetry rebuilds the building in three dimensions." },
@@ -92,7 +92,7 @@ const enCopy: Science = {
       { title: "Report and budget", text: "Quantities, priorities, budget, drawings and a signed report." },
     ],
     beforeLabel: "Traditional survey",
-    afterLabel: "ArchRay service",
+    afterLabel: "HubScan service",
     compare: [
       ["Laser scanner and LiDAR drone on site", "A phone and a scale marker"],
       ["Delivers a point cloud for someone to interpret", "Delivers a damage map, budget and report"],
@@ -103,10 +103,10 @@ const enCopy: Science = {
   },
   transform: {
     label: "The difference",
-    title: "Traditional survey × ArchRay service",
+    title: "Traditional survey × HubScan service",
     text: "Laser scanners and drones are still great when a project needs millimetre precision. To diagnose and price the repair of a façade, our path is shorter.",
     before: "Traditional survey",
-    after: "ArchRay service",
+    after: "HubScan service",
     rows: [
       ["On site", "Terrestrial laser scanner and LiDAR drone, with a specialised crew", "Our team with a phone, capture app and scale marker"],
       ["Mobilisation", "Expensive equipment, transport and, for drones, flight permits", "Light: it fits in a backpack"],
@@ -121,7 +121,7 @@ const enCopy: Science = {
     label: "Differentiators",
     title: "Other suppliers deliver one part. We deliver the whole diagnosis.",
     text: "From site to report, with one team. The table compares supplier types and shows the most common pattern.",
-    headers: ["Aspect", "Laser scanner or drone survey", "Traditional inspection", "ArchRay service"],
+    headers: ["Aspect", "Laser scanner or drone survey", "Traditional inspection", "HubScan service"],
     rows: [
       ["On site", "Terrestrial laser scanner and LiDAR drone", "Tape measure, sketches and loose photos", "Phone, capture app and scale marker"],
       ["Scaled base", "Precise but raw point cloud", "Survey drawing and a photo fitted by eye", "3D model and scaled image, with stated precision"],

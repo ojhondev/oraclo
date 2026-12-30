@@ -71,7 +71,7 @@ export const TECNOLOGIA = [
         title: "Limites",
         blocks: [
           { p: "Superfícies lisas e sem textura, vidros e reflexos geram falhas. Partes altas vistas só do chão ficam mais pobres. Para esses casos, há o [laser scanner](/index/levantamento-arquitetonico-celular), drones ou capturas complementares." },
-          { p: "O ArchRay processa a captura em vídeo feita pelo celular com tecnologia própria e entrega modelo 3D, nuvem de pontos e imagem em escala dentro da própria plataforma." },
+          { p: "O HubScan processa a captura em vídeo feita pelo celular com tecnologia própria e entrega modelo 3D, nuvem de pontos e imagem em escala dentro da própria plataforma." },
         ],
       },
     ],
@@ -142,13 +142,13 @@ export const TECNOLOGIA = [
         blocks: [
           { p: "Uma nuvem de centenas de megabytes trava qualquer navegador se for carregada inteira. A solução é organizá-la em níveis de detalhe (uma estrutura chamada octree): o visualizador baixa primeiro uma versão grossa e vai refinando só a região que aparece na tela, como num mapa online." },
           { callout: "É assim que uma nuvem de milhões de pontos abre em segundos no navegador: carregando só o que você está vendo." },
-          { p: "No ArchRay, as nuvens geradas ou importadas são otimizadas automaticamente nesse formato e abertas direto na plataforma, com vistas prontas, medição e geração de ortofoto." },
+          { p: "No HubScan, as nuvens geradas ou importadas são otimizadas automaticamente nesse formato e abertas direto na plataforma, com vistas prontas, medição e geração de ortofoto." },
         ],
       },
     ],
     faq: [
       { q: "Nuvem de pontos e modelo 3D são a mesma coisa?", a: "Não. A nuvem é um conjunto de pontos soltos; o modelo 3D (malha) liga esses pontos em superfícies, geralmente com textura de foto. Os dois são gerados no mesmo processo e têm usos diferentes." },
-      { q: "Como abrir arquivo LAS?", a: "Há programas gratuitos de desktop para abrir LAS. No ArchRay, basta importar o arquivo no projeto: ele é otimizado para abrir no navegador." },
+      { q: "Como abrir arquivo LAS?", a: "Há programas gratuitos de desktop para abrir LAS. No HubScan, basta importar o arquivo no projeto: ele é otimizado para abrir no navegador." },
     ],
   }),
 
@@ -187,7 +187,7 @@ export const TECNOLOGIA = [
         title: "Por que vídeo funciona",
         blocks: [
           { p: "No vídeo, cada trecho da fachada aparece em dezenas de quadros, o que garante a sobreposição de que a [fotogrametria](/index/fotogrametria-arquitetura) precisa. O desafio é escolher os quadros nítidos: com o movimento, muitos saem tremidos." },
-          { p: "O ArchRay resolve isso na hora da gravação: guarda só o quadro mais nítido de cada instante, descarta os tremidos e orienta o operador na tela ('mais devagar', 'muito céu no quadro', 'passada 2: mire para cima'). O vídeo inteiro nem precisa ser enviado." },
+          { p: "O HubScan resolve isso na hora da gravação: guarda só o quadro mais nítido de cada instante, descarta os tremidos e orienta o operador na tela ('mais devagar', 'muito céu no quadro', 'passada 2: mire para cima'). O vídeo inteiro nem precisa ser enviado." },
         ],
       },
       {
@@ -259,7 +259,7 @@ export const TECNOLOGIA = [
         title: "Retificação: rápida e eficaz para paredes planas",
         blocks: [
           { p: "Com quatro pontos de medida conhecida no plano da fachada (por exemplo, os cantos de um retângulo medido com trena), o software calcula a transformação que remove a perspectiva. O resultado é uma imagem em que cada pixel corresponde a uma medida real." },
-          { p: "Bons programas também corrigem a distorção da lente e informam a precisão obtida. No ArchRay, a retificação calcula a incerteza em milímetros a partir de pontos de conferência." },
+          { p: "Bons programas também corrigem a distorção da lente e informam a precisão obtida. No HubScan, a retificação calcula a incerteza em milímetros a partir de pontos de conferência." },
           { callout: "Elementos salientes, como marquises e beirais, saem levemente deslocados na retificação, porque ela corrige um único plano." },
         ],
       },
@@ -327,9 +327,9 @@ export const TECNOLOGIA = [
       },
       {
         id: "archray",
-        title: "Como o ArchRay faz",
+        title: "Como o HubScan faz",
         blocks: [
-          { p: "O ArchRay oferece para impressão uma folha com dois marcadores ([archray.com.br/marcador](/marcador)) e uma barra de escala de 1 m em duas folhas. Depois da fotogrametria, o motor encontra os marcadores nos quadros, mede-os pelas posições das câmeras e aplica a escala ao modelo e à nuvem. Ele compara as medidas independentes (lados dos quadrados e distância entre eles) e avisa quando divergem: 'escala duvidosa, confira com trena'." },
+          { p: "O HubScan oferece para impressão uma folha com dois marcadores ([archray.com.br/marcador](/marcador)) e uma barra de escala de 1 m em duas folhas. Depois da fotogrametria, o motor encontra os marcadores nos quadros, mede-os pelas posições das câmeras e aplica a escala ao modelo e à nuvem. Ele compara as medidas independentes (lados dos quadrados e distância entre eles) e avisa quando divergem: 'escala duvidosa, confira com trena'." },
           { p: "Se o marcador não aparecer, o modelo fica marcado como 'sem escala' e abre num passo a passo de três cliques para calibrar com uma medida de trena, como a largura de uma porta." },
         ],
       },
@@ -390,9 +390,9 @@ export const TECNOLOGIA = [
       },
       {
         id: "archray",
-        title: "Como o ArchRay usa (com transparência)",
+        title: "Como o HubScan usa (com transparência)",
         blocks: [
-          { p: "A detecção atual do ArchRay usa visão computacional clássica: segmenta a fachada em superfícies, mede desvios em relação ao padrão de cada superfície e descarta formas típicas de arquitetura. Cada sugestão vem com a justificativa e nunca vira dano sozinha: o profissional aceita ou rejeita." },
+          { p: "A detecção atual do HubScan usa visão computacional clássica: segmenta a fachada em superfícies, mede desvios em relação ao padrão de cada superfície e descarta formas típicas de arquitetura. Cada sugestão vem com a justificativa e nunca vira dano sozinha: o profissional aceita ou rejeita." },
           { p: "O contorno assistido usa um modelo de segmentação de terceiros, rodando no próprio navegador. Um modelo próprio, treinado com mapas reais revisados por profissionais e com consentimento das organizações, está em desenvolvimento e ainda não está em produção." },
         ],
       },
@@ -462,7 +462,7 @@ export const TECNOLOGIA = [
               "Partes altas vistas só do chão ficam com menos detalhe.",
             ],
           },
-          { p: "No ArchRay, o modelo abre em pé, com vistas prontas (frente, lado, topo), medição e geração de ortofoto, tudo no navegador." },
+          { p: "No HubScan, o modelo abre em pé, com vistas prontas (frente, lado, topo), medição e geração de ortofoto, tudo no navegador." },
         ],
       },
     ],

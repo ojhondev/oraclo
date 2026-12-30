@@ -132,3 +132,10 @@
   .credito-cta,
   .credito-foto { animation: none !important; }
 }
+
+/* celular: o selo quebra em linhas em vez de passar da tela */
+.credito { max-width: 100%; }
+.credito-troca { min-width: 0; max-width: calc(100vw - 2.5rem - 42px); }
+@media (max-width: 520px) {
+  .credito-cta { white-space: normal; }
+}

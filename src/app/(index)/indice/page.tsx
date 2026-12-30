@@ -3,15 +3,14 @@ import type { Metadata } from "next";
 import { fmtPostDate, getArticles, getPosts } from "@/lib/updates";
 import { getLang } from "@/lib/site/get-lang";
 import { Cover, PostCard } from "../post-card";
-import { ContourObject } from "@/components/eng/contour-object";
 
 export async function generateMetadata(): Promise<Metadata> {
   const en = (await getLang()) === "en";
   return {
-    title: en ? "Index: news and guides" : "Index: novidades e guias técnicos",
+    title: en ? "Index: news and guides" : "Guias e novidades",
     description: en
-      ? "News on the ArchRay platform and technical guides on damage mapping, façade inspection, photogrammetry and heritage conservation."
-      : "Novidades do ArchRay e guias técnicos sobre mapa de danos, inspeção de fachadas, manifestações patológicas, fotogrametria e restauro.",
+      ? "News on the HubScan platform and technical guides on damage mapping, façade inspection, photogrammetry and heritage conservation."
+      : "Novidades do HubScan e guias técnicos sobre mapa de danos, inspeção de fachadas, manifestações patológicas, fotogrametria e restauro.",
     alternates: { canonical: "/index" },
   };
 }
@@ -28,23 +27,18 @@ export default async function IndexPage() {
 
   return (
     <>
-    <section className="eng-hero eng-dark relative -mt-[68px] overflow-hidden bg-[#141413] px-4 pt-[140px] pb-20 text-white sm:px-6 lg:px-8">
-      <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        <div>
-          <p className="eng-eyebrow text-white/60">Index</p>
-          <h1 className="mt-6 max-w-[16ch] text-[clamp(40px,5.6vw,84px)] leading-[1.02] tracking-[-0.03em]">{en ? "News and technical guides." : "Novidades e guias técnicos."}</h1>
-          <p className="mt-6 max-w-[56ch] text-[17px] leading-[1.55] text-white/70 sm:text-[19px]">
-            {en
-              ? "What's new on the platform and guides on damage mapping, façade inspection, building pathology, photogrammetry and heritage conservation."
-              : "O que há de novo na plataforma e guias sobre mapa de danos, inspeção de fachadas, manifestações patológicas, fotogrametria e restauro."}
-          </p>
-        </div>
-        <ContourObject names={["laudo"]} className="hidden h-[300px] w-auto justify-self-center text-white lg:block" />
+    <section className="-mt-[14px] bg-(--hub-orange) pt-[14px]">
+      <div className="hub-wrap py-16 sm:py-20">
+        <p className="hub-eyebrow">Aprender</p>
+        <h1 className="hub-serif hub-h1 mt-5 max-w-[16ch]">Guias e novidades</h1>
+        <p className="mt-6 max-w-[52ch] text-[18px] leading-[1.45] font-medium sm:text-[21px]">
+          Mapa de danos, inspeção de fachadas, manifestações patológicas, fotogrametria e restauro, explicados para quem trabalha com isso.
+        </p>
       </div>
     </section>
-    <div className="px-4 pt-16 pb-8 sm:px-6 lg:px-8">
+    <div className="hub-wrap pt-16 pb-20">
       <div className="flex items-baseline justify-between border-y py-3">
-        <h1 className="text-[13.5px] font-bold">{en ? "Latest" : "Últimas"}</h1>
+        <h2 className="text-[15px] font-bold">{en ? "Latest" : "Últimas"}</h2>
         <span className="text-[12.5px] text-muted-foreground">{today}</span>
       </div>
 
@@ -73,7 +67,7 @@ export default async function IndexPage() {
               {first.category} · {fmtPostDate(first.date, "short", lang)}
             </p>
             <Cover slug={first.slug} title={first.title} aspect="aspect-[16/10]" className="mt-3" />
-            <h2 className="mt-5 text-[30px] leading-[1.12] group-hover:underline group-hover:underline-offset-4 sm:text-[38px]">{first.title}</h2>
+            <h2 className="hub-serif mt-5 text-[30px] leading-[1.12] group-hover:underline group-hover:underline-offset-4 sm:text-[38px]">{first.title}</h2>
             <p className="mt-3 max-w-[60ch] text-[16px] leading-7 text-muted-foreground">{first.summary}</p>
           </Link>
 
@@ -85,10 +79,10 @@ export default async function IndexPage() {
               </li>
             ))}
             <li className="py-6 first:pt-0">
-              <Link href="/tecnologia" className="group block">
-                <p className="a-tag">{en ? "Technology" : "Tecnologia"}</p>
+              <Link href="/plataforma" className="group block">
+                <p className="a-tag">{en ? "Technology" : "Plataforma"}</p>
                 <h3 className="a-title mt-3 text-[19px] leading-snug group-hover:underline group-hover:underline-offset-4">
-                  {en ? "Inside the ArchRay engine" : "Por dentro do motor do ArchRay"}
+                  {en ? "Inside the HubScan engine" : "Por dentro do motor do HubScan"}
                 </h3>
                 <p className="mt-2 text-[14.5px] leading-6 text-muted-foreground">
                   {en

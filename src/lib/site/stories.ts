@@ -1,5 +1,5 @@
 /**
- * Histórias: casos montados no ArchRay. Só casos reais ou com dados públicos — nada de
+ * Histórias: casos montados no HubScan. Só casos reais ou com dados públicos — nada de
  * depoimentos inventados. Créditos de imagem sempre junto.
  */
 
@@ -23,7 +23,7 @@ export const STORIES: Story[] = [
     slug: "carmo-da-horta",
     title: "Igreja e Convento do Carmo: um mapa de danos a partir de fotos públicas",
     summary:
-      "Duas fotos de 2010, antes do restauro, viraram vistas em escala, 11 danos contornados com IA, orçamento por tipo de tratamento e prioridades GUT — sem ir a campo e sem instalar nada.",
+      "Duas fotos de 2010, antes do restauro, viraram vistas em escala, 11 danos contornados com IA, orçamento por tipo de tratamento e prioridades GUT, sem ir a campo e sem instalar nada.",
     date: "2026-10-15",
     segment: "Patrimônio",
     place: "Horta, ilha do Faial, Açores",

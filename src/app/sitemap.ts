@@ -14,13 +14,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     page("/", 1, "weekly"),
-    page("/tecnologia", 0.9),
-    page("/empresas", 0.8),
+    page("/plataforma", 0.9),
+    page("/para-quem", 0.8),
+    page("/planos", 0.8),
     page("/index", 0.8, "weekly"),
     page("/historias", 0.6),
-    page("/empresa", 0.5),
+    page("/sobre", 0.5),
     page("/contato", 0.6),
-    page("/compromissos", 0.4),
     page("/docs", 0.5),
     page("/marcador", 0.4),
     ...getArticles().map((a) => page(`/index/${a.slug}`, 0.7, "monthly", a.updated ?? a.date)),

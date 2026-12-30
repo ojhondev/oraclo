@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/index/[slug]">): 
   if (!post) return {};
   const url = `/index/${post.slug}`;
   return {
-    title: { absolute: `${post.seoTitle ?? post.title} · ArchRay` },
+    title: { absolute: `${post.seoTitle ?? post.title} · HubScan` },
     description: plain(post.summary),
     keywords: post.keywords,
     alternates: { canonical: url },
@@ -104,12 +104,11 @@ export default async function PostPage({ params }: PageProps<"/index/[slug]">) {
       "@type": "Article",
       headline: post.title,
       description: plain(post.summary),
-      image: [`${base}/index/${post.slug}/opengraph-image`],
       datePublished: post.date,
       dateModified: post.updated ?? post.date,
       inLanguage: "pt-BR",
       author: { "@type": "Organization", name: post.author, url: base },
-      publisher: { "@type": "Organization", name: "ArchRay", url: base, logo: { "@type": "ImageObject", url: `${base}/icon.png` } },
+      publisher: { "@type": "Organization", name: "HubScan", url: base, logo: { "@type": "ImageObject", url: `${base}/icon.png` } },
       mainEntityOfPage: `${base}/index/${post.slug}`,
       keywords: post.keywords?.join(", "),
     },
@@ -117,8 +116,8 @@ export default async function PostPage({ params }: PageProps<"/index/[slug]">) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "ArchRay", item: base },
-        { "@type": "ListItem", position: 2, name: "Index", item: `${base}/index` },
+        { "@type": "ListItem", position: 1, name: "HubScan", item: base },
+        { "@type": "ListItem", position: 2, name: "Guias e novidades", item: `${base}/index` },
         { "@type": "ListItem", position: 3, name: post.title, item: `${base}/index/${post.slug}` },
       ],
     },
@@ -134,22 +133,22 @@ export default async function PostPage({ params }: PageProps<"/index/[slug]">) {
   ];
 
   return (
-    <article className="px-4 pb-24 sm:px-8">
+    <article className="hub-prose px-5 pb-24 sm:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       {/* cabeçalho centralizado */}
-      <header className="eng-hero eng-dark site-ink -mx-4 -mt-[68px] bg-[#141413] px-4 pt-[140px] pb-14 text-white sm:-mx-8 sm:px-8">
+      <header className="-mx-5 -mt-[14px] bg-(--hub-orange) px-5 pt-16 pb-14 sm:-mx-8 sm:px-8">
         <div className="mx-auto max-w-[1100px]">
-        <p className="a-tag">
-          <Link href="/index" className="hover:text-foreground">
+        <p className="hub-eyebrow flex flex-wrap gap-x-6">
+          <Link href="/index" className="underline underline-offset-4">
             {post.category}
           </Link>
           <span>{fmtPostDate(post.date, "long", lang)}</span>
         </p>
-        <h1 className="mt-5 max-w-[22ch] text-[clamp(36px,5vw,68px)] leading-[1.04] tracking-[-0.03em]">{post.title}</h1>
-        <p className="mt-6 max-w-[56ch] text-[18px] leading-[1.5] text-white/70 sm:text-[21px]">{post.summary}</p>
+        <h1 className="hub-serif mt-5 max-w-[22ch] text-[clamp(38px,4.8vw,70px)] leading-[1.02]">{post.title}</h1>
+        <p className="mt-6 max-w-[56ch] text-[18px] leading-[1.45] font-medium sm:text-[21px]">{post.summary}</p>
         <Cover slug={post.slug} title={post.title} image={post.image} imageAlt={post.imageAlt} aspect="aspect-[21/9]" className="mt-10" priority />
-        <div className="mt-6 flex items-center justify-between border-b pb-4 text-[14px]">
-          <span className="text-muted-foreground">{post.author}</span>
+        <div className="mt-6 flex items-center justify-between text-[14.5px] font-semibold">
+          <span>{post.author}</span>
           <ShareButton title={post.title} lang={lang} />
         </div>
         </div>
@@ -186,17 +185,15 @@ export default async function PostPage({ params }: PageProps<"/index/[slug]">) {
             </section>
           ) : null}
           {article && (
-            <aside className="mt-6 grid gap-3 rounded-[12px] border p-6 font-sans text-[15px] leading-6">
-              <p className="text-[18px] font-semibold">Do vídeo ao laudo com o ArchRay</p>
-              <p className="text-muted-foreground">
-                Filme a fachada com o celular e receba modelo 3D, imagem em escala, mapa de danos, quantitativos, orçamento e laudo em PDF.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <Link href="/cadastro" className="rounded-full bg-foreground px-4 py-2 font-medium text-background">
-                  Começar grátis
+            <aside className="mt-6 rounded-[20px] bg-(--hub-peach) p-7 font-sans sm:p-9">
+              <p className="hub-serif text-[30px] leading-[1.05]">Faça o mapa de danos no HubScan</p>
+              <p className="mt-3 max-w-[46ch] text-[16px] leading-6 font-medium">Vista em escala a partir de foto, danos medidos, orçamento e laudo no mesmo projeto.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href="/contato" className="hub-btn hub-btn-sm">
+                  Pedir acesso
                 </Link>
-                <Link href="/tecnologia" className="rounded-full border px-4 py-2 font-medium">
-                  Ver a tecnologia
+                <Link href="/plataforma" className="hub-btn hub-btn-sm hub-btn-ghost">
+                  Ver a plataforma
                 </Link>
               </div>
             </aside>

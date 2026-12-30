@@ -51,7 +51,7 @@ const pt = {
       {
         label: "Empresa",
         items: [
-          { href: "/empresa", label: "Sobre o ArchRay" },
+          { href: "/empresa", label: "Sobre o HubScan" },
           { href: "/historias", label: "Casos" },
           { href: "/contato", label: "Contato" },
           { href: "https://estudiorestaura.com.br", label: "Estúdio Restaura ↗" },
@@ -65,13 +65,13 @@ const pt = {
         ],
       },
     ] as Menu[],
-    open: "Abrir o ArchRay",
+    open: "Abrir o HubScan",
     menu: "Menu",
     language: "Idioma",
   },
 
   home: {
-    metaTitle: "Levantamento 3D, Mapa de Danos e Nuvem de Pontos para Arquitetos, Engenheiros e Patrimônio | ArchRay",
+    metaTitle: "Levantamento 3D, Mapa de Danos e Nuvem de Pontos para Arquitetos, Engenheiros e Patrimônio | HubScan",
     metaDescription:
       "Levantamento 3D, mapa de danos e nuvem de pontos para arquitetos, engenheiros e patrimônio histórico. Serviço do Estúdio Restaura com tecnologia própria e IA: laudo, orçamento e prioridades, sem laser scanner nem drone.",
     lead: "Levantamento 3D, mapa de danos, orçamento e laudo, sem laser scanner nem drone.",
@@ -119,10 +119,10 @@ const pt = {
     ],
     learnLabel: "Saiba mais",
     learn: [
-      { tag: "Empresa", title: "O ArchRay e o Estúdio Restaura", text: "Por que um escritório de restauro construiu a própria tecnologia de diagnóstico.", href: "/empresa", illo: "arco" as IlloName },
+      { tag: "Empresa", title: "O HubScan e o Estúdio Restaura", text: "Por que um escritório de restauro construiu a própria tecnologia de diagnóstico.", href: "/empresa", illo: "arco" as IlloName },
       { tag: "Compromissos", title: "Medir antes de afirmar", text: "Precisão declarada, revisão humana e dados sob controle de quem contrata.", href: "/compromissos", illo: "escala" as IlloName },
       { tag: "Caso", title: "Igreja do Carmo, Horta", text: "Um diagnóstico completo, da foto em perspectiva à prancha em escala.", href: "/historias/carmo-da-horta", illo: "fachada" as IlloName },
-      { tag: "Documentação", title: "Do briefing ao laudo", text: "O fluxo do ArchRay passo a passo, com as telas reais.", href: "/docs", illo: "laudo" as IlloName },
+      { tag: "Documentação", title: "Do briefing ao laudo", text: "O fluxo do HubScan passo a passo, com as telas reais.", href: "/docs", illo: "laudo" as IlloName },
     ],
   },
 
@@ -131,7 +131,7 @@ const pt = {
     title: "Nossa Tecnologia",
     headline: "A tecnologia própria por trás do nosso serviço.",
     statement:
-      "Onde o levantamento tradicional mobiliza laser scanner e drone com LiDAR, nós gravamos a fachada com o celular. O ArchRay, nosso software interno, transforma esse vídeo em modelo 3D, nuvem de pontos, imagem em escala, mapa de danos, orçamento e laudo, com cada número rastreável. Você contrata o serviço; a tecnologia é o que o torna mais simples, rápido e acessível.",
+      "Onde o levantamento tradicional mobiliza laser scanner e drone com LiDAR, nós gravamos a fachada com o celular. O HubScan, nosso software interno, transforma esse vídeo em modelo 3D, nuvem de pontos, imagem em escala, mapa de danos, orçamento e laudo, com cada número rastreável. Você contrata o serviço; a tecnologia é o que o torna mais simples, rápido e acessível.",
     sectionsLabel: "Fundamentos técnicos",
     sectionsTitle: "O que roda por trás de cada etapa do serviço",
     sectionsHint: "Passe o mouse ou toque em um cartão para ver como funciona.",
@@ -223,13 +223,13 @@ const pt = {
     metaTitle: "Empresa",
     title: "Um serviço de diagnóstico de edificações, com tecnologia própria",
     lead:
-      "O ArchRay é o serviço de levantamento e diagnóstico do Estúdio Restaura. Desenvolvemos a nossa própria tecnologia para entregar levantamento 3D, mapa de danos e laudo sem depender de laser scanner nem drone, de forma mais simples, rápida e acessível.",
+      "O HubScan é o serviço de levantamento e diagnóstico do Estúdio Restaura. Desenvolvemos a nossa própria tecnologia para entregar levantamento 3D, mapa de danos e laudo sem depender de laser scanner nem drone, de forma mais simples, rápida e acessível.",
     cta: "Fale com a gente",
     founder: {
       label: "Quem está por trás",
-      title: "Por que o ArchRay existe",
+      title: "Por que o HubScan existe",
       paragraphs: [
-        "O ArchRay foi criado por Jhonatan Ribeiro, desenvolvedor e analista de sistemas com foco em engenharia de software, junto ao Estúdio Restaura.",
+        "O HubScan foi criado por Jhonatan Ribeiro, desenvolvedor e analista de sistemas com foco em engenharia de software, junto ao Estúdio Restaura.",
         "O propósito é ser um braço de serviço escalável do Estúdio Restaura e oferecer tecnologia e inovação com IA a um setor tradicional como a Arquitetura e a Engenharia.",
         "A tecnologia mede, sugere e organiza. A decisão continua com o profissional responsável.",
       ],
@@ -268,7 +268,7 @@ const pt = {
   commitments: {
     metaTitle: "Compromissos",
     statement:
-      "Um diagnóstico só vale o quanto se pode confiar nele. Estes são os compromissos que o ArchRay assume em cada vista, cada dano e cada laudo.",
+      "Um diagnóstico só vale o quanto se pode confiar nele. Estes são os compromissos que o HubScan assume em cada vista, cada dano e cada laudo.",
     items: [
       {
         id: "precisao",
@@ -299,7 +299,7 @@ const pt = {
 
   footer: {
     blurb:
-      "O ArchRay é o serviço de levantamento e diagnóstico do Estúdio Restaura: modelo 3D, mapa de danos, orçamento e laudo de fachadas, sem laser scanner nem drone.",
+      "O HubScan é o serviço de levantamento e diagnóstico do Estúdio Restaura: modelo 3D, mapa de danos, orçamento e laudo de fachadas, sem laser scanner nem drone.",
   },
 };
 
@@ -336,7 +336,7 @@ const en: Copy = {
       {
         label: "Company",
         items: [
-          { href: "/empresa", label: "About ArchRay" },
+          { href: "/empresa", label: "About HubScan" },
           { href: "/historias", label: "Cases" },
           { href: "/contato", label: "Contact" },
           { href: "https://estudiorestaura.com.br", label: "Estúdio Restaura ↗" },
@@ -350,13 +350,13 @@ const en: Copy = {
         ],
       },
     ],
-    open: "Open ArchRay",
+    open: "Open HubScan",
     menu: "Menu",
     language: "Language",
   },
 
   home: {
-    metaTitle: "3D Surveys, Damage Maps and Point Clouds for Architects, Engineers and Heritage | ArchRay",
+    metaTitle: "3D Surveys, Damage Maps and Point Clouds for Architects, Engineers and Heritage | HubScan",
     metaDescription:
       "3D surveys, damage maps and point clouds for architects, engineers and heritage buildings. A service by Estúdio Restaura with in-house technology and AI: report, budget and priorities, without laser scanners or drones.",
     lead: "3D survey, damage map, budget and report, without laser scanners or drones.",
@@ -404,10 +404,10 @@ const en: Copy = {
     ],
     learnLabel: "Learn more",
     learn: [
-      { tag: "Company", title: "ArchRay and Estúdio Restaura", text: "Why a restoration studio built its own diagnosis technology.", href: "/empresa", illo: "arco" },
+      { tag: "Company", title: "HubScan and Estúdio Restaura", text: "Why a restoration studio built its own diagnosis technology.", href: "/empresa", illo: "arco" },
       { tag: "Commitments", title: "Measure before you claim", text: "Stated precision, human review and data under the client's control.", href: "/compromissos", illo: "escala" },
       { tag: "Case", title: "Carmo Church, Horta", text: "A complete diagnosis, from the perspective photo to the scaled sheet.", href: "/historias/carmo-da-horta", illo: "fachada" },
-      { tag: "Documentation", title: "From briefing to report", text: "The ArchRay workflow step by step, with real screens.", href: "/docs", illo: "laudo" },
+      { tag: "Documentation", title: "From briefing to report", text: "The HubScan workflow step by step, with real screens.", href: "/docs", illo: "laudo" },
     ],
   },
 
@@ -416,7 +416,7 @@ const en: Copy = {
     title: "Our Technology",
     headline: "The in-house technology behind our service.",
     statement:
-      "Where a traditional survey mobilises a laser scanner and a LiDAR drone, we record the façade on a phone. ArchRay, our in-house software, turns that video into a 3D model, point cloud, scaled image, damage map, budget and report, with every number traceable. You hire the service; the technology is what makes it simpler, faster and more affordable.",
+      "Where a traditional survey mobilises a laser scanner and a LiDAR drone, we record the façade on a phone. HubScan, our in-house software, turns that video into a 3D model, point cloud, scaled image, damage map, budget and report, with every number traceable. You hire the service; the technology is what makes it simpler, faster and more affordable.",
     sectionsLabel: "Technical foundations",
     sectionsTitle: "What runs behind each step of the service",
     sectionsHint: "Hover over or tap a card to see how it works.",
@@ -508,13 +508,13 @@ const en: Copy = {
     metaTitle: "Company",
     title: "A building diagnosis service, with in-house technology",
     lead:
-      "ArchRay is Estúdio Restaura's survey and diagnosis service. We built our own technology to deliver 3D surveys, damage maps and reports without relying on laser scanners or drones, in a simpler, faster and more affordable way.",
+      "HubScan is Estúdio Restaura's survey and diagnosis service. We built our own technology to deliver 3D surveys, damage maps and reports without relying on laser scanners or drones, in a simpler, faster and more affordable way.",
     cta: "Talk to us",
     founder: {
       label: "Who is behind it",
-      title: "Why ArchRay exists",
+      title: "Why HubScan exists",
       paragraphs: [
-        "ArchRay was created by Jhonatan Ribeiro, a developer and systems analyst focused on software engineering, together with Estúdio Restaura.",
+        "HubScan was created by Jhonatan Ribeiro, a developer and systems analyst focused on software engineering, together with Estúdio Restaura.",
         "Its purpose is to be a scalable service arm of Estúdio Restaura and to offer technology and AI innovation to a traditional sector such as Architecture and Engineering.",
         "Technology measures, suggests and organises. The decision stays with the professional in charge.",
       ],
@@ -553,7 +553,7 @@ const en: Copy = {
   commitments: {
     metaTitle: "Commitments",
     statement:
-      "A diagnosis is only worth as much as you can trust it. These are the commitments ArchRay makes on every view, every damage and every report.",
+      "A diagnosis is only worth as much as you can trust it. These are the commitments HubScan makes on every view, every damage and every report.",
     items: [
       {
         id: "precisao",
@@ -583,7 +583,7 @@ const en: Copy = {
   },
 
   footer: {
-    blurb: "ArchRay is Estúdio Restaura's survey and diagnosis service: 3D model, damage map, budget and façade report, without laser scanners or drones.",
+    blurb: "HubScan is Estúdio Restaura's survey and diagnosis service: 3D model, damage map, budget and façade report, without laser scanners or drones.",
   },
 };
 

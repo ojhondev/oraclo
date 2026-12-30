@@ -64,7 +64,7 @@ export const RESTAURO = [
         id: "projetos",
         title: "Exemplos",
         blocks: [
-          { p: "Projetos de restauro de murais, painéis e fachadas podem ser vistos no [acervo de projetos do Estúdio Restaura](" + ER.projetos + "). No ArchRay, a [história da Igreja do Carmo, na Horta](/historias/carmo-da-horta) mostra o diagnóstico completo de uma fachada histórica, do levantamento ao laudo." },
+          { p: "Projetos de restauro de murais, painéis e fachadas podem ser vistos no [acervo de projetos do Estúdio Restaura](" + ER.projetos + "). No HubScan, a [história da Igreja do Carmo, na Horta](/historias/carmo-da-horta) mostra o diagnóstico completo de uma fachada histórica, do levantamento ao laudo." },
           { p: "Para viabilizar a obra, muitos projetos de restauro recorrem a [leis de incentivo à cultura](/index/leis-de-incentivo-restauro-patrimonio)." },
         ],
       },
@@ -249,9 +249,9 @@ export const RESTAURO = [
       },
       {
         id: "archray",
-        title: "Comparar vistorias no ArchRay",
+        title: "Comparar vistorias no HubScan",
         blocks: [
-          { p: "No ArchRay, a tela Comparar vistorias alinha duas datas da mesma fachada com pares de pontos, mostra o erro de cada par e classifica cada dano como novo, cresceu, estável, diminuiu ou não aparece. Há visualização em cortina (arrastando um divisor entre as datas) e lado a lado, com zoom sincronizado." },
+          { p: "No HubScan, a tela Comparar vistorias alinha duas datas da mesma fachada com pares de pontos, mostra o erro de cada par e classifica cada dano como novo, cresceu, estável, diminuiu ou não aparece. Há visualização em cortina (arrastando um divisor entre as datas) e lado a lado, com zoom sincronizado." },
           { p: "Para que a comparação funcione, use a mesma [legenda](/index/legenda-mapa-de-danos) em todas as vistorias e mantenha a base em escala." },
           { p: "Em bens históricos, o monitoramento faz parte do plano de conservação. O [Estúdio Restaura](" + ER.servicos + ") elabora planos de manutenção por elemento e acompanha a evolução do estado de conservação depois do restauro." },
         ],

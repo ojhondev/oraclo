@@ -1,0 +1,73 @@
+import { IMG } from "./demo";
+
+export type Audience = { id: string; tag: string; title: string; short: string; lead: string; does: string[]; img: string; pos: string; color: string };
+
+/** Públicos do HubScan. Só descreve o que a plataforma faz de verdade. */
+export const AUDIENCES: Audience[] = [
+  {
+    id: "restauro",
+    tag: "Igrejas e bens tombados",
+    title: "Restauro e patrimônio",
+    short: "Fachadas altas e ornamentadas, com a documentação que o órgão de preservação pede.",
+    lead: "Fachada ornamentada dá trabalho no CAD. Aqui o dano é marcado sobre a própria imagem em escala, e a prancha sai com legenda por tipo.",
+    does: ["Biblioteca com 22 tipos de dano, de fissura a vegetação", "Prancha A3 com hachuras, legenda e carimbo", "Comparação entre a vistoria de antes e a de depois da obra"],
+    img: IMG.igreja,
+    pos: "38% 40%",
+    color: "var(--hub-sand)",
+  },
+  {
+    id: "arquitetura",
+    tag: "Projeto e consultoria",
+    title: "Escritórios de arquitetura",
+    short: "Uma base em escala do existente para começar o projeto já sabendo o estado do imóvel.",
+    lead: "Antes de projetar, é preciso saber o que está lá. O levantamento e o diagnóstico ficam no mesmo projeto, com acesso para a equipe toda.",
+    does: ["Vista em escala a partir de foto, exportada em DXF", "Equipe com papéis: quem administra, quem edita e quem só vê", "Laudo com logotipo, registro e contato do escritório"],
+    img: IMG.escritorio,
+    pos: "82% 50%",
+    color: "var(--hub-peach)",
+  },
+  {
+    id: "engenharia",
+    tag: "Patologia das construções",
+    title: "Engenharia e patologia",
+    short: "Fissuras em metros, áreas em m² e a margem de erro de cada medida no documento.",
+    lead: "Número sem método não sustenta laudo. Cada vista guarda como foi medida, com qual precisão, e isso acompanha o resultado.",
+    does: ["Comprimento de fissuras e áreas afetadas calculados na vista", "Precisão estimada da imagem e pontos de conferência", "Prioridade por gravidade, urgência e tendência"],
+    img: IMG.campo,
+    pos: "50% 25%",
+    color: "var(--hub-sky)",
+  },
+  {
+    id: "inspecao",
+    tag: "Condomínios e edifícios",
+    title: "Inspeção predial",
+    short: "O condomínio recebe o que tratar primeiro e quanto custa, sem precisar decifrar o laudo.",
+    lead: "Assembleia não aprova obra que não entende. A lista por prioridade e o orçamento por tipo de dano falam a língua de quem decide.",
+    does: ["Orçamento por tipo de dano e por prazo", "Lista do que é imediato, de curto e de médio prazo", "Data da próxima vistoria marcada no projeto"],
+    img: IMG.tablet,
+    pos: "60% 50%",
+    color: "var(--hub-leaf)",
+  },
+  {
+    id: "obra",
+    tag: "Antes da obra começar",
+    title: "Construtoras e retrofit",
+    short: "Quantitativos da recuperação antes de fechar preço, com cada m² apontado na fachada.",
+    lead: "O preço da recuperação depende da quantidade. Com o mapa em escala, cada linha do orçamento aponta para um lugar da fachada.",
+    does: ["Quantidade por tipo de tratamento, em m², m ou unidade", "Tabela de preços própria, editável", "DXF para levar ao projeto executivo"],
+    img: IMG.notebook,
+    pos: "50% 30%",
+    color: "var(--hub-sand)",
+  },
+  {
+    id: "pericia",
+    tag: "Registro com data",
+    title: "Perícias e seguros",
+    short: "O estado do imóvel numa data, medido, e comparável com o que se viu depois.",
+    lead: "Vistoria cautelar e sinistro dependem de prova do antes. Cada vistoria tem data, fotos originais e danos medidos na mesma referência.",
+    does: ["Foto original guardada junto da vista retificada", "Danos classificados como novos, maiores, estáveis ou tratados", "Cada dano registra quem marcou e quem revisou"],
+    img: IMG.convento,
+    pos: "30% 50%",
+    color: "var(--hub-peach)",
+  },
+];

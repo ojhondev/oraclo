@@ -70,7 +70,7 @@ export const MAPA_DE_DANOS = [
         blocks: [
           { p: "O método tradicional tem cinco etapas: levantamento fotográfico, montagem da base em escala, vetorização dos danos (normalmente no CAD), cálculo dos quantitativos em planilha e redação do laudo. O passo a passo detalhado está no guia [mapa de danos em fachada](/index/mapa-de-danos-fachada-passo-a-passo)." },
           { p: "O gargalo costuma estar na base em escala e no desenho dos danos: fotos tiradas em ângulo precisam ser corrigidas, e cada mancha precisa ser contornada à mão. Em fachadas grandes, isso consome dias." },
-          { p: "Ferramentas como o ArchRay encurtam esse caminho: a fachada é filmada com o celular, a [fotogrametria](/index/fotogrametria-arquitetura) gera o modelo 3D e a imagem em escala, a visão computacional sugere os danos e o profissional confirma. Quantitativos, orçamento, prioridades e laudo saem do mesmo lugar." },
+          { p: "Ferramentas como o HubScan encurtam esse caminho: a fachada é filmada com o celular, a [fotogrametria](/index/fotogrametria-arquitetura) gera o modelo 3D e a imagem em escala, a visão computacional sugere os danos e o profissional confirma. Quantitativos, orçamento, prioridades e laudo saem do mesmo lugar." },
         ],
       },
       {
@@ -216,7 +216,7 @@ export const MAPA_DE_DANOS = [
         title: "Códigos curtos ajudam o orçamento",
         blocks: [
           { p: "Além da cor, atribua um código curto a cada dano (por exemplo, FIS para fissura, UMA para umidade ascendente, DPT para descolamento de pintura). O código liga o mapa à planilha de quantitativos e ao [orçamento](/index/orcamento-recuperacao-fachada), e evita ambiguidade entre equipes." },
-          { p: "No ArchRay, a biblioteca de danos já vem com grupos, cores e códigos, e pode ser personalizada com os preços de tratamento de cada escritório." },
+          { p: "No HubScan, a biblioteca de danos já vem com grupos, cores e códigos, e pode ser personalizada com os preços de tratamento de cada escritório." },
         ],
       },
       {
@@ -322,7 +322,7 @@ export const MAPA_DE_DANOS = [
         title: "Como é num software especializado",
         blocks: [
           { p: "Um software de mapa de danos já nasce com a [legenda](/index/legenda-mapa-de-danos), a escala e os quantitativos integrados. Cada dano marcado entra direto nas tabelas, no orçamento e no laudo." },
-          { p: "No ArchRay, por exemplo, a captura é feita filmando a fachada com o celular; a [fotogrametria](/index/fotogrametria-arquitetura) gera a imagem em escala; a [inteligência artificial](/index/inteligencia-artificial-inspecao-predial) sugere os danos; e o profissional revisa. Quantitativos, [matriz GUT](/index/matriz-gut-manutencao-predial), orçamento e laudo em PDF são gerados no mesmo lugar, e há exportação em DXF para quem quiser continuar no CAD." },
+          { p: "No HubScan, por exemplo, a captura é feita filmando a fachada com o celular; a [fotogrametria](/index/fotogrametria-arquitetura) gera a imagem em escala; a [inteligência artificial](/index/inteligencia-artificial-inspecao-predial) sugere os danos; e o profissional revisa. Quantitativos, [matriz GUT](/index/matriz-gut-manutencao-predial), orçamento e laudo em PDF são gerados no mesmo lugar, e há exportação em DXF para quem quiser continuar no CAD." },
         ],
       },
       {
@@ -354,7 +354,7 @@ export const MAPA_DE_DANOS = [
       },
     ],
     faq: [
-      { q: "Dá para exportar o mapa de danos do ArchRay para o AutoCAD?", a: "Sim. O mapa pode ser exportado em DXF, com os danos em camadas, para continuar o detalhamento no CAD." },
+      { q: "Dá para exportar o mapa de danos do HubScan para o AutoCAD?", a: "Sim. O mapa pode ser exportado em DXF, com os danos em camadas, para continuar o detalhamento no CAD." },
       { q: "Software de mapa de danos substitui o arquiteto ou engenheiro?", a: "Não. A ferramenta acelera o levantamento, a marcação e os cálculos, mas o diagnóstico, a revisão dos danos e a assinatura do laudo continuam sendo do profissional responsável." },
     ],
   }),

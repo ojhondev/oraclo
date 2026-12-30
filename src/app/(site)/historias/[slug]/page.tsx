@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { WHATSAPP_LABEL, externalProps, whatsappUrl } from "@/lib/site/whatsapp";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,7 +21,7 @@ const T = {
     ],
     how: "Como montamos o diagnóstico",
     howP: [
-      "Usamos só duas fotos públicas de 27 de agosto de 2010. A fachada da igreja foi retificada no próprio ArchRay: quatro cliques nos cantos e as medidas estimadas de 18 × 18,7 m. A fachada do pátio do convento, quase frontal, foi calibrada pela largura de um vão de janela.",
+      "Usamos só duas fotos públicas de 27 de agosto de 2010. A fachada da igreja foi retificada no próprio HubScan: quatro cliques nos cantos e as medidas estimadas de 18 × 18,7 m. A fachada do pátio do convento, quase frontal, foi calibrada pela largura de um vão de janela.",
       "Os danos de área foram contornados com o Contorno IA, que roda no navegador; os de vegetação foram marcados como pontos. Cada dano recebeu gravidade, urgência e tendência, e o orçamento saiu da tabela de preços sugerida.",
     ],
     note: "As medidas são estimadas — ninguém foi a campo. Num trabalho real, uma cota medida com trena calibra a vista em segundos e todas as áreas e custos se recalculam.",
@@ -52,7 +51,7 @@ const T = {
     ],
     how: "How we built the diagnosis",
     howP: [
-      "We used only two public photos from 27 August 2010. The church facade was rectified in ArchRay itself: four clicks on the corners and estimated dimensions of 18 × 18.7 m. The convent's courtyard facade, almost straight-on, was calibrated by the width of a window opening.",
+      "We used only two public photos from 27 August 2010. The church facade was rectified in HubScan itself: four clicks on the corners and estimated dimensions of 18 × 18.7 m. The convent's courtyard facade, almost straight-on, was calibrated by the width of a window opening.",
       "Area damage was outlined with AI outlining, which runs in the browser; plant growth was marked as points. Each damage was given a severity, urgency and trend, and the budget came from the suggested price table.",
     ],
     note: "The measurements are estimates — nobody went on site. On a real job, one dimension measured with a tape calibrates the view in seconds and every area and cost is recalculated.",
@@ -100,24 +99,24 @@ export default async function StoryPage({ params }: PageProps<"/historias/[slug]
   const igreja = { ...CARMO.igreja, damages: localize(CARMO.igreja.damages) };
 
   return (
-    <article className="pb-24">
-      <header className="eng-hero eng-dark site-ink -mt-[68px] bg-[#141413] px-4 pt-[140px] pb-16 text-white sm:px-6 lg:px-8">
-        <Link href="/historias" className="inline-flex items-center gap-1.5 text-[14px] text-muted-foreground hover:text-foreground">
+    <article className="hub-prose pb-24">
+      <header className="-mt-[14px] bg-(--hub-orange) px-[clamp(20px,5vw,96px)] pt-16 pb-16">
+        <Link href="/historias" className="inline-flex items-center gap-1.5 text-[15px] font-semibold hover:underline hover:underline-offset-4">
           <ArrowLeft className="size-3.5" /> {t.back}
         </Link>
-        <p className="site-fade-in mt-8 text-[14px]">
-          <span className="font-medium">{story.segment}</span>
-          <span className="ml-2 text-muted-foreground">{fmtStoryDate(story.date, lang)}</span>
+        <p className="hub-eyebrow mt-10">
+          <span>{story.segment}</span>
+          <span className="ml-6">{fmtStoryDate(story.date, lang)}</span>
         </p>
-        <h1 className="site-fade-in mt-3 max-w-[22ch] text-[clamp(36px,5vw,72px)] leading-[1.04] tracking-[-0.03em] text-balance" style={{ "--d": "120ms" } as React.CSSProperties}>
+        <h1 className="hub-serif hub-h1 mt-4 max-w-[20ch]" style={{ "--d": "120ms" } as React.CSSProperties}>
           {story.title}
         </h1>
-        <p className="site-fade-in mt-5 max-w-2xl text-[17px] leading-8 text-muted-foreground sm:text-[19px]" style={{ "--d": "240ms" } as React.CSSProperties}>
+        <p className="mt-6 max-w-[62ch] text-[18px] leading-[1.45] font-medium sm:text-[20px]" style={{ "--d": "240ms" } as React.CSSProperties}>
           {story.summary}
         </p>
       </header>
 
-      <div className="site-fade-in relative mt-12 aspect-[16/9] overflow-hidden bg-secondary sm:mx-6 sm:rounded-lg lg:mx-8" style={{ "--d": "360ms" } as React.CSSProperties}>
+      <div className="site-fade-in relative mt-12 aspect-[16/9] overflow-hidden bg-secondary mx-[clamp(20px,5vw,96px)] rounded-[20px]" style={{ "--d": "360ms" } as React.CSSProperties}>
         <div className="absolute inset-0" data-parallax="0.1">
           <Image src={story.cover} alt={story.coverAlt} fill priority sizes="100vw" className="object-cover" />
         </div>
@@ -138,14 +137,14 @@ export default async function StoryPage({ params }: PageProps<"/historias/[slug]
         ))}
       </dl>
 
-      <div className="grid gap-16 px-4 pt-20 sm:px-6 lg:grid-cols-[1fr_minmax(0,680px)_1fr] lg:px-8">
+      <div className="grid gap-16 px-[clamp(20px,5vw,96px)] pt-20 lg:grid-cols-[1fr_minmax(0,680px)_1fr]">
         <div className="hidden lg:block" />
         <div className="grid gap-6 text-[17px] leading-8" data-reveal>
-          <h2 className="text-[26px] leading-tight font-medium tracking-[-0.02em]">{t.building}</h2>
+          <h2 className="text-[34px] leading-[1.05]">{t.building}</h2>
           {t.buildingP.map((p) => (
             <p key={p}>{p}</p>
           ))}
-          <h2 className="mt-6 text-[26px] leading-tight font-medium tracking-[-0.02em]">{t.how}</h2>
+          <h2 className="mt-6 text-[34px] leading-[1.05]">{t.how}</h2>
           {t.howP.map((p) => (
             <p key={p}>{p}</p>
           ))}
@@ -155,15 +154,15 @@ export default async function StoryPage({ params }: PageProps<"/historias/[slug]
       </div>
 
       {/* vistas */}
-      <div className="mt-20 grid gap-6 px-4 sm:px-6 lg:grid-cols-[1.35fr_1fr] lg:px-8">
+      <div className="mt-20 grid gap-6 px-[clamp(20px,5vw,96px)] lg:grid-cols-[1.35fr_1fr]">
         <figure data-reveal="fade">
-          <div className="overflow-hidden rounded-lg bg-[#1f1e1d]">
+          <div className="overflow-hidden rounded-[20px]">
             <DamageMap {...convento} alt={t.conventAlt} className="block h-auto w-full" />
           </div>
           <figcaption className="mt-2 text-[13px] text-muted-foreground">{t.conventCap}</figcaption>
         </figure>
         <figure data-reveal="fade" data-reveal-delay={200}>
-          <div className="overflow-hidden rounded-lg bg-[#1f1e1d]">
+          <div className="overflow-hidden rounded-[20px]">
             <DamageMap {...igreja} alt={t.churchAlt} className="block h-auto w-full" />
           </div>
           <figcaption className="mt-2 text-[13px] text-muted-foreground">{t.churchCap}</figcaption>
@@ -171,9 +170,9 @@ export default async function StoryPage({ params }: PageProps<"/historias/[slug]
       </div>
 
       {/* prioridades */}
-      <div className="mt-20 px-4 sm:px-6 lg:px-8" data-reveal>
-        <h2 className="text-[26px] leading-tight font-medium tracking-[-0.02em]">{t.prio}</h2>
-        <div className="mt-6 overflow-x-auto rounded-lg border">
+      <div className="mt-20 px-[clamp(20px,5vw,96px)]" data-reveal>
+        <h2 className="text-[34px] leading-[1.05]">{t.prio}</h2>
+        <div className="mt-6 overflow-x-auto rounded-[20px] border">
           <table className="w-full min-w-[560px] text-[14px]">
             <thead className="bg-secondary text-left text-[12.5px] text-muted-foreground">
               <tr>
@@ -213,22 +212,22 @@ export default async function StoryPage({ params }: PageProps<"/historias/[slug]
       </div>
 
       {/* depois */}
-      <div className="mt-20 grid gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <div className="mt-20 grid gap-6 px-[clamp(20px,5vw,96px)] lg:grid-cols-2">
         <figure data-reveal>
-          <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-secondary">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-[20px] bg-secondary">
             <Image src="/site/carmo-igreja-2010.jpg" alt={t.beforeAlt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
           </div>
           <figcaption className="mt-2 text-[13px] text-muted-foreground">{t.beforeCap}</figcaption>
         </figure>
         <figure data-reveal data-reveal-delay={150}>
-          <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-secondary">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-[20px] bg-secondary">
             <Image src="/site/carmo-igreja-2021.jpg" alt={t.afterAlt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
           </div>
           <figcaption className="mt-2 text-[13px] text-muted-foreground">{t.afterCap}</figcaption>
         </figure>
       </div>
 
-      <footer className="mt-20 border-t px-4 pt-8 sm:px-6 lg:px-8">
+      <footer className="mt-20 border-t px-[clamp(20px,5vw,96px)] pt-8">
         <p className="text-[13px] font-medium">{t.sources}</p>
         <ul className="mt-2 grid gap-1 text-[13px] leading-6 text-muted-foreground">
           {story.credits.map((c) => (
@@ -236,9 +235,9 @@ export default async function StoryPage({ params }: PageProps<"/historias/[slug]
           ))}
           <li>{t.wiki}</li>
         </ul>
-        <a href={whatsappUrl(lang)} {...externalProps("http")} className="mt-10 a-btn">
-          {WHATSAPP_LABEL[lang]}
-        </a>
+        <Link href="/contato" className="hub-btn mt-10">
+          Pedir acesso
+        </Link>
       </footer>
     </article>
   );

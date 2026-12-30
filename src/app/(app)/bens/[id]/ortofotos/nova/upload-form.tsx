@@ -40,7 +40,7 @@ export function UploadForm({ siteId, orgId, elements, campaigns, defaultCampaign
     setSize(null);
     if (!f) return;
     if (!["image/jpeg", "image/png"].includes(f.type)) {
-      setError(kind === "planta" ? "Envie a planta em JPG ou PNG (exporte o PDF/DWG como imagem)." : "Envie a imagem em JPG ou PNG. (GeoTIFF entra numa próxima versão — exporte como JPG no software de origem.)");
+      setError(kind === "planta" ? "Envie a planta em JPG ou PNG (exporte o PDF/DWG como imagem)." : "Envie a imagem em JPG ou PNG. (GeoTIFF entra numa próxima versão: exporte como JPG no software de origem.)");
       return;
     }
     try {
@@ -93,39 +93,40 @@ export function UploadForm({ siteId, orgId, elements, campaigns, defaultCampaign
   }
 
   return (
-    <form action={submit} className="grid max-w-3xl gap-6">
+    <form action={submit} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-8">
       <label
-        className="grid cursor-pointer place-items-center gap-2 rounded-3xl border-2 border-dashed border-input px-6 py-14 text-center transition-colors focus-within:border-foreground hover:border-foreground"
+        className="grid min-h-[340px] cursor-pointer place-content-center place-items-center gap-3 rounded-3xl border-2 border-dashed border-input px-6 py-14 text-center transition-colors focus-within:border-foreground hover:border-foreground"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
           e.preventDefault();
           pick(e.dataTransfer.files[0]);
         }}
       >
-        <span className="grid size-14 place-items-center rounded-full bg-peach">
-          <ImageUp className="size-5" />
+        <span className="grid size-16 place-items-center rounded-full bg-peach">
+          <ImageUp className="size-7" />
         </span>
         {file && size ? (
-          <span className="text-[15px]">
-            <b className="font-medium">{file.name}</b>
+          <span className="text-[16px]">
+            <b className="font-semibold">{file.name}</b>
             <span className="text-muted-foreground"> · {size.width} × {size.height} px · {fmtBytes(file.size)}</span>
           </span>
         ) : (
           <>
-            <span className="text-[15px] font-medium">{kind === "planta" ? "Arraste a planta aqui ou clique para escolher" : "Arraste a imagem aqui ou clique para escolher"}</span>
-            <span className="text-[13.5px] text-muted-foreground">
+            <span className="h-display text-[30px]">{kind === "planta" ? "Escolha a planta" : "Escolha a imagem"}</span>
+            <span className="max-w-xl text-[15.5px] leading-relaxed text-muted-foreground">
               {kind === "planta"
-                ? "JPG ou PNG, até 200 MB. Planta baixa, corte ou elevação exportada do CAD ou escaneada."
-                : "JPG ou PNG, até 200 MB. Imagem já sem perspectiva (ortofoto de drone, software de fotogrametria, laser)."}
+                ? "Ou arraste para cá. JPG ou PNG, até 200 MB. Planta baixa, corte ou elevação exportada do CAD ou escaneada."
+                : "Ou arraste para cá. JPG ou PNG, até 200 MB. Imagem já sem perspectiva (ortofoto de drone, software de fotogrametria, laser)."}
             </span>
           </>
         )}
         <input type="file" accept="image/jpeg,image/png" className="sr-only" onChange={(e) => pick(e.target.files?.[0])} />
       </label>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Nome" htmlFor="name" className="sm:col-span-2">
-          <Input ref={nameRef} id="name" name="name" required placeholder={kind === "planta" ? "Ex.: Planta do térreo" : "Ex.: Fachada principal — ortofoto"} />
+      <div className="grid content-start gap-5">
+      <section className="grid gap-4 rounded-3xl border bg-card p-5 sm:p-6">
+        <Field label="Nome" htmlFor="name">
+          <Input ref={nameRef} id="name" name="name" required placeholder={kind === "planta" ? "Ex.: Planta do térreo" : "Ex.: Ortofoto da fachada principal"} />
         </Field>
         <Field label="Área">
           <SimpleSelect name="elementId" options={elements.map((e) => ({ value: e.id, label: e.name }))} allowNone noneLabel="Nenhuma" />
@@ -142,21 +143,22 @@ export function UploadForm({ siteId, orgId, elements, campaigns, defaultCampaign
         <Field
           label="Escala (mm por pixel)"
           htmlFor="mmPerPixel"
-          hint={kind === "planta" ? "Opcional — o mais comum é calibrar no editor por uma cota conhecida." : "Opcional — se não souber, calibre no editor com uma medida de trena."}
+          hint={kind === "planta" ? "Opcional. O mais comum é calibrar no editor por uma cota conhecida." : "Opcional. Se não souber, calibre no editor com uma medida de trena."}
         >
           <Input id="mmPerPixel" name="mmPerPixel" inputMode="decimal" placeholder="Ex.: 2,5" />
         </Field>
-      </div>
+      </section>
 
-      {error && <p className="text-[15px] text-destructive">{error}</p>}
-      <div className="flex items-center gap-3">
-        <Button type="submit" size="lg" variant="brand" disabled={pending || !file}>
+      {error && <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-[15px] text-destructive">{error}</p>}
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="submit" size="lg" variant="brand" className="flex-1" disabled={pending || !file}>
           {pending && <Loader2 className="animate-spin" />}
           {pending ? (progress !== null && progress < 100 ? `Enviando ${Math.round(progress)}%` : "Salvando…") : "Enviar e abrir no editor"}
         </Button>
         <Button size="lg" variant="ghost" asChild>
           <Link href={`/bens/${siteId}`}>Cancelar</Link>
         </Button>
+      </div>
       </div>
     </form>
   );

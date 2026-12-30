@@ -3,7 +3,9 @@
 /** Na prévia nada é salvo: as chamadas ao servidor (server actions) param aqui, sem levar ao login. */
 if (typeof window !== "undefined" && location.pathname.startsWith("/previa")) {
   const original = window.fetch;
-  window.fetch = (input, init) => (location.pathname.startsWith("/previa") && new Headers(init?.headers).has("next-action") ? new Promise<Response>(() => {}) : original(input, init));
+  const parada = (url: string, init?: RequestInit) => new Headers(init?.headers).has("next-action") || /\/api\/(upload|demo)\b/.test(url);
+  window.fetch = (input, init) =>
+    location.pathname.startsWith("/previa") && parada(input instanceof Request ? input.url : String(input), init) ? new Promise<Response>(() => {}) : original(input, init);
 }
 
 export function NoServer() {

@@ -25,6 +25,7 @@
 >   O código em `desktop/` já é o **HubScan Campo 0.4.0** (visual da plataforma, arquivo `.hubscan`; lê também `.archray`). Para sair o
 >   instalador novo: push + tag `campo-v0.4.0` e depois atualizar `src/lib/campo/release.ts` e o aviso da página. Mantidos de propósito: o
 >   identificador `br.com.archray.campo`, o IndexedDB `archray-campo` e o `format` do manifesto (quem já usa não perde projetos).
+> - Prints das aulas e da documentação: `node scripts/academy-shots.mjs` e `node scripts/academy-shots-celular.mjs` (usam /previa na 3035, sem login nem banco).
 > - Marca em fundo escuro: `HubMark onDark` (círculo de trás #B8395C). Prévia da área logada sem login: /previa (só em desenvolvimento).
 > - As regras abaixo sobre "site v2", "Anthropic" e "site vende o serviço" valem para o ArchRay no ar, não para o HubScan.
 > - `.env.local` daqui tem um banco falso de propósito: login e envio de formulário não funcionam nesta cópia.

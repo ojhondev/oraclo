@@ -8,7 +8,7 @@ import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { upload } from "@/lib/upload-client";
 import { toast } from "sonner";
-import { ArrowLeft, Box as BoxIcon, Download, Frame, Grid3x3, Loader2, Move3d, Ruler, Sparkles, Trash2 } from "lucide-react";
+import { ArrowLeft, Box as BoxIcon, ChevronDown, ChevronUp, Download, Frame, Grid3x3, Loader2, Move3d, Ruler, Sparkles, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -93,7 +93,13 @@ export function ModelViewer({
   const [progress, setProgress] = useState<number | null>(0);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<{ count: number; total: number; dims: [number, number, number]; origin: [number, number, number] } | null>(null);
-  const [tool, setTool] = useState<Tool>("orbitar");
+  const [tool, setToolState] = useState<Tool>("orbitar");
+  /** No celular o painel fica embaixo e abre com a ferramenta; no computador está sempre à direita. */
+  const [panel, setPanel] = useState(false);
+  const setTool = useCallback((t: Tool) => {
+    setToolState(t);
+    setPanel(t !== "orbitar");
+  }, []);
   const [measure, setMeasure] = useState<THREE.Vector3[]>([]);
   const [orthoPts, setOrthoPts] = useState<THREE.Vector3[]>([]);
   const [pointSize, setPointSize] = useState(2);
@@ -406,7 +412,7 @@ export function ModelViewer({
     if (progress != null || heavy || !needsScale || askedScale.current) return;
     askedScale.current = true;
     setTool("medir");
-  }, [progress, heavy, needsScale]);
+  }, [progress, heavy, needsScale, setTool]);
 
   /* ── marcadores (medição e ortofoto) ── */
   useEffect(() => {
@@ -702,40 +708,42 @@ export function ModelViewer({
 
   return (
     <div className="flex h-svh min-h-0 flex-col pt-[env(safe-area-inset-top)]">
-      <header className="flex flex-wrap items-center gap-2 border-b bg-background px-3 py-2 sm:px-4">
-        <Button variant="ghost" size="icon-sm" asChild aria-label="Voltar">
+      <header className="flex flex-wrap items-center gap-x-2 gap-y-2 border-b bg-background px-3 py-2.5 sm:px-4">
+        <Button variant="ghost" size="icon" asChild aria-label="Voltar">
           <Link href={`/bens/${siteId}`}>
             <ArrowLeft />
           </Link>
         </Button>
-        <div className="mr-auto grid min-w-0 leading-tight">
-          <span className="truncate text-[12px] text-muted-foreground">Modelo 3D</span>
-          <span className="truncate text-[15px] font-medium">{output.name}</span>
+        <div className="grid min-w-0 flex-1 leading-tight">
+          <span className="truncate text-[13px] text-muted-foreground">Modelo 3D</span>
+          <span className="truncate text-[17px] font-semibold tracking-[-0.025em]">{output.name}</span>
         </div>
-        <div className="flex items-center gap-1 rounded-full bg-muted p-0.5">
+        <div role="radiogroup" aria-label="Ferramenta" className="order-last flex w-full items-center gap-1 rounded-full bg-muted p-1 md:order-none md:w-auto">
           {([
             ["orbitar", "Navegar", Move3d],
             ["medir", "Medir", Ruler],
-            ["ortofoto", "Gerar ortofoto", Frame],
+            ["ortofoto", "Gerar vista", Frame],
           ] as const).map(([k, label, Icon]) => (
             <button
               key={k}
+              role="radio"
+              aria-checked={tool === k}
               onClick={() => setTool(k)}
-              className={cn("flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px]", tool === k ? "bg-card ring-1 ring-border" : "text-muted-foreground hover:text-foreground")}
+              className={cn("flex h-10 flex-1 items-center justify-center gap-2 rounded-full px-3 text-[14.5px] font-medium whitespace-nowrap md:flex-none md:px-4", tool === k ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground")}
             >
-              <Icon className="size-3.5" /> {label}
+              <Icon className="hidden size-4 min-[420px]:block" /> {label}
             </button>
           ))}
         </div>
-        <Button variant="outline" size="sm" asChild>
-          <a href={`${output.url}?download=1`}>
-            <Download /> Baixar
+        <Button variant="outline" asChild>
+          <a href={`${output.url}?download=1`} aria-label="Baixar o modelo">
+            <Download /> <span className="hidden sm:inline">Baixar</span>
           </a>
         </Button>
       </header>
 
-      <div className="flex min-h-0 flex-1">
-        <div className="relative min-w-0 flex-1 bg-canvas">
+      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+        <div className="relative min-h-0 min-w-0 flex-1 bg-canvas">
           <div
             ref={wrapRef}
             className={cn("absolute inset-0", tool !== "orbitar" && "cursor-crosshair")}
@@ -743,17 +751,17 @@ export function ModelViewer({
             onPointerUp={pick}
             onDoubleClick={recenter}
           />
-          <div className="absolute top-3 left-1/2 flex -translate-x-1/2 gap-0.5 rounded-full bg-[#142127]/90 p-1 text-[12.5px] text-white">
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-0.5 rounded-2xl bg-white p-1.5 text-[14px] font-medium text-[#142127] ring-1 ring-black/10">
             {VIEWS.map((v) => (
-              <button key={v.id} onClick={() => goTo(v.id)} className="h-8 rounded-full px-3 hover:bg-white/20">
+              <button key={v.id} onClick={() => goTo(v.id)} className="h-10 rounded-xl px-3.5 hover:bg-black/8">
                 {v.label}
               </button>
             ))}
           </div>
           {progress != null && (
-            <div className="absolute inset-0 grid place-items-center text-[14px] text-white">
-              <span className="flex items-center gap-2 rounded-full bg-[#142127]/90 px-4 py-2">
-                <Loader2 className="size-4 animate-spin" /> Carregando modelo… {progress}%
+            <div className="absolute inset-0 grid place-items-center text-[16px] font-semibold text-[#142127]">
+              <span className="flex items-center gap-2.5 rounded-full bg-white px-5 py-3">
+                <Loader2 className="size-5 animate-spin" /> Carregando modelo… {progress}%
               </span>
             </div>
           )}
@@ -761,88 +769,92 @@ export function ModelViewer({
             <button
               onClick={() => setTool("medir")}
               className={cn(
-                "absolute top-3 left-3 z-10 flex max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-medium",
-                scaleState.tone === "ok" ? "bg-emerald-600 text-white" : scaleState.tone === "warn" ? "bg-amber-400 text-black" : "bg-[#142127]/90 text-white",
+                "absolute top-3 left-3 z-10 flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-full px-4 py-2.5 text-[14.5px] font-semibold",
+                scaleState.tone === "ok" ? "bg-emerald-700 text-white" : scaleState.tone === "warn" ? "bg-[#ff4400] text-white" : "bg-white text-[#142127]",
               )}
               title="Ver ou ajustar a escala"
             >
-              <Ruler className="size-3.5 shrink-0" /> <span className="truncate">{scaleState.label}</span>
+              <Ruler className="size-4 shrink-0" /> <span className="truncate">{scaleState.label}</span>
             </button>
           )}
           {heavy && (
             <div className="absolute inset-0 grid place-items-center p-4">
-              <div className="grid max-w-md gap-3 rounded-2xl border bg-background p-5 text-[14px] shadow-lg">
-                <p className="text-[16px] font-medium">Esta nuvem precisa ser otimizada antes de abrir</p>
+              <div className="grid max-w-lg gap-4 rounded-3xl border bg-background p-6 text-[16px] leading-relaxed">
+                <p className="h-display text-[28px]">Esta nuvem precisa ser otimizada antes de abrir</p>
                 <p className="text-muted-foreground">
                   O arquivo tem {Math.round(output.bytes / 1024 / 1024)} MB. Aberto inteiro, ele trava o navegador. Otimizada, a nuvem abre
                   na hora e carrega só o que aparece na tela, como num mapa.
                 </p>
-                <OptimizeCloud siteId={siteId} outputId={output.id} canEdit={canEdit} size="default" onReady={() => window.location.reload()} />
-                <a href={output.url} download className="text-[13px] text-muted-foreground underline-offset-4 hover:underline">
+                <OptimizeCloud siteId={siteId} outputId={output.id} canEdit={canEdit} size="lg" onReady={() => window.location.reload()} />
+                <a href={output.url} download className="text-[15px] font-medium underline underline-offset-4">
                   Ou baixe o arquivo original ({output.format.toUpperCase()})
                 </a>
               </div>
             </div>
           )}
           {error && (
-            <div className="absolute inset-x-4 top-4 rounded-xl bg-background p-4 text-[14px]">
+            <div className="absolute inset-x-4 top-4 z-10 rounded-2xl bg-background p-5 text-[16px]">
               {error}
             </div>
           )}
           {info && (
-            <div className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-[#142127]/90 px-3 py-1.5 text-[12px] text-white">
+            <div className="pointer-events-none absolute right-3 bottom-[76px] left-3 mx-auto w-fit rounded-full bg-[#142127] px-3.5 py-1.5 text-center text-[13px] text-white lg:right-auto lg:bottom-3 lg:mx-0">
               {info.count.toLocaleString("pt-BR")} {output.format === "glb" ? "vértices" : "pontos"}
               {info.total > info.count && ` (de ${info.total.toLocaleString("pt-BR")})`} · {nf(info.dims[0] * k, 1)} × {nf(info.dims[1] * k, 1)} × {nf(info.dims[2] * k, 1)} m
             </div>
           )}
         </div>
 
-        <aside className="thin-scroll hidden w-80 shrink-0 overflow-y-auto border-l bg-background p-4 lg:block">
+        <button type="button" onClick={() => setPanel((v) => !v)} aria-expanded={panel} className="flex h-12 shrink-0 items-center justify-between border-t bg-background px-4 text-[15px] font-semibold lg:hidden">
+          {tool === "orbitar" ? "Como navegar e exibir" : tool === "medir" ? "Medir e definir a escala" : "Gerar vista em escala"}
+          {panel ? <ChevronDown className="size-5" /> : <ChevronUp className="size-5" />}
+        </button>
+        <aside className={cn("thin-scroll max-h-[46svh] shrink-0 overflow-y-auto flex-col bg-background px-4 pb-5 lg:flex lg:max-h-none lg:w-[360px] lg:border-l lg:p-5 lg:pb-24", panel ? "flex" : "hidden")}>
           {layers.length > 1 && (
-            <div className="mb-4 grid gap-1 border-b pb-4 text-[13.5px]">
-              <p className="mb-1 text-[12px] text-muted-foreground">Camadas</p>
+            <div className="grid gap-1 text-[15px] max-lg:order-last max-lg:mt-5 max-lg:border-t max-lg:pt-5 lg:mb-5 lg:border-b lg:pb-5">
+              <p className="mb-1 text-[17px] font-semibold tracking-[-0.025em]">Camadas</p>
               {layers.map((l) => (
                 <Link
                   key={l.id}
                   href={`/bens/${siteId}/modelos/${l.id}`}
-                  className={cn("flex items-center gap-2 rounded-lg px-2.5 py-2", l.id === output.id ? "bg-muted font-medium" : "text-muted-foreground hover:bg-muted")}
+                  className={cn("flex h-11 items-center gap-2.5 rounded-xl px-3", l.id === output.id ? "bg-muted font-semibold" : "text-muted-foreground hover:bg-muted")}
                 >
-                  {l.kind === "nuvem" ? <Sparkles className="size-3.5" /> : <BoxIcon className="size-3.5" />}
+                  {l.kind === "nuvem" ? <Sparkles className="size-4" /> : <BoxIcon className="size-4" />}
                   <span className="truncate">{l.kind === "nuvem" ? "Nuvem de pontos" : "Modelo 3D"}</span>
                 </Link>
               ))}
             </div>
           )}
           {tool === "orbitar" && (
-            <div className="grid gap-4 text-[13.5px]">
+            <div className="grid gap-5 text-[15px] leading-relaxed">
               <p className="text-muted-foreground">
-                Arraste para girar, botão direito para mover, roda para aproximar. Dê <b className="font-medium text-foreground">duplo clique</b> em um ponto para girar em torno dele.
+                Arraste para girar, botão direito para mover, roda para aproximar. Dê <b className="font-semibold text-foreground">duplo clique</b> em um ponto para girar em torno dele.
               </p>
-              <button onClick={() => setShowGrid((v) => !v)} className={cn("flex h-9 items-center gap-2 rounded-lg border px-3", showGrid && "bg-muted")}>
+              <button aria-pressed={showGrid} onClick={() => setShowGrid((v) => !v)} className={cn("flex h-11 items-center gap-2.5 rounded-full border border-input px-4 font-medium", showGrid && "border-foreground bg-muted")}>
                 <Grid3x3 className="size-4" /> Grade no chão
               </button>
               {output.meta?.potree && (
-                <button onClick={() => setEdl((v) => !v)} className={cn("flex h-9 items-center gap-2 rounded-lg border px-3", edl && "bg-muted")}>
+                <button aria-pressed={edl} onClick={() => setEdl((v) => !v)} className={cn("flex h-11 items-center gap-2.5 rounded-full border border-input px-4 font-medium", edl && "border-foreground bg-muted")}>
                   <Sparkles className="size-4" /> Sombreamento de volume
                 </button>
               )}
               {output.format !== "glb" && (
                 <label className="grid gap-1.5">
-                  <span className="text-muted-foreground">Tamanho do ponto: {pointSize}px</span>
-                  <input type="range" min={1} max={8} step={0.5} value={pointSize} onChange={(e) => setPointSize(Number(e.target.value))} className="accent-current" />
+                  <span className="font-medium">Tamanho do ponto: {pointSize}px</span>
+                  <input type="range" min={1} max={8} step={0.5} value={pointSize} onChange={(e) => setPointSize(Number(e.target.value))} className="h-8 accent-foreground" />
                 </label>
               )}
               {!scale && info && Math.max(...info.dims) > 2000 && (
-                <p className="rounded-xl bg-muted p-3">As dimensões parecem grandes demais — o arquivo pode estar em milímetros. O HubScan considera metros.</p>
+                <p className="rounded-xl bg-peach px-4 py-3">As dimensões parecem grandes demais: o arquivo pode estar em milímetros. O HubScan considera metros.</p>
               )}
             </div>
           )}
           {tool === "medir" && (
-            <div className="grid gap-3 text-[13.5px]">
+            <div className="grid gap-4 text-[15px] leading-relaxed">
               {needsScale ? (
-                <div className="grid gap-2 rounded-xl border-2 border-amber-400 p-3">
-                  <p className="font-medium">Defina a escala em 3 passos</p>
-                  <ol className="grid gap-1.5">
+                <div className="grid gap-3 rounded-2xl bg-peach p-4">
+                  <p className="text-[17px] font-semibold tracking-[-0.025em]">Defina a escala em 3 passos</p>
+                  <ol className="grid gap-2.5">
                     {[
                       "Clique numa ponta de algo que você mediu com trena (largura de uma porta, janela ou vão)",
                       "Clique na outra ponta",
@@ -852,7 +864,7 @@ export function ModelViewer({
                       const current = i === Math.min(2, measure.length);
                       return (
                         <li key={s} className={cn("flex gap-2", current ? "text-foreground" : "text-muted-foreground")}>
-                          <span className={cn("grid size-5 shrink-0 place-items-center rounded-full border text-[12px]", (done || current) && "border-foreground", done && "bg-foreground text-background")}>
+                          <span className={cn("grid size-7 shrink-0 place-items-center rounded-full border border-current text-[14px] font-semibold", (done || current) && "border-foreground", done && "bg-foreground text-background")}>
                             {i + 1}
                           </span>
                           <span className={cn(current && "font-medium")}>{s}</span>
@@ -860,22 +872,22 @@ export function ModelViewer({
                       );
                     })}
                   </ol>
-                  <p className="text-[12px] text-muted-foreground">Dica: use as vistas Frente ou Lado e aproxime bem para clicar nos cantos com precisão.</p>
+                  <p className="text-[14px]">Dica: use as vistas Frente ou Lado e aproxime bem para clicar nos cantos com precisão.</p>
                 </div>
               ) : (
                 <p className="text-muted-foreground">Clique em dois pontos do modelo.</p>
               )}
-              <div className="rounded-xl border p-4 text-center">
-                <p className="text-[12.5px] text-muted-foreground">Distância</p>
-                <p className="text-[26px] font-medium tabular-nums">{dist == null ? "—" : `${nf(dist, 3)} m`}</p>
+              <div className="rounded-2xl bg-sky p-4 text-center">
+                <p className="text-[14px]">Distância</p>
+                <p className="text-[34px] leading-tight font-semibold tracking-[-0.03em] tabular-nums">{dist == null ? "0,000 m" : `${nf(dist, 3)} m`}</p>
               </div>
               {measure.length > 0 && (
-                <Button variant="ghost" size="sm" onClick={() => setMeasure([])}>
+                <Button variant="outline" onClick={() => setMeasure([])}>
                   <Trash2 /> Limpar
                 </Button>
               )}
-              <div className="grid gap-2 rounded-xl border p-3">
-                <p className="font-medium">Escala do modelo</p>
+              <div className="grid gap-3 rounded-2xl border p-4">
+                <p className="text-[17px] font-semibold tracking-[-0.025em]">Escala do modelo</p>
                 {scale?.source === "marcador" ? (
                   <p className="text-muted-foreground">
                     Calculada sozinha pelo marcador HubScan ({scale.markers} {scale.markers === 1 ? "quadrado" : "quadrados"} em {scale.images} quadros
@@ -887,7 +899,7 @@ export function ModelViewer({
                     Calibrado: {nf(scale.meters, 3)} m medidos entre dois pontos (fator {scale.factor.toPrecision(5)}). As medidas, áreas e ortofotos já usam essa escala.
                   </p>
                 ) : needsScale ? null : fromMotor ? (
-                  <p className="rounded-lg bg-amber-100 p-2.5 text-amber-950 dark:bg-amber-400/15 dark:text-amber-200">
+                  <p className="rounded-xl bg-peach px-4 py-3">
                     <b>Sem escala.</b> O marcador não apareceu na gravação, então o modelo tem tamanho arbitrário: medidas, áreas e orçamento não valem. Meça
                     algo de tamanho conhecido (um vão de porta, por exemplo), clique nos dois pontos e informe a medida real.
                   </p>
@@ -898,15 +910,15 @@ export function ModelViewer({
                 )}
                 {canEdit ? (
                   <>
-                    <label className="grid gap-1">
-                      <span className="text-[12px] text-muted-foreground">Distância real entre os dois pontos (m)</span>
+                    <label className="grid gap-1.5">
+                      <span className="text-[14px] font-medium">Distância real entre os dois pontos (m)</span>
                       <Input inputMode="decimal" value={realM} onChange={(e) => setRealM(e.target.value)} placeholder="Ex.: 0,80" disabled={measure.length !== 2} autoFocus={needsScale && measure.length === 2} key={measure.length === 2 ? "pronto" : "espera"} />
                     </label>
-                    <Button size="sm" onClick={calibrate} disabled={measure.length !== 2 || !realM.trim() || savingScale}>
+                    <Button size="lg" variant={needsScale ? "brand" : "default"} onClick={calibrate} disabled={measure.length !== 2 || !realM.trim() || savingScale}>
                       {savingScale ? <Loader2 className="animate-spin" /> : <Ruler />} {needsScale ? "Salvar escala" : "Calibrar com estes pontos"}
                     </Button>
                     {scale && (
-                      <Button variant="ghost" size="sm" onClick={resetScale} disabled={savingScale}>
+                      <Button variant="ghost" onClick={resetScale} disabled={savingScale}>
                         Remover calibração
                       </Button>
                     )}
@@ -918,65 +930,65 @@ export function ModelViewer({
             </div>
           )}
           {tool === "ortofoto" && (
-            <div className="grid gap-4 text-[13.5px]">
+            <div className="grid gap-5 text-[15px] leading-relaxed">
               {fromMotor && !scale && (
-                <p className="rounded-lg bg-amber-100 p-2.5 text-amber-950 dark:bg-amber-400/15 dark:text-amber-200">
-                  Modelo sem escala: a ortofoto sai sem medidas e você define a escala depois, no mapa de danos. Ou calibre antes em <b>Medir</b>.
+                <p className="rounded-xl bg-peach px-4 py-3">
+                  Modelo sem escala: a vista sai sem medidas e você define a escala depois, no mapa de danos. Ou calibre antes em <b>Medir</b>.
                 </p>
               )}
-              <ol className="grid gap-1.5">
+              <ol className="grid gap-2.5">
                 {["Canto inferior esquerdo da fachada", "Canto inferior direito", "Um ponto na altura do topo"].map((s, i) => (
-                  <li key={s} className={cn("flex items-center gap-2", orthoPts.length > i ? "text-foreground" : "text-muted-foreground")}>
-                    <span className={cn("grid size-5 place-items-center rounded-full border text-[12px]", orthoPts.length > i && "border-foreground bg-foreground text-background")}>{i + 1}</span>
+                  <li key={s} className={cn("flex items-center gap-3", orthoPts.length > i ? "text-foreground" : "text-muted-foreground")}>
+                    <span className={cn("grid size-7 shrink-0 place-items-center rounded-full border border-current text-[14px] font-semibold", orthoPts.length > i && "border-foreground bg-foreground text-background")}>{i + 1}</span>
                     {s}
                   </li>
                 ))}
               </ol>
               {frame ? (
                 <>
-                  <p className="rounded-lg bg-muted px-3 py-2">
-                    Área: <b className="font-medium">{nf(frame.width * k)} × {nf(frame.height * k)} m</b>
+                  <p className="rounded-xl bg-sky px-4 py-3">
+                    Área: <b className="font-semibold">{nf(frame.width * k)} × {nf(frame.height * k)} m</b>
                   </p>
                   {canEdit ? (
                     <div className="grid gap-3">
-                      <label className="grid gap-1">
-                        <span className="text-muted-foreground">Nome</span>
+                      <label className="grid gap-1.5">
+                        <span className="text-[14px] font-medium">Nome</span>
                         <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Ex.: Fachada principal" />
                       </label>
-                      <label className="grid gap-1">
-                        <span className="text-muted-foreground">Área</span>
+                      <label className="grid gap-1.5">
+                        <span className="text-[14px] font-medium">Área</span>
                         <SimpleSelect options={elements} value={form.elementId || "__none"} onValueChange={(v) => setForm({ ...form, elementId: v })} allowNone noneLabel="Nenhuma" />
                       </label>
-                      <div className="grid grid-cols-3 gap-2">
-                        <label className="grid gap-1">
-                          <span className="text-[12px] text-muted-foreground">mm/pixel</span>
+                      <div className="grid grid-cols-3 items-end gap-2">
+                        <label className="grid gap-1.5">
+                          <span className="text-[14px] font-medium">mm/pixel</span>
                           <Input inputMode="decimal" value={form.mm} placeholder={String(defaultMm)} onChange={(e) => setForm({ ...form, mm: e.target.value })} />
                         </label>
-                        <label className="grid gap-1">
-                          <span className="text-[12px] text-muted-foreground">À frente (m)</span>
+                        <label className="grid gap-1.5">
+                          <span className="text-[14px] font-medium">À frente (m)</span>
                           <Input inputMode="decimal" value={form.front} onChange={(e) => setForm({ ...form, front: e.target.value })} />
                         </label>
-                        <label className="grid gap-1">
-                          <span className="text-[12px] text-muted-foreground">Atrás (m)</span>
+                        <label className="grid gap-1.5">
+                          <span className="text-[14px] font-medium">Atrás (m)</span>
                           <Input inputMode="decimal" value={form.back} onChange={(e) => setForm({ ...form, back: e.target.value })} />
                         </label>
                       </div>
-                      <p className="text-[12.5px] text-muted-foreground">
+                      <p className="text-[14px] text-muted-foreground">
                         Imagem de {pxW.toLocaleString("pt-BR")} × {pxH.toLocaleString("pt-BR")} px. Só entra o que estiver entre {form.front} m à frente e {form.back} m atrás do plano.
                       </p>
-                      <Button onClick={generate} disabled={!!gen}>
+                      <Button size="lg" variant="brand" className="h-auto min-h-12 whitespace-normal" onClick={generate} disabled={!!gen}>
                         {gen ? <Loader2 className="animate-spin" /> : <Frame />} {gen ?? "Gerar e abrir no mapa de danos"}
                       </Button>
-                      <Button variant="ghost" size="sm" onClick={() => setOrthoPts([])}>
+                      <Button variant="ghost" onClick={() => setOrthoPts([])}>
                         Recomeçar
                       </Button>
                     </div>
                   ) : (
-                    <p className="text-muted-foreground">Somente técnicos e administradores geram ortofotos.</p>
+                    <p className="text-muted-foreground">Somente técnicos e administradores geram vistas.</p>
                   )}
                 </>
               ) : (
-                <p className="text-muted-foreground">Clique sobre o modelo nos pontos indicados. A ortofoto sai alinhada ao plano da fachada, já em escala.</p>
+                <p className="text-muted-foreground">Clique sobre o modelo nos pontos indicados. A vista sai de frente para a fachada, já em escala.</p>
               )}
             </div>
           )}

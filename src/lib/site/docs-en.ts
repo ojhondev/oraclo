@@ -58,7 +58,7 @@ export const DOC_STEPS_EN: DocStep[] = [
       "Check the preview. Choose Só o retângulo (rectangle only) or Parede inteira (whole wall — the view extends beyond the rectangle; adjust the margins).",
       "Click Retificar e abrir no editor (Rectify and open in the editor). The image comes out flat, to scale, and opens ready for marking damage.",
     ],
-    shot: { src: "/docs/04-retificar.jpg", alt: "Rectification screen with the four corners marked on the church photo", caption: "Corners on the facade, a straight line for the lens (blue), a check measurement (yellow) and the estimated precision." },
+    shot: { src: "/docs/04-retificar.jpg", alt: "Rectification screen with the four corners marked on the church photo", caption: "Corners on the facade, the real measurements beside it and the precision tools above the photo." },
     tips: [
       "The estimated precision (95% confidence) is stored with the view and goes into the report. With a check measurement it stops being an estimate and becomes a measurement.",
       "Extra control points (5 or more in total) enable a least-squares fit and show the error at each point — useful for long facades.",
@@ -96,7 +96,7 @@ export const DOC_STEPS_EN: DocStep[] = [
       "Click on the damage. Click again to add more parts; Shift + click removes what is not damage.",
       "In Stain mode, adjust the tolerance (or use the − and + keys) until the outline is tight. Click Salvar dano (Save damage) or press Enter.",
     ],
-    shot: { src: "/docs/07-contorno-ia.jpg", alt: "AI outlining in Stain mode tracing peeling paint", caption: "Stain mode: one click on the peeling paint and the outline is ready; tolerance adjusts the reach." },
+    shot: { src: "/docs/07-contorno-ia.jpg", alt: "AI outlining in Stain mode", caption: "Stain mode: click the damage and adjust the tolerance until the outline covers the right area." },
     tips: ["Zoom in before clicking: the AI analyses the visible part of the image, so more zoom means more detail.", "The first time, Element mode downloads the AI model (a few MB). After that it stays cached in the browser."],
   },
   {
@@ -109,7 +109,7 @@ export const DOC_STEPS_EN: DocStep[] = [
       "Click a suggestion to zoom in. If the class is wrong, change it under Classe do dano.",
       "Enter (or Aceitar como dano) turns the suggestion into a damage; Delete (or Não é dano) discards it. The next one opens by itself.",
     ],
-    shot: { src: "/docs/12-deteccao.jpg", alt: "Editor with dashed suggestions from automatic detection and the list in the right panel", caption: "Dashed suggestions on the Carmo facade, each with its confidence in the right panel." },
+    shot: { src: "/docs/12-deteccao.jpg", alt: "Editor with dashed suggestions from automatic detection and the list in the right panel", caption: "Dashed suggestions on the facade, each with its confidence in the right panel." },
     tips: [
       "Use the minimum confidence (Confiança mínima) to hide doubtful suggestions.",
       "It works best on rectified facades with light render. On dark stone, strong textures and shadows, check more carefully.",
@@ -162,7 +162,7 @@ export const DOC_STEPS_EN: DocStep[] = [
       "The first time, align the two views: click a point on the before view (corners of windows, doors, cornices) and the same point on the after view. Repeat with at least 4 well-spread pairs and save.",
       "Use the Curtain (drag the divider) or Side by side. The right panel counts new damage, damage that grew, shrank or is no longer visible, and shows the quantities on both dates.",
     ],
-    shot: { src: "/docs/13-comparar.jpg", alt: "Side-by-side comparison of the Carmo facade in 2010 and 2021, with the summary of changes", caption: "Carmo, 2010 × 2021: the 2021 night photo aligned over the 2010 facade, with the changes counted in the panel." },
+    shot: { src: "/docs/13-comparar.jpg", alt: "Comparison of two surveys of the same facade, with the summary of changes", caption: "Two surveys of the same facade, with the changes counted in the panel (sample data)." },
     tips: [
       "Alignment corrects perspective: the after photo can be taken from another angle or distance. With 5 or more pairs, the mean error shows whether a point was marked wrong (the pair turns orange).",
       "Only what appears in both views counts. If the new photo shows only part of the facade, the rest is left out.",
@@ -201,7 +201,7 @@ export const DOC_STEPS_EN: DocStep[] = [
       "Each mission only counts when you actually do it: place the corners, correct the lens, check the scale on the central door, rectify, mark damage, use the AI, set the GUT, look at the prices and generate the report. Each one is worth XP.",
       "At the end, click Refazer do zero (Start over): everything done in the demo is erased and you start again from mission 1 — as many times as you like.",
     ],
-    shot: { src: "/docs/10-missoes.jpg", alt: "Guided demo missions panel over the editor", caption: "Mission 8 of 13: the panel explains what to do and highlights the AI outlining wand." },
+    shot: { src: "/docs/10-missoes.jpg", alt: "Guided demo missions panel", caption: "Mission 8 of 13: the panel explains what to do and shows your progress." },
     tips: ["The demo doesn't touch your other projects. You can leave at any time (the panel's X) and come back later."],
   },
 ];

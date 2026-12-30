@@ -363,33 +363,33 @@ export function DemoTour() {
   if (!mission) {
     const mins = saved.finishedAt ? Math.max(1, Math.round((saved.finishedAt - saved.startedAt) / 60000)) : null;
     return (
-      <div className="fixed inset-0 z-[70] grid place-items-center bg-black/60 p-4 " role="dialog" aria-modal="true" aria-label="Demonstração concluída">
-        <div className="w-full max-w-md rounded-2xl border bg-popover p-6 text-popover-foreground shadow-2xl">
-          <div className="mb-4 grid size-12 place-items-center rounded-full bg-foreground text-background">
-            <Trophy className="size-6" />
+      <div className="fixed inset-0 z-[70] grid place-items-center overflow-y-auto bg-[#142127]/72 p-4" role="dialog" aria-modal="true" aria-label="Demonstração concluída">
+        <div className="w-full max-w-xl rounded-3xl bg-popover p-6 text-popover-foreground sm:p-8">
+          <div className="mb-5 grid size-16 place-items-center rounded-full bg-mint">
+            <Trophy className="size-7" />
           </div>
-          <p className="text-[13.5px] text-muted-foreground">Demonstração concluída{mins ? ` em ${mins} min` : ""}</p>
-          <h2 className="mt-1 text-[22px] leading-tight font-medium">Você fez o fluxo inteiro do HubScan</h2>
-          <p className="mt-2 text-[15px] text-muted-foreground">
+          <p className="label">Demonstração concluída{mins ? ` em ${mins} min` : ""}</p>
+          <h2 className="h-display mt-2 text-[36px]">Você fez o fluxo inteiro do HubScan</h2>
+          <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">
             Da foto em perspectiva ao laudo: retificação com lente e conferência, danos à mão e com IA, prioridade GUT, orçamento e painel.{" "}
             <b className="font-medium text-foreground">{saved.xp} de {TOTAL_XP} XP.</b>
           </p>
-          <ul className="mt-4 grid grid-cols-2 gap-1.5 text-[13.5px]">
+          <ul className="mt-5 hidden gap-x-4 gap-y-2 text-[15px] sm:grid sm:grid-cols-2">
             {MISSIONS.map((m) => (
               <li key={m.id} className="flex items-center gap-1.5">
-                <Check className="size-3.5 shrink-0" /> <span className="truncate">{m.title}</span>
+                <Check className="size-4 shrink-0" /> <span className="truncate">{m.title}</span>
               </li>
             ))}
           </ul>
           <div className="mt-6 grid gap-2 sm:grid-cols-2">
-            <Button onClick={() => run(true)} disabled={pending}>
+            <Button size="lg" variant="outline" onClick={() => run(true)} disabled={pending}>
               {pending ? <Loader2 className="animate-spin" /> : <RotateCcw />} Refazer do zero
             </Button>
-            <Button variant="outline" onClick={quit}>
+            <Button size="lg" variant="brand" className="sm:order-first" onClick={quit}>
               Usar o HubScan
             </Button>
           </div>
-          <p className="mt-3 text-[13px] text-muted-foreground">
+          <p className="mt-4 text-[14px] text-muted-foreground">
             Refazer apaga a vista e os danos da demonstração e começa de novo da missão 1. Seus outros projetos não são tocados.
           </p>
         </div>
@@ -403,37 +403,37 @@ export function DemoTour() {
       {rect && mission.target && !saved.min && (
         <div
           aria-hidden
-          className="pointer-events-none fixed z-[55] rounded-xl ring-2 ring-foreground transition-all duration-300"
+          className="pointer-events-none fixed z-[55] rounded-xl ring-3 ring-brand transition-all duration-300"
           style={{ left: rect.left - pad, top: rect.top - pad, width: rect.width + pad * 2, height: rect.height + pad * 2 }}
         >
-          <span className="absolute inset-0 animate-ping rounded-xl ring-2 ring-foreground/60" />
+          <span className="absolute inset-0 animate-ping rounded-xl ring-3 ring-brand/60" />
         </div>
       )}
 
-      <div className="fixed bottom-4 z-[56] w-[min(340px,calc(100vw-32px))]" style={{ left }}>
+      <div className="fixed bottom-[80px] z-[56] w-[min(380px,calc(100vw-32px))] lg:bottom-4" style={{ left }}>
         {celebrate && (
-          <div className="mb-2 flex items-center gap-2 rounded-xl bg-foreground px-3 py-2 text-[14px] text-background shadow-lg animate-in fade-in slide-in-from-bottom-2">
+          <div className="mb-2 flex items-center gap-2 rounded-2xl bg-mint px-4 py-3 text-[15px] font-semibold text-foreground animate-in fade-in slide-in-from-bottom-2">
             <Sparkles className="size-4 shrink-0" />
             <span className="min-w-0 flex-1 truncate">Missão concluída: {celebrate.title}</span>
             <b className="tabular-nums">+{celebrate.xp} XP</b>
           </div>
         )}
-        <div className="overflow-hidden rounded-2xl border bg-popover text-popover-foreground shadow-2xl">
-          <div className="flex items-center gap-2 border-b px-3.5 py-2.5">
-            <span className="grid size-6 place-items-center rounded-full bg-foreground text-[12.5px] font-medium text-background tabular-nums">{saved.step + 1}</span>
+        <div className="overflow-hidden rounded-3xl border border-foreground/25 bg-popover text-popover-foreground">
+          <div className="flex items-center gap-3 px-4 pt-4">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground text-[15px] font-semibold text-background tabular-nums">{saved.step + 1}</span>
             <div className="min-w-0 flex-1 leading-tight">
               <p className="truncate text-[13px] text-muted-foreground">Demonstração · Igreja do Carmo</p>
-              <p className="truncate text-[14.5px] font-medium">{mission.title}</p>
+              <p className="text-[17px] leading-tight font-semibold tracking-[-0.025em]">{mission.title}</p>
             </div>
-            <button onClick={() => minimize(!saved.min)} aria-label={saved.min ? "Abrir missão" : "Minimizar missão"} className="grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground">
-              {saved.min ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
+            <button onClick={() => minimize(!saved.min)} aria-label={saved.min ? "Abrir missão" : "Minimizar missão"} className="grid size-10 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
+              {saved.min ? <ChevronUp className="size-5" /> : <ChevronDown className="size-5" />}
             </button>
-            <button onClick={quit} aria-label="Sair da demonstração" title="Sair (o projeto continua lá)" className="grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground">
+            <button onClick={quit} aria-label="Sair da demonstração" title="Sair (o projeto continua lá)" className="grid size-10 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
               <X className="size-4" />
             </button>
           </div>
           {/* progresso */}
-          <div className="px-3.5 pt-2.5">
+          <div className={cn("px-4 pt-3", saved.min && "pb-4")}>
             <div className="flex items-center justify-between text-[13px] text-muted-foreground tabular-nums">
               <span>
                 Missão {saved.step + 1} de {MISSIONS.length}
@@ -444,16 +444,16 @@ export function DemoTour() {
             </div>
             <div className="mt-1 flex gap-1" aria-hidden>
               {MISSIONS.map((m, i) => (
-                <span key={m.id} className={cn("h-1.5 flex-1 rounded-full", i < saved.step ? "bg-foreground" : i === saved.step ? "bg-foreground/45" : "bg-muted")} />
+                <span key={m.id} className={cn("h-1.5 flex-1 rounded-full", i < saved.step ? "bg-foreground" : i === saved.step ? "bg-brand" : "bg-muted")} />
               ))}
             </div>
             <span className="sr-only">{pct}% concluído</span>
           </div>
           {!saved.min && (
-            <div className="px-3.5 pt-3 pb-3.5">
-              <ol className="grid gap-1.5 text-[14px] leading-snug">
+            <div className="px-4 pt-4 pb-4">
+              <ol className="grid gap-2 text-[15.5px] leading-snug">
                 {mission.how.map((h, i) => (
-                  <li key={i} className="grid grid-cols-[18px_1fr] gap-1">
+                  <li key={i} className="grid grid-cols-[20px_1fr] gap-1">
                     <span className="text-muted-foreground tabular-nums">{i + 1}.</span>
                     <span>{h}</span>
                   </li>
@@ -461,20 +461,20 @@ export function DemoTour() {
               </ol>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {href && !here && (
-                  <Button size="sm" asChild>
+                  <Button variant="brand" asChild>
                     <Link href={href}>
                       <Play /> Ir para lá
                     </Link>
                   </Button>
                 )}
-                <span className="ml-auto text-[13px] text-muted-foreground">+{mission.xp} XP</span>
+                <span className="ml-auto text-[14px] font-semibold text-muted-foreground">+{mission.xp} XP</span>
               </div>
-              <div className="mt-3 flex items-center gap-3 border-t pt-2.5 text-[13px] text-muted-foreground">
-                <button onClick={() => write({ ...saved, step: saved.step + 1 })} className="hover:text-foreground">
+              <div className="mt-4 -mb-1 flex items-center justify-between gap-2 border-t pt-2 text-[14px] text-muted-foreground">
+                <button onClick={() => write({ ...saved, step: saved.step + 1 })} className="h-10 rounded-full px-2 hover:bg-muted hover:text-foreground">
                   Pular missão
                 </button>
-                <button onClick={() => run(true)} disabled={pending} className="inline-flex items-center gap-1 hover:text-foreground">
-                  {pending ? <Loader2 className="size-3 animate-spin" /> : <RotateCcw className="size-3" />} Recomeçar do zero
+                <button onClick={() => run(true)} disabled={pending} className="inline-flex h-10 items-center gap-1.5 rounded-full px-2 hover:bg-muted hover:text-foreground">
+                  {pending ? <Loader2 className="size-4 animate-spin" /> : <RotateCcw className="size-4" />} Recomeçar do zero
                 </button>
               </div>
             </div>

@@ -61,7 +61,7 @@ export function HomeSearch({ orgName, sites, maps, canEdit, autoFocus }: { orgNa
         {canEdit && (
           <div className="flex flex-wrap gap-2 max-sm:w-full">
             <Button size="lg" variant="outline" className="max-sm:order-2 max-sm:w-full" asChild>
-              <Link href="/bens/importar" title="Abrir arquivo do programa de campo (.archray)">
+              <Link href="/bens/importar" title="Abrir arquivo de campo (.hubscan)">
                 <FolderOpen /> Abrir arquivo de campo
               </Link>
             </Button>

@@ -16,9 +16,9 @@ function TextField({ label, value, onCommit, hint }: { label: string; value: str
     setV(value);
   }
   return (
-    <label className="grid gap-0.5">
-      <span className="text-[12px] text-muted-foreground">
-        {label} {hint && <span className="opacity-70">· {hint}</span>}
+    <label className="grid gap-1">
+      <span className="text-[13px] text-muted-foreground">
+        {label} {hint && <span>· {hint}</span>}
       </span>
       <input
         value={v}
@@ -28,7 +28,7 @@ function TextField({ label, value, onCommit, hint }: { label: string; value: str
           e.stopPropagation();
           if (e.key === "Enter") (e.target as HTMLInputElement).blur();
         }}
-        className="h-9 rounded-lg border border-input bg-background px-2 text-[13.5px]"
+        className="h-10 rounded-xl border border-input bg-background px-3 text-[14.5px]"
       />
     </label>
   );
@@ -61,7 +61,7 @@ function SheetPreview({ doc, sheet, onCenter }: { doc: CadDoc; sheet: Sheet; onC
     <svg
       ref={svgRef}
       viewBox={`0 0 ${w} ${h}`}
-      className="h-full w-full cursor-grab touch-none drop-shadow-xl active:cursor-grabbing"
+      className="h-full w-full cursor-grab touch-none active:cursor-grabbing"
       preserveAspectRatio="xMidYMid meet"
       data-testid="prancha-previa"
       onPointerDown={(e) => {
@@ -163,23 +163,23 @@ export function SheetsView({ doc, name, onChange, onClose, newId }: {
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex bg-background" data-testid="pranchas">
+    <div className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-background lg:flex-row lg:overflow-hidden" data-testid="pranchas">
       {/* lista */}
-      <aside className="flex w-52 shrink-0 flex-col border-r bg-card">
+      <aside className="order-2 flex shrink-0 flex-col border-b bg-card lg:order-none lg:w-64 lg:border-r lg:border-b-0">
         <div className="flex h-[60px] items-center justify-between border-b px-4">
           <span className="text-[17px] font-semibold tracking-[-0.025em]">Pranchas</span>
-          <button onClick={add} title="Nova prancha" className="grid size-9 place-items-center rounded-full hover:bg-muted">
-            <Plus className="size-4" />
+          <button onClick={add} title="Nova prancha" aria-label="Nova prancha" className="grid size-10 place-items-center rounded-full hover:bg-muted">
+            <Plus className="size-5" />
           </button>
         </div>
-        <ul className="grid gap-0.5 p-2">
+        <ul className="grid min-h-0 content-start gap-1 overflow-y-auto p-3">
           {sheets.map((s) => (
             <li key={s.id}>
-              <button onClick={() => setCurrentId(s.id)} className={cn("grid w-full gap-0.5 rounded-md px-2 py-1.5 text-left hover:bg-muted", cur?.id === s.id && "bg-muted")}>
-                <span className="truncate text-[13.5px]">
+              <button onClick={() => setCurrentId(s.id)} className={cn("grid w-full gap-0.5 rounded-xl px-3 py-2.5 text-left hover:bg-muted", cur?.id === s.id && "bg-muted font-semibold")}>
+                <span className="truncate text-[14.5px]">
                   {s.stamp.numero} · {s.name}
                 </span>
-                <span className="text-[12px] text-muted-foreground">
+                <span className="text-[13px] font-normal text-muted-foreground">
                   {s.size} {s.orient} · 1:{s.scale}
                 </span>
               </button>
@@ -187,25 +187,25 @@ export function SheetsView({ doc, name, onChange, onClose, newId }: {
           ))}
         </ul>
         {sheets.length > 0 && (
-          <button onClick={() => download(sheets)} disabled={busy} className="m-2 mt-auto flex h-9 items-center justify-center gap-1.5 rounded-full border border-input font-medium text-[13.5px] hover:bg-muted disabled:opacity-60">
+          <button onClick={() => download(sheets)} disabled={busy} className="m-3 mt-auto flex h-11 items-center justify-center gap-1.5 rounded-full border border-input font-medium text-[14.5px] hover:bg-muted disabled:opacity-60">
             <Download className="size-4" /> Baixar todas ({sheets.length})
           </button>
         )}
       </aside>
 
       {/* prévia */}
-      <div className="relative flex min-w-0 flex-1 flex-col">
-        <div className="flex h-[60px] items-center justify-between border-b px-4">
-          <span className="text-[13.5px] text-muted-foreground">{cur ? "Arraste a folha para enquadrar o desenho." : "Nenhuma prancha ainda."}</span>
-          <button onClick={onClose} className="flex h-8 items-center gap-1.5 rounded-md px-2 text-[13px] hover:bg-muted">
+      <div className="relative order-1 flex min-w-0 shrink-0 flex-col lg:order-none lg:flex-1 lg:shrink">
+        <div className="flex min-h-[60px] items-center justify-between gap-3 border-b px-4 py-2">
+          <span className="text-[14.5px] text-muted-foreground">{cur ? "Arraste a folha para enquadrar o desenho." : "Nenhuma prancha ainda."}</span>
+          <button onClick={onClose} className="flex h-10 shrink-0 items-center gap-2 rounded-full border border-input px-4 text-[14.5px] font-medium hover:bg-muted">
             <X className="size-4" /> Voltar ao desenho
           </button>
         </div>
-        <div className="grid min-h-0 flex-1 place-items-center bg-muted p-6">
+        <div className="grid h-[52svh] min-h-0 place-items-center bg-muted p-4 lg:h-auto lg:flex-1 lg:p-8">
           {cur ? (
             <SheetPreview doc={doc} sheet={cur} onCenter={(center) => patch({ center })} />
           ) : (
-            <button onClick={add} className="flex h-11 items-center gap-2 rounded-full bg-foreground font-semibold px-4 text-[13px] text-background">
+            <button onClick={add} className="flex h-12 items-center gap-2 rounded-full bg-brand px-6 text-[16px] font-semibold text-white">
               <Plus className="size-4" /> Criar a primeira prancha
             </button>
           )}
@@ -214,27 +214,27 @@ export function SheetsView({ doc, name, onChange, onClose, newId }: {
 
       {/* propriedades */}
       {cur && (
-        <aside className="flex w-72 shrink-0 flex-col gap-4 overflow-y-auto border-l bg-card p-3 text-[13.5px]">
+        <aside className="order-3 flex shrink-0 flex-col gap-5 bg-card p-5 lg:order-none lg:w-[340px] lg:overflow-y-auto lg:border-l text-[14.5px]">
           <TextField label="Título da prancha" value={cur.name} onCommit={(v) => patch({ name: v })} />
           <div className="grid grid-cols-2 gap-2">
-            <label className="grid gap-0.5">
-              <span className="text-[12px] text-muted-foreground">Folha</span>
-              <select value={cur.size} onChange={(e) => patch({ size: e.target.value as SheetSize })} className="h-9 rounded-lg border border-input bg-background px-1.5">
+            <label className="grid gap-1">
+              <span className="text-[13px] text-muted-foreground">Folha</span>
+              <select value={cur.size} onChange={(e) => patch({ size: e.target.value as SheetSize })} className="h-10 rounded-xl border border-input bg-background px-2.5">
                 {SIZES.map((s) => (
                   <option key={s}>{s}</option>
                 ))}
               </select>
             </label>
-            <label className="grid gap-0.5">
-              <span className="text-[12px] text-muted-foreground">Orientação</span>
-              <select value={cur.orient} onChange={(e) => patch({ orient: e.target.value as Sheet["orient"] })} className="h-9 rounded-lg border border-input bg-background px-1.5">
+            <label className="grid gap-1">
+              <span className="text-[13px] text-muted-foreground">Orientação</span>
+              <select value={cur.orient} onChange={(e) => patch({ orient: e.target.value as Sheet["orient"] })} className="h-10 rounded-xl border border-input bg-background px-2.5">
                 <option value="paisagem">Paisagem</option>
                 <option value="retrato">Retrato</option>
               </select>
             </label>
-            <label className="grid gap-0.5">
-              <span className="text-[12px] text-muted-foreground">Escala</span>
-              <select value={cur.scale} onChange={(e) => patch({ scale: Number(e.target.value) })} className="h-9 rounded-lg border border-input bg-background px-1.5">
+            <label className="grid gap-1">
+              <span className="text-[13px] text-muted-foreground">Escala</span>
+              <select value={cur.scale} onChange={(e) => patch({ scale: Number(e.target.value) })} className="h-10 rounded-xl border border-input bg-background px-2.5">
                 {[...new Set([...SCALES, cur.scale])].sort((a, b) => a - b).map((k) => (
                   <option key={k} value={k}>
                     1:{k}
@@ -242,16 +242,17 @@ export function SheetsView({ doc, name, onChange, onClose, newId }: {
                 ))}
               </select>
             </label>
-            <button onClick={() => patch(fitScale(doc, cur))} className="mt-auto flex h-9 items-center justify-center gap-1 rounded-full border border-input font-medium text-[12px] hover:bg-muted" title="Menor escala técnica em que o desenho cabe, centralizado">
+            <button onClick={() => patch(fitScale(doc, cur))} className="mt-auto flex h-10 items-center justify-center gap-1.5 rounded-full border border-input text-[14px] font-medium hover:bg-muted" title="Menor escala técnica em que o desenho cabe, centralizado">
               <Maximize className="size-3.5" /> Ajustar
             </button>
           </div>
-          <div className="grid gap-1">
-            <span className="text-[12px] text-muted-foreground">Camadas na prancha</span>
+          <div className="grid gap-1 border-t pt-4">
+            <span className="mb-1 text-[17px] font-semibold tracking-[-0.025em]">Camadas na prancha</span>
             {doc.layers.map((l) => (
-              <label key={l.id} className="flex items-center gap-2">
+              <label key={l.id} className="flex min-h-9 items-center gap-2.5">
                 <input
                   type="checkbox"
+                  className="size-4 accent-foreground"
                   checked={!cur.hidden.includes(l.id)}
                   onChange={(e) => patch({ hidden: e.target.checked ? cur.hidden.filter((x) => x !== l.id) : [...cur.hidden, l.id] })}
                 />
@@ -260,13 +261,13 @@ export function SheetsView({ doc, name, onChange, onClose, newId }: {
               </label>
             ))}
             {doc.entities.some((e) => e.t === "image") && (
-              <label className="mt-1 flex items-center gap-2">
-                <input type="checkbox" checked={cur.photo} onChange={(e) => patch({ photo: e.target.checked })} /> Foto clareada por baixo
+              <label className="flex min-h-9 items-center gap-2.5">
+                <input type="checkbox" className="size-4 accent-foreground" checked={cur.photo} onChange={(e) => patch({ photo: e.target.checked })} /> Foto clareada por baixo
               </label>
             )}
           </div>
-          <div className="grid gap-2">
-            <span className="text-[12px] font-medium">Carimbo</span>
+          <div className="grid gap-3 border-t pt-4">
+            <span className="text-[17px] font-semibold tracking-[-0.025em]">Carimbo</span>
             <TextField label="Projeto" hint="todas" value={cur.stamp.projeto} onCommit={(v) => patchStamp({ projeto: v }, true)} />
             <TextField label="Local" hint="todas" value={cur.stamp.local} onCommit={(v) => patchStamp({ local: v }, true)} />
             <TextField label="Responsável técnico" hint="todas" value={cur.stamp.autor} onCommit={(v) => patchStamp({ autor: v }, true)} />
@@ -277,7 +278,7 @@ export function SheetsView({ doc, name, onChange, onClose, newId }: {
             <TextField label="Observação" value={cur.stamp.obs} onCommit={(v) => patchStamp({ obs: v })} />
           </div>
           <div className="mt-auto grid gap-2">
-            <button onClick={() => download([cur])} disabled={busy} className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-foreground font-semibold text-[13px] text-background hover:opacity-90 disabled:opacity-60">
+            <button onClick={() => download([cur])} disabled={busy} className="flex h-12 items-center justify-center gap-2 rounded-full bg-brand text-[16px] font-semibold text-white hover:opacity-90 disabled:opacity-60">
               {busy ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />} Baixar PDF
             </button>
             <button
@@ -287,9 +288,9 @@ export function SheetsView({ doc, name, onChange, onClose, newId }: {
                 onChange(rest);
                 setCurrentId(rest[0]?.id ?? null);
               }}
-              className="flex h-9 items-center justify-center gap-1.5 rounded-full border border-input font-medium text-[12px] text-destructive hover:bg-muted"
+              className="flex h-10 items-center justify-center gap-1.5 rounded-full text-[14px] font-medium text-destructive hover:bg-muted"
             >
-              <Trash2 className="size-3.5" /> Apagar prancha
+              <Trash2 className="size-4" /> Apagar prancha
             </button>
           </div>
         </aside>

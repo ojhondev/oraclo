@@ -70,7 +70,7 @@ export const DOC_STEPS: DocStep[] = [
       "Confira a prévia. Escolha Só o retângulo ou Parede inteira (a vista se estende além do retângulo; ajuste as margens).",
       "Clique em Retificar e abrir no editor. A imagem sai plana, em escala, e já abre pronta para apontar danos.",
     ],
-    shot: { src: "/docs/04-retificar.jpg", alt: "Tela de retificação com os quatro cantos marcados sobre a foto da igreja", caption: "Cantos sobre a fachada, linha reta para a lente (azul), medida de conferência (amarela) e a precisão estimada." },
+    shot: { src: "/docs/04-retificar.jpg", alt: "Tela de retificação com os quatro cantos marcados sobre a foto da igreja", caption: "Cantos sobre a fachada, as medidas reais ao lado e as ferramentas de precisão acima da foto." },
     tips: [
       "A precisão estimada (com 95% de confiança) fica guardada na vista e sai no laudo. Com uma medida de conferência ela deixa de ser estimativa e passa a ser medida.",
       "Pontos de controle extras (5 ou mais no total) fazem o ajuste por mínimos quadrados e mostram o erro de cada ponto — útil em fachadas longas.",
@@ -108,7 +108,7 @@ export const DOC_STEPS: DocStep[] = [
       "Clique sobre o dano. Clique de novo para incluir mais partes; Shift + clique exclui o que não é dano.",
       "No modo Mancha, ajuste a tolerância (ou use as teclas − e +) até o contorno ficar justo. Clique em Salvar dano (ou Enter).",
     ],
-    shot: { src: "/docs/07-contorno-ia.jpg", alt: "Contorno IA no modo Mancha contornando a pintura descascada", caption: "Modo Mancha: um clique na pintura descascada e o contorno sai pronto; a tolerância ajusta o alcance." },
+    shot: { src: "/docs/07-contorno-ia.jpg", alt: "Contorno IA no modo Mancha", caption: "Modo Mancha: clique no dano e ajuste a tolerância até o contorno cobrir a área certa." },
     tips: ["Aproxime o zoom antes de clicar: a IA analisa a parte visível da imagem, então mais zoom = mais detalhe.", "Na primeira vez, o modo Elemento baixa o modelo de IA (alguns MB). Depois fica guardado no navegador."],
   },
   {
@@ -122,7 +122,7 @@ export const DOC_STEPS: DocStep[] = [
       "Enter (ou Aceitar como dano) transforma a sugestão em dano; Delete (ou Não é dano) descarta. A próxima abre sozinha.",
       "Leia a justificativa de cada sugestão (o que o motor mediu) e os avisos sobre a foto. Não há aceite em lote: cada dano do laudo é conferido por você.",
     ],
-    shot: { src: "/docs/12-deteccao.jpg", alt: "Editor com sugestões tracejadas da detecção automática e a lista no painel direito", caption: "Sugestões tracejadas na fachada do Carmo, com a confiança de cada uma no painel à direita." },
+    shot: { src: "/docs/12-deteccao.jpg", alt: "Editor com sugestões tracejadas da detecção automática e a lista no painel direito", caption: "Sugestões tracejadas na fachada, com a confiança de cada uma no painel à direita." },
     tips: [
       "Use a Confiança mínima para esconder as sugestões duvidosas.",
       "O motor compara cada parte da parede com o acabamento dela mesma: funciona em pintura de qualquer cor, ao sol ou na sombra. Ele procura perda de pintura, fissuras, umidade, sujidade, biodeterioração, perda de reboco e eflorescência.",
@@ -177,7 +177,7 @@ export const DOC_STEPS: DocStep[] = [
       "Na primeira vez, alinhe as duas vistas: clique num ponto da vista antes (cantos de janelas, portas, cornijas) e no mesmo ponto da vista depois. Repita com pelo menos 4 pares espalhados e salve.",
       "Use a Cortina (arraste o divisor) ou Lado a lado. O painel à direita conta os danos novos, os que cresceram, diminuíram ou não aparecem mais, e mostra os quantitativos das duas datas.",
     ],
-    shot: { src: "/docs/13-comparar.jpg", alt: "Comparação lado a lado da fachada do Carmo em 2010 e 2021, com o resumo das mudanças", caption: "Carmo, 2010 × 2021: a foto noturna de 2021 alinhada sobre a fachada de 2010 e as mudanças contadas no painel." },
+    shot: { src: "/docs/13-comparar.jpg", alt: "Comparação entre duas vistorias da mesma fachada, com o resumo das mudanças", caption: "Duas vistorias da mesma fachada, com as mudanças contadas no painel (dados de exemplo)." },
     tips: [
       "O alinhamento corrige perspectiva: a foto depois pode ser de outro ângulo ou distância. Com 5 ou mais pares o erro médio mostra se algum ponto foi marcado errado (o par fica laranja).",
       "Só conta o que aparece nas duas vistas. Se a foto nova mostra só parte da fachada, o resto fica de fora.",
@@ -216,7 +216,7 @@ export const DOC_STEPS: DocStep[] = [
       "Cada missão só conta quando você faz a ação de verdade: marcar os cantos, corrigir a lente, conferir a escala na porta central, retificar, apontar danos, usar a IA, ajustar a GUT, ver os preços e gerar o laudo. Cada uma vale XP.",
       "No fim, clique em Refazer do zero: tudo o que foi feito na demonstração é apagado e você recomeça da missão 1 — quantas vezes quiser.",
     ],
-    shot: { src: "/docs/10-missoes.jpg", alt: "Painel de missões da demonstração guiada sobre o editor", caption: "Missão 8 de 13: o painel explica o que fazer e destaca a varinha do Contorno IA." },
+    shot: { src: "/docs/10-missoes.jpg", alt: "Painel de missões da demonstração guiada", caption: "Missão 8 de 13: o painel explica o que fazer e mostra o seu progresso." },
     tips: ["A demonstração não mexe nos seus outros projetos. Pode sair a qualquer momento (o X do painel) e voltar depois."],
   },
 ];

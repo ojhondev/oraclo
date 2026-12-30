@@ -38,8 +38,8 @@ function Num({ label, value, onCommit, hint, step = 0.01 }: { label: string; val
     else setText(fmt(value));
   };
   return (
-    <label className="grid gap-1">
-      <span className="text-[12px] text-muted-foreground">{label}</span>
+    <label className="grid gap-1.5">
+      <span className="text-[14px] font-medium">{label}</span>
       <Input
         value={text}
         inputMode="decimal"
@@ -53,23 +53,23 @@ function Num({ label, value, onCommit, hint, step = 0.01 }: { label: string; val
             onCommit(v);
           }
         }}
-        className="h-8 tabular-nums"
+        className="h-10 tabular-nums"
       />
-      {hint && <span className="text-[12px] text-muted-foreground">{hint}</span>}
+      {hint && <span className="text-[13px] text-muted-foreground">{hint}</span>}
     </label>
   );
 }
 
 function Int({ label, value, onCommit }: { label: string; value: number; onCommit: (v: number) => void }) {
   return (
-    <label className="grid gap-1">
-      <span className="text-[12px] text-muted-foreground">{label}</span>
-      <div className="flex h-8 items-center justify-between rounded-md border">
-        <button type="button" className="h-full w-7 rounded-l-md text-muted-foreground hover:bg-muted" onClick={() => onCommit(Math.max(0, value - 1))} aria-label={`Menos ${label.toLowerCase()}`}>
+    <label className="grid gap-1.5">
+      <span className="text-[14px] font-medium">{label}</span>
+      <div className="flex h-10 items-center justify-between rounded-xl border border-input">
+        <button type="button" className="h-full w-9 rounded-l-xl text-[17px] text-muted-foreground hover:bg-muted" onClick={() => onCommit(Math.max(0, value - 1))} aria-label={`Menos ${label.toLowerCase()}`}>
           −
         </button>
-        <span className="text-center text-[13px] tabular-nums">{value}</span>
-        <button type="button" className="h-full w-7 rounded-r-md text-muted-foreground hover:bg-muted" onClick={() => onCommit(value + 1)} aria-label={`Mais ${label.toLowerCase()}`}>
+        <span className="text-center text-[15px] tabular-nums">{value}</span>
+        <button type="button" className="h-full w-9 rounded-r-xl text-[17px] text-muted-foreground hover:bg-muted" onClick={() => onCommit(value + 1)} aria-label={`Mais ${label.toLowerCase()}`}>
           +
         </button>
       </div>
@@ -325,42 +325,49 @@ export function CadastroEditor({ vista }: { vista: Vista }) {
   return (
     <div className="flex h-[100dvh] min-h-0 flex-col">
       {/* barra superior */}
-      <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2">
-        <Button variant="ghost" size="sm" asChild>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-3 py-2.5 sm:px-4">
+        <Button variant="ghost" asChild>
           <Link href="/lab/cadastro">
             <ArrowLeft /> Vistas
           </Link>
         </Button>
         <div className="min-w-0 leading-tight">
-          <p className="truncate text-[14px] font-medium">{vista.name}</p>
-          <p className="truncate text-[12px] text-muted-foreground">{vista.site} · laboratório</p>
+          <p className="truncate text-[17px] font-semibold tracking-[-0.025em]">{vista.name}</p>
+          <p className="truncate text-[13px] text-muted-foreground">{vista.site} · laboratório</p>
         </div>
-        <div className="ml-2 flex flex-wrap gap-1">
+        <div role="radiogroup" aria-label="Ferramenta" className="order-last flex w-full gap-1 overflow-x-auto rounded-2xl bg-muted p-1 2xl:order-none 2xl:w-auto">
           {tools.map((t) => (
-            <Button key={t.id} variant={tool === t.id ? "default" : "outline"} size="sm" onClick={() => setTool(t.id)} title={t.label}>
-              <t.icon /> <span className="hidden xl:inline">{t.label}</span>
-            </Button>
+            <button
+              key={t.id}
+              type="button"
+              role="radio"
+              aria-checked={tool === t.id}
+              onClick={() => setTool(t.id)}
+              className={cn("inline-flex h-10 shrink-0 items-center gap-2 rounded-xl px-3.5 text-[14px] font-medium", tool === t.id ? "bg-foreground text-background" : "text-muted-foreground hover:bg-background hover:text-foreground")}
+            >
+              <t.icon className="size-4" /> {t.label}
+            </button>
           ))}
         </div>
-        <div className="ml-auto flex items-center gap-3">
-          <label className="flex items-center gap-2 text-[13px]">
+        <div className="ml-auto flex flex-wrap items-center gap-3">
+          <label className="flex h-10 items-center gap-2 text-[14.5px] font-medium">
             <Switch checked={foto} onCheckedChange={setFoto} /> Foto
           </label>
-          <label className="flex items-center gap-2 text-[13px]">
+          <label className="flex h-10 items-center gap-2 text-[14.5px] font-medium">
             <Switch checked={cotas} onCheckedChange={setCotas} /> Cotas
           </label>
-          <Button variant="outline" size="sm" onClick={desfazer} disabled={!historico.length} title="Desfazer (Ctrl+Z)">
+          <Button variant="outline" size="icon" onClick={desfazer} disabled={!historico.length} title="Desfazer (Ctrl+Z)" aria-label="Desfazer">
             <Undo2 />
           </Button>
-          <Button size="sm" onClick={exportar} disabled={!desenho}>
+          <Button onClick={exportar} disabled={!desenho}>
             <Download /> DXF
           </Button>
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1">
+      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         {/* tela */}
-        <div className="relative min-w-0 flex-1 bg-[#142127]">
+        <div className="relative min-h-0 min-w-0 flex-1 bg-[#142127]">
           <svg
             ref={svgRef}
             viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
@@ -416,12 +423,12 @@ export function CadastroEditor({ vista }: { vista: Vista }) {
           </svg>
           {busy && (
             <div className="absolute inset-0 grid place-items-center bg-black/40">
-              <p className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[14px] text-black">
+              <p className="flex items-center gap-2 rounded-full bg-white px-5 py-3 text-[16px] font-semibold text-[#142127]">
                 <Loader2 className="size-4 animate-spin" /> {busy}…
               </p>
             </div>
           )}
-          <p className="pointer-events-none absolute bottom-2 left-3 text-[12px] text-white/70">
+          <p className="pointer-events-none absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-2xl bg-[#142127] px-4 py-2 text-[14px] text-white">
             {tool === "modelo" && "Arraste um retângulo sobre UMA janela de cada tipo. Depois, toque em Procurar janelas."}
             {tool === "janela" && "Clique onde fica o centro da nova janela."}
             {tool === "faixa" && "Clique na altura da faixa (cornija, friso, peitoril corrido)."}
@@ -431,37 +438,37 @@ export function CadastroEditor({ vista }: { vista: Vista }) {
         </div>
 
         {/* painel de medidas */}
-        <aside className="w-[320px] shrink-0 overflow-y-auto border-l p-4 text-[14px]">
+        <aside className="max-h-[42dvh] shrink-0 overflow-y-auto border-t p-5 text-[15px] lg:max-h-none lg:w-[360px] lg:pb-24 lg:border-t-0 lg:border-l">
           {tool === "modelo" || (!modelo?.tipos.length && !sel) ? (
             <div className="grid gap-3">
-              <p className="font-medium">Janelas-modelo</p>
-              <p className="text-[13px] text-muted-foreground">Marque uma janela de cada tipo. O HubScan procura as parecidas, alinha e detalha (caixilho, moldura e arco). Depois você ajusta cada medida.</p>
-              {seeds.length === 0 && <p className="text-[13px]">Nenhuma marcada ainda.</p>}
+              <p className="text-[20px] font-semibold tracking-[-0.03em]">Janelas-modelo</p>
+              <p className="text-[15px] leading-relaxed text-muted-foreground">Marque uma janela de cada tipo. O HubScan procura as parecidas, alinha e detalha (caixilho, moldura e arco). Depois você ajusta cada medida.</p>
+              {seeds.length === 0 && <p className="text-[15px]">Nenhuma marcada ainda.</p>}
               <ul className="grid gap-1">
                 {seeds.map((s, i) => (
-                  <li key={i} className="flex items-center justify-between rounded-md border px-2 py-1.5 text-[13px]">
+                  <li key={i} className="flex items-center justify-between rounded-xl border py-1 pr-1 pl-3 text-[15px]">
                     Tipo {String.fromCharCode(65 + i)} · {fmt((s.x1 - s.x0) * k)} × {fmt((s.y1 - s.y0) * k)} m
-                    <button className="text-muted-foreground hover:text-foreground" onClick={() => setSeeds((x) => x.filter((_, j) => j !== i))} aria-label="Remover">
+                    <button className="grid size-10 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground" onClick={() => setSeeds((x) => x.filter((_, j) => j !== i))} aria-label="Remover">
                       <X className="size-4" />
                     </button>
                   </li>
                 ))}
               </ul>
-              <Button onClick={() => void detectar(seeds)} disabled={!seeds.length || !!busy}>
+              <Button size="lg" variant="brand" onClick={() => void detectar(seeds)} disabled={!seeds.length || !!busy}>
                 <ScanSearch /> Procurar janelas
               </Button>
-              {modelo && modelo.vaos.length > 0 && <p className="text-[12px] text-muted-foreground">Procurar de novo substitui as janelas atuais (dá para desfazer).</p>}
+              {modelo && modelo.vaos.length > 0 && <p className="text-[14px] text-muted-foreground">Procurar de novo substitui as janelas atuais (dá para desfazer).</p>}
             </div>
           ) : vaoSel && tipoSel && modelo ? (
             <div className="grid gap-4">
               <div className="flex items-center justify-between">
-                <p className="font-medium">Janela · {tipoSel.nome}</p>
-                <Button variant="ghost" size="sm" onClick={apagarSel} title="Apagar janela">
+                <p className="text-[20px] font-semibold tracking-[-0.03em]">Janela · {tipoSel.nome}</p>
+                <Button variant="ghost" size="icon" onClick={apagarSel} title="Apagar janela" aria-label="Apagar janela">
                   <Trash2 />
                 </Button>
               </div>
-              <div className="grid gap-2 rounded-lg border p-3">
-                <p className="text-[12px] font-medium">Só esta janela</p>
+              <div className="grid gap-3 rounded-2xl border p-4">
+                <p className="text-[15px] font-semibold">Só esta janela</p>
                 <div className="grid grid-cols-2 gap-2">
                   <Num label="Largura (m)" value={medidas(modelo, vaoSel).largura} onCommit={(v) => mudar(alterarVao(modelo, vaoSel.id, { largura: v, medido: { largura: true } }))} />
                   <Num label="Altura (m)" value={medidas(modelo, vaoSel).altura} onCommit={(v) => mudar(alterarVao(modelo, vaoSel.id, { altura: v, medido: { altura: true } }))} />
@@ -469,13 +476,13 @@ export function CadastroEditor({ vista }: { vista: Vista }) {
                   <Num label="Da esquerda (m)" value={vaoSel.x} onCommit={(v) => mudar(alterarVao(modelo, vaoSel.id, { x: v, medido: { x: true } }))} />
                 </div>
                 {(vaoSel.largura !== undefined || vaoSel.altura !== undefined) && (
-                  <Button variant="outline" size="sm" onClick={() => mudar(aplicarAoTipo(modelo, vaoSel.id))}>
+                  <Button variant="outline" className="h-auto min-h-10 whitespace-normal" onClick={() => mudar(aplicarAoTipo(modelo, vaoSel.id))}>
                     Usar estas medidas em todas do {tipoSel.nome}
                   </Button>
                 )}
-                <label className="grid gap-1">
-                  <span className="text-[12px] text-muted-foreground">Tipo</span>
-                  <select className="h-8 rounded-md border bg-background px-2 text-[13px]" value={vaoSel.tipo} onChange={(e) => mudar(alterarVao(modelo, vaoSel.id, { tipo: e.target.value, largura: undefined, altura: undefined }))}>
+                <label className="grid gap-1.5">
+                  <span className="text-[14px] font-medium">Tipo</span>
+                  <select className="h-10 rounded-xl border border-input bg-background px-3 text-[15px]" value={vaoSel.tipo} onChange={(e) => mudar(alterarVao(modelo, vaoSel.id, { tipo: e.target.value, largura: undefined, altura: undefined }))}>
                     {modelo.tipos.map((t) => (
                       <option key={t.id} value={t.id}>
                         {t.nome}
@@ -489,8 +496,8 @@ export function CadastroEditor({ vista }: { vista: Vista }) {
           ) : faixaSel && modelo ? (
             <div className="grid gap-3">
               <div className="flex items-center justify-between">
-                <p className="font-medium">Faixa</p>
-                <Button variant="ghost" size="sm" onClick={apagarSel}>
+                <p className="text-[20px] font-semibold tracking-[-0.03em]">Faixa</p>
+                <Button variant="ghost" size="icon" onClick={apagarSel} title="Apagar" aria-label="Apagar">
                   <Trash2 />
                 </Button>
               </div>
@@ -500,25 +507,25 @@ export function CadastroEditor({ vista }: { vista: Vista }) {
           ) : sel?.kind === "ornamento" ? (
             <div className="grid gap-3">
               <div className="flex items-center justify-between">
-                <p className="font-medium">Ornamento</p>
-                <Button variant="ghost" size="sm" onClick={apagarSel}>
+                <p className="text-[20px] font-semibold tracking-[-0.03em]">Ornamento</p>
+                <Button variant="ghost" size="icon" onClick={apagarSel} title="Apagar" aria-label="Apagar">
                   <Trash2 />
                 </Button>
               </div>
-              <p className="text-[13px] text-muted-foreground">Desenho livre, na camada CAD-ORNAMENTOS do DXF.</p>
+              <p className="text-[15px] leading-relaxed text-muted-foreground">Desenho livre, na camada CAD-ORNAMENTOS do DXF.</p>
             </div>
           ) : modelo ? (
             <div className="grid gap-4">
-              <p className="font-medium">Fachada</p>
+              <p className="text-[20px] font-semibold tracking-[-0.03em]">Fachada</p>
               <div className="grid grid-cols-2 gap-2">
                 <Num label="Largura (m)" value={modelo.largura} onCommit={(v) => mudar({ ...modelo, largura: v })} />
                 <Num label="Altura (m)" value={modelo.altura} onCommit={(v) => mudar({ ...modelo, altura: v })} />
               </div>
               <div className="grid gap-1">
-                <p className="text-[12px] font-medium">Tipos de janela</p>
-                {modelo.tipos.length === 0 && <p className="text-[13px] text-muted-foreground">Use “Marcar janela-modelo” para começar.</p>}
+                <p className="text-[15px] font-semibold">Tipos de janela</p>
+                {modelo.tipos.length === 0 && <p className="text-[15px] leading-relaxed text-muted-foreground">Use “Marcar janela-modelo” para começar.</p>}
                 {modelo.tipos.map((t) => (
-                  <p key={t.id} className="flex justify-between text-[13px]">
+                  <p key={t.id} className="flex justify-between text-[15px]">
                     <span>{t.nome}</span>
                     <span className="text-muted-foreground tabular-nums">
                       {modelo.vaos.filter((v) => v.tipo === t.id).length} · {fmt(t.largura)} × {fmt(t.altura)} m
@@ -527,9 +534,9 @@ export function CadastroEditor({ vista }: { vista: Vista }) {
                 ))}
               </div>
               {modelo.tipos.length > 0 && (
-                <label className="grid gap-1">
-                  <span className="text-[12px] text-muted-foreground">Tipo para “Adicionar janela”</span>
-                  <select className="h-8 rounded-md border bg-background px-2 text-[13px]" value={tipoNovo ?? modelo.tipos[0]!.id} onChange={(e) => setTipoNovo(e.target.value)}>
+                <label className="grid gap-1.5">
+                  <span className="text-[14px] font-medium">Tipo para “Adicionar janela”</span>
+                  <select className="h-10 rounded-xl border border-input bg-background px-3 text-[15px]" value={tipoNovo ?? modelo.tipos[0]!.id} onChange={(e) => setTipoNovo(e.target.value)}>
                     {modelo.tipos.map((t) => (
                       <option key={t.id} value={t.id}>
                         {t.nome}
@@ -538,7 +545,7 @@ export function CadastroEditor({ vista }: { vista: Vista }) {
                   </select>
                 </label>
               )}
-              <p className="text-[12px] text-muted-foreground">
+              <p className="text-[14px] text-muted-foreground">
                 Dica: a medida digitada sempre prevalece sobre a da imagem. Medidas que você muda numa janela ficam marcadas como medidas em campo.
               </p>
             </div>
@@ -553,13 +560,13 @@ export function CadastroEditor({ vista }: { vista: Vista }) {
 function TipoPanel({ modelo, tipo, onChange }: { modelo: Modelo; tipo: Tipo; onChange: (p: Partial<Tipo>) => void }) {
   const n = modelo.vaos.filter((v) => v.tipo === tipo.id).length;
   return (
-    <div className="grid gap-3 rounded-lg border p-3">
-      <p className="text-[12px] font-medium">
+    <div className="grid gap-4 rounded-2xl border p-4">
+      <p className="text-[15px] font-semibold">
         Todas do {tipo.nome} ({n} {n === 1 ? "janela" : "janelas"})
       </p>
-      <label className="grid gap-1">
-        <span className="text-[12px] text-muted-foreground">Nome</span>
-        <Input className="h-8" defaultValue={tipo.nome} onBlur={(e) => e.target.value.trim() && e.target.value !== tipo.nome && onChange({ nome: e.target.value.trim() })} />
+      <label className="grid gap-1.5">
+        <span className="text-[14px] font-medium">Nome</span>
+        <Input className="h-10" defaultValue={tipo.nome} onBlur={(e) => e.target.value.trim() && e.target.value !== tipo.nome && onChange({ nome: e.target.value.trim() })} />
       </label>
       <div className="grid grid-cols-2 gap-2">
         <Num label="Largura (m)" value={tipo.largura} onCommit={(v) => onChange({ largura: v })} />
@@ -570,14 +577,14 @@ function TipoPanel({ modelo, tipo, onChange }: { modelo: Modelo; tipo: Tipo; onC
         <Int label="Montantes" value={tipo.montantes} onCommit={(v) => onChange({ montantes: v })} />
         <Int label="Travessas" value={tipo.travessas} onCommit={(v) => onChange({ travessas: v })} />
       </div>
-      <p className="text-[12px] font-medium">Moldura</p>
+      <p className="text-[15px] font-semibold">Moldura</p>
       <div className="grid grid-cols-3 gap-2">
         <Num label="Laterais" value={tipo.moldura.lateral} onCommit={(v) => onChange({ moldura: { ...tipo.moldura, lateral: v } })} />
         <Num label="Topo" value={tipo.moldura.topo} onCommit={(v) => onChange({ moldura: { ...tipo.moldura, topo: v } })} />
         <Num label="Base" value={tipo.moldura.base} onCommit={(v) => onChange({ moldura: { ...tipo.moldura, base: v } })} />
       </div>
       <div className="flex items-center justify-between">
-        <Label className="text-[12px] font-medium">Arco / luneta</Label>
+        <Label className="text-[15px] font-semibold">Arco / luneta</Label>
         <Switch checked={!!tipo.arco} onCheckedChange={(on) => onChange({ arco: on ? { base: 0.05, raio: Math.round((tipo.largura / 2 + tipo.moldura.lateral) * 1000) / 1000, anel: 0.1 } : null })} />
       </div>
       {tipo.arco && (

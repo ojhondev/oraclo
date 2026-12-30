@@ -1,35 +1,22 @@
-// Prints anotados da Academy (public/academy/*.jpg): Edge headless via CDP, logado na conta de teste
-// local, com cada elemento citado na aula marcado por um retângulo e um número.
+// Prints anotados da Academy (public/academy/*.jpg) e da documentação (public/docs/*.jpg): Edge sem janela, nas telas de
+// /previa (dados fictícios, só em desenvolvimento; não usa login nem banco). Cada elemento citado na aula ganha um número.
 //
 //   node scripts/academy-shots.mjs [base] [filtro: regex do nome do print]
-//   (padrão: http://localhost:3022; o servidor de desenvolvimento precisa estar rodando)
-//
-// Usa os projetos da conta de teste (.cache/acesso-teste.txt): a demonstração da Igreja do Carmo,
-// o "Teste · comparação Carmo" e o "Casarão de Teste". IDs abaixo.
+//   (padrão: http://localhost:3035; o servidor de desenvolvimento precisa estar rodando)
 import { spawn } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { mkdirSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
 
-const BASE = process.argv[2] ?? "http://localhost:3022";
+const BASE = process.argv[2] ?? "http://localhost:3035";
 const FILTER = process.argv[3];
 const OUT = "public/academy";
-const DEMO = "ba2335ee-9332-4fde-98c8-d5b1c44bc007";
-const DEMO_VISTA = "3a9ce493-3559-42ae-8cb5-c8bd50f88036";
-const DEMO_DANO = "9bbd0d42-827c-48ca-909c-6c45bde7e751";
-const CMP = "b289e0ab-090c-44f2-b952-edf148e969d9";
-const CASARAO = "55f31113-55a1-4c97-b7c5-4ba6a2183ed4";
-const FOTO = resolve("public/site/carmo-igreja-2010.jpg");
 const DPR = 1.5;
 mkdirSync(OUT, { recursive: true });
 const CHROME = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const creds = readFileSync(".cache/acesso-teste.txt", "utf8");
-const EMAIL = creds.match(/E-mail:\s*(\S+)/)[1];
-const PASS = creds.match(/Senha:\s*(\S+)/)[1];
 
-const proc = spawn(CHROME, ["--headless=new", "--remote-debugging-port=9335", "--user-data-dir=A:/.tmp/archray-academy-profile", "--no-first-run", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
+const proc = spawn(CHROME, ["--headless=new", "--remote-debugging-port=9335", "--user-data-dir=A:/.tmp/hubscan-academy-profile", "--no-first-run", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
 let wsUrl;
 for (let i = 0; i < 60 && !wsUrl; i++) {
   await sleep(500);
@@ -73,7 +60,7 @@ await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-sch
 const HELPERS = `window.__find = (s) => {
   const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; };
   if (s.css) return [...document.querySelectorAll(s.css)].filter(vis)[s.nth ?? 0];
-  if (s.aria) return [...document.querySelectorAll('[aria-label],[title]')].filter(e => vis(e) && ((e.getAttribute('aria-label') || e.getAttribute('title') || '').startsWith(s.aria)))[s.nth ?? 0];
+  if (s.aria) return [...document.querySelectorAll('[aria-label],[title]')].filter(e => vis(e) && ((e.getAttribute('aria-label') || e.getAttribute('title') || '').startsWith(s.aria)))[s.nth ?? 0]?.closest(s.within || '*');
   const norm = (t) => t.replace(/\\s+/g, ' ').trim();
   const all = [...document.querySelectorAll(s.tag || 'button,a,label,h1,h2,h3,h4,p,span,div,li,[role=tab],input,textarea,select')].filter(vis);
   if (s.has) { const l = all.filter(e => norm(e.textContent).includes(s.has)); l.sort((a, b) => a.getBoundingClientRect().width * a.getBoundingClientRect().height - b.getBoundingClientRect().width * b.getBoundingClientRect().height); return l[s.nth ?? 0]; }
@@ -102,7 +89,7 @@ const click = (spec) => ev(`(() => { const e = window.__find(${JSON.stringify(sp
 /**
  * Print com marcas numeradas. `marks`: [{ n, ...spec, pad? }]; `clip`: recorte em px CSS.
  */
-async function shot(name, marks = [], { clip } = {}) {
+async function shot(name, marks = [], { clip, out = OUT } = {}) {
   if (FILTER && !new RegExp(FILTER).test(name)) return;
   await ev(CLEAN);
   await sleep(400);
@@ -116,7 +103,7 @@ async function shot(name, marks = [], { clip } = {}) {
   let img = sharp(Buffer.from(shotRes.data, "base64"));
   const W = 1440 * DPR;
   const H = 900 * DPR;
-  const C = "#d97757";
+  const C = "#ff4400";
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${rects
     .map(({ x, y, w, h, n, pad }) => {
       const X = (x - pad) * DPR;
@@ -131,20 +118,19 @@ async function shot(name, marks = [], { clip } = {}) {
   img = sharp(await img.composite([{ input: Buffer.from(svg) }]).png().toBuffer());
   if (clip) img = img.extract({ left: Math.round(clip.x * DPR), top: Math.round(clip.y * DPR), width: Math.round(clip.w * DPR), height: Math.round(clip.h * DPR) });
   const buf = await img.resize({ width: Math.min(1800, Math.round((clip?.w ?? 1440) * DPR)) }).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
-  writeFileSync(`${OUT}/${name}.jpg`, buf);
+  writeFileSync(`${out}/${name}.jpg`, buf);
   console.log("print", name, `${rects.length}/${marks.length} marcas`, Math.round(buf.length / 1024) + " KB");
 }
 
-// ── login (conta de teste local) ──
-await nav("/login", 2500);
-await ev(`(() => { if (!document.querySelector('input[type=email]')) return true; const set = (el, v) => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
-  set(document.querySelector('input[type=email]'), ${JSON.stringify(EMAIL)}); set(document.querySelector('input[type=password]'), ${JSON.stringify(PASS)});
-  document.querySelector('form').requestSubmit(); return true })()`);
-await sleep(9000);
+await nav("/previa", 2500);
 await ev(`(() => { localStorage.setItem('theme', 'light'); localStorage.setItem('archray:atualizacao-vista', '"comparar-vistorias"'); localStorage.removeItem('archray:demo-tour'); localStorage.removeItem('archray:editor-paineis'); return true })()`);
 
+/** Print limpo (sem marcas) da documentação do site. */
+const doc = (name, opts = {}) => shot(name, [], { out: "public/docs", ...opts });
+const mouse = (type, x, y, buttons = 1) => send("Input.dispatchMouseEvent", { type, x, y, button: "left", buttons, clickCount: 1 });
+
 // ═══ Fundamentos ═══
-await nav("/", 4500);
+await nav("/previa", 4500);
 await shot("inicio", [
   { n: 1, text: "Novo", tag: "a" },
   { n: 2, css: "textarea, input[placeholder^='Busque']" },
@@ -153,6 +139,7 @@ await shot("inicio", [
   { n: 5, text: "Projetos recentes", up: 1 },
   { n: 6, text: "Ajuda", tag: "button" },
 ]);
+await doc("01-inicio");
 await shot("navegacao", [
   { n: 1, text: "Projetos", tag: "a" },
   { n: 2, text: "Mapas de danos", tag: "a" },
@@ -162,60 +149,63 @@ await shot("navegacao", [
   { n: 6, text: "Novidades", tag: "a" },
   { n: 7, aria: "Buscar" },
 ]);
-await click({ has: "Ana Restauradora", tag: "button" });
+await click({ has: "Marina Prado", tag: "button" });
 await sleep(900);
 await shot("menu-conta", [
   { n: 1, text: "Aparência", up: 1 },
   { n: 2, text: "Meu perfil", tag: "a" },
   { n: 3, text: "Sair", tag: "button" },
 ]);
-await nav("/", 3500);
+await nav("/previa", 3500);
 await click({ text: "Ajuda", tag: "button" });
 await sleep(1500);
 await shot("ajuda", []);
 
 // ═══ Projeto e vistoria ═══
-await nav("/bens/novo", 3500);
+await nav("/previa/bens/novo", 3500);
 await shot("novo-projeto", [
   { n: 1, css: "input[name=name], input[placeholder^='Ex.: Retrofit']" },
   { n: 2, text: "Tipo", tag: "label", up: 1 },
   { n: 3, text: "Ano / período de construção", tag: "label", up: 1 },
-  { n: 4, text: "Localização", up: 1 },
+  { n: 4, text: "Onde fica", up: 1 },
   { n: 5, text: "Criar projeto", tag: "button" },
 ]);
-await nav(`/bens/${DEMO}`, 5000);
+await doc("02-novo-projeto");
+await nav(`/previa/projeto`, 5000);
 await shot("projeto-resumo", [
   { n: 1, text: "Resumo", tag: "a", up: 1 },
   { n: 2, text: "Danos apontados", up: 2 },
-  { n: 3, text: "Prioridades", up: 2 },
-  { n: 4, text: "Custo por tipo de dano", up: 2 },
+  { n: 3, text: "O que tratar primeiro", up: 1 },
+  { n: 4, text: "Custo por tipo de dano", up: 1 },
   { n: 5, text: "Nova vista", tag: "a" },
   { n: 6, text: "Gerar laudo", tag: "a" },
 ]);
-await nav(`/bens/${DEMO}?aba=danos`, 5000);
+await doc("03-painel");
+await doc("11-painel-acoes", { clip: { x: 1000, y: 90, w: 440, h: 80 } });
+await nav(`/previa/projeto?aba=danos`, 5000);
 await shot("projeto-danos", [
-  { n: 1, text: "Prioridade (matriz GUT)", up: 1 },
+  { n: 1, text: "Por prazo", up: 1 },
   { n: 2, text: "Gravidade", tag: "h2,h3,p,div", up: 1 },
   { n: 3, text: "Custo por tipo de dano", up: 1 },
   { n: 4, text: "Lista de prioridades", up: 1 },
 ]);
-await nav(`/bens/${DEMO}?aba=areas`, 4000);
+await nav(`/previa/projeto?aba=areas`, 4000);
 await shot("projeto-areas", [
   { n: 1, css: "input[placeholder^='Ex.: Fachada']" },
   { n: 2, text: "Adicionar", tag: "button" },
-  { n: 3, text: "Torres sineiras", up: 1 },
+  { n: 3, text: "Torres", up: 1 },
 ]);
-await nav(`/bens/${DEMO}?aba=vistorias`, 4500);
+await nav(`/previa/projeto?aba=vistorias`, 4500);
 await shot("projeto-vistorias", [
   { n: 1, text: "Nova vistoria", tag: "h2,h3,p,div,span", up: 1 },
-  { n: 2, text: "Vistoria de demonstração", up: 2 },
+  { n: 2, text: "Vistoria de dezembro", tag: "a" },
   { n: 3, text: "Fotos com o celular", tag: "button,a" },
   { n: 4, text: "Enviar fotos", tag: "button,a,label" },
   { n: 5, text: "Comparar", tag: "a" },
 ]);
-await nav(`/bens/${DEMO}?aba=ficha`, 4000);
+await nav(`/previa/projeto?aba=ficha`, 4000);
 await shot("projeto-ficha", [{ n: 1, text: "Editar ficha", tag: "a" }]);
-await nav(`/bens/${DEMO}?aba=laudo`, 5000);
+await nav(`/previa/projeto?aba=laudo`, 5000);
 await shot("projeto-laudo", [
   { n: 1, text: "Título", tag: "label,p,div", up: 1 },
   { n: 2, text: "Objeto e finalidade", tag: "label,p,div", up: 1 },
@@ -224,22 +214,37 @@ await shot("projeto-laudo", [
 ]);
 
 // ═══ Vistas em escala ═══
-await nav(`/bens/${CASARAO}/ortofotos/nova`, 5000);
+await nav(`/previa/nova-vista?tipo=fachada`, 5000);
 await shot("nova-vista-tipos", [
-  { n: 1, text: "Fachada (foto retificada)", up: 1 },
-  { n: 2, text: "Planta baixa", up: 1 },
-  { n: 3, text: "Imagem em escala", up: 1 },
+  { n: 1, has: "Foto da fachada", tag: "a" },
+  { n: 2, has: "Planta baixa", tag: "a" },
+  { n: 3, has: "Imagem em escala", tag: "a" },
 ]);
-// sobe a foto da Igreja do Carmo no retificador
+// a foto da Igreja do Carmo já vem carregada no retificador da prévia
+await nav("/previa/nova-vista?tipo=fachada&foto=1", 5000);
 {
-  const { root } = await send("DOM.getDocument", { depth: -1, pierce: true });
-  const { nodeId } = await send("DOM.querySelector", { nodeId: root.nodeId, selector: "input[type=file]" });
-  if (nodeId) {
-    await send("DOM.setFileInputFiles", { nodeId, files: [FOTO] });
-    await sleep(6000);
-  } else console.warn("  ! sem campo de arquivo no retificador");
+  await ev("window.scrollTo(0, 300)");
+  await sleep(600);
+  // leva cada canto até o alvo tracejado e digita as medidas da trena
+  const pts = await ev(`(() => { const c = (e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+    const svg = document.querySelector('[data-tour=retificar-foto]').querySelector('svg:has(g[style*=grab])') ?? document.querySelector('[data-tour=retificar-foto]');
+    return { alvos: [...svg.querySelectorAll('circle[stroke-dasharray]')].slice(0, 4).map(c), cantos: [...svg.querySelectorAll('g[style*=grab]')].slice(0, 4).map(c) } })()`);
+  for (let i = 0; i < 4; i++) {
+    const [a, b] = [pts.cantos[i], pts.alvos[i]];
+    if (!a || !b) continue;
+    await mouse("mousePressed", ...a);
+    for (let k = 1; k <= 6; k++) await mouse("mouseMoved", a[0] + ((b[0] - a[0]) * k) / 6, a[1] + ((b[1] - a[1]) * k) / 6);
+    await mouse("mouseReleased", ...b, 0);
+    await sleep(150);
+  }
+  for (const [id, v] of [["w", "18"], ["h", "18,7"]]) {
+    await ev(`document.getElementById('${id}').focus()`);
+    await send("Input.insertText", { text: v });
+  }
+  await ev("document.activeElement.blur()");
+  await sleep(1200);
 }
-await ev(CLEAN);
+await doc("04-retificar");
 await shot("retificar", [
   { n: 1, css: "[data-tour=retificar-foto]" },
   { n: 2, text: "Ajustar pontos", tag: "button" },
@@ -247,47 +252,45 @@ await shot("retificar", [
   { n: 4, text: "Altura real (m)", tag: "label", up: 1 },
   { n: 5, text: "Área", tag: "label", up: 1 },
 ]);
-await ev("window.scrollTo(0, 700)");
+await ev("window.scrollTo(0, 330)");
 await sleep(900);
 await shot("retificar-precisao", [
   { n: 1, text: "Conferência", tag: "button" },
   { n: 2, text: "Ponto de controle", tag: "button" },
   { n: 3, text: "Linha reta", tag: "button" },
   { n: 4, text: "Precisão profissional", up: 1 },
-  { n: 5, text: "Retificar e abrir no editor", tag: "button" },
 ]);
-await nav(`/bens/${CASARAO}/ortofotos/nova?tipo=planta`, 4000);
+await nav(`/previa/nova-vista?tipo=planta`, 4000);
 await shot("nova-vista-planta", [
-  { n: 1, text: "Arraste a planta aqui ou clique para escolher", up: 2 },
+  { n: 1, has: "Escolha a planta", tag: "label" },
   { n: 2, text: "Escala (mm por pixel)", tag: "label", up: 1 },
   { n: 3, text: "Enviar e abrir no editor", tag: "button" },
 ]);
-await nav("/modelos", 3500);
-const modelo = await ev(`document.querySelector('a[href*="/modelos/"]')?.getAttribute('href')`);
-if (modelo) {
-  await nav(modelo, 12000);
+{
+  await nav("/previa/bens/exemplo/modelos/fachada", 9000);
   await shot("modelo-3d", [
     { n: 1, text: "Navegar", tag: "button" },
     { n: 2, text: "Medir", tag: "button" },
-    { n: 3, text: "Gerar ortofoto", tag: "button" },
+    { n: 3, text: "Gerar vista", tag: "button" },
     { n: 4, text: "Baixar", tag: "a,button" },
   ]);
 }
-await nav(`/bens/${DEMO}?aba=modelo3d`, 4000);
+await nav(`/previa/projeto?aba=modelo3d`, 4000);
 await shot("modelo-3d-importar", [{ n: 1, text: "Importar modelo 3D", tag: "button,label" }]);
 
 // ═══ Mapa de danos ═══
-const EDITOR = `/bens/${DEMO}/ortofotos/${DEMO_VISTA}`;
+const EDITOR = "/previa/bens/exemplo/ortofotos/fachada";
 await nav(EDITOR, 8000);
 await shot("editor", [
   { n: 1, css: "[data-tour=biblioteca-danos]" },
-  { n: 2, aria: "Aproximar", up: 2 },
+  { n: 2, aria: "Aproximar", within: "div.absolute" },
   { n: 3, has: "mm/pixel", tag: "button" },
   { n: 4, text: "DXF", tag: "a,button" },
   { n: 5, text: "Prancha PDF", tag: "a,button" },
   { n: 6, text: "Mapeamento completo", up: 2 },
   { n: 7, css: "[data-tour=painel-orcamento]" },
 ]);
+await doc("05-editor");
 await shot("editor-ferramentas", [
   { n: 1, aria: "Mover" },
   { n: 2, aria: "Aproximar" },
@@ -295,16 +298,16 @@ await shot("editor-ferramentas", [
   { n: 4, aria: "Enquadrar" },
   { n: 5, aria: "Contorno IA" },
   { n: 6, aria: "Detectar danos" },
-], { clip: { x: 240, y: 40, w: 520, h: 120 } });
+], { clip: { x: 480, y: 50, w: 560, h: 330 } });
 await click({ text: "Fissura", tag: "button" });
 await sleep(1000);
 await shot("editor-desenhar", [
   { n: 1, text: "Fissura", tag: "button" },
   { n: 2, has: "clique para adicionar pontos", tag: "div,span,p" },
 ]);
-await nav(`${EDITOR}?dano=${DEMO_DANO}`, 8000);
+await nav(`${EDITOR}?dano=1`, 8000);
 await shot("editor-dano", [
-  { n: 1, text: "Desenho manual", tag: "p,span,div" },
+  { n: 1, has: "Detecção automática", tag: "p,span,div" },
   { n: 2, css: "[data-tour=gut] ~ * button[role=combobox], aside button[role=combobox], button[role=combobox]", nth: 0 },
   { n: 3, css: "button[role=combobox]", nth: 1 },
   { n: 4, css: "[data-tour=gut]" },
@@ -313,18 +316,40 @@ await shot("editor-dano", [
   { n: 7, css: "textarea", nth: 1 },
   { n: 8, aria: "Excluir dano" },
 ]);
+await doc("06-dano-gut");
 await nav(EDITOR, 8000);
 await click({ aria: "Contorno IA" });
-await sleep(1500);
+await sleep(1000);
+await click({ text: "Mancha", tag: "button" });
+await sleep(1000);
 await shot("contorno-ia", [
   { n: 1, aria: "Contorno IA" },
   { n: 2, aria: "Modo do contorno" },
 ]);
+{
+  await click({ text: "Sujidade / crosta negra", tag: "button" });
+  await sleep(800);
+  if (!(await ev(`!!window.__find({ text: "Mancha", tag: "button" })`))) await click({ aria: "Contorno IA" });
+  await sleep(800);
+  await click({ text: "Mancha", tag: "button" });
+  await sleep(800);
+  // modo Mancha de verdade (por cor, sem baixar modelo): um clique na mancha escura sob a cimalha, com um pouco mais de tolerância
+  await mouse("mousePressed", 660, 400);
+  await mouse("mouseReleased", 660, 400, 0);
+  await sleep(3000);
+  for (let k = 0; k < 4; k++) {
+    await send("Input.dispatchKeyEvent", { type: "keyDown", key: "+", text: "+" });
+    await send("Input.dispatchKeyEvent", { type: "keyUp", key: "+" });
+    await sleep(200);
+  }
+  await sleep(3000);
+  await doc("07-contorno-ia");
+}
 await nav(EDITOR, 8000);
 await click({ aria: "Detectar danos" });
 for (let i = 0; i < 40; i++) {
   await sleep(1000);
-  if (await ev(`!!document.querySelector('[data-tour=sugestoes-ia]')`)) break;
+  if (i > 2 && (await ev(`!!document.querySelector('[data-tour=sugestoes-ia]') && !document.body.innerText.includes('procurando danos')`))) break;
 }
 await sleep(1500);
 await shot("deteccao", [
@@ -333,8 +358,13 @@ await shot("deteccao", [
   { n: 3, text: "Confiança mínima", tag: "label" },
   { n: 4, text: "Rejeitar as", tag: "button" },
 ]);
+await doc("12-deteccao");
 await ev(`(() => { const b = document.querySelector('[data-tour=sugestoes-ia] ul button'); b?.click(); return !!b })()`);
 await sleep(1500);
+for (let i = 0; i < 4; i++) {
+  await click({ aria: "Afastar" }); // a sugestão é um ponto: abre o quadro para mostrar o entorno
+  await sleep(300);
+}
 await shot("deteccao-revisar", [
   { n: 1, text: "Sugestão da IA", tag: "span,div" },
   { n: 2, text: "Classe do dano", tag: "label" },
@@ -343,16 +373,17 @@ await shot("deteccao-revisar", [
 ]);
 
 // ═══ Orçamento e entregáveis ═══
-await nav("/biblioteca", 4500);
+await nav("/previa/biblioteca", 4500);
 await shot("precos", [
   { n: 1, text: "Fissuração", tag: "h2,h3,p,div", up: 1 },
   { n: 2, css: "input[value^='Abertura em V']" },
   { n: 3, css: "input[inputmode=decimal], input[type=number]" },
   { n: 4, text: "sugerido", tag: "span" },
 ]);
+await doc("08-precos");
 
 // ═══ Acompanhar ═══
-await nav(`/bens/${CMP}/comparar`, 9000);
+await nav("/previa/comparar", 9000);
 await shot("comparar", [
   { n: 1, text: "Antes:", tag: "button" },
   { n: 2, text: "Depois:", tag: "button" },
@@ -360,37 +391,29 @@ await shot("comparar", [
   { n: 4, text: "Alinhar", tag: "button" },
   { n: 5, text: "O que mudou", up: 1 },
 ]);
+await doc("13-comparar");
 
 // ═══ Equipe e conta ═══
-await nav("/equipe", 4000);
+await nav("/previa/equipe", 4000);
 await shot("equipe", [
   { n: 1, text: "Convidar pessoa", up: 1 },
   { n: 2, text: "Membros (2)", up: 1 },
-  { n: 3, text: "Ajudar a treinar a IA do ArchRay", up: 1 },
+  { n: 3, text: "Ajudar a treinar a IA do HubScan", up: 1 },
 ]);
-await nav("/perfil", 4000);
+await doc("09-equipe");
+await nav("/previa/perfil", 4000);
 await shot("perfil", [
   { n: 1, text: "Nome completo", tag: "label", up: 1 },
   { n: 2, text: "Registro profissional", tag: "label", up: 1 },
   { n: 3, text: "Prévia no carimbo", up: 1 },
   { n: 4, text: "Senha", tag: "h2,h3,p,div", up: 1 },
 ]);
-await nav("/mapas", 4500);
-await shot("mapas", [{ n: 1, text: "Fachada principal (demonstração)", up: 2 }]);
+await nav("/previa/mapas", 4500);
+await shot("mapas", [{ n: 1, has: "Fachada principal", tag: "a" }]);
+
+await nav("/previa/demonstracao?missao=7", 5000);
+await doc("10-missoes");
 
 ws.close();
 proc.kill();
-{
-  // limpeza: as sugestões pendentes criadas pela detecção na vista de demonstração
-  const { neon } = await import("@neondatabase/serverless");
-  const env = Object.fromEntries(
-    readFileSync(".env.local", "utf8")
-      .split(/\r?\n/)
-      .filter((l) => l.includes("="))
-      .map((l) => [l.slice(0, l.indexOf("=")).trim(), l.slice(l.indexOf("=") + 1).trim().replace(/^"|"$/g, "")]),
-  );
-  const sql = neon(env.DATABASE_URL);
-  const r = await sql`delete from damage_suggestions where orthophoto_id = ${DEMO_VISTA} and status = 'pendente' returning id`;
-  console.log(`limpeza: ${r.length} sugestões pendentes removidas da demonstração`);
-}
 process.exit(0);

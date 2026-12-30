@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Camera, CloudOff, CloudUpload, FileVideo, ImagePlus, Images, Loader2, RotateCw, Trash2, Video } from "lucide-react";
+import { Camera, ChevronDown, CloudOff, CloudUpload, FileVideo, ImagePlus, Images, Loader2, RotateCw, Trash2, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 import { ConfirmButton } from "@/components/confirm-button";
 import { fmtBytes } from "@/lib/format";
 import { isBlurry, measureSharpness } from "@/lib/capture-queue";
@@ -130,53 +131,55 @@ export function CaptureWorkspace({
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-2xl gap-4">
+    <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-5">
       {/* status do envio — sempre visível */}
-      <div className="sticky top-14 z-20 -mx-1 rounded-2xl border bg-card/95 px-4 py-3 lg:top-2">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14.5px]">
-          <span className="font-medium tabular-nums">{total} {capture.mode === "video" ? "quadros" : "fotos"}</span>
-          <span className="text-muted-foreground tabular-nums">{uploaded} enviadas</span>
+      <div className={cn("sticky top-16 z-20 rounded-2xl px-4 py-3.5 lg:top-3", up.pending > 0 || up.error ? "bg-foreground text-background" : "border bg-card")}>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[16px]">
+          <span className="text-[18px] font-semibold tabular-nums">{total} {capture.mode === "video" ? "quadros" : "fotos"}</span>
+          <span className="tabular-nums opacity-80">{uploaded} {capture.mode === "video" ? "enviados" : "enviadas"}</span>
           {up.pending > 0 && (
             <span className="flex items-center gap-1.5 tabular-nums">
-              {up.online ? <Loader2 className="size-3.5 animate-spin" /> : <CloudOff className="size-3.5" />}
+              {up.online ? <Loader2 className="size-3.5 animate-spin" /> : <CloudOff className="size-4" />}
               {up.pending} no aparelho ({fmtBytes(up.pendingBytes)})
             </span>
           )}
         </div>
         {up.pending > 0 && (
-          <p className="mt-1 text-[13px] text-muted-foreground">
+          <p className="mt-1.5 text-[14.5px] leading-snug opacity-90">
             {up.online
               ? "Enviando. A tela fica acesa sozinha. Se precisar sair, pode fechar: o que faltar fica guardado no celular e você termina em "
               : "Sem conexão. Está tudo guardado no celular: continue gravando e envie depois, com Wi-Fi, em "}
-            <Link href="/envios" className="font-medium text-foreground underline underline-offset-2">
+            <Link href="/envios" className="font-semibold underline underline-offset-4">
               Envios
             </Link>
             .
           </p>
         )}
         {up.error && (
-          <p className="mt-1 flex items-center gap-2 text-[13.5px]">
+          <p role="alert" className="mt-2 flex flex-wrap items-center gap-2 text-[14.5px]">
             <span className="font-medium">Erro no envio:</span> {up.error}
-            <button onClick={up.retry} className="ml-auto inline-flex items-center gap-1 underline">
-              <RotateCw className="size-3" /> tentar de novo
+            <button onClick={up.retry} className="ml-auto inline-flex h-10 items-center gap-1.5 rounded-full bg-background px-4 font-semibold text-foreground">
+              <RotateCw className="size-4" /> Tentar de novo
             </button>
           </p>
         )}
       </div>
 
+      <div className={cn("grid grid-cols-[minmax(0,1fr)] items-start gap-5", files.length > 0 && "xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]")}>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
       {enough && panel}
 
       {canCapture && (
-        <section className="rounded-2xl border bg-card p-4 sm:p-5">
-          <h2 className="text-[16px] font-medium">Filmar a fachada</h2>
-          <p className="mb-3 text-[14px] text-muted-foreground">
+        <section className="rounded-3xl border bg-card p-5 sm:p-7">
+          <h2 className="text-[20px] font-semibold tracking-[-0.03em]">Filmar a fachada</h2>
+          <p className="mt-1.5 mb-5 text-[16px] leading-relaxed text-muted-foreground">
             Grave andando devagar de ponta a ponta. O HubScan guarda os quadros mais nítidos para gerar o modelo 3D. Não use zoom.
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
-            <Button size="lg" className="h-12" onClick={() => setRecorder(true)}>
+            <Button size="lg" variant={enough ? "default" : "brand"} className="h-14 text-[17px]" onClick={() => setRecorder(true)}>
               <Video /> Gravar
             </Button>
-            <Button size="lg" variant="outline" className="h-12" disabled={extracting != null} onClick={() => videoFileRef.current?.click()}>
+            <Button size="lg" variant="outline" className="h-14 text-[16px]" disabled={extracting != null} onClick={() => videoFileRef.current?.click()}>
               {extracting != null ? <Loader2 className="animate-spin" /> : <FileVideo />} {extracting != null ? `Extraindo quadros ${extracting}%` : "Vídeo da galeria"}
             </Button>
           </div>
@@ -187,10 +190,13 @@ export function CaptureWorkspace({
       {!enough && (uploaded > 0 || job) && panel}
 
       {canCapture && (
-        <details open={capture.mode !== "video"} className="group rounded-2xl border bg-card p-4 sm:p-5">
-          <summary className="cursor-pointer list-none text-[15px] font-medium [&::-webkit-details-marker]:hidden">{capture.mode === "video" ? "Prefiro enviar fotos" : "Fotos de campo"}</summary>
-          <div className="mt-2">
-          <p className="mb-3 text-[14px] text-muted-foreground">
+        <details open={capture.mode !== "video"} className="group rounded-3xl border bg-card">
+          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-3xl p-5 text-[20px] font-semibold tracking-[-0.03em] sm:px-7 [&::-webkit-details-marker]:hidden">
+            {capture.mode === "video" ? "Prefiro enviar fotos" : "Fotos de campo"}
+            <ChevronDown className="size-5 shrink-0 transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="px-5 pb-5 sm:px-7 sm:pb-7">
+          <p className="mb-5 text-[16px] leading-relaxed text-muted-foreground">
             Detalhes dos danos e fotos de frente das paredes. As fotos de frente podem virar vistas retificadas no projeto.
           </p>
           <div
@@ -201,26 +207,26 @@ export function CaptureWorkspace({
               void addFiles(e.dataTransfer.files);
             }}
           >
-            <Button size="lg" variant="outline" className="h-12" onClick={() => setCamera(true)}>
+            <Button size="lg" variant="outline" className="h-14 text-[16px]" onClick={() => setCamera(true)}>
               <Camera /> Câmera
             </Button>
-            <Button size="lg" variant="outline" className="h-12" onClick={() => hiResRef.current?.click()}>
+            <Button size="lg" variant="outline" className="h-14 text-[16px]" onClick={() => hiResRef.current?.click()}>
               <ImagePlus /> Foto em alta
             </Button>
-            <Button size="lg" variant="outline" className="h-12" onClick={() => galleryRef.current?.click()}>
+            <Button size="lg" variant="outline" className="h-14 text-[16px]" onClick={() => galleryRef.current?.click()}>
               <Images /> Da galeria
             </Button>
           </div>
-          <p className="mt-2 text-[13.5px] text-muted-foreground">
-            <b className="font-medium text-foreground">Câmera</b>: rápida, avisa se a foto ficou tremida.{" "}
+          <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+            <b className="font-semibold text-foreground">Câmera</b>: rápida, avisa se a foto ficou tremida.{" "}
             <b className="font-medium text-foreground">Foto em alta</b>: câmera do celular na resolução máxima.{" "}
-            <b className="font-medium text-foreground">Da galeria</b>: fotos já tiradas — no computador, arraste para cá.
+            <b className="font-medium text-foreground">Da galeria</b>: fotos já tiradas; no computador, arraste para cá.
           </p>
           <input ref={hiResRef} type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => { void addFiles(e.target.files); e.target.value = ""; }} />
           <input ref={galleryRef} type="file" accept="image/*" multiple className="sr-only" onChange={(e) => { void addFiles(e.target.files); e.target.value = ""; }} />
           <Textarea
-            className="mt-3"
-            rows={2}
+            className="mt-4"
+            rows={3}
             placeholder="Observações da visita (opcional)"
             defaultValue={capture.notes ?? ""}
             readOnly={!canEdit && !canCapture}
@@ -230,28 +236,29 @@ export function CaptureWorkspace({
         </details>
       )}
 
+      </div>
       {files.length > 0 && (
-        <section className="rounded-2xl border bg-card p-4 sm:p-5">
-          <h2 className="mb-3 text-[16px] font-medium">{capture.mode === "video" ? "Quadros enviados" : "Fotos enviadas"} ({files.length})</h2>
-          <ul className="grid grid-cols-4 gap-1.5 sm:grid-cols-6">
+        <section className="rounded-3xl border bg-card p-5 sm:p-7">
+          <h2 className="mb-4 text-[20px] font-semibold tracking-[-0.03em]">{capture.mode === "video" ? "Quadros enviados" : "Fotos enviadas"} ({files.length})</h2>
+          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5 xl:grid-cols-4 2xl:grid-cols-5">
             {files.map((f) => {
               const blurry = isBlurry(f.sharpness, recent);
               return (
-                <li key={f.id} className="group relative aspect-square overflow-hidden rounded-lg bg-muted">
+                <li key={f.id} className="group relative aspect-square overflow-hidden rounded-xl bg-muted">
                   {f.url && (
                     <a href={f.url} target="_blank" rel="noreferrer">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={f.url} alt="" loading="lazy" className="size-full object-cover" />
                     </a>
                   )}
-                  {blurry && <span className="absolute inset-x-0 bottom-0 bg-foreground text-center text-[11.5px] text-background">tremida</span>}
+                  {blurry && <span className="absolute inset-x-0 bottom-0 bg-foreground py-0.5 text-center text-[13px] font-semibold text-background">tremida</span>}
                   {canEdit && (
                     <button
                       aria-label="Excluir foto"
                       onClick={() => start(() => deleteFile(siteId, capture.id, f.id))}
-                      className="absolute top-1 right-1 hidden size-6 place-items-center rounded-full bg-background/90 group-hover:grid"
+                      className="absolute top-1.5 right-1.5 grid size-9 place-items-center rounded-full bg-[#142127] text-white lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
                     >
-                      <Trash2 className="size-3" />
+                      <Trash2 className="size-4" />
                     </button>
                   )}
                 </li>
@@ -260,6 +267,7 @@ export function CaptureWorkspace({
           </ul>
         </section>
       )}
+      </div>
 
       {canEdit && (
         <div className="flex justify-end">
@@ -275,8 +283,8 @@ export function CaptureWorkspace({
       {recorder && <VideoCamera total={total} pending={up.pending} onFrame={addFrame} onClose={() => setRecorder(false)} />}
       {camera && <GuidedCamera total={total} pending={up.pending} recent={recent} onShot={addShot} onClose={() => setCamera(false)} />}
       {!camera && up.pending > 0 && !up.online && (
-        <p className="flex items-center justify-center gap-2 text-[13.5px] text-muted-foreground">
-          <CloudUpload className="size-3.5" /> As fotos não enviadas continuam salvas neste aparelho.
+        <p className="flex items-center justify-center gap-2 text-[15px] text-muted-foreground">
+          <CloudUpload className="size-4" /> As fotos não enviadas continuam salvas neste aparelho.
         </p>
       )}
     </div>

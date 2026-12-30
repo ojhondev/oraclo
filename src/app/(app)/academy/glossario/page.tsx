@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { GLOSSARY, LESSONS } from "@/lib/academy";
 import { PageBody, PageHeader } from "@/components/page-header";
 import { GlossaryList } from "./glossary-list";
@@ -13,16 +12,9 @@ export default function GlossaryPage() {
       <PageHeader
         crumbs={[{ href: "/academy", label: "Academy" }, { label: "Glossário" }]}
         title="Glossário"
-        description={
-          <>
-            Os termos da plataforma, em linguagem simples, com as aulas onde cada um aparece.{" "}
-            <Link href="/academy" className="underline underline-offset-4">
-              Voltar à Academy
-            </Link>
-          </>
-        }
+        description="Os termos da plataforma em linguagem simples, com as aulas onde cada um aparece."
       />
-      <PageBody className="max-w-3xl">
+      <PageBody>
         <GlossaryList terms={GLOSSARY} titles={titles} />
       </PageBody>
     </>

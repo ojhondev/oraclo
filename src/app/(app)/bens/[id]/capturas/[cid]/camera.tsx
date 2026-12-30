@@ -11,7 +11,7 @@ export type Shot = { blob: Blob; type: string; name: string; width: number; heig
 type ImageCaptureLike = { takePhoto: (o?: object) => Promise<Blob> };
 type ImageCaptureCtor = new (track: MediaStreamTrack) => ImageCaptureLike;
 
-const HINT = "Fotografe os danos de perto e a parede de frente, inteira no quadro — a foto de frente vira vista retificada.";
+const HINT = "Fotografe os danos de perto e a parede de frente, inteira no quadro. A foto de frente vira vista em escala.";
 
 /**
  * Câmera guiada em tela cheia: usa a câmera traseira na maior resolução que o navegador
@@ -108,17 +108,15 @@ export function GuidedCamera({
       <div className={cn("pointer-events-none absolute inset-0 bg-white transition-opacity duration-100", flash ? "opacity-70" : "opacity-0")} />
 
       {/* topo */}
-      <div className="relative z-10 flex items-start gap-3 bg-gradient-to-b from-black/75 to-transparent p-4 pt-[max(1rem,env(safe-area-inset-top))]">
-        <button onClick={onClose} aria-label="Fechar câmera" className="grid size-10 shrink-0 place-items-center rounded-full bg-white/15">
-          <X className="size-5" />
+      <div className="relative z-10 flex items-start gap-3 bg-[#142127] p-4 pt-[max(1rem,env(safe-area-inset-top))]">
+        <button onClick={onClose} aria-label="Fechar câmera" className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-[#142127]">
+          <X className="size-6" />
         </button>
-        <div className="grid min-w-0 flex-1 gap-2">
-          <p className="text-[12.5px] leading-snug text-white/85">{HINT}</p>
-        </div>
+        <p className="min-w-0 flex-1 text-[16px] leading-snug font-medium">{HINT}</p>
       </div>
 
       {error && (
-        <div className="relative z-10 mx-4 rounded-xl bg-white p-4 text-[14px] text-black">
+        <div className="relative z-10 m-4 rounded-2xl bg-white p-5 text-[16px] text-[#142127]">
           {error}
         </div>
       )}
@@ -128,41 +126,41 @@ export function GuidedCamera({
       {/* indicador de nitidez */}
       {ready && (
         <div className="relative z-10 flex justify-center pb-3">
-          <span className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", liveBlurry ? "bg-white text-black" : "bg-black/55 text-white")}>
-            {liveBlurry ? "Imagem tremida ou desfocada — segure firme" : "Nítida"}
+          <span className={cn("rounded-full px-4 py-2 text-[15px] font-semibold", liveBlurry ? "bg-white text-[#142127]" : "bg-[#142127] text-white")}>
+            {liveBlurry ? "Imagem tremida ou desfocada: segure firme" : "Nítida"}
           </span>
         </div>
       )}
 
       {/* base */}
-      <div className="relative z-10 flex items-center justify-between gap-4 bg-gradient-to-t from-black/80 to-transparent px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-        <div className="relative size-14 overflow-hidden rounded-xl border border-white/40 bg-white/10">
+      <div className="relative z-10 flex items-center justify-between gap-4 bg-[#142127] px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <div className="relative size-16 overflow-hidden rounded-2xl bg-white/15">
           {last && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={last.url} alt="Última foto" className="size-full object-cover" />
           )}
-          {last?.blurry && <span className="absolute inset-x-0 bottom-0 bg-white text-center text-[11px] font-semibold text-black">tremida</span>}
+          {last?.blurry && <span className="absolute inset-x-0 bottom-0 bg-white text-center text-[13px] font-semibold text-[#142127]">tremida</span>}
         </div>
         <button
           onClick={shoot}
           disabled={!ready || busy}
           aria-label="Fotografar"
-          className="grid size-[76px] place-items-center rounded-full border-4 border-white transition-transform active:scale-95 disabled:opacity-40"
+          className="grid size-[84px] place-items-center rounded-full border-4 border-white transition-transform active:scale-95 disabled:opacity-40"
         >
-          <span className="size-[60px] rounded-full bg-white" />
+          <span className="size-[66px] rounded-full bg-brand" />
         </button>
-        <div className="grid w-14 justify-items-center text-center leading-tight">
-          <span className="text-[22px] font-medium tabular-nums">{total}</span>
-          <span className="text-[12px] text-white/75">fotos</span>
+        <div className="grid w-16 justify-items-center text-center leading-tight">
+          <span className="text-[26px] font-semibold tabular-nums">{total}</span>
+          <span className="text-[14px]">fotos</span>
           {pending > 0 && (
-            <span className="mt-1 flex items-center gap-1 text-[11.5px] text-white/75">
-              <CloudUpload className="size-3" /> {pending}
+            <span className="mt-1 flex items-center gap-1 text-[14px]">
+              <CloudUpload className="size-4" /> {pending}
             </span>
           )}
         </div>
       </div>
       {busy && <Loader2 className="absolute top-1/2 left-1/2 z-10 size-8 -translate-1/2 animate-spin" />}
-      {res && <span className="absolute right-3 bottom-1 z-10 text-[11px] text-white/50">{res}</span>}
+      {res && <span className="absolute right-3 bottom-1 z-10 text-[12px] text-white/70">{res}</span>}
     </div>
   );
 }

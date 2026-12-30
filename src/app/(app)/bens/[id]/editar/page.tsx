@@ -17,6 +17,7 @@ export default async function EditSitePage({ params }: PageProps<"/bens/[id]/edi
       <PageHeader
         crumbs={[{ href: "/", label: "Projetos" }, { href: `/bens/${id}`, label: site.name }, { label: "Editar" }]}
         title="Editar projeto"
+        description="Os dados do imóvel que saem no laudo e na ficha."
         actions={
           user.role === "admin" && (
             <ConfirmButton

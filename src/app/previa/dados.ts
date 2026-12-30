@@ -11,7 +11,7 @@ import { budget, damageCostCents, gut, priceMap, priority } from "@/lib/pricing"
 import { laudoDefaults, resolveLaudo } from "@/lib/laudo-text";
 import { IMG, MATRIZ, TORRES, type Damage as Exemplo, type Pt } from "@/lib/hub/demo";
 
-type Row<K extends "sites" | "elements" | "campaigns" | "captures" | "outputs" | "orthophotos" | "damages" | "damageTypes" | "damageSuggestions" | "leads"> = InferSelectModel<(typeof schema)[K]>;
+type Row<K extends "sites" | "elements" | "campaigns" | "captures" | "outputs" | "orthophotos" | "damages" | "damageTypes" | "damageSuggestions" | "leads" | "captureFiles" | "processingJobs" | "qualityReports"> = InferSelectModel<(typeof schema)[K]>;
 
 const uid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const dia = (d: string) => new Date(`${d}T14:20:00Z`);
@@ -96,6 +96,28 @@ const outputs = [output(41, "Fachada principal", "malha", "glb", 48_000_000), ou
 const capture: Row<"captures"> = {
   id: uid(51), campaignId: uid(21), elementId: uid(11), mode: "video", status: "concluida", device: "Celular", fileCount: 2, totalBytes: 640_000_000, checklist: null, notes: null, submittedAt: dia("2026-12-12"), createdBy: user.id, createdAt: dia("2026-12-12"),
 } as Row<"captures">;
+
+const quadro = (i: number): Row<"captureFiles"> => ({ id: uid(400 + i), captureId: capture.id, kind: "foto", storageKey: "", filename: `quadro-${i}.jpg`, bytes: 900_000, width: 1920, height: 1080, sharpness: i === 3 ? 4 : 120, url: [IMG.matriz, IMG.se][i % 2]!, contentType: "image/jpeg", pass: 1, clientId: null, takenAt: null, createdAt: dia("2026-12-12") });
+const job = (p: Partial<Row<"processingJobs">>) => ({ id: uid(501), captureId: capture.id, stage: "nuvem_densa", status: "rodando", quality: "rapido", outputId: null, progress: 62, gpuSeconds: 0, costCents: 0, error: null, log: null, startedAt: null, finishedAt: null, createdAt: dia("2026-12-12"), ...p }) as Row<"processingJobs">;
+/** Uma captura em cada momento: recém-criada, gerando o modelo, com o modelo pronto, com falha ou só com modelo importado. */
+export function captura(estado: string) {
+  const vazia = estado === "inicial" || estado === "laser-vazio";
+  const laser = estado.startsWith("laser");
+  const cap = { ...capture, mode: laser ? "laser" : "video", fileCount: vazia ? 0 : 184, totalBytes: vazia ? 0 : 166_000_000 } as Row<"captures">;
+  const pronto = estado === "pronto" || estado === "laser";
+  return {
+    capture: cap, campaign: campaigns[0]!, elementName: "Fachada principal",
+    files: vazia || laser ? [] : Array.from({ length: 12 }, (_, i) => quadro(i)),
+    results: pronto ? outputs.map((o) => ({ ...o, url: "#", meta: { viewable: o.kind === "malha" } })) : [],
+    job: vazia || laser ? null : estado === "pronto" ? job({ status: "concluido", stage: "concluido", progress: 100 }) : estado === "falhou" ? job({ status: "falhou", error: "Poucos quadros se encaixaram." }) : estado === "gravado" ? null : job({}),
+    report: estado === "pronto" ? ({ id: uid(502), captureId: cap.id, photosUsed: 171, photosDiscarded: 13, reprojectionErrorPx: null, rmsResidualMm: null, maxResidualMm: null, approved: false, createdAt: dia("2026-12-12") } satisfies Row<"qualityReports">) : null,
+  };
+}
+export const opcoes = { elements: elements.map(({ id, name }) => ({ id, name })), campaigns: campaigns.map(({ id, name }) => ({ id, name })) };
+export const laboratorio = {
+  rows: vistas.map((v) => ({ id: v.id, name: v.name, url: v.url, mm: v.mmPerPixel, w: v.widthPx, h: v.heightPx, site: sites[0]!.name, fromCloud: v.outputId })),
+  drawings: [{ id: uid(61), name: "Fachada principal", vista: "Fachada principal", updatedAt: dia("2026-12-18") }, { id: uid(62), name: "Detalhe da portada", vista: null, updatedAt: dia("2026-12-10") }],
+};
 
 export function project(vazio: boolean) {
   const dx = diagnosis(vazio);

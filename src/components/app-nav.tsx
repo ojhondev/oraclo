@@ -27,7 +27,7 @@ import {
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { BrandLogo, BrandMark } from "@/components/brand";
+import { BrandLogo, BrandMark, BrandMarkAuto } from "@/components/brand";
 import { ThemeSwitcher } from "@/components/theme";
 import { BetaBadge } from "@/components/beta-badge";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -202,7 +202,7 @@ function NavContent({
           aria-label="HubScan: início"
           className={cn("flex h-9 items-center rounded-lg hover:bg-sidebar-accent", collapsed ? "w-12 justify-center" : "gap-2 px-2")}
         >
-          <BrandMark className={collapsed ? "h-6" : "h-4"} />
+          <BrandMark onDark className={collapsed ? "h-6" : "h-4"} />
           {!collapsed && <BrandLogo className="text-[19px]" />}
         </Link>
         <div className={cn("flex items-center gap-0.5", collapsed && "flex-col")}>
@@ -353,7 +353,7 @@ export function MobileBar() {
           </>
         ) : (
           <Link href="/" aria-label="HubScan: início" className="flex min-w-0 flex-1 items-center gap-2 px-2">
-            <BrandMark className="h-4" />
+            <BrandMarkAuto className="h-4" />
             <BrandLogo className="text-[18px]" />
           </Link>
         )}

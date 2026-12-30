@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { Loader2 } from "lucide-react";
+import { Loader2, MailCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -35,7 +35,12 @@ export function AcceptInviteForm({ token, email }: { token: string; email: strin
 
 export function ForgotForm() {
   const [state, action, pending] = useActionState(requestPasswordReset, null);
-  if (state?.ok) return <p className="text-[15px] leading-relaxed">{state.ok}</p>;
+  if (state?.ok)
+    return (
+      <p role="status" className="flex gap-3 rounded-2xl bg-mint p-5 text-[16px] leading-relaxed">
+        <MailCheck className="mt-0.5 size-5 shrink-0" /> {state.ok}
+      </p>
+    );
   return (
     <form action={action} className="grid gap-4">
       <TextField id="email" label="E-mail da sua conta" type="email" autoComplete="email" />

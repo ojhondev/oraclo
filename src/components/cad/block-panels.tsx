@@ -24,12 +24,12 @@ export function BlocksPanel({ doc, active, onPick, onAdd, onRemove }: {
     <section className="grid gap-1 border-b p-4">
       <div className="flex items-center justify-between">
         <p className="text-[15px] font-semibold tracking-[-0.02em]">Blocos</p>
-        <button onClick={() => setOpen((v) => !v)} className="grid size-7 place-items-center rounded-full hover:bg-muted" title="Novo tipo de janela ou porta">
-          <Plus className="size-3.5" />
+        <button onClick={() => setOpen((v) => !v)} className="grid size-9 place-items-center rounded-full hover:bg-muted" title="Novo tipo de janela ou porta">
+          <Plus className="size-4" />
         </button>
       </div>
       {open && (
-        <div className="mb-1 grid gap-0.5 rounded-md border bg-background p-1">
+        <div className="mb-1 grid gap-0.5 rounded-2xl border bg-background p-1.5">
           {BLOCK_PRESETS.map((p) => (
             <button
               key={p.key}
@@ -37,7 +37,7 @@ export function BlocksPanel({ doc, active, onPick, onAdd, onRemove }: {
                 onAdd(p.key);
                 setOpen(false);
               }}
-              className="rounded px-2 py-1 text-left text-[13.5px] hover:bg-muted"
+              className="min-h-10 rounded-xl px-3 text-left text-[14.5px] hover:bg-muted"
             >
               {p.name}
             </button>
@@ -45,15 +45,15 @@ export function BlocksPanel({ doc, active, onPick, onAdd, onRemove }: {
         </div>
       )}
       {types.length === 0 ? (
-        <p className="text-[12px] text-muted-foreground">Crie um tipo (+) e clique no desenho para inserir. Mudar o tipo muda todas as cópias.</p>
+        <p className="text-[13px] text-muted-foreground">Crie um tipo (+) e clique no desenho para inserir. Mudar o tipo muda todas as cópias.</p>
       ) : (
-        <ul className="grid gap-0.5">
+        <ul className="grid gap-1">
           {types.map((t) => (
-            <li key={t.id} className={cn("group flex items-center gap-2 rounded-md px-1.5 py-1 hover:bg-muted", active === t.id && "bg-muted ring-1 ring-foreground/30")}>
+            <li key={t.id} className={cn("group flex items-center min-h-11 gap-2 rounded-xl px-2 hover:bg-muted", active === t.id && "bg-muted ring-1 ring-foreground")}>
               <button onClick={() => onPick(t.id)} className="flex min-w-0 flex-1 items-center gap-2 text-left" title="Clique e depois clique no desenho para inserir">
-                <DoorOpen className="size-3.5 shrink-0 text-muted-foreground" />
-                <span className="truncate text-[13.5px]">{t.name}</span>
-                <span className="text-[12px] text-muted-foreground">
+                <DoorOpen className="size-4 shrink-0 text-muted-foreground" />
+                <span className="truncate text-[14.5px]">{t.name}</span>
+                <span className="text-[13px] text-muted-foreground">
                   {t.params.w.toFixed(2).replace(".", ",")}×{t.params.h.toFixed(2).replace(".", ",")} · {count(t.id)}
                 </span>
               </button>
@@ -62,10 +62,10 @@ export function BlocksPanel({ doc, active, onPick, onAdd, onRemove }: {
                   const n = count(t.id);
                   if (!n || confirm(`Apagar o tipo "${t.name}" e as ${n} cópias dele?`)) onRemove(t.id);
                 }}
-                className="invisible grid size-5 place-items-center rounded text-muted-foreground group-hover:visible hover:text-destructive"
+                className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-background hover:text-destructive lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
                 title="Apagar tipo"
               >
-                <Trash2 className="size-3" />
+                <Trash2 className="size-4" />
               </button>
             </li>
           ))}
@@ -109,7 +109,7 @@ export function BlockProps({ doc, b, autoFocus, fk, onParams, onTypeName, onRese
   return (
     <div className="grid gap-3">
       <div className="grid gap-1">
-        <span className="text-[12px] text-muted-foreground">Tipo</span>
+        <span className="text-[13px] text-muted-foreground">Tipo</span>
         <div className="flex gap-2">
           <input
             value={name}
@@ -119,26 +119,26 @@ export function BlockProps({ doc, b, autoFocus, fk, onParams, onTypeName, onRese
               e.stopPropagation();
               if (e.key === "Enter") (e.target as HTMLInputElement).blur();
             }}
-            className="h-9 min-w-0 flex-1 rounded-lg border border-input bg-background px-2 text-[13.5px]"
+            className="h-9 min-w-0 flex-1 rounded-lg border border-input bg-background px-2 text-[14.5px]"
           />
-          <button onClick={onSelectType} className="h-9 rounded-full border border-input font-medium px-2 text-[12px] hover:bg-muted" title="Selecionar todas as cópias deste tipo">
+          <button onClick={onSelectType} className="h-9 rounded-full border border-input font-medium px-2 text-[13px] hover:bg-muted" title="Selecionar todas as cópias deste tipo">
             {n} no desenho
           </button>
         </div>
       </div>
       <div className="grid gap-1">
-        <span className="text-[12px] text-muted-foreground">Ao mudar uma medida, alterar</span>
-        <div className="grid grid-cols-2 gap-1 rounded-md bg-muted p-0.5">
+        <span className="text-[13px] text-muted-foreground">Ao mudar uma medida, alterar</span>
+        <div className="grid grid-cols-2 gap-1 rounded-full bg-muted p-1">
           {(["tipo", "esta"] as const).map((s) => (
-            <button key={s} onClick={() => setScope(s)} className={cn("h-7 rounded text-[12px]", scope === s ? "bg-background" : "text-muted-foreground")}>
+            <button key={s} onClick={() => setScope(s)} className={cn("h-9 rounded-full text-[13px] font-medium", scope === s ? "bg-foreground text-background" : "text-muted-foreground")}>
               {s === "tipo" ? `Todas do tipo (${n})` : "Só esta"}
             </button>
           ))}
         </div>
         {b.own && (
-          <div className="flex items-center justify-between rounded-md bg-peach px-2 py-1 text-[12px]">
+          <div className="flex items-center justify-between rounded-xl bg-peach px-3 py-1 text-[13px]">
             Própria: {ownLabel(ownKeysOf(b))}
-            <button onClick={onReset} className="flex items-center gap-1 text-[12px] underline-offset-2 hover:underline">
+            <button onClick={onReset} className="flex h-9 items-center gap-1 text-[13px] font-semibold underline underline-offset-2">
               <RotateCcw className="size-3" /> Voltar ao tipo
             </button>
           </div>
@@ -147,9 +147,9 @@ export function BlockProps({ doc, b, autoFocus, fk, onParams, onTypeName, onRese
       <div className="grid grid-cols-2 gap-2">
         <NumField key={`bw${fk}`} autoFocus={autoFocus} label="Largura do vão (m)" value={p.w} min={0.1} onCommit={(v) => set({ w: v })} />
         <NumField label="Altura do vão (m)" value={p.h} min={0.1} onCommit={(v) => set({ h: v })} />
-        <label className="col-span-2 grid gap-0.5">
-          <span className="text-[12px] text-muted-foreground">Verga</span>
-          <select value={p.top} onChange={(e) => set({ top: e.target.value as BlockTop })} className="h-9 rounded-lg border border-input bg-background px-1.5 text-[13.5px]">
+        <label className="col-span-2 grid gap-1">
+          <span className="text-[13px] text-muted-foreground">Verga</span>
+          <select value={p.top} onChange={(e) => set({ top: e.target.value as BlockTop })} className="h-9 rounded-lg border border-input bg-background px-1.5 text-[14.5px]">
             {TOPS.map((t) => (
               <option key={t.v} value={t.v}>
                 {t.label}

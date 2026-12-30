@@ -17,7 +17,7 @@ export default async function NewSitePage() {
         <p className="mt-8 max-w-3xl rounded-2xl bg-sand px-5 py-4 text-[15px]">
           Fez o levantamento no notebook?{" "}
           <Link href="/bens/importar" className="font-semibold underline underline-offset-4">
-            Abrir arquivo .archray
+            Abrir arquivo de campo (.hubscan)
           </Link>
         </p>
       </PageBody>

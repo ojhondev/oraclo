@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { BrandMark } from "@/components/brand";
+import { BrandMarkAuto } from "@/components/brand";
 import type { Block, CadDoc, Entity, Layer, P } from "@/lib/cad/types";
 import {
   addBlockType, makeBlock, ownKeysOf, removeBlockType, resetBlockToType, updateBlockOwn, updateBlockType,
@@ -817,7 +817,7 @@ export function CadEditor({ drawing, back }: { drawing: Drawing; back: { href: s
       {/* ferramentas (substitui a barra da plataforma) */}
       <aside className="flex w-[60px] shrink-0 flex-col items-center gap-1 overflow-y-auto border-r bg-card py-2 [scrollbar-width:none] [@media(max-height:760px)]:gap-0">
         <Link href={back.href} title={`Voltar: ${back.label}`} className="mb-1 grid size-11 shrink-0 place-items-center rounded-xl hover:bg-muted">
-          <BrandMark className="h-5" />
+          <BrandMarkAuto className="h-5" />
         </Link>
         {tools.map((t, i) => (
           <div key={t.id} className="contents">

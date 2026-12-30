@@ -1444,7 +1444,13 @@ export function DamageMapEditor({
                   : canEdit && selSuggestion
                     ? "Sugestão da IA: Enter aceita como dano · Delete rejeita · Esc fecha"
                   : canEdit && visibleSugs.length
-                    ? `${visibleSugs.length} ${visibleSugs.length === 1 ? "sugestão tracejada" : "sugestões tracejadas"} da IA: clique para revisar · roda do mouse = zoom`
+                    ? (
+                      <>
+                        {visibleSugs.length} {visibleSugs.length === 1 ? "sugestão tracejada" : "sugestões tracejadas"} da IA:{" "}
+                        <span className="lg:hidden">toque para revisar · dois dedos = zoom</span>
+                        <span className="hidden lg:inline">clique para revisar · roda do mouse = zoom</span>
+                      </>
+                    )
                   : (
                     <>
                       <span className="lg:hidden">{canEdit ? "Toque em Danos para desenhar · dois dedos = zoom · arraste para mover" : "Dois dedos = zoom · arraste para mover"}</span>

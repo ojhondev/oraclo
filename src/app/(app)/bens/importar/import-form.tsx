@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FolderOpen, Loader2 } from "lucide-react";
+import { AlertTriangle, FolderOpen, Images, Loader2, MapPin, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { countDamages, readPackage, type CampoManifest, type CampoVista } from "@/lib/campo/format";
 import { upload } from "@/lib/upload-client";
@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { findImported, finishImport, importVista, startImport } from "./actions";
 
 const NEW = "novo";
-type Pack = { manifest: CampoManifest; file: (path: string) => Blob; fileName: string };
+export type Pack = { manifest: CampoManifest; file: (path: string) => Blob; fileName: string };
 
 /** Desenha a imagem de novo em JPEG: aplica a rotação da câmera e aceita WebP. */
 async function toJpeg(blob: Blob) {
@@ -25,12 +25,20 @@ async function toJpeg(blob: Blob) {
   return { blob: out, width: c.width, height: c.height };
 }
 
+function Icone({ icon: I, tint }: { icon: typeof Images; tint: string }) {
+  return (
+    <span className={cn("grid size-10 shrink-0 place-items-center rounded-full", tint)}>
+      <I className="size-[18px]" />
+    </span>
+  );
+}
+
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-export function ImportForm({ sites }: { sites: { id: string; name: string }[] }) {
+export function ImportForm({ sites, initial }: { sites: { id: string; name: string }[]; /** Arquivo já lido (prévia). */ initial?: Pack }) {
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
-  const [pack, setPack] = useState<Pack | null>(null);
+  const [pack, setPack] = useState<Pack | null>(initial ?? null);
   const [target, setTarget] = useState(NEW);
   const [again, setAgain] = useState(false);
   const [over, setOver] = useState(false);
@@ -137,7 +145,7 @@ export function ImportForm({ sites }: { sites: { id: string; name: string }[] })
       <input
         ref={input}
         type="file"
-        accept=".archray"
+        accept=".hubscan,.archray"
         hidden
         onChange={(e) => {
           const f = e.target.files?.[0];
@@ -161,37 +169,43 @@ export function ImportForm({ sites }: { sites: { id: string; name: string }[] })
             const f = e.dataTransfer.files[0];
             if (f) void open(f);
           }}
-          className={cn("grid place-items-center gap-2 rounded-3xl border-2 border-dashed border-input px-6 py-20 text-center transition-colors hover:border-foreground", over && "border-brand bg-brand-soft")}
+          className={cn("grid place-items-center gap-2 rounded-3xl border-2 border-dashed border-input px-6 py-24 text-center transition-colors hover:border-foreground", over && "border-brand bg-brand-soft")}
         >
           {stage ? <Loader2 className="size-8 animate-spin" /> : <span className="mb-2 grid size-16 place-items-center rounded-full bg-peach"><FolderOpen className="size-7" /></span>}
-          <span className="h-display text-[28px]">{stage ?? "Escolha o arquivo .archray"}</span>
-          <span className="text-[15px] text-muted-foreground">ou arraste para cá. No programa de campo, use “Salvar .archray”.</span>
+          <span className="h-display text-[30px]">{stage ?? "Escolha o arquivo de campo (.hubscan)"}</span>
+          <span className="max-w-xl text-[15.5px] leading-relaxed text-muted-foreground">Ou arraste para cá. É o arquivo que o programa de campo salva. Os antigos, .archray, também abrem.</span>
         </button>
       )}
 
       {pack && (
-        <section className="grid gap-5 rounded-3xl border bg-card p-5 sm:p-6">
-          <div>
-            <p className="text-[14px] text-muted-foreground">{pack.fileName}</p>
-            <h2 className="h-display mt-1 text-[30px]">{pack.manifest.project.name}</h2>
-            <p className="mt-1 text-[15.5px] text-muted-foreground">
+        <section className="grid gap-6 rounded-3xl border bg-card p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+          <div className="grid content-start gap-5">
+            <div>
+            <p className="label">{pack.fileName}</p>
+            <h2 className="h-display mt-2 text-[34px]">{pack.manifest.project.name}</h2>
+            </div>
+            <ul className="grid gap-2 text-[16px]">
               {[
-                plural(vistas.length, "vista", "vistas"),
-                plural(n.aceito, "dano confirmado", "danos confirmados"),
-                n.sugerido ? plural(n.sugerido, "sugestão para revisar", "sugestões para revisar") : null,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
+                { icon: Images, tint: "bg-sky", text: plural(vistas.length, "vista", "vistas") },
+                { icon: MapPin, tint: "bg-peach", text: plural(n.aceito, "dano confirmado", "danos confirmados") },
+                ...(n.sugerido ? [{ icon: Sparkles, tint: "bg-lilac", text: plural(n.sugerido, "sugestão para revisar", "sugestões para revisar") }] : []),
+              ].map((x) => (
+                <li key={x.text} className="flex items-center gap-3">
+                  <Icone icon={x.icon} tint={x.tint} /> {x.text}
+                </li>
+              ))}
+            </ul>
             {noScale > 0 && (
-              <p className="mt-2 text-[15px] text-muted-foreground">
-                {noScale === 1 ? "1 foto está sem medidas e entra" : `${noScale} fotos estão sem medidas e entram`} como imagem sem escala. Dá para calibrar depois, no editor.
+              <p className="flex gap-2.5 rounded-xl bg-peach px-4 py-3 text-[15px]">
+                <AlertTriangle className="mt-0.5 size-4 shrink-0" />
+                <span>{noScale === 1 ? "1 foto está sem medidas e entra" : `${noScale} fotos estão sem medidas e entram`} como imagem sem escala. Dá para calibrar depois, no editor.</span>
               </p>
             )}
           </div>
-          <label className="grid max-w-xl gap-1.5 text-[15px]">
-            Levar para
-            <select value={target} disabled={!!stage} onChange={(e) => setTarget(e.target.value)} className="h-11 rounded-xl border border-input bg-background px-3 text-[15px]">
+          <div className="grid content-start gap-5">
+          <label className="grid gap-2 text-[15px]">
+            <span className="text-[17px] font-semibold tracking-[-0.025em]">Para qual projeto?</span>
+            <select value={target} disabled={!!stage} onChange={(e) => setTarget(e.target.value)} className="h-12 w-full rounded-xl border border-input bg-background px-3 text-[16px]">
               <option value={NEW}>Projeto novo: {pack.manifest.project.name}</option>
               {options.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -212,6 +226,7 @@ export function ImportForm({ sites }: { sites: { id: string; name: string }[] })
               </Button>
             )}
             {stage && <span className="text-[14px] text-muted-foreground">Não feche esta página.</span>}
+          </div>
           </div>
         </section>
       )}

@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BrandMark } from "@/components/brand";
+import { BrandMarkAuto } from "@/components/brand";
 import { markOnboarded } from "@/app/(app)/tour-actions";
+import { cn } from "@/lib/utils";
 import { TOUR_EVENT } from "@/components/help";
 
 type Step = { target?: string; title: string; body: string };
@@ -13,11 +14,11 @@ type Step = { target?: string; title: string; body: string };
 const STEPS: Step[] = [
   {
     title: "Bem-vindo ao HubScan",
-    body: "Mapa de danos com IA: o imóvel aparece na tela, você aponta os danos em cima e o HubScan mede, orça o tratamento, prioriza e gera o laudo. Vamos ver onde fica cada coisa — leva 1 minuto.",
+    body: "Mapa de danos com IA: o imóvel aparece na tela, você aponta os danos em cima e o HubScan mede, orça o tratamento, prioriza e gera o laudo. Vamos ver onde fica cada coisa. Leva 1 minuto.",
   },
-  { target: "novo", title: "Comece por um projeto", body: "Em Novo você cadastra o imóvel — casa, prédio, igreja, galpão — e divide em áreas (fachadas, pavimentos, cobertura…)." },
-  { target: "busca", title: "Encontre qualquer coisa", body: "Busque projetos por nome, cidade ou endereço — ou troque para Mapas de danos." },
-  { target: "nav-mapas", title: "Mapas de danos", body: "Cada vista em escala (foto da fachada retificada, planta ou imagem) com os danos apontados. Áreas, comprimentos, custo e legenda saem sozinhos — exporte a prancha em PDF e o DXF." },
+  { target: "novo", title: "Comece por um projeto", body: "Em Novo você cadastra o imóvel (casa, prédio, igreja, galpão) e divide em áreas: fachadas, pavimentos, cobertura." },
+  { target: "busca", title: "Encontre qualquer coisa", body: "Busque projetos por nome, cidade ou endereço, ou troque para Mapas de danos." },
+  { target: "nav-mapas", title: "Mapas de danos", body: "Cada vista em escala (foto da fachada retificada, planta ou imagem) com os danos apontados. Áreas, comprimentos, custo e legenda saem sozinhos. Exporte a prancha em PDF e o DXF." },
   { target: "nav-biblioteca", title: "Danos e preços", body: "A legenda padronizada (fissuras, umidade, perda de reboco…) e a tabela de preços de tratamento do escritório, que vira o orçamento automático." },
   { target: "nav-equipe", title: "Equipe", body: "Convide arquitetos, engenheiros, técnicos e a equipe de campo, cada um com o papel certo." },
   { target: "ajuda", title: "Sempre que precisar", body: "O botão Ajuda abre os tópicos da ferramenta, com sugestões para a tela em que você está. Dá para refazer este tour por lá." },
@@ -85,12 +86,12 @@ export function Tour({ autoStart }: { autoStart: boolean }) {
 
   if (i == null || !step) return null;
 
-  const W = Math.min(340, vw - 32);
+  const W = Math.min(400, vw - 32);
   const pad = 8;
   // posição do cartão: à direita de alvos na barra lateral, senão acima/abaixo do alvo
   let style: React.CSSProperties = { left: "50%", top: "50%", transform: "translate(-50%, -50%)", width: W };
   if (rect) {
-    if (rect.right < vw * 0.35) style = { left: rect.right + 16, top: Math.max(16, Math.min(rect.top - 8, vh - 260)), width: W };
+    if (rect.right < vw * 0.35) style = { left: rect.right + 16, top: Math.max(16, Math.min(rect.top - 8, vh - 330)), width: W };
     else if (rect.top > vh * 0.55) style = { left: Math.max(16, Math.min(rect.right - W, vw - W - 16)), bottom: vh - rect.top + 14, width: W };
     else style = { left: Math.max(16, Math.min(rect.left, vw - W - 16)), top: rect.bottom + 14, width: W };
   }
@@ -102,32 +103,37 @@ export function Tour({ autoStart }: { autoStart: boolean }) {
       {rect ? (
         <div
           className="pointer-events-none fixed rounded-xl transition-all duration-200"
-          style={{ left: rect.left - pad, top: rect.top - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 9999px rgb(0 0 0 / 0.55)" }}
+          style={{ left: rect.left - pad, top: rect.top - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 3px #ff4400, 0 0 0 9999px rgb(20 33 39 / 0.72)" }}
         />
       ) : (
-        <div className="fixed inset-0 bg-black/55" />
+        <div className="fixed inset-0 bg-[#142127]/72" />
       )}
-      <div className="fixed rounded-2xl border bg-popover p-5 text-popover-foreground shadow-2xl" style={style}>
-        <button onClick={finish} aria-label="Fechar tour" className="absolute top-3 right-3 text-muted-foreground hover:text-foreground">
-          <X className="size-4" />
+      <div className="fixed max-h-[calc(100svh-32px)] overflow-y-auto rounded-3xl bg-popover p-6 text-popover-foreground" style={style}>
+        <button onClick={finish} aria-label="Fechar tour" className="absolute top-3 right-3 grid size-10 place-items-center rounded-full hover:bg-muted">
+          <X className="size-5" />
         </button>
-        {i === 0 && <BrandMark className="mb-3 h-9" />}
-        <p className="mb-1 text-[13px] text-muted-foreground">
-          {i + 1} de {STEPS.length}
-        </p>
-        <h2 className="mb-1.5 pr-6 text-[17px] font-medium leading-tight">{step.title}</h2>
-        <p className="text-[15px] leading-relaxed text-muted-foreground">{step.body}</p>
-        <div className="mt-4 flex items-center gap-2">
-          <button onClick={finish} className="text-[14px] text-muted-foreground hover:text-foreground">
+        {i === 0 && <BrandMarkAuto className="mb-5 h-9" />}
+        <h2 className="h-display mb-3 pr-10 text-[30px]">{step.title}</h2>
+        <p className="text-[16px] leading-relaxed text-muted-foreground">{step.body}</p>
+        <div className="mt-5 flex items-center gap-1.5">
+          {STEPS.map((s, k) => (
+            <span key={s.title} aria-hidden className={cn("h-1.5 rounded-full transition-all", k === i ? "w-6 bg-brand" : k < i ? "w-1.5 bg-foreground" : "w-1.5 bg-input")} />
+          ))}
+          <span className="ml-auto text-[14px] text-muted-foreground tabular-nums">
+            {i + 1} de {STEPS.length}
+          </span>
+        </div>
+        <div className="mt-5 flex items-center gap-2">
+          <Button variant="ghost" onClick={finish}>
             Pular
-          </button>
+          </Button>
           <span className="ml-auto flex gap-1.5">
             {i > 0 && (
-              <Button size="sm" variant="outline" onClick={() => setI(i - 1)}>
+              <Button variant="outline" onClick={() => setI(i - 1)}>
                 Voltar
               </Button>
             )}
-            <Button size="sm" onClick={() => (last ? finish() : setI(i + 1))}>
+            <Button variant="brand" onClick={() => (last ? finish() : setI(i + 1))}>
               {last ? "Começar a usar" : "Próximo"}
             </Button>
           </span>

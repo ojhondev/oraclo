@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BrandLogo, BrandMark } from "@/components/brand";
+import { BrandLogo, BrandMarkAuto } from "@/components/brand";
 import { DamageImage } from "@/components/hub/facade";
 
 /** Moldura das telas de entrada: formulário à esquerda e, no computador, um mapa de danos de exemplo à direita. */
@@ -20,7 +20,7 @@ export function AuthShell({
     <div className="grid min-h-svh lg:grid-cols-2">
       <main className="flex flex-col px-5 py-6 sm:px-10 lg:px-14 lg:py-9">
         <Link href="/" aria-label="HubScan: página inicial" className="flex w-fit items-center gap-2.5 rounded-lg">
-          <BrandMark className="h-[26px]" />
+          <BrandMarkAuto className="h-[26px]" />
           <BrandLogo className="text-[31px]" />
         </Link>
         <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col justify-center py-12">

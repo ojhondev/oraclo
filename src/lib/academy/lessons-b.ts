@@ -65,7 +65,7 @@ export const LESSONS_B: AcademyLesson[] = [
       { steps: ["Escolha na biblioteca um **dano de área** (umidade, perda de reboco, sujidade…).", "Clique na varinha, **Contorno IA** (1), na barra sobre a imagem.", "Escolha o modo (2): **Mancha** ou **Elemento**.", "Clique sobre o dano. Clique de novo para incluir mais partes; **Shift + clique** exclui o que não é dano.", "No modo Mancha, ajuste a **tolerância** (teclas − e +) até o contorno ficar justo.", "Clique em **Salvar dano** (ou Enter)."] },
       { img: { src: "contorno-ia", alt: "Contorno IA ativo", marks: ["Contorno IA", "Modo: Mancha ou Elemento"] } },
       { table: { head: ["Modo", "Como funciona", "Melhor para"], rows: [["Mancha", "Segue a cor a partir do clique, com uma tolerância de diferença de cor", "Umidade, sujidade, biodeterioração, pintura descascada"], ["Elemento", "Usa uma rede neural de recorte (SAM)", "Danos de borda nítida: lacunas, perda de reboco, vidros"]] } },
-      { img: { src: "/docs/07-contorno-ia.jpg", alt: "Contorno IA no modo Mancha", caption: "Modo Mancha: um clique na pintura descascada e o contorno sai pronto." } },
+      { img: { src: "/docs/07-contorno-ia.jpg", alt: "Contorno IA no modo Mancha", caption: "Modo Mancha: clique no dano e ajuste a tolerância até o contorno cobrir a área certa." } },
       { tip: "Aproxime o zoom antes de clicar: a IA analisa a parte visível da imagem, então mais zoom é mais detalhe." },
       { p: "Na primeira vez, o modo Elemento baixa o modelo de IA (alguns MB). Depois ele fica guardado no navegador." },
     ],

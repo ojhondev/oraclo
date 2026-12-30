@@ -121,40 +121,40 @@ export function VideoCamera({ total, pending, onFrame, onClose }: { total: numbe
       <video ref={videoRef} playsInline muted className="absolute inset-0 size-full object-cover" />
 
       {/* topo: fechar, instrução da vez e ajuda */}
-      <div className="relative z-10 grid gap-3 bg-gradient-to-b from-black/80 via-black/50 to-transparent p-4 pt-[max(1rem,env(safe-area-inset-top))]">
+      <div className="relative z-10 grid gap-3 bg-[#142127] p-4 pt-[max(1rem,env(safe-area-inset-top))]">
         <div className="flex items-start gap-3">
-          <button onClick={onClose} disabled={recording} aria-label="Fechar câmera" className="grid size-10 shrink-0 place-items-center rounded-full bg-white/15 disabled:opacity-30">
-            <X className="size-5" />
+          <button onClick={onClose} disabled={recording} aria-label="Fechar câmera" className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-[#142127] disabled:opacity-30">
+            <X className="size-6" />
           </button>
           <div className="min-w-0 flex-1" aria-live="polite">
             {recording ? (
               <>
-                <p className={cn("text-[17px] leading-tight font-semibold", tip.tone === "warn" && "text-amber-300", tip.tone === "done" && "text-emerald-300")}>{tip.title}</p>
-                {tip.hint && <p className="mt-0.5 text-[13px] leading-snug text-white/85">{tip.hint}</p>}
+                <p className={cn("text-[20px] leading-tight font-semibold", tip.tone === "warn" && "text-amber-300", tip.tone === "done" && "text-emerald-300")}>{tip.title}</p>
+                {tip.hint && <p className="mt-1 text-[16px] leading-snug">{tip.hint}</p>}
               </>
             ) : (
               <>
-                <p className="text-[17px] leading-tight font-semibold">{kept ? "Gravação pausada" : "Pronto para gravar"}</p>
-                <p className="mt-0.5 text-[13px] leading-snug text-white/85">
-                  {kept ? "Toque no botão vermelho para continuar, ou feche para enviar." : "Fique numa ponta da fachada e toque no botão vermelho."}
+                <p className="text-[20px] leading-tight font-semibold">{kept ? "Gravação pausada" : "Pronto para gravar"}</p>
+                <p className="mt-1 text-[16px] leading-snug">
+                  {kept ? "Toque no botão laranja para continuar, ou feche para enviar." : "Fique numa ponta da fachada e toque no botão laranja."}
                 </p>
               </>
             )}
           </div>
-          <button onClick={() => setGuide(true)} disabled={recording} aria-label="Como capturar" className="flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 text-[12.5px] disabled:opacity-30">
-            <CircleHelp className="size-4" /> <span className="hidden min-[380px]:inline">Como capturar</span>
+          <button onClick={() => setGuide(true)} disabled={recording} aria-label="Como capturar" className="grid size-12 shrink-0 place-items-center rounded-full bg-white/15 disabled:opacity-30">
+            <CircleHelp className="size-6" />
           </button>
         </div>
 
         {/* progresso até a meta, com as etapas do roteiro */}
         {started && (
           <div className="grid gap-1.5">
-            <div className="h-1.5 overflow-hidden rounded-full bg-white/20">
-              <div className={cn("h-full rounded-full transition-[width]", tip.tone === "done" ? "bg-emerald-400" : "bg-white")} style={{ width: `${pct}%` }} />
+            <div className="h-3 overflow-hidden rounded-full bg-white/25">
+              <div className={cn("h-full rounded-full transition-[width]", tip.tone === "done" ? "bg-emerald-400" : "bg-brand")} style={{ width: `${pct}%` }} />
             </div>
-            <div className="grid grid-cols-[45fr_30fr_25fr] text-[12px] text-white/60">
+            <div className="grid grid-cols-[45fr_30fr_25fr] text-[14px] text-white/75">
               {COACH_STEPS.map((s, i) => (
-                <span key={s} className={cn(i === tip.step && "font-medium text-white")}>
+                <span key={s} className={cn(i === tip.step && "font-semibold text-white")}>
                   {s}
                 </span>
               ))}
@@ -163,32 +163,32 @@ export function VideoCamera({ total, pending, onFrame, onClose }: { total: numbe
         )}
       </div>
 
-      {error && <div className="relative z-10 mx-4 rounded-xl bg-white p-4 text-[14px] text-black">{error}</div>}
+      {error && <div className="relative z-10 m-4 rounded-2xl bg-white p-5 text-[16px] text-[#142127]">{error}</div>}
       <div className="flex-1" />
 
       {/* guia antes de gravar */}
       {guide && !recording && (
-        <div className="absolute inset-0 z-20 overflow-y-auto bg-black/80 ">
-          <div className="mx-auto grid max-w-md gap-4 p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <div className="absolute inset-0 z-20 overflow-y-auto bg-background text-foreground">
+          <div className="mx-auto grid max-w-2xl gap-5 p-5 pt-[max(1.25rem,env(safe-area-inset-top))] ">
             <div className="flex items-center justify-between">
-              <p className="text-[20px] font-semibold">Como capturar</p>
-              <button onClick={closeGuide} aria-label="Fechar guia" className="grid size-9 place-items-center rounded-full bg-white/15">
-                <X className="size-4" />
+              <h2 className="h-display text-[34px]">Como capturar</h2>
+              <button onClick={closeGuide} aria-label="Fechar guia" className="grid size-12 place-items-center rounded-full bg-muted">
+                <X className="size-6" />
               </button>
             </div>
             <ol className="grid gap-3">
               {GUIDE.map((g, i) => (
-                <li key={g.title} className="flex gap-3 rounded-2xl bg-white/10 p-3.5">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-black">
-                    <g.icon className="size-5" />
+                <li key={g.title} className="flex gap-4 rounded-2xl border bg-card p-4">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-peach">
+                    <g.icon className="size-6" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[15px] font-medium">
+                    <span className="block text-[17px] font-semibold tracking-[-0.02em]">
                       {i + 1}. {g.title}
                     </span>
-                    <span className="block text-[13px] leading-snug text-white/75">{g.text}</span>
+                    <span className="mt-0.5 block text-[16px] leading-snug text-muted-foreground">{g.text}</span>
                     {g.href && (
-                      <a href={g.href} target="_blank" rel="noreferrer" className="mt-1 inline-block text-[13px] font-medium text-white underline underline-offset-4">
+                      <a href={g.href} target="_blank" rel="noreferrer" className="mt-1 inline-flex min-h-11 items-center text-[16px] font-semibold underline underline-offset-4">
                         {g.link}
                       </a>
                     )}
@@ -196,38 +196,40 @@ export function VideoCamera({ total, pending, onFrame, onClose }: { total: numbe
                 </li>
               ))}
             </ol>
-            <p className="text-[12.5px] text-white/60">Durante a gravação, o topo da tela diz o que fazer a cada momento.</p>
-            <button onClick={closeGuide} className="h-12 rounded-full bg-white text-[15px] font-medium text-black">
-              Entendi
-            </button>
+            <p className="text-[15px] text-muted-foreground">Durante a gravação, o topo da tela diz o que fazer a cada momento.</p>
+            <div className="sticky bottom-0 -mx-5 border-t bg-background px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+              <button onClick={closeGuide} className="h-14 w-full rounded-full bg-brand text-[18px] font-semibold text-white">
+                Entendi
+              </button>
+            </div>
           </div>
         </div>
       )}
 
-      <div className="relative z-10 flex items-center justify-between gap-4 bg-gradient-to-t from-black/80 to-transparent px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-        <div className="grid w-16 text-[13px] leading-tight tabular-nums">
-          <span className="font-medium">{mmss(seconds)}</span>
-          <span className="text-[12px] text-white/75">{recording ? "gravando" : kept ? "pausado" : "pronto"}</span>
+      <div className="relative z-10 flex items-center justify-between gap-4 bg-[#142127] px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <div className="grid w-[72px] text-[14px] leading-tight tabular-nums">
+          <span className="text-[22px] font-semibold">{mmss(seconds)}</span>
+          <span className="text-[14px]">{recording ? "gravando" : kept ? "pausado" : "pronto"}</span>
         </div>
         <button
           onClick={() => setRecording((r) => !r)}
           disabled={!ready}
           aria-label={recording ? "Pausar gravação" : "Iniciar gravação"}
-          className="grid size-[76px] place-items-center rounded-full border-4 border-white transition-transform active:scale-95 disabled:opacity-40"
+          className="grid size-[84px] place-items-center rounded-full border-4 border-white transition-transform active:scale-95 disabled:opacity-40"
         >
-          {recording ? <Square className="size-8 fill-red-500 text-red-500" /> : <span className="size-[60px] rounded-full bg-red-500" />}
+          {recording ? <Square className="size-8 fill-brand text-brand" /> : <span className="size-[66px] rounded-full bg-brand" />}
         </button>
-        <div className="grid w-16 justify-items-center text-center leading-tight">
-          <span className="text-[22px] font-medium tabular-nums">{started ? kept : total}</span>
-          <span className="text-[12px] text-white/75">{started ? `de ${TARGET_FRAMES}` : "quadros"}</span>
+        <div className="grid w-[72px] justify-items-center text-center leading-tight">
+          <span className="text-[26px] font-semibold tabular-nums">{started ? kept : total}</span>
+          <span className="text-[14px]">{started ? `de ${TARGET_FRAMES}` : "quadros"}</span>
           {pending > 0 && (
-            <span className="mt-1 flex items-center gap-1 text-[11.5px] text-white/75">
-              <CloudUpload className="size-3" /> {pending}
+            <span className="mt-1 flex items-center gap-1 text-[14px]">
+              <CloudUpload className="size-4" /> {pending}
             </span>
           )}
         </div>
       </div>
-      {res && <span className="absolute right-3 bottom-1 z-10 text-[11px] text-white/50">{res}</span>}
+      {res && <span className="absolute right-3 bottom-1 z-10 text-[12px] text-white/70">{res}</span>}
     </div>
   );
 }

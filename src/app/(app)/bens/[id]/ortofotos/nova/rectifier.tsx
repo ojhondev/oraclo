@@ -3,10 +3,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { upload } from "@/lib/upload-client";
-import { Camera, Check, Crosshair, Hand, Loader2, Plus, RotateCcw, Ruler, Spline, Target, Trash2, X } from "lucide-react";
+import { Camera, Check, ChevronDown, Crosshair, Hand, Loader2, Plus, RotateCcw, Ruler, Spline, Target, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field, SimpleSelect } from "@/components/form";
+import { StepTitle } from "@/components/step-title";
 import { cn } from "@/lib/utils";
 import {
   estimateLens,
@@ -46,7 +47,6 @@ type Handle = { kind: "corner" | "ctrl" | "checkA" | "checkB" | "line"; i: numbe
 type CtrlPt = { img: Pt; x: string; y: string };
 type CheckLine = { a: Pt; b: Pt | null; m: string };
 
-const LABELS = ["superior esquerdo", "superior direito", "inferior direito", "inferior esquerdo"];
 const num = (v: string) => Number(String(v ?? "").replace(",", "."));
 const br = (n: number, d = 2) => n.toFixed(d).replace(".", ",");
 
@@ -69,6 +69,8 @@ const TOOLS: { id: Tool; label: string; icon: typeof Hand; hint: string }[] = [
 export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignId, demo }: Props) {
   const [file, setFile] = useState<File | null>(null);
   const [img, setImg] = useState<HTMLImageElement | null>(null);
+  /** Tela estreita: pontos maiores, para o dedo acertar. */
+  const [touch, setTouch] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [corners, setCorners] = useState<Pt[]>([]);
   const [controls, setControls] = useState<CtrlPt[]>([]);
@@ -87,6 +89,8 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
   const [previewBusy, setPreviewBusy] = useState(false);
   const [stage, setStage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  /** Precisão profissional: opcional, abre sozinha quando a pessoa usa uma das ferramentas dela. */
+  const [pro, setPro] = useState(!!demo);
   const [pending, start] = useTransition();
   const boxRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
@@ -108,6 +112,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
     }
     const im = new Image();
     im.onload = () => {
+      setTouch(window.innerWidth < 700);
       setImg(im);
       setFile(f);
       setControls([]);
@@ -404,7 +409,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
   }
 
   /* ── desenho ── */
-  const handle = Math.max(W, H) / 70;
+  const handle = Math.max(W, H) / (touch ? 34 : 70);
   const sw = handle / 5;
   const isSel = (hd: Handle) => !!sel && sel.kind === hd.kind && sel.i === hd.i && sel.j === hd.j;
   const grab = (hd: Handle) => (e: React.PointerEvent) => {
@@ -429,51 +434,57 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
       )}
     </g>
   );
+  const pickTool = (t: Tool) => {
+    setTool(t);
+    if (t !== "ajustar") setPro(true);
+  };
   const loupeAt = drag ? getPt(drag) : tool !== "ajustar" ? hover?.p ?? null : null;
 
   return (
-    <form action={submit} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-      <div className="grid min-w-0 content-start gap-3">
+    <form action={submit} className={cn("grid gap-6", img && "lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8")}>
+      <div className="grid min-w-0 content-start gap-4">
+        {!img && error && <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-[15px] text-destructive">{error}</p>}
         {!img ? (
           <label
-            className="grid cursor-pointer place-items-center gap-2 rounded-xl border border-dashed bg-card px-6 py-16 text-center transition-colors hover:border-foreground/40"
+            className="grid min-h-[340px] cursor-pointer place-content-center place-items-center gap-3 rounded-3xl border-2 border-dashed border-input px-6 py-14 text-center transition-colors focus-within:border-foreground hover:border-foreground"
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               e.preventDefault();
               pick(e.dataTransfer.files[0]);
             }}
           >
-            <span className="grid size-11 place-items-center rounded-full bg-muted">
-              <Camera className="size-5" />
+            <span className="grid size-16 place-items-center rounded-full bg-peach">
+              <Camera className="size-7" />
             </span>
-            <span className="text-sm font-medium">Escolha ou tire a foto da fachada</span>
-            <span className="max-w-md text-[12.5px] text-muted-foreground">
-              Fotografe o mais de frente possível, com a parede inteira no quadro. Pode ser do celular — a perspectiva e a
+            <span className="h-display text-[30px]">Escolha ou tire a foto da fachada</span>
+            <span className="max-w-xl text-[15.5px] leading-relaxed text-muted-foreground">
+              Fotografe o mais de frente possível, com a parede inteira no quadro. Pode ser do celular: a perspectiva e a
               distorção da lente são corrigidas aqui.
             </span>
             <input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" className="sr-only" onChange={(e) => pick(e.target.files?.[0])} />
           </label>
         ) : (
           <>
+            <StepTitle n={1}>Marque os quatro cantos</StepTitle>
             {demo ? (
-              <div className="flex flex-wrap items-center gap-2 rounded-2xl border bg-card px-3 py-2 text-[13px]">
-                <Target className="size-4 shrink-0" />
+              <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-peach px-4 py-3 text-[15px]">
+                <Target className="size-5 shrink-0" />
                 <span className="min-w-0 flex-1">
-                  Arraste cada ponto branco até um <b className="font-medium">alvo tracejado</b> — os cantos da fachada da igreja. Ao chegar perto, ele encaixa.
+                  Arraste cada ponto branco até um <b className="font-semibold">alvo tracejado</b>, nos cantos da fachada da igreja. Ao chegar perto, ele encaixa.
                 </span>
-                <span className={hits === 4 ? "rounded-full bg-foreground px-2.5 py-0.5 text-[12px] font-medium text-background" : "rounded-full bg-muted px-2.5 py-0.5 text-[12px] tabular-nums"}>
+                <span className={hits === 4 ? "rounded-full bg-foreground px-3 py-1 text-[14px] font-semibold text-background" : "rounded-full bg-background px-3 py-1 text-[14px] font-semibold tabular-nums"}>
                   {hits === 4 ? "4/4 cantos ✓" : `${hits}/4 cantos`}
                 </span>
               </div>
             ) : (
-              <p className="text-[13px] text-muted-foreground">
+              <p className="text-[15px] leading-relaxed text-muted-foreground">
                 Arraste os 4 pontos brancos até os cantos de um retângulo real da parede (a fachada inteira, uma janela grande,
                 um painel) e informe a largura e a altura reais dele. A lupa mostra os pixels de perto.
               </p>
             )}
 
             {/* ferramentas */}
-            <div className="flex flex-wrap items-center gap-1 rounded-2xl border bg-card p-1" role="radiogroup" aria-label="Ferramenta">
+            <div className="flex flex-wrap items-center gap-1 rounded-2xl bg-muted p-1" role="radiogroup" aria-label="Ferramenta">
               {TOOLS.map((t) => (
                 <button
                   key={t.id}
@@ -482,25 +493,25 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
                   aria-checked={tool === t.id}
                   data-tour={`ferramenta-${t.id}`}
                   onClick={() => {
-                    setTool(t.id);
+                    pickTool(t.id);
                     setLineDraft([]);
                   }}
-                  className={cn("inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px]", tool === t.id ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted hover:text-foreground")}
+                  className={cn("inline-flex h-10 items-center gap-2 rounded-xl px-3.5 text-[14.5px] font-medium transition-colors", tool === t.id ? "bg-foreground text-background" : "text-muted-foreground hover:bg-background hover:text-foreground")}
                 >
-                  <t.icon className="size-3.5" /> {t.label}
+                  <t.icon className="size-4" /> {t.label}
                 </button>
               ))}
               {tool === "linha" && lineDraft.length > 0 && (
-                <Button type="button" size="sm" variant="secondary" className="ml-auto h-7" onClick={finishLine} disabled={lineDraft.length < 3}>
+                <Button type="button" size="sm" className="ml-auto" onClick={finishLine} disabled={lineDraft.length < 3}>
                   Concluir linha ({lineDraft.length})
                 </Button>
               )}
             </div>
-            <p className="text-[12px] text-muted-foreground">{TOOLS.find((t) => t.id === tool)!.hint}</p>
+            <p className="text-[14.5px] text-muted-foreground">{TOOLS.find((t) => t.id === tool)!.hint}</p>
 
             <div
               ref={boxRef}
-              className={cn("relative w-full touch-none select-none overflow-hidden rounded-xl border bg-muted", tool !== "ajustar" && "cursor-crosshair")}
+              className={cn("relative w-full touch-none select-none overflow-hidden rounded-2xl bg-canvas", tool !== "ajustar" && "cursor-crosshair")}
               style={{ aspectRatio: `${W} / ${H}` }}
               onPointerDown={(e) => tool !== "ajustar" && clickPhoto(e)}
               onPointerMove={(e) => {
@@ -553,14 +564,14 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
               </svg>
               {loupeAt && hover && <Loupe img={img} p={loupeAt} right={hover.left} />}
             </div>
-            {demo && <p className="text-[12px] text-muted-foreground">{demo.credit}</p>}
-            <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-muted-foreground">
+            {demo && <p className="text-[13px] text-muted-foreground">{demo.credit}</p>}
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[14px] text-muted-foreground">
               <span>
-                Foto {W} × {H} px · cantos: {ordered.map((_, i) => LABELS[i]).join(", ")}
+                Foto {W} × {H} px
               </span>
               <Button
                 type="button"
-                variant="ghost"
+                variant="outline"
                 size="sm"
                 onClick={() => {
                   setImg(null);
@@ -575,20 +586,20 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
 
             {/* resultado */}
             {sol && (
-              <section className="grid gap-3 rounded-2xl border bg-card p-3">
+              <section className="grid gap-4 rounded-3xl border bg-card p-4 sm:p-6">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-[13px] font-medium">Resultado</p>
-                  <div className="ml-auto flex rounded-lg bg-muted p-0.5 text-[12px]" role="radiogroup" aria-label="Recorte">
-                    <button type="button" role="radio" aria-checked={mode === "ref"} onClick={() => setMode("ref")} className={cn("rounded-md px-2.5 py-1", mode === "ref" && "bg-background font-medium")}>
+                  <h2 className="text-[20px] font-semibold tracking-[-0.03em]">Como a vista vai ficar</h2>
+                  <div className="ml-auto flex rounded-full bg-muted p-1 text-[14px]" role="radiogroup" aria-label="Recorte">
+                    <button type="button" role="radio" aria-checked={mode === "ref"} onClick={() => setMode("ref")} className={cn("h-9 rounded-full px-3.5 font-medium", mode === "ref" ? "bg-foreground text-background" : "text-muted-foreground")}>
                       Só o retângulo
                     </button>
-                    <button type="button" role="radio" aria-checked={mode === "parede"} onClick={useWholeWall} className={cn("rounded-md px-2.5 py-1", mode === "parede" && "bg-background font-medium")}>
+                    <button type="button" role="radio" aria-checked={mode === "parede"} onClick={useWholeWall} className={cn("h-9 rounded-full px-3.5 font-medium", mode === "parede" ? "bg-foreground text-background" : "text-muted-foreground")}>
                       Parede inteira
                     </button>
                   </div>
                 </div>
                 {mode === "parede" && (
-                  <div className="grid grid-cols-4 gap-2">
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {(
                       [
                         ["l", "Esquerda"],
@@ -597,18 +608,18 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
                         ["b", "Abaixo"],
                       ] as const
                     ).map(([k, label]) => (
-                      <label key={k} className="grid gap-1 text-[12px] text-muted-foreground">
+                      <label key={k} className="grid gap-1.5 text-[14px] font-medium">
                         {label} (m)
-                        <Input inputMode="decimal" className="h-8 text-[13px]" value={margins[k]} onChange={(e) => setMargins((m) => ({ ...m, [k]: e.target.value }))} />
+                        <Input inputMode="decimal" value={margins[k]} onChange={(e) => setMargins((m) => ({ ...m, [k]: e.target.value }))} />
                       </label>
                     ))}
-                    <p className="col-span-4 text-[12px] text-muted-foreground">
+                    <p className="col-span-full text-[14px] leading-relaxed text-muted-foreground">
                       Quanto a vista se estende além do retângulo de referência (tracejado). Elementos fora do plano da parede
-                      (outras fachadas, telhados, céu) saem deformados — reduza as margens para cortá-los.
+                      (outras fachadas, telhados, céu) saem deformados: reduza as margens para cortá-los.
                     </p>
                   </div>
                 )}
-                <div className="relative overflow-hidden rounded-lg border bg-muted" style={{ aspectRatio: preview ? `${preview.w} / ${preview.h}` : undefined, minHeight: preview ? undefined : 120 }}>
+                <div className="relative overflow-hidden rounded-2xl bg-muted" style={{ aspectRatio: preview ? `${preview.w} / ${preview.h}` : undefined, minHeight: preview ? undefined : 120 }}>
                   {preview && (
                     <>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -621,13 +632,13 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
                     </>
                   )}
                   {(previewBusy || !preview) && (
-                    <span className="absolute inset-0 grid place-items-center text-[12px] text-muted-foreground">
-                      <Loader2 className="size-4 animate-spin" />
+                    <span className="absolute inset-0 grid place-items-center text-muted-foreground">
+                      <Loader2 className="size-6 animate-spin" />
                     </span>
                   )}
                 </div>
                 {size && (
-                  <p className="text-[12px] text-muted-foreground">
+                  <p className="text-[14px] text-muted-foreground">
                     {size.width} × {size.height} px · {br(extent[2] - extent[0])} × {br(extent[3] - extent[1])} m · escala{" "}
                     <b className="font-medium text-foreground">{br(size.mmPerPixel)} mm/pixel</b>
                   </p>
@@ -638,19 +649,18 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
         )}
       </div>
 
-      <div className="grid content-start gap-4">
-        <Field label="Nome da vista" htmlFor="name">
-          <Input ref={nameRef} id="name" name="name" required placeholder="Ex.: Fachada principal" />
-        </Field>
+      <div className={cn("grid content-start gap-5", !img && "hidden")}>
+        <section className="grid gap-4 rounded-3xl border bg-card p-5">
+        <StepTitle n={2}>Informe o tamanho real</StepTitle>
         {demo && (
-          <div className="rounded-2xl border bg-card px-3 py-2.5 text-[12.5px]">
-            <p className="font-medium">Medidas da fachada (trena)</p>
-            <p className="text-muted-foreground">
-              Largura <b className="font-medium text-foreground">{String(demo.widthM).replace(".", ",")} m</b> · altura{" "}
-              <b className="font-medium text-foreground">{String(demo.heightM).replace(".", ",")} m</b> — digite abaixo.
+          <div className="rounded-xl bg-peach px-4 py-3 text-[14.5px]">
+            <p className="font-semibold">Medidas da fachada (trena)</p>
+            <p>
+              Largura <b className="font-semibold">{String(demo.widthM).replace(".", ",")} m</b> · altura{" "}
+              <b className="font-semibold">{String(demo.heightM).replace(".", ",")} m</b>. Digite abaixo.
             </p>
-            <p className="mt-1 text-muted-foreground">
-              Conferência: {demo.check.label} = <b className="font-medium text-foreground">{String(demo.check.meters).replace(".", ",")} m</b>.
+            <p className="mt-1">
+              Conferência: {demo.check.label} = <b className="font-semibold">{String(demo.check.meters).replace(".", ",")} m</b>.
             </p>
             {w > 0 && h > 0 && (
               <p className="mt-1 flex items-center gap-1">
@@ -673,51 +683,63 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
             <Input id="h" inputMode="decimal" placeholder="Ex.: 8,50" value={dims.h} onChange={(e) => setDims((d) => ({ ...d, h: e.target.value }))} />
           </Field>
         </div>
+        </section>
+        <section className="grid gap-4 rounded-3xl border bg-card p-5">
+        <StepTitle n={3}>Dê um nome à vista</StepTitle>
+        <Field label="Nome da vista" htmlFor="name">
+          <Input ref={nameRef} id="name" name="name" required placeholder="Ex.: Fachada principal" />
+        </Field>
         <Field label="Área">
           <SimpleSelect name="elementId" options={elements.map((e) => ({ value: e.id, label: e.name }))} defaultValue={demo ? elements[0]?.id : undefined} allowNone noneLabel="Nenhuma" />
         </Field>
         <Field label="Vistoria">
           <SimpleSelect name="campaignId" options={campaigns.map((c) => ({ value: c.id, label: c.name }))} defaultValue={defaultCampaignId ?? undefined} allowNone noneLabel="Sem vistoria" />
         </Field>
+        </section>
 
         {img && (
-          <section className="grid gap-3 rounded-xl border p-3">
-            <div>
-              <p className="text-[13px] font-medium">Precisão profissional</p>
-              <p className="text-[12px] text-muted-foreground">Opcional, mas recomendado para laudos: confere a escala, ajusta por mínimos quadrados e corrige a lente.</p>
-            </div>
+          <section className="rounded-3xl border bg-card">
+            <button type="button" onClick={() => setPro((v) => !v)} aria-expanded={pro} className="flex w-full items-start gap-3 rounded-3xl p-5 text-left">
+              <span className="grid flex-1 gap-1">
+                <span className="text-[17px] font-semibold tracking-[-0.025em]">Precisão profissional <span className="font-normal text-muted-foreground">(opcional)</span></span>
+                <span className="text-[14px] leading-snug text-muted-foreground">Recomendado para laudos: confere a escala, ajusta por mínimos quadrados e corrige a lente.</span>
+              </span>
+              <ChevronDown className={cn("mt-0.5 size-5 shrink-0 transition-transform", pro && "rotate-180")} />
+            </button>
+            {pro && (
+            <div className="grid gap-4 px-5 pb-5">
 
             {/* conferências */}
-            <div className="grid gap-1.5">
+            <div className="grid gap-2 border-t pt-4">
               <div className="flex items-center justify-between">
-                <span className="text-[12.5px] font-medium">Medidas de conferência</span>
-                <Button type="button" size="sm" variant="ghost" className="h-7 px-2" onClick={() => setTool("conferencia")}>
+                <span className="text-[15px] font-semibold">Medidas de conferência</span>
+                <Button type="button" size="sm" variant="outline" onClick={() => setTool("conferencia")}>
                   <Plus /> Adicionar
                 </Button>
               </div>
-              {checks.length === 0 && <p className="text-[12px] text-muted-foreground">Meça com trena algo que apareça na foto (uma porta) e marque as duas pontas: o erro real aparece aqui.</p>}
+              {checks.length === 0 && <p className="text-[14px] leading-snug text-muted-foreground">Meça com trena algo que apareça na foto (uma porta) e marque as duas pontas: o erro real aparece aqui.</p>}
               {checks.map((c, i) => {
                 const r = sol?.checks[checks.slice(0, i).filter((x) => x.b && num(x.m) > 0).length];
                 const valid = !!c.b && num(c.m) > 0;
                 return (
-                  <div key={i} className="flex items-center gap-1.5 text-[12px]">
-                    <span className="w-6 shrink-0 font-medium text-yellow-500">C{i + 1}</span>
+                  <div key={i} className="flex flex-wrap items-center gap-2 text-[14px]">
+                    <span className="w-7 shrink-0 font-semibold text-yellow-700 dark:text-yellow-400">C{i + 1}</span>
                     {c.b ? (
-                      <Input inputMode="decimal" placeholder="m" aria-label={`Medida de trena C${i + 1} (m)`} className="h-7 w-20 text-[12.5px]" value={c.m} onChange={(e) => setChecks((l) => l.map((q, k) => (k === i ? { ...q, m: e.target.value } : q)))} />
+                      <Input inputMode="decimal" placeholder="m" aria-label={`Medida de trena C${i + 1} (m)`} className="h-10 w-24" value={c.m} onChange={(e) => setChecks((l) => l.map((q, k) => (k === i ? { ...q, m: e.target.value } : q)))} />
                     ) : (
                       <span className="text-muted-foreground">clique a 2ª ponta…</span>
                     )}
                     {valid && r && (
-                      <span className="min-w-0 flex-1 truncate text-muted-foreground tabular-nums">
+                      <span className="order-last basis-full text-muted-foreground tabular-nums">
                         medido {br(r.measured)} m ·{" "}
-                        <b className={cn("font-medium", Math.abs(r.errPct) <= 1 ? "text-foreground" : "text-yellow-500")}>
+                        <b className={cn("font-medium", Math.abs(r.errPct) <= 1 ? "text-foreground" : "text-yellow-700 dark:text-yellow-400")}>
                           {r.errMm >= 0 ? "+" : ""}
                           {br(r.errMm / 10, 1)} cm ({br(r.errPct, 1)}%)
                         </b>
                       </span>
                     )}
-                    <button type="button" aria-label="Remover conferência" onClick={() => setChecks((l) => l.filter((_, k) => k !== i))} className="ml-auto text-muted-foreground hover:text-foreground">
-                      <X className="size-3.5" />
+                    <button type="button" aria-label="Remover conferência" onClick={() => setChecks((l) => l.filter((_, k) => k !== i))} className="ml-auto grid size-10 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
+                      <X className="size-4" />
                     </button>
                   </div>
                 );
@@ -725,46 +747,46 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
             </div>
 
             {/* pontos de controle */}
-            <div className="grid gap-1.5 border-t pt-3">
+            <div className="grid gap-2 border-t pt-4">
               <div className="flex items-center justify-between">
-                <span className="text-[12.5px] font-medium">Pontos de controle extras</span>
-                <Button type="button" size="sm" variant="ghost" className="h-7 px-2" onClick={() => setTool("controle")}>
+                <span className="text-[15px] font-semibold">Pontos de controle extras</span>
+                <Button type="button" size="sm" variant="outline" onClick={() => setTool("controle")}>
                   <Plus /> Adicionar
                 </Button>
               </div>
-              {controls.length === 0 && <p className="text-[12px] text-muted-foreground">Pontos com posição medida (x, y em metros, a partir do canto superior esquerdo). Com 5 ou mais pontos, o ajuste mostra o erro de cada um.</p>}
+              {controls.length === 0 && <p className="text-[14px] leading-snug text-muted-foreground">Pontos com posição medida (x, y em metros, a partir do canto superior esquerdo). Com 5 ou mais pontos, o ajuste mostra o erro de cada um.</p>}
               {controls.map((c, i) => (
-                <div key={i} className="flex items-center gap-1.5 text-[12px]">
-                  <span className="w-6 shrink-0 font-medium text-pink-400">P{i + 5}</span>
-                  <Input inputMode="decimal" placeholder="x m" aria-label={`x do ponto P${i + 5} (m)`} className="h-7 w-16 text-[12.5px]" value={c.x} onChange={(e) => setControls((l) => l.map((q, k) => (k === i ? { ...q, x: e.target.value } : q)))} />
-                  <Input inputMode="decimal" placeholder="y m" aria-label={`y do ponto P${i + 5} (m)`} className="h-7 w-16 text-[12.5px]" value={c.y} onChange={(e) => setControls((l) => l.map((q, k) => (k === i ? { ...q, y: e.target.value } : q)))} />
+                <div key={i} className="flex flex-wrap items-center gap-2 text-[14px]">
+                  <span className="w-7 shrink-0 font-semibold text-pink-700 dark:text-pink-400">P{i + 5}</span>
+                  <Input inputMode="decimal" placeholder="x m" aria-label={`x do ponto P${i + 5} (m)`} className="h-10 w-[76px]" value={c.x} onChange={(e) => setControls((l) => l.map((q, k) => (k === i ? { ...q, x: e.target.value } : q)))} />
+                  <Input inputMode="decimal" placeholder="y m" aria-label={`y do ponto P${i + 5} (m)`} className="h-10 w-[76px]" value={c.y} onChange={(e) => setControls((l) => l.map((q, k) => (k === i ? { ...q, y: e.target.value } : q)))} />
                   {sol && sol.residualRmsMm != null && c.x.trim() && c.y.trim() && (
-                    <span className={cn("truncate tabular-nums", sol.suspects.includes(4 + controls.slice(0, i).filter((x) => x.x.trim() && x.y.trim()).length) ? "font-medium text-destructive" : "text-muted-foreground")}>
+                    <span className={cn("order-last basis-full tabular-nums", sol.suspects.includes(4 + controls.slice(0, i).filter((x) => x.x.trim() && x.y.trim()).length) ? "font-medium text-destructive" : "text-muted-foreground")}>
                       resíduo {Math.round(sol.residualsMm[4 + controls.slice(0, i).filter((x) => x.x.trim() && x.y.trim()).length] ?? 0)} mm
                       {sol.suspects.includes(4 + controls.slice(0, i).filter((x) => x.x.trim() && x.y.trim()).length) ? " · confira" : ""}
                     </span>
                   )}
-                  <button type="button" aria-label="Remover ponto" onClick={() => setControls((l) => l.filter((_, k) => k !== i))} className="ml-auto text-muted-foreground hover:text-foreground">
-                    <X className="size-3.5" />
+                  <button type="button" aria-label="Remover ponto" onClick={() => setControls((l) => l.filter((_, k) => k !== i))} className="ml-auto grid size-10 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
+                    <X className="size-4" />
                   </button>
                 </div>
               ))}
             </div>
 
             {/* lente */}
-            <div className="grid gap-1.5 border-t pt-3">
+            <div className="grid gap-2 border-t pt-4">
               <div className="flex items-center justify-between">
-                <span className="text-[12.5px] font-medium">Distorção da lente</span>
-                <Button type="button" size="sm" variant="ghost" className="h-7 px-2" onClick={() => setTool("linha")}>
+                <span className="text-[15px] font-semibold">Distorção da lente</span>
+                <Button type="button" size="sm" variant="outline" onClick={() => setTool("linha")}>
                   <Plus /> Linha reta
                 </Button>
               </div>
               {lines.length === 0 ? (
-                <p className="text-[12px] text-muted-foreground">Marque 2 ou 3 arestas retas, de preferência perto das bordas da foto, para corrigir o encurvamento da lente.</p>
+                <p className="text-[14px] leading-snug text-muted-foreground">Marque 2 ou 3 arestas retas, de preferência perto das bordas da foto, para corrigir o encurvamento da lente.</p>
               ) : (
-                <div className="flex flex-wrap items-center gap-2 text-[12px]">
-                  <label className="flex items-center gap-1.5">
-                    <input type="checkbox" checked={lensOn} onChange={(e) => setLensOn(e.target.checked)} /> Corrigir
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px]">
+                  <label className="flex h-10 items-center gap-2 font-medium">
+                    <input type="checkbox" className="size-4 accent-foreground" checked={lensOn} onChange={(e) => setLensOn(e.target.checked)} /> Corrigir
                   </label>
                   {lensEst && (
                     <span className="text-muted-foreground tabular-nums">
@@ -774,28 +796,30 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
                   <span className="text-muted-foreground">
                     {lines.length} {lines.length === 1 ? "linha" : "linhas"}
                   </span>
-                  <button type="button" onClick={() => setLines([])} className="ml-auto inline-flex items-center gap-1 text-muted-foreground hover:text-foreground">
-                    <Trash2 className="size-3" /> Limpar
+                  <button type="button" onClick={() => setLines([])} className="ml-auto inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-muted-foreground hover:bg-muted hover:text-foreground">
+                    <Trash2 className="size-4" /> Limpar
                   </button>
                 </div>
               )}
             </div>
+            </div>
+            )}
           </section>
         )}
 
         {/* precisão */}
         {sol && q && (
-          <div className="grid gap-1 rounded-2xl border bg-card px-3 py-2.5 text-[12.5px]" data-tour="precisao">
+          <div className="grid gap-2 rounded-3xl bg-sky p-5 text-[14.5px]" data-tour="precisao">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="font-medium">Precisão estimada</span>
-              <span className="text-[15px] font-medium tabular-nums">{fmtPrecision(sol.precisionMm)}</span>
+              <span className="font-semibold">Precisão estimada</span>
+              <span className="text-[24px] font-semibold tracking-[-0.03em] tabular-nums">{fmtPrecision(sol.precisionMm)}</span>
             </div>
             <p className="flex items-center gap-1.5">
               <span className={cn("inline-block size-2 rounded-full", q.level === "excelente" ? "bg-green-500" : q.level === "boa" ? "bg-lime-400" : q.level === "regular" ? "bg-yellow-500" : "bg-red-500")} />
               {q.label}
               <span className="text-muted-foreground">· 95% de confiança</span>
             </p>
-            <p className="text-[12px] text-muted-foreground">
+            <p className="text-[14px] leading-snug text-muted-foreground">
               {sol.checkRmsMm != null
                 ? `Medida em ${sol.checks.length} conferência(s): erro médio ${Math.round(sol.checkRmsMm)} mm.`
                 : "Sem conferência: estimada só pela marcação dos pontos. Adicione uma medida de conferência para medir o erro real."}
@@ -803,24 +827,24 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
               {sol.residualRmsMm != null ? ` Ajuste com ${4 + controls.filter((c) => c.x.trim() && c.y.trim()).length} pontos (resíduo ${Math.round(sol.residualRmsMm)} mm).` : ""}
             </p>
             {sol.suspects.length > 0 && (
-              <p className="rounded-lg bg-destructive/10 px-2.5 py-1.5 text-[12px] leading-snug text-destructive">
+              <p className="rounded-xl bg-background px-3 py-2 text-[14px] leading-snug text-destructive">
                 {sol.suspects.map((i) => (i < 4 ? ["o canto superior esquerdo", "o canto superior direito", "o canto inferior direito", "o canto inferior esquerdo"][i] : `o ponto P${i + 1}`)).join(", ")} parece mal marcado: sem ele, os demais pontos se ajustam bem melhor. Confira a posição na foto e a medida digitada.
               </p>
             )}
           </div>
         )}
-        {solved.err && <p className="text-sm text-destructive">{solved.err}</p>}
-        {error && <p className="text-sm text-destructive">{error}</p>}
+        {solved.err && <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-[15px] text-destructive">{solved.err}</p>}
+        {error && <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-[15px] text-destructive">{error}</p>}
         <div className="flex flex-wrap items-center gap-2">
-          <Button type="submit" disabled={pending || !ready} data-tour="retificar">
+          <Button type="submit" size="lg" variant="brand" className="flex-1" disabled={pending || !ready} data-tour="retificar">
             {pending && <Loader2 className="animate-spin" />}
             {pending ? stage ?? "Processando…" : img && !loaded ? "Carregando a foto…" : "Retificar e abrir no editor"}
           </Button>
-          <Button variant="ghost" asChild>
+          <Button size="lg" variant="ghost" asChild>
             <Link href={`/bens/${siteId}`}>Cancelar</Link>
           </Button>
         </div>
-        <p className="text-[12px] text-muted-foreground">A correção vale para o plano da parede: elementos salientes (marquises, beirais) ficam levemente deslocados.</p>
+        <p className="text-[14px] leading-snug text-muted-foreground">A correção vale para o plano da parede: elementos salientes (marquises, beirais) ficam levemente deslocados.</p>
       </div>
     </form>
   );

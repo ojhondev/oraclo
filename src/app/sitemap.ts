@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/para-quem", 0.8),
     ...AUDIENCES.map((a) => page(`/para-quem/${a.id}`, 0.8)),
     ...FEATURES.map((f) => page(`/recursos/${f.slug}`, 0.8)),
+    page("/campo", 0.8),
     page("/integracoes", 0.8),
     page("/ferramentas", 0.6),
     page("/planos", 0.8),

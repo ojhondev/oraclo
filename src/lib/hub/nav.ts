@@ -12,7 +12,7 @@ const feat = (g: string) => FEATURES.filter((f) => f.group === g).map((f) => ({ 
 
 /** Menu "Plataforma": três colunas e um cartão de destaque. */
 export const PLATFORM_COLS: { label: string; items: NavItem[] }[] = [
-  { label: "Levantar", items: [...feat("Levantar"), { href: "/plataforma", label: "Visão geral" }] },
+  { label: "Levantar", items: [...feat("Levantar"), { href: "/campo", label: "Programa para Windows" }, { href: "/plataforma", label: "Visão geral" }] },
   { label: "Diagnosticar", items: feat("Diagnosticar") },
   { label: "Entregar", items: [...feat("Entregar"), { href: "/integracoes", label: "Archicad, CAD e BIM" }] },
 ];
@@ -37,7 +37,7 @@ export const LEARN_ITEMS: NavItem[] = [
 
 export const FOOTER: { label: string; items: NavItem[] }[] = [
   { label: "Para quem", items: AUDIENCE_ITEMS.map(({ href, label }) => ({ href, label })) },
-  { label: "Plataforma", items: [{ href: "/plataforma", label: "Visão geral" }, ...FEATURES.map((f) => ({ href: `/recursos/${f.slug}`, label: f.menu })), { href: "/integracoes", label: "Integrações e formatos" }] },
+  { label: "Plataforma", items: [{ href: "/plataforma", label: "Visão geral" }, ...FEATURES.map((f) => ({ href: `/recursos/${f.slug}`, label: f.menu })), { href: "/campo", label: "Programa para Windows" }, { href: "/integracoes", label: "Integrações e formatos" }] },
   {
     label: "Aprender",
     items: [

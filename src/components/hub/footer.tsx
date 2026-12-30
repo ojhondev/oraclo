@@ -3,7 +3,7 @@ import { Credito } from "@/components/credito";
 import "@/components/credito.css";
 import { ACCESS, FOOTER } from "@/lib/hub/nav";
 import { IMG } from "@/lib/hub/demo";
-import { HubMark } from "./brand";
+import { HubLogo } from "./brand";
 
 /** Chamada final e rodapé: fundo escuro com duas fotos inclinadas e um cartão branco com os links. */
 export function HubFooter() {
@@ -28,12 +28,7 @@ export function HubFooter() {
       <div className="hub-wrap pb-8">
         <div className="grid gap-12 rounded-[20px] bg-white p-7 text-(--hub-ink) sm:p-10 lg:grid-cols-[1fr_4fr] lg:p-12">
           <Link href="/" aria-label="HubScan, página inicial" className="block w-fit">
-            <HubMark className="h-[52px]" />
-            <span className="mt-4 block text-[38px] leading-[0.82] font-extrabold tracking-[-0.06em]">
-              Hub
-              <br />
-              Scan
-            </span>
+            <HubLogo className="h-[34px]" />
           </Link>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
             {FOOTER.map((g) => (

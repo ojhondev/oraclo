@@ -32,7 +32,7 @@ export function CadObjection() {
         <div>
           <div aria-hidden className="flex items-center">
             <span className="grid size-16 place-items-center rounded-[14px] bg-(--hub-orange) text-white">
-              <HubMark className="h-7 [--beam:#142127]" />
+              <HubMark className="h-6" />
             </span>
             <span className="h-[2px] w-6 bg-(--hub-ink)" />
             <span className="grid size-16 place-items-center rounded-[14px] bg-white">
@@ -126,7 +126,7 @@ function PainCard({ i, className }: { i: number; className?: string }) {
       </p>
       <p className="mt-5 text-[20px] leading-[1.3] font-semibold tracking-[-0.025em]">{p.scene}</p>
       <p className="mt-auto flex gap-3 border-t border-(--hub-line) pt-5 text-[16px] leading-[1.45] font-medium">
-        <HubMark className="mt-1 h-3.5 shrink-0" />
+        <HubMark className="mt-1.5 h-3 shrink-0" />
         <span>{p.fix}</span>
       </p>
     </div>

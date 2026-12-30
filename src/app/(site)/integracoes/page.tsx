@@ -40,7 +40,7 @@ export default function IntegracoesPage() {
           ))}
           <div className="mx-auto max-w-[820px] rounded-t-[14px] bg-white p-5 sm:p-8">
             <div className="flex items-center gap-3 border-b border-(--hub-line) pb-4 text-[14px] font-semibold">
-              <HubMark className="h-5" /> mapa-de-danos.dxf
+              <HubMark className="h-4" /> mapa-de-danos.dxf
             </div>
             <div className="mt-5 grid gap-6 sm:grid-cols-[1fr_190px]">
               <FacadeDrawing damage className="aspect-[5/4]" box={[-20, 740, 1390, 1200]} />

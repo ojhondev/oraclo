@@ -17,14 +17,15 @@ export function TwoVoice({ title, className, as: H = "h1" }: { title: [string, s
 }
 
 /** Topo das páginas internas: branco e centralizado. O laranja fica para a home e os números. */
-export function PageHero({ eyebrow, title, text, cta = true, children }: { eyebrow: string; title: [string, string]; text?: string; cta?: boolean; children?: React.ReactNode }) {
+export function PageHero({ eyebrow, title, text, cta = true, action, children }: { eyebrow: string; title: [string, string]; text?: string; cta?: boolean; /** Troca o botão de acesso por outra ação. */ action?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <section>
       <div className="hub-wrap pt-16 text-center sm:pt-24">
         <p className="hub-eyebrow hub-eyebrow-sm">{eyebrow}</p>
         <TwoVoice title={title} className="mx-auto mt-5 max-w-[18ch]" />
         {text && <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-[1.4] font-medium sm:text-[21px]">{text}</p>}
-        {cta && (
+        {action}
+        {cta && !action && (
           <>
             <Link href={ACCESS.href} className="hub-btn mt-9">
               {ACCESS.label}

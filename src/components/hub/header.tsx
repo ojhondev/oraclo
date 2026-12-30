@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import type { NavItem } from "@/lib/hub/nav";
 import { cn } from "@/lib/utils";
-import { HubMark, HubWordmark } from "./brand";
+import { HubLogo } from "./brand";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -22,15 +22,12 @@ export type HeaderData = {
 };
 type Key = "quem" | "plataforma" | "aprender";
 
-/** Arcada nas pontas da faixa de aviso. */
-function Arcade({ className }: { className?: string }) {
+/** Os dois círculos da marca, grandes e cortados pela borda da faixa. */
+function Circles({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 220 52" aria-hidden className={cn("absolute bottom-0 hidden h-full w-auto lg:block", className)} fill="none">
-      <path d="M0 52V30a22 22 0 0 1 44 0v22z" fill="#ff4400" />
-      <path d="M50 52V30a22 22 0 0 1 44 0v22z" fill="#fff" />
-      <path d="M100 52V30a22 22 0 0 1 44 0v22z" fill="#142127" />
-      <path d="M150 52V30a22 22 0 0 1 44 0v22z" fill="#dcd4f8" />
-      <path d="M0 5h200" stroke="#142127" strokeWidth="2" />
+    <svg viewBox="0 0 200 52" aria-hidden className={cn("absolute inset-y-0 hidden h-full w-auto lg:block", className)}>
+      <circle cx="82" cy="26" r="58" fill="#ff4400" />
+      <circle cx="18" cy="26" r="58" fill="#ffc2ae" />
     </svg>
   );
 }
@@ -82,21 +79,23 @@ export function HubHeader({ data: d }: { data: HeaderData }) {
 
   return (
     <>
-      <div className="relative overflow-hidden bg-(--hub-peri)">
-        <Arcade className="left-0" />
-        <Arcade className="right-0 -scale-x-100" />
-        <p className="flex min-h-[52px] items-center justify-center gap-4 px-5 py-2.5 text-center text-[14.5px] leading-snug font-medium sm:text-[17px]">
-          Estamos abrindo o HubScan por convite.
-          <Link href={d.access.href} className="shrink-0 rounded-full bg-white px-4 py-2 text-[12.5px] font-bold tracking-[0.02em] uppercase hover:bg-(--hub-ink) hover:text-white">
-            Pedir convite
+      <div className="relative -mb-[14px] overflow-hidden bg-[#73162f] pb-[14px] text-white">
+        <Circles className="left-0" />
+        <Circles className="right-0 -scale-x-100" />
+        <p className="relative flex min-h-[52px] items-center justify-center gap-4 px-5 py-2.5 text-[14.5px] leading-snug font-semibold sm:text-[16.5px]">
+          <span>
+            HubScan Campo para Windows<span className="max-sm:hidden">: leve a IA para a obra, mesmo sem internet</span>
+            <span className="block sm:hidden">IA na obra, sem internet</span>
+          </span>
+          <Link href="/campo" className="shrink-0 rounded-full bg-(--hub-peach) px-4 py-2 text-[14px] font-bold text-[#73162f] hover:bg-white">
+            Conhecer
           </Link>
         </p>
       </div>
-      <header className="sticky top-0 z-40 rounded-b-[14px] bg-white">
+      <header className="sticky top-0 z-40 rounded-[14px] bg-white">
         <div className="flex h-[72px] items-center justify-between gap-4 px-5 sm:px-6">
           <Link href="/" aria-label="HubScan, página inicial" className="flex items-center gap-2.5 xl:w-[230px]">
-            <HubMark className="h-[25px]" />
-            <HubWordmark />
+            <HubLogo className="max-sm:h-[22px]" />
           </Link>
           <nav
             ref={nav}

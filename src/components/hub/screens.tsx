@@ -1,4 +1,4 @@
-import { Box as Cube, Check, ChevronRight, Eye, EyeOff, FileText, Film, Frame, Hand, Image as ImageIcon, Layers, LayoutGrid, Map as MapIcon, Minus, MousePointer2, MoveDiagonal, PenTool, Plus, Ruler, Settings2, Sparkles, Spline, Square, Undo2, WandSparkles, X } from "lucide-react";
+import { Box as Cube, Check, ChevronRight, Eye, EyeOff, FileText, Film, Frame, Hand, Image as ImageIcon, Layers, LayoutGrid, Map as MapIcon, Minus, MousePointer2, MoveDiagonal, PenTool, Plus, Ruler, Settings2, Sparkles, Spline, Square, Undo2, WandSparkles, X, WifiOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ALL, BY_TYPE, IMG, MATRIZ, PREDIO, TORRES, TOTAL_AREA, TOTAL_CENTS, band, brl, num } from "@/lib/hub/demo";
 import { HubMark } from "./brand";
@@ -72,7 +72,7 @@ function AppFrame({ active, title, action, children }: { active: number; title: 
   return (
     <div className="flex h-full overflow-hidden rounded-t-[18px] bg-white text-left text-(--hub-ink) sm:rounded-[22px]">
       <div className="hidden w-[76px] shrink-0 flex-col items-center gap-1 bg-(--hub-ink) py-5 text-white sm:flex">
-        <HubMark className="mb-4 h-6" />
+        <HubMark className="mb-4 h-5" />
         {SIDE.map(([I, l], i) => (
           <span key={l} className={cn("flex w-[62px] flex-col items-center gap-1 rounded-[11px] py-2 text-[10.5px] font-medium", i === active ? "bg-(--hub-orange)" : "text-white/60")}>
             <I className="size-[18px]" />
@@ -320,6 +320,48 @@ function Donut({ className }: { className?: string }) {
 }
 
 /** 4. Orçamento ligado ao mapa. */
+/** O programa para Windows: mesma ordem de telas do HubScan Campo (medidas, vista, danos). */
+export function ScreenCampo() {
+  const lib = PREDIO.filter((d, i) => PREDIO.findIndex((x) => x.code === d.code) === i);
+  return (
+    <div className="flex h-full flex-col bg-white text-left text-(--hub-ink)">
+      <div className="flex items-center justify-between gap-3 border-b border-(--hub-line) px-4 py-2.5 sm:px-5">
+        <p className="min-w-0 truncate text-[13.5px] font-semibold">Edifício residencial</p>
+        <ol className="hidden gap-1 rounded-full bg-(--hub-mist) p-1 text-[12.5px] font-semibold md:flex">
+          {["1 Medidas", "2 Vista em escala", "3 Danos"].map((t, i) => (
+            <li key={t} className={cn("rounded-full px-3.5 py-1.5", i === 2 ? "bg-white" : "text-(--hub-mute)")}>
+              {t}
+            </li>
+          ))}
+        </ol>
+        <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-(--hub-green) px-3 py-1.5 text-[12px] font-bold">
+          <WifiOff className="size-3.5" /> Sem internet
+        </span>
+      </div>
+      <div className="grid min-h-0 flex-1 md:grid-cols-[170px_1fr_250px]">
+        <ul className="hidden content-start gap-1 border-r border-(--hub-line) p-3.5 text-[12.5px] font-semibold md:grid">
+          <li className="mb-1.5 text-(--hub-mute)">Biblioteca de danos</li>
+          {lib.map((d, i) => (
+            <li key={d.code} className={cn("flex items-center gap-2 rounded-[9px] px-2.5 py-2", i === 0 && "bg-(--hub-mist)")}>
+              <Dot color={d.color} className="size-2.5" /> {d.name}
+            </li>
+          ))}
+        </ul>
+        <div className="relative min-h-0 overflow-hidden">
+          <DamageImage view="predio" mode="sugestao" box={[0, 940, 1000, 560]} dim className="absolute inset-0" />
+          <span className="hub-sweep absolute inset-x-0 top-0 h-[70px]" />
+        </div>
+        <div className="hidden content-start gap-2 border-l border-(--hub-line) p-3 md:grid">
+          <p className="px-1 text-[12.5px] font-semibold">{PREDIO.length} sugestões para revisar</p>
+          <Suggestion view="predio" i={1} open />
+          <Suggestion view="predio" i={3} />
+          <Suggestion view="predio" i={0} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ScreenBudget() {
   return (
     <AppFrame active={0} title="Orçamento do tratamento" action="Editar preços">

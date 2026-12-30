@@ -20,6 +20,8 @@
 >   (`PREDIO`), para não parecer que o HubScan só serve a igrejas.
 > - Telas ilustradas: `screens.tsx`, `phones.tsx`, `facade.tsx` (foto com danos e desenho em SVG), `point-cloud.tsx` (WebGL puro lendo `public/hub/nuvem.bin`).
 > - `src/lib/hub/plans.ts` é PROPOSTA: nomes, recursos e preços ainda não foram decididos.
+> - Marca oficial (usuário, 2026-12-30): dois círculos (pêssego #FFC2AE na frente, vinho #73162F atrás) e "Hubscan" em laranja, em `src/components/hub/brand.tsx` (`HubLogo`, `HubMark`, `HubWordmark`) e `public/hub/logo.svg`. A faixa do topo é vinho, com os círculos da marca nas pontas.
+> - /campo é a página pública do programa para Windows. O instalador publicado ainda mostra "ArchRay Campo" e a página avisa isso.
 > - As regras abaixo sobre "site v2", "Anthropic" e "site vende o serviço" valem para o ArchRay no ar, não para o HubScan.
 > - `.env.local` daqui tem um banco falso de propósito: login e envio de formulário não funcionam nesta cópia.
 

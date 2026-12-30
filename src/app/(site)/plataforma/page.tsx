@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FEATURES } from "@/lib/hub/features";
-import { PageHero, SectionHead, WorkSplits, CaseBand } from "@/components/hub/blocks";
+import { PageHero, SectionHead, WorkSplits } from "@/components/hub/blocks";
 import { HeroScreens } from "@/components/hub/home";
-import { AiSection, Integrations, MobileBand } from "@/components/hub/sections";
+import { AiSection, CloudBand, DrawingBand, Integrations, MobileBand } from "@/components/hub/sections";
 
 export const metadata: Metadata = {
   title: "Plataforma",
-  description: "Como o HubScan funciona: vista em escala a partir de foto, mapa de danos com IA, orçamento, prioridade, laudo, prancha e DXF.",
+  description: "Como o HubScan funciona: IA que sugere e contorna danos, nuvem de pontos e 3D pelo celular, desenho técnico, orçamento, laudo e DXF.",
   alternates: { canonical: "/plataforma" },
 };
 
@@ -23,7 +23,7 @@ const MORE: [string, string, string][] = [
 export default function PlataformaPage() {
   return (
     <>
-      <PageHero eyebrow="Plataforma" title={["Um projeto por imóvel,", "do começo ao laudo."]} text="Foto, medida, dano, preço e texto ficam ligados. Mudou um, os outros acompanham.">
+      <PageHero eyebrow="Plataforma" title={["Um projeto por imóvel,", "do começo ao laudo."]} text="A IA lê a fachada, e o 3D, o desenho, o orçamento e o laudo ficam ligados. Mudou um, os outros acompanham.">
         <div className="rounded-[20px] bg-(--hub-peri) px-[5%] pt-6">
           <HeroScreens light />
         </div>
@@ -32,6 +32,8 @@ export default function PlataformaPage() {
         <WorkSplits />
       </section>
       <AiSection />
+      <MobileBand />
+      <CloudBand />
       <section id="confianca" className="hub-wrap scroll-mt-20 py-20 lg:py-28">
         <SectionHead title="E o que sustenta o dia a dia" />
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -53,8 +55,7 @@ export default function PlataformaPage() {
         </ul>
       </section>
       <Integrations />
-      <CaseBand />
-      <MobileBand />
+      <DrawingBand />
     </>
   );
 }

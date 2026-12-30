@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: { default: "HubScan", template: "%s | HubScan" },
   applicationName: "HubScan",
   appleWebApp: { capable: true, title: "HubScan", statusBarStyle: "default" },
-  openGraph: { type: "website", siteName: "HubScan", locale: "pt_BR", images: ["/hub/convento.webp"] },
+  openGraph: { type: "website", siteName: "HubScan", locale: "pt_BR", images: ["/hub/ouro-preto.webp"] },
 };
 
 /** Site público do HubScan. */

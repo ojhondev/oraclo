@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, Check, Star } from "lucide-react";
+import { Check, Star } from "lucide-react";
 import { ACCESS } from "@/lib/hub/nav";
 import { PLANS } from "@/lib/hub/plans";
 import { cn } from "@/lib/utils";
-import { CONVENTO, FACHADA } from "@/lib/hub/demo";
-import { BudgetBars, DamageImage, PanelBudget, PanelCompare, PanelCorners, PanelDetect, PanelFlat, PanelOutline, PanelPriority, PanelReport, PanelSheet, PanelVideo } from "./screens";
+import { PanelBudget, PanelCloud, PanelCompare, PanelCorners, PanelDetect, PanelDraw, PanelFlat, PanelInputs, PanelOutline, PanelPriority, PanelReport, PanelSheet } from "./screens";
 import { FeatureSplit } from "./feature-split";
 
 /** Título em duas vozes: primeira linha sem serifa, segunda serifada. */
@@ -22,7 +21,7 @@ export function PageHero({ eyebrow, title, text, cta = true, children }: { eyebr
   return (
     <section>
       <div className="hub-wrap pt-16 text-center sm:pt-24">
-        <p className="hub-eyebrow">{eyebrow}</p>
+        <p className="hub-eyebrow hub-eyebrow-sm">{eyebrow}</p>
         <TwoVoice title={title} className="mx-auto mt-5 max-w-[18ch]" />
         {text && <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-[1.4] font-medium sm:text-[21px]">{text}</p>}
         {cta && (
@@ -55,34 +54,36 @@ export function WorkSplits() {
       <FeatureSplit
         id="levantamento"
         eyebrow="Levantar"
-        title="Uma foto vira fachada em escala"
+        title="Seu celular vira equipamento de levantamento"
         color="var(--hub-sky)"
         tabs={[
-          { label: "Marcar os cantos", text: "Fotografe do chão, marque os quatro cantos e informe uma medida. O HubScan corrige a perspectiva e a lente.", panel: <PanelCorners /> },
-          { label: "Medir na imagem", text: "A vista fica plana, com milímetros por pixel e a precisão estimada à mostra. Dá para medir direto na tela.", panel: <PanelFlat /> },
-          { label: "Trazer o que já tem", text: "Fotos de celular, vídeo, ortofoto de drone ou modelo 3D. Você começa com o que o imóvel já tem.", panel: <PanelVideo /> },
+          { label: "Foto da calçada", text: "Fotografe de baixo mesmo. Marque quatro cantos, informe uma medida e o HubScan desfaz a perspectiva.", panel: <PanelCorners /> },
+          { label: "Fachada em escala", text: "A mesma foto, agora plana. Meça janelas, vãos e panos de parede direto na tela, com a precisão à mostra.", panel: <PanelFlat /> },
+          { label: "Nuvem de pontos", text: "Filme em volta do imóvel e gire o resultado em 3D no navegador. Três cliques na parede geram a vista em escala.", panel: <PanelCloud /> },
+          { label: "Drone e laser", text: "Já tem ortofoto, modelo 3D ou nuvem de laser? Tudo entra no mesmo projeto.", panel: <PanelInputs /> },
         ]}
       />
       <FeatureSplit
         id="diagnostico"
         flip
         eyebrow="Diagnosticar"
-        title="Aponte o dano e ele já sai medido"
+        title="A IA lê a fachada. Você dá o diagnóstico."
         color="var(--hub-peach)"
         tabs={[
-          { label: "Contorno com IA", text: "Clique sobre a mancha. A IA desenha o contorno, e a área em m² aparece junto com o custo do tratamento.", panel: <PanelOutline /> },
-          { label: "Detecção automática", text: "A IA percorre a fachada e sugere danos. Você aceita ou rejeita um por um, e nada entra no laudo sem revisão.", panel: <PanelDetect /> },
-          { label: "Comparar vistorias", text: "Coloque duas datas da mesma fachada lado a lado e veja o que surgiu, cresceu ou foi tratado.", panel: <PanelCompare /> },
+          { label: "Detecção com IA", text: "A IA percorre a fachada e aponta o que encontrou, com o grau de confiança. Você aceita ou rejeita.", panel: <PanelDetect /> },
+          { label: "Contorno com IA", text: "Um clique na mancha e o contorno se desenha sozinho. A área e o custo do tratamento aparecem junto.", panel: <PanelOutline /> },
+          { label: "Comparar vistorias", text: "Alinhe duas datas da mesma fachada e veja o que surgiu, cresceu ou foi tratado, dano por dano.", panel: <PanelCompare /> },
         ]}
       />
       <FeatureSplit
         id="entrega"
         eyebrow="Entregar"
-        title="Orçamento e laudo saem do mapa"
+        title="Do mapa saem o preço, o desenho e o laudo"
         color="var(--hub-sand)"
         tabs={[
-          { label: "Orçamento", text: "Cada dano multiplica a medida pelo preço da tabela do seu escritório. Mudou o preço, o total acompanha.", panel: <PanelBudget /> },
+          { label: "Orçamento", text: "Cada m² marcado já chega multiplicado pelo preço da sua tabela. Mudou o mapa, mudou o total.", panel: <PanelBudget /> },
           { label: "Prioridade", text: "Gravidade, urgência e tendência viram uma nota só. O cliente entende por onde começar a obra.", panel: <PanelPriority /> },
+          { label: "Desenho técnico", text: "Desenhe sobre a fachada em escala, com camadas, cotas e blocos. A IA procura as janelas iguais para você.", panel: <PanelDraw /> },
           { label: "Laudo", text: "Texto editável, vistas, tabela de danos e recomendações num PDF com a marca do seu escritório.", panel: <PanelReport /> },
           { label: "Prancha e DXF", text: "Prancha A3 com legenda e carimbo, e um DXF em metros com uma camada para cada tipo de dano.", panel: <PanelSheet /> },
         ]}
@@ -140,30 +141,3 @@ export function Faq({ items }: { items: [string, string][] }) {
   );
 }
 
-/** Um caso real de ponta a ponta. */
-export function CaseBand() {
-  return (
-    <section className="bg-(--hub-sand)">
-      <div className="hub-wrap grid items-center gap-12 py-20 lg:grid-cols-[1fr_1.25fr] lg:gap-20 lg:py-28">
-        <div>
-          <p className="hub-eyebrow">Caso com fotos públicas</p>
-          <h2 className="hub-serif hub-h2 mt-5">Duas fotos de 2010 viraram um diagnóstico completo</h2>
-          <p className="mt-6 max-w-[48ch] text-[17.5px] leading-[1.5] font-medium">
-            Montamos o projeto da Igreja e do Convento do Carmo, nos Açores, só com imagens livres da internet: {CONVENTO.length + FACHADA.length} danos marcados, medidos e orçados sem ir a campo.
-          </p>
-          <Link href="/historias/carmo-da-horta" className="hub-btn hub-btn-ghost mt-9">
-            Ver o caso <ArrowRight className="size-4" />
-          </Link>
-        </div>
-        <div className="relative">
-          <div role="img" aria-label="Fachada do Convento do Carmo com sete danos marcados" className="aspect-[4/3] overflow-hidden rounded-[20px]">
-            <DamageImage view="convento" damages={CONVENTO} box={[380, 420, 2900, 2050]} />
-          </div>
-          <div aria-hidden className="mt-4 rounded-[20px] border border-(--hub-line) bg-white p-6 sm:absolute sm:-bottom-10 sm:-left-12 sm:mt-0 sm:w-[340px]">
-            <BudgetBars limit={3} />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}

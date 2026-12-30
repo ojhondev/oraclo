@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Faq, PageHero } from "@/components/hub/blocks";
-import { Elevation } from "@/components/hub/art";
+import { FacadeDrawing } from "@/components/hub/facade";
 import { HubMark } from "@/components/hub/brand";
 import { AppIcon } from "@/components/hub/marquee";
 import { KeepExploring } from "@/components/hub/sections";
@@ -43,13 +43,13 @@ export default function IntegracoesPage() {
               <HubMark className="h-5" /> mapa-de-danos.dxf
             </div>
             <div className="mt-5 grid gap-6 sm:grid-cols-[1fr_190px]">
-              <Elevation layers dims={false} />
+              <FacadeDrawing damage className="aspect-[5/4]" box={[-20, 740, 1390, 1200]} />
               <ul className="hidden content-start gap-2.5 text-[13px] font-semibold sm:grid">
                 <li className="text-(--hub-mute)">Camadas</li>
                 {[
-                  ["BIO", "#2f6b4f"],
-                  ["DES", "#c8742a"],
-                  ["SUJ", "#55524c"],
+                  ["BIO", "#1f9d6b"],
+                  ["PRB", "#ff7a1a"],
+                  ["SUJ", "#7c5cf0"],
                   ["RÓTULOS", "#142127"],
                   ["LEGENDA", "#142127"],
                 ].map(([l, c]) => (

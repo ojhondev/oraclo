@@ -11,7 +11,7 @@ export function HubFooter() {
     <footer className="hub-dark overflow-hidden bg-(--hub-ink) text-white">
       <div className="hub-wrap relative grid items-center gap-12 pt-20 pb-16 lg:min-h-[500px] lg:grid-cols-[1.15fr_1fr] lg:pt-24">
         <div>
-          <h2 className="hub-serif hub-h2 max-w-[15ch]">Seu próximo laudo pode começar por uma foto</h2>
+          <h2 className="hub-serif hub-h2 max-w-[15ch]">Seu próximo laudo pode começar por uma foto e pela IA</h2>
           <Link href={ACCESS.href} className="hub-btn hub-btn-white mt-9">
             {ACCESS.label}
           </Link>
@@ -19,9 +19,9 @@ export function HubFooter() {
         </div>
         <div aria-hidden className="relative hidden h-[360px] lg:block">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={IMG.maquete} alt="" loading="lazy" className="absolute top-0 left-0 h-[270px] w-[350px] -rotate-[8deg] rounded-[16px] object-cover" />
+          <img src={IMG.engenheiro} alt="" loading="lazy" className="absolute top-0 left-0 h-[290px] w-[330px] -rotate-[8deg] rounded-[16px] object-cover object-[50%_18%]" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={IMG.restauro} alt="" loading="lazy" className="absolute right-[-50px] bottom-[-10px] h-[310px] w-[290px] rotate-[7deg] rounded-[16px] object-cover" />
+          <img src={IMG.campanario} alt="" loading="lazy" className="absolute right-[-50px] bottom-[-10px] h-[310px] w-[290px] rotate-[7deg] rounded-[16px] object-cover" />
         </div>
       </div>
 
@@ -56,7 +56,7 @@ export function HubFooter() {
             <a href="https://estudiorestaura.com.br" target="_blank" rel="noreferrer" className="font-semibold text-(--hub-ink) underline underline-offset-4">
               Estúdio Restaura
             </a>
-            , escritório de arquitetura e restauro. Imagens da Igreja e do Convento do Carmo (Horta, 2010): José Luís Ávila Silveira e Pedro Noronha e Costa, domínio público, Wikimedia Commons. Fotos de pessoas: Pexels, meramente ilustrativas. Nomes e marcas de programas pertencem aos seus donos e não indicam parceria.
+            , escritório de arquitetura e restauro. Fotos de igrejas, prédios e pessoas: Pexels, meramente ilustrativas, sem relação com clientes. As telas mostram um projeto de exemplo, com medidas e valores fictícios. Nomes e marcas de programas pertencem aos seus donos e não indicam parceria.
           </p>
         </div>
         <div className="mt-7 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">

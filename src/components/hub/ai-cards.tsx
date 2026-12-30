@@ -14,8 +14,8 @@ export function AiCards({ items, href }: { items: AiItem[]; href: string }) {
     <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
       <div>
         <p className="hub-eyebrow">IA do HubScan</p>
-        <h2 className="hub-sans-h mt-5 max-w-[17ch]">Ponha a IA para fazer a parte repetitiva</h2>
-        <p className="mt-5 max-w-[48ch] text-[17px] leading-[1.5] font-medium text-white/90">Contornar, procurar e comparar levam horas. O diagnóstico leva experiência. Fique com a segunda parte.</p>
+        <h2 className="hub-sans-h mt-5 max-w-[17ch]">A IA faz a parte que cansa os seus olhos</h2>
+        <p className="mt-5 max-w-[48ch] text-[17px] leading-[1.5] font-medium text-white/90">Procurar mancha, contornar vértice, copiar janela. Entregue isso para ela e fique com o que pede experiência: decidir o que o imóvel precisa.</p>
         <ul className="mt-9 grid gap-4 sm:grid-cols-2">
           {items.map((x, i) => (
             <li key={x.title}>
@@ -24,7 +24,7 @@ export function AiCards({ items, href }: { items: AiItem[]; href: string }) {
                 aria-pressed={i === on}
                 onClick={() => setOn(i)}
                 onMouseEnter={() => setOn(i)}
-                className={cn("h-full w-full rounded-[10px] border p-6 text-left transition-colors", i === on ? "border-white/60 bg-white/10" : "border-white/25 hover:border-white/50")}
+                className={cn("flex h-full w-full flex-col items-start justify-start rounded-[10px] border p-6 text-left transition-colors", i === on ? "border-white/60 bg-white/10" : "border-white/25 hover:border-white/50")}
               >
                 <span className="hub-serif hub-h3 block">{x.title}</span>
                 <span className="mt-2.5 block text-[15px] leading-[1.45] font-medium text-white/85">{x.text}</span>

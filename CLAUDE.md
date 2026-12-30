@@ -12,7 +12,11 @@
 > - Integrações: o HubScan exporta DXF/PDF/LAS/GLB. NÃO grava .PLN, .RVT nem .DWG e não se conecta aos programas. Nunca prometer isso.
 > - `testimonials.ts` fica vazio até haver depoimento real e autorizado (a seção some sozinha). Fotos de pessoas são do Pexels: sem nome, cargo ou fala.
 > - Código do site: `src/components/hub` (casca, blocos, telas do produto em HTML/SVG) e `src/lib/hub` (menus, planos, públicos, dados).
-> - As telas mostradas usam os dados reais do caso Carmo (`src/lib/hub/demo.ts`). Nunca inventar métricas, clientes ou depoimentos.
+> - As telas do site mostram um PROJETO DE EXEMPLO (`src/lib/hub/demo.ts`: medidas e valores fictícios, igreja nunca nomeada, aviso "ilustrativos" visível). O Carmo
+>   fica só em /historias/carmo-da-horta (único caso real; o usuário não o quer espalhado). Nunca inventar métricas, clientes ou depoimentos.
+> - Copy (usuário, 2026-12-30): IA no título e no site todo; vender "como é hoje" x "como será com o HubScan"; mostrar 3D, nuvem de pontos, desenho e celular.
+>   Limites honestos: a IA sugere e a pessoa confirma; 3D em beta. Fotos em tons quentes, com igrejas e pessoas que pareçam brasileiras.
+> - Telas ilustradas: `screens.tsx`, `phones.tsx`, `facade.tsx` (foto com danos e desenho em SVG), `point-cloud.tsx` (WebGL puro lendo `public/hub/nuvem.bin`).
 > - `src/lib/hub/plans.ts` é PROPOSTA: nomes, recursos e preços ainda não foram decididos.
 > - As regras abaixo sobre "site v2", "Anthropic" e "site vende o serviço" valem para o ArchRay no ar, não para o HubScan.
 > - `.env.local` daqui tem um banco falso de propósito: login e envio de formulário não funcionam nesta cópia.

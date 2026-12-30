@@ -18,9 +18,9 @@ const BELIEFS: [string, string][] = [
 export default function SobrePage() {
   return (
     <>
-      <PageHero eyebrow="Sobre" title={["Feito dentro de um", "escritório de restauro."]} text="O HubScan começou como ferramenta interna do Estúdio Restaura. Agora abre as portas para outros escritórios.">
+      <PageHero eyebrow="Sobre" title={["Feito dentro de um", "escritório de restauro."]} text="O HubScan começou como ferramenta interna do Estúdio Restaura. Agora a mesma IA abre as portas para outros escritórios.">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.igreja} alt="Igreja do Carmo da Horta em 2010" className="aspect-[4/3] w-full rounded-[20px] object-cover object-[50%_35%] sm:aspect-[21/9]" />
+        <img src={IMG.casario} alt="Casario colonial colorido em um centro histórico brasileiro" className="aspect-[4/3] w-full rounded-[20px] object-cover object-[50%_55%] sm:aspect-[21/9]" />
       </PageHero>
       <section className="hub-wrap grid items-center gap-12 py-20 lg:grid-cols-[0.8fr_1fr] lg:gap-24 lg:py-28">
         <div className="rounded-[20px] bg-(--hub-sky) p-[8%]">

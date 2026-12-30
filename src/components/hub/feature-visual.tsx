@@ -1,12 +1,40 @@
-import { CONVENTO } from "@/lib/hub/demo";
-import { DamageImage, PanelBudget, PanelCompare, PanelCorners, PanelDetect, PanelFlat, PanelOutline, PanelPriority, PanelReport, PanelSheet, PanelVideo } from "./screens";
+import { DamageImage, PanelBudget, PanelCloud, PanelCompare, PanelCorners, PanelDetect, PanelDraw, PanelFlat, PanelInputs, PanelOutline, PanelPriority, PanelReport, PanelSheet } from "./screens";
+import { PhoneCloud, PhoneFilm, PhoneMap, PhoneQueue } from "./phones";
 
 function PanelMap() {
   return (
     <div className="absolute inset-0 px-[7%] pt-[8%]">
       <div className="h-full overflow-hidden rounded-t-[14px]">
-        <DamageImage view="convento" damages={CONVENTO} box={[380, 520, 2900, 1940]} />
+        <DamageImage box={[40, 280, 1270, 980]} />
       </div>
+    </div>
+  );
+}
+
+function PanelPhones() {
+  return (
+    <div className="absolute inset-0 flex justify-center gap-[4%] overflow-hidden pt-[7%]">
+      <PhoneFilm className="shrink-0 max-sm:hidden" />
+      <PhoneMap className="shrink-0 sm:mt-16" />
+      <PhoneCloud className="shrink-0 max-lg:hidden" />
+    </div>
+  );
+}
+
+function PanelFilm() {
+  return (
+    <div className="absolute inset-0 flex justify-center gap-[5%] overflow-hidden pt-[7%]">
+      <PhoneFilm className="shrink-0" />
+      <PhoneCloud className="mt-14 shrink-0 max-sm:hidden" />
+    </div>
+  );
+}
+
+function PanelQueue() {
+  return (
+    <div className="absolute inset-0 flex justify-center gap-[5%] overflow-hidden pt-[7%]">
+      <PhoneQueue className="shrink-0" />
+      <PhoneMap className="mt-14 shrink-0 max-sm:hidden" />
     </div>
   );
 }
@@ -14,7 +42,12 @@ function PanelMap() {
 const PANELS: Record<string, () => React.ReactNode> = {
   cantos: PanelCorners,
   plana: PanelFlat,
-  entradas: PanelVideo,
+  entradas: PanelInputs,
+  nuvem: PanelCloud,
+  desenho: PanelDraw,
+  celular: PanelPhones,
+  filmar: PanelFilm,
+  fila: PanelQueue,
   mapa: PanelMap,
   contorno: PanelOutline,
   deteccao: PanelDetect,

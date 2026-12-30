@@ -1,15 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Sparkles, X } from "lucide-react";
+import { ArrowRight, Check, Sparkles, X } from "lucide-react";
 import { ACCESS } from "@/lib/hub/nav";
 import { IMG } from "@/lib/hub/demo";
 import { AUDIENCES } from "@/lib/hub/audiences";
-import { Faq, PlanCards, SectionHead, WorkSplits } from "./blocks";
+import { Faq, PlanCards, SectionHead } from "./blocks";
 import { Carousel } from "./carousel";
 import { HeroTabs } from "./hero-tabs";
-import { FacadeAccordion } from "./facade-accordion";
-import { PointCloud } from "./point-cloud";
-import { AiSection, CadObjection, CloudBand, DrawingBand, Integrations, MobileBand, PainWall, Testimonials } from "./sections";
-import { CoverPage, DamageImage, FacadeDrawing, Screen3D, ScreenAI, ScreenBudget, ScreenDraw, ScreenReport } from "./screens";
+import { CadObjection, CloudBand, DrawingBand, FlowSection, MobileBand, PainWall, Testimonials } from "./sections";
+import { Screen3D, ScreenAI, ScreenBudget, ScreenDraw, ScreenReport } from "./screens";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -56,26 +54,6 @@ function Hero() {
   );
 }
 
-/** A mesma fachada em cinco estados: tudo o que mora dentro da plataforma. */
-function OneFacade() {
-  return (
-    <section className="overflow-hidden bg-(--hub-sand) py-20 lg:py-28">
-      <SectionHead className="hub-wrap mb-12 lg:mb-16" title="Uma fachada. Tudo dentro da mesma plataforma." text="Foto, 3D, mapa de danos, desenho e laudo deixam de morar em cinco programas diferentes." />
-      <div className="lg:mx-auto lg:w-[min(100%-2*clamp(20px,5vw,96px),1560px)]">
-        <FacadeAccordion
-          items={[
-            { label: "Foto", title: "Comece pelo celular", text: "Uma foto da calçada ou um vídeo em volta do imóvel.", bg: "#33403f", visual: <img src={IMG.matrizFoto} alt="" loading="lazy" className="size-full object-cover object-[44%_50%]" /> },
-            { label: "Mapa com IA", title: "A IA aponta os danos", text: "Cada mancha com contorno, área, prioridade e custo. Você confirma.", bg: "#142127", visual: <DamageImage box={[40, 200, 1270, 1750]} /> },
-            { label: "Nuvem de pontos", title: "O imóvel em 3D", text: "Gire, meça e gere vistas em escala no navegador. Em beta.", bg: "#0d171c", visual: <PointCloud drag={false} zoom={1.9} /> },
-            { label: "Desenho técnico", title: "A fachada na medida", text: "Camadas, cotas e blocos, com IA para achar as janelas iguais.", bg: "#fbfcfc", visual: <div className="hub-grid size-full p-5 pt-16 pb-6"><FacadeDrawing dims weight={1.2} /></div> },
-            { label: "Laudo", title: "O documento montado", text: "PDF com a sua marca, prancha e DXF, todos com os mesmos números.", bg: "var(--hub-peri)", visual: <div className="grid size-full place-items-center pb-14"><CoverPage className="w-[290px]" /></div> },
-          ]}
-        />
-      </div>
-    </section>
-  );
-}
-
 function Audiences() {
   return (
     <section className="py-20 lg:py-28">
@@ -99,37 +77,6 @@ function Audiences() {
           </li>
         ))}
       </Carousel>
-    </section>
-  );
-}
-
-function Start() {
-  const c: [string, string, string, string, string][] = [
-    ["Veja o que a IA faz", "Como ela sugere, contorna e repete, e onde a decisão continua sendo sua.", "/recursos/inteligencia-artificial", "Conhecer a IA", "var(--hub-sky)"],
-    ["Siga o passo a passo", "A documentação mostra cada tela, do cadastro do imóvel ao laudo pronto.", "/docs", "Ler a documentação", "var(--hub-lilac)"],
-    ["Converse com quem usa", "O HubScan é usado no dia a dia do Estúdio Restaura. Quem responde conhece a obra.", ACCESS.href, "Falar com a gente", "var(--hub-green)"],
-  ];
-  return (
-    <section className="hub-dark relative overflow-hidden bg-(--hub-ink)">
-      <img src={IMG.equipe} alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-[50%_30%] opacity-45" />
-      <div className="hub-wrap relative grid gap-12 py-16 lg:grid-cols-2 lg:gap-20 lg:pt-14 lg:pb-28">
-        <div className="text-white">
-          <h2 className="hub-serif hub-h2 max-w-[13ch]">Comece sem mudar tudo de uma vez</h2>
-        </div>
-        <ul className="grid gap-4">
-          {c.map(([t, d, href, l, bg]) => (
-            <li key={t}>
-              <Link href={href} style={{ background: bg }} className="group block rounded-[14px] p-6 text-(--hub-ink)">
-                <h3 className="text-[26px] leading-tight tracking-[-0.045em]">{t}</h3>
-                <p className="mt-2 max-w-[52ch] text-[15.5px] leading-[1.45] font-semibold">{d}</p>
-                <span className="mt-5 flex items-center justify-between text-[15px] font-bold">
-                  {l} <ArrowUpRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
     </section>
   );
 }
@@ -199,25 +146,18 @@ export function HubHome() {
     <>
       <Hero />
       <Versus />
-      <OneFacade />
-      <section className="hub-wrap py-20 lg:py-28">
-        <SectionHead className="mb-16 lg:mb-24" title="Da calçada ao laudo, sem trocar de programa" text="Levantar, diagnosticar e entregar passam a acontecer no mesmo projeto, com a IA adiantando o trabalho repetitivo." />
-        <WorkSplits />
-      </section>
-      <AiSection />
+      <FlowSection />
       <MobileBand />
       <CloudBand />
+      <DrawingBand />
       <CadObjection />
       <Audiences />
       <PainWall />
       <Testimonials />
-      <Integrations />
-      <DrawingBand />
-      <Start />
       <section id="planos" className="hub-wrap scroll-mt-24 py-20 lg:py-28">
         <SectionHead title="Um plano para cada tamanho de equipe" text="Os preços serão anunciados na abertura. Quem entra por convite agora ajuda a definir o que cada plano traz." />
         <div className="mt-14">
-          <PlanCards />
+          <PlanCards compact />
         </div>
         <p className="mt-10 text-center">
           <Link href="/planos#comparar" className="hub-link text-[17px]">

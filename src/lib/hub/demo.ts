@@ -38,7 +38,7 @@ export const IMG = {
 export type Pt = [number, number];
 export type Damage = { code: string; name: string; color: string; geometry: "area" | "ponto"; points: Pt[]; areaM2: number | null; costCents: number; gut: number; conf: number };
 
-type Raw = { code: keyof typeof KIND; gut: number; conf: number; points: Pt[] };
+type Raw = { code: keyof typeof KIND; name?: string; gut: number; conf: number; points: Pt[] };
 
 /** Cor da biblioteca de danos da plataforma, clareada para aparecer sobre a foto; preços sugeridos de partida. */
 const KIND = {
@@ -47,6 +47,7 @@ const KIND = {
   VEG: { name: "Vegetação", color: "#6fbf2a", cents: 18000 },
   PRB: { name: "Perda de reboco", color: "#ff7a1a", cents: 14500 },
   DPT: { name: "Perda de pintura", color: "#f2b81d", cents: 6500 },
+  EFL: { name: "Eflorescência", color: "#38b6d8", cents: 4800 },
   UMD: { name: "Infiltração", color: "#2f8ff0", cents: 9000 },
 };
 
@@ -65,12 +66,12 @@ export function blob(p: Pt[]) {
 }
 
 const make = (l: Raw[], ox: number, oy: number): Damage[] =>
-  l.map(({ code, gut, conf, points }) => {
+  l.map(({ code, name, gut, conf, points }) => {
     const k = KIND[code];
     const pts = points.map(([x, y]): Pt => [x - ox, y - oy]);
     const ponto = pts.length === 1;
     const area = ponto ? null : Math.round(shoelace(pts) * 0.0001 * 100) / 100;
-    return { code, name: k.name, color: k.color, geometry: ponto ? "ponto" : "area", points: pts, areaM2: area, costCents: Math.round(k.cents * (area ?? 1)), gut, conf };
+    return { code, name: name ?? k.name, color: k.color, geometry: ponto ? "ponto" : "area", points: pts, areaM2: area, costCents: Math.round(k.cents * (area ?? 1)), gut, conf };
   });
 
 /** Fachada principal (matriz.webp, 1350 × 1950). */
@@ -105,6 +106,20 @@ export const TORRES = make(
   ],
   900,
   150,
+);
+
+/** Fachada de um prédio de apartamentos (fachada-tijolo.webp, 1000 × 1500). Fica fora dos totais da igreja. */
+export const PREDIO = make(
+  [
+    { code: "SUJ", name: "Sujidade", gut: 36, conf: 92, points: [[318, 1412], [420, 1406], [580, 1406], [684, 1414], [664, 1446], [560, 1470], [440, 1470], [338, 1446]] },
+    { code: "EFL", gut: 36, conf: 89, points: [[4, 1336], [60, 1326], [140, 1330], [196, 1344], [204, 1372], [140, 1382], [60, 1384], [6, 1376]] },
+    { code: "EFL", gut: 36, conf: 87, points: [[862, 1350], [900, 1330], [960, 1328], [996, 1336], [996, 1382], [930, 1384], [872, 1374]] },
+    { code: "UMD", gut: 48, conf: 83, points: [[4, 1090], [160, 1090], [314, 1090], [312, 1118], [230, 1128], [150, 1124], [4, 1126]] },
+    { code: "UMD", gut: 48, conf: 81, points: [[686, 1090], [840, 1090], [996, 1090], [996, 1126], [850, 1124], [770, 1128], [688, 1118]] },
+    { code: "SUJ", name: "Sujidade", gut: 27, conf: 90, points: [[324, 532], [430, 526], [570, 526], [676, 534], [660, 562], [560, 588], [440, 588], [340, 562]] },
+  ],
+  0,
+  0,
 );
 
 export const ALL: Damage[] = [...MATRIZ, ...TORRES];

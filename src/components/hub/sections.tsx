@@ -12,7 +12,7 @@ import { AppIcon, ProgramMarquee } from "./marquee";
 import { PainDeck } from "./pain-deck";
 import { PhoneCloud, PhoneFilm, PhoneMap } from "./phones";
 import { PointCloud } from "./point-cloud";
-import { FacadeDrawing, PanelCompare, PanelDetect, PanelDraw, PanelOutline } from "./screens";
+import { FacadeDrawing, PanelBudget, PanelCompare, PanelCorners, PanelDetect, PanelDraw, PanelOutline } from "./screens";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -56,6 +56,9 @@ export function CadObjection() {
           </Link>
         </div>
       </div>
+      <div className="overflow-hidden pb-16 lg:pb-20">
+        <ProgramMarquee programs={PROGRAMS} />
+      </div>
     </section>
   );
 }
@@ -66,11 +69,39 @@ export function AiSection() {
       <div className="hub-wrap py-20 lg:py-28">
         <AiCards
           href="/recursos/inteligencia-artificial"
+          link="Conhecer a IA"
+          eyebrow="IA do HubScan"
+          title="A IA faz a parte que cansa os seus olhos"
+          text="Procurar mancha, contornar vértice, copiar janela. Entregue isso para ela e fique com o que pede experiência: decidir o que o imóvel precisa."
           items={[
             { title: "Acha os danos", text: "A IA percorre a fachada e sugere o que encontrou, com o grau de confiança.", color: "var(--hub-violet)", visual: <PanelDetect /> },
             { title: "Desenha o contorno", text: "Um clique na mancha basta. A área em m² e o custo aparecem junto.", color: "var(--hub-peach)", visual: <PanelOutline /> },
             { title: "Repete as janelas", text: "Indique uma e a IA procura as iguais no desenho técnico.", color: "var(--hub-sky)", visual: <PanelDraw /> },
             { title: "Prepara a comparação", text: "Os danos aceitos hoje viram a base para medir o que mudou na próxima vistoria.", color: "var(--hub-green)", visual: <PanelCompare /> },
+          ]}
+        />
+      </div>
+    </section>
+  );
+}
+
+/** Home: do levantamento ao documento em quatro passos, com a IA no meio. O detalhe fica em /plataforma. */
+export function FlowSection() {
+  return (
+    <section className="hub-dark bg-(--hub-ink) text-white">
+      <div className="hub-wrap py-20 lg:py-28">
+        <AiCards
+          href="/plataforma"
+          start={1}
+          link="Conhecer a plataforma"
+          eyebrow="Do prédio à igreja histórica"
+          title="Da calçada ao laudo, com a IA na parte pesada"
+          text="Ela procura as manchas e desenha os contornos. Você confere, decide e assina, sem trocar de programa."
+          items={[
+            { title: "Fotografe", text: "Marque quatro cantos e uma medida real. A foto torta vira fachada em escala.", color: "var(--hub-sky)", visual: <PanelCorners /> },
+            { title: "Ache os danos", text: "A IA percorre a fachada e sugere o que encontrou, com o grau de confiança.", color: "var(--hub-violet)", ai: true, visual: <PanelDetect /> },
+            { title: "Contorne", text: "Um clique na mancha e o contorno se desenha, já com a área em m² e o custo.", color: "var(--hub-peach)", ai: true, visual: <PanelOutline /> },
+            { title: "Entregue", text: "O orçamento, a prancha e o laudo saem do mesmo mapa, com a sua marca.", color: "var(--hub-green)", visual: <PanelBudget /> },
           ]}
         />
       </div>

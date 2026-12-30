@@ -1,9 +1,11 @@
 import { cn } from "@/lib/utils";
-import { IMG, MATRIZ, TORRES, blob, type Damage } from "@/lib/hub/demo";
+import { IMG, MATRIZ, PREDIO, TORRES, blob, type Damage } from "@/lib/hub/demo";
 
 /* A mesma fachada em três estados: foto, danos por cima e desenho técnico. Coordenadas em pixels da imagem. */
 
-const VIEWS = { matriz: { src: IMG.matriz, w: 1350, h: 1950, d: MATRIZ }, torres: { src: IMG.se, w: 1950, h: 1330, d: TORRES } };
+const VIEWS = { matriz: { src: IMG.matriz, w: 1350, h: 1950, d: MATRIZ }, torres: { src: IMG.se, w: 1950, h: 1330, d: TORRES }, predio: { src: IMG.tijolo, w: 1000, h: 1500, d: PREDIO } };
+export type View = keyof typeof VIEWS;
+export const damagesOf = (v: View) => VIEWS[v].d;
 export type Box = [number, number, number, number];
 
 export function DamageImage({

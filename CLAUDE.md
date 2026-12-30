@@ -16,6 +16,8 @@
 >   fica só em /historias/carmo-da-horta (único caso real; o usuário não o quer espalhado). Nunca inventar métricas, clientes ou depoimentos.
 > - Copy (usuário, 2026-12-30): IA no título e no site todo; vender "como é hoje" x "como será com o HubScan"; mostrar 3D, nuvem de pontos, desenho e celular.
 >   Limites honestos: a IA sugere e a pessoa confirma; 3D em beta. Fotos em tons quentes, com igrejas e pessoas que pareçam brasileiras.
+> - A home é curta de propósito (11 blocos, pedido do usuário em 2026-12-30): detalhe vai para /plataforma e /recursos. As telas de IA usam o prédio
+>   (`PREDIO`), para não parecer que o HubScan só serve a igrejas.
 > - Telas ilustradas: `screens.tsx`, `phones.tsx`, `facade.tsx` (foto com danos e desenho em SVG), `point-cloud.tsx` (WebGL puro lendo `public/hub/nuvem.bin`).
 > - `src/lib/hub/plans.ts` é PROPOSTA: nomes, recursos e preços ainda não foram decididos.
 > - As regras abaixo sobre "site v2", "Anthropic" e "site vende o serviço" valem para o ArchRay no ar, não para o HubScan.

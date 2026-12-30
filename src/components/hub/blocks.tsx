@@ -92,8 +92,8 @@ export function WorkSplits() {
   );
 }
 
-/** Cartões de plano. Os preços só aparecem quando existirem em src/lib/hub/plans.ts. */
-export function PlanCards() {
+/** Cartões de plano. `compact` esconde a lista no celular (na home, o detalhe fica em /planos). Os preços só aparecem quando existirem em src/lib/hub/plans.ts. */
+export function PlanCards({ compact = false }: { compact?: boolean }) {
   return (
     <ul className="grid gap-6 lg:grid-cols-3 lg:items-stretch">
       {PLANS.map((p) => (
@@ -110,8 +110,8 @@ export function PlanCards() {
             <Link href={`${ACCESS.href}?plano=${p.id}`} className={cn("hub-btn mt-7 w-full", !p.featured && "hub-btn-ghost")}>
               {ACCESS.label}
             </Link>
-            <p className="mt-8 border-t border-(--hub-line) pt-6 text-[14px] font-medium text-(--hub-mute)">{p.intro}</p>
-            <ul className="mt-4 grid gap-3">
+            <p className={cn("mt-8 border-t border-(--hub-line) pt-6 text-[14px] font-medium text-(--hub-mute)", compact && "max-lg:hidden")}>{p.intro}</p>
+            <ul className={cn("mt-4 grid gap-3", compact && "max-lg:hidden")}>
               {p.items.map((it) => (
                 <li key={it} className="flex gap-3 text-[15px] leading-6 font-medium">
                   <Check className="mt-1 size-4 shrink-0" /> {it}

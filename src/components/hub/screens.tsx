@@ -1,8 +1,8 @@
 import { Box as Cube, Check, ChevronRight, Eye, EyeOff, FileText, Film, Frame, Hand, Image as ImageIcon, Layers, LayoutGrid, Map as MapIcon, Minus, MousePointer2, MoveDiagonal, PenTool, Plus, Ruler, Settings2, Sparkles, Spline, Square, Undo2, WandSparkles, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ALL, BY_TYPE, IMG, MATRIZ, TORRES, TOTAL_AREA, TOTAL_CENTS, band, brl, num } from "@/lib/hub/demo";
+import { ALL, BY_TYPE, IMG, MATRIZ, PREDIO, TORRES, TOTAL_AREA, TOTAL_CENTS, band, brl, num } from "@/lib/hub/demo";
 import { HubMark } from "./brand";
-import { DamageImage, FacadeDrawing } from "./facade";
+import { DamageImage, FacadeDrawing, damagesOf, type View } from "./facade";
 import { PointCloud } from "./point-cloud";
 
 /* eslint-disable @next/next/no-img-element */
@@ -43,8 +43,8 @@ const Badge = ({ children, className }: { children: React.ReactNode; className?:
 );
 
 /** Miniatura recortada em volta de um dano. */
-function Crop({ view, i, className }: { view: "matriz" | "torres"; i: number; className?: string }) {
-  const d = (view === "matriz" ? MATRIZ : TORRES)[i]!;
+function Crop({ view, i, className }: { view: View; i: number; className?: string }) {
+  const d = damagesOf(view)[i]!;
   const xs = d.points.map((p) => p[0]);
   const ys = d.points.map((p) => p[1]);
   const s = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), 130) * 1.25;
@@ -103,8 +103,8 @@ function AppFrame({ active, title, action, children }: { active: number; title: 
 
 /* ─────────────────── telas largas ─────────────────── */
 
-function Suggestion({ view, i, open }: { view: "matriz" | "torres"; i: number; open?: boolean }) {
-  const d = (view === "matriz" ? MATRIZ : TORRES)[i]!;
+function Suggestion({ view, i, open }: { view: View; i: number; open?: boolean }) {
+  const d = damagesOf(view)[i]!;
   return (
     <div className={cn("rounded-[13px] border p-3", open ? "border-(--hub-orange)" : "border-(--hub-line)")}>
       <div className="flex items-center gap-3">
@@ -566,21 +566,21 @@ export function PanelInputs() {
   );
 }
 
-const crosta = TORRES[1]!;
+const mancha = PREDIO[5]!;
 
 export function PanelOutline() {
   return (
     <div className="absolute inset-0 px-[7%] pt-[8%]">
       <Panel className="relative h-full rounded-b-none">
-        <DamageImage view="torres" damages={[crosta]} box={[120, 640, 720, 580]} labels={false} selected={0} />
-        <Cursor label="1 clique" className="top-[34%] left-[46%]" />
+        <DamageImage view="predio" damages={[mancha]} box={[220, 410, 560, 520]} labels={false} selected={0} />
+        <Cursor label="1 clique" className="top-[27%] left-[42%]" />
       </Panel>
       <Panel className="absolute right-[4%] bottom-[7%] w-[220px] border border-(--hub-line) p-4 sm:w-[250px] sm:p-5">
         <span className="flex items-center gap-2.5 text-[14.5px] font-semibold">
-          <Dot color={crosta.color} /> {crosta.name}
+          <Dot color={mancha.color} /> {mancha.name}
         </span>
-        <p className="hub-serif mt-3 text-[36px] leading-none tabular-nums">{num(crosta.areaM2!)} m²</p>
-        <p className="mt-2 text-[13px] text-(--hub-mute)">{brl(crosta.costCents)} de tratamento</p>
+        <p className="hub-serif mt-3 text-[36px] leading-none tabular-nums">{num(mancha.areaM2!)} m²</p>
+        <p className="mt-2 text-[13px] text-(--hub-mute)">{brl(mancha.costCents)} de tratamento</p>
       </Panel>
     </div>
   );
@@ -590,11 +590,11 @@ export function PanelDetect() {
   return (
     <div className="absolute inset-0 px-[7%] pt-[8%]">
       <Panel className="relative h-full rounded-b-none">
-        <DamageImage mode="sugestao" box={[60, 300, 900, 780]} dim />
+        <DamageImage view="predio" mode="sugestao" box={[0, 640, 1000, 860]} dim />
         <span className="hub-sweep absolute inset-x-0 top-0 h-[80px]" />
       </Panel>
       <div className="absolute right-[4%] bottom-[7%] w-[236px] rounded-[15px] bg-white p-2 text-(--hub-ink) sm:w-[270px]">
-        <Suggestion view="matriz" i={1} open />
+        <Suggestion view="predio" i={1} open />
       </div>
     </div>
   );

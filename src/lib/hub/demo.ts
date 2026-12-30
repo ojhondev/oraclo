@@ -18,7 +18,7 @@ export const IMG = {
   torres: "/hub/torres.webp",
   // Pexels (licença gratuita, uso comercial). As pessoas são modelos: nunca dar nome, cargo ou fala a elas.
   arquiteta: "/hub/arquiteta.webp",
-  celular: "/hub/celular-fachada.webp",
+  celular: "/hub/arquiteto-celular.webp",
   notebook: "/hub/notebook.webp",
   engenheira: "/hub/engenheira.webp",
   medindo: "/hub/medindo.webp",

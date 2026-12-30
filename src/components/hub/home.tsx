@@ -30,7 +30,7 @@ export function HeroScreens({ light = false }: { light?: boolean }) {
 function Hero() {
   return (
     <section className="relative -mt-[14px] overflow-hidden hub-on-orange pt-[14px]">
-      <img src={IMG.celular} alt="" fetchPriority="high" className="absolute top-[250px] -left-16 hidden h-[260px] w-[250px] rotate-[8deg] rounded-[16px] object-cover object-[50%_40%] xl:block min-[1700px]:left-10" />
+      <img src={IMG.celular} alt="" fetchPriority="high" className="absolute top-[250px] -left-16 hidden h-[260px] w-[250px] rotate-[8deg] rounded-[16px] object-cover object-[62%_40%] xl:block min-[1700px]:left-10" />
       <img src={IMG.arquiteta} alt="" fetchPriority="high" className="absolute top-[78px] -right-14 hidden h-[290px] w-[250px] -rotate-[8deg] rounded-[16px] object-cover object-[50%_18%] xl:block min-[1700px]:right-12" />
       <div className="hub-wrap">
         <div className="mx-auto max-w-[980px] pt-14 text-center sm:pt-[72px]">

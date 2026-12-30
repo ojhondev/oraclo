@@ -129,7 +129,7 @@ export const AUDIENCES: Audience[] = [
     strip: [
       { src: IMG.predio, label: "Residenciais" },
       { src: IMG.tijolo, label: "Fachadas revestidas" },
-      { src: IMG.celular, label: "Registro pelo celular", pos: "50% 20%" },
+      { src: IMG.celular, label: "Croqui e celular", pos: "62% 40%" },
       { src: IMG.engenheira, label: "Vistoria" },
       { src: IMG.equipe, label: "Apresentação" },
     ],
@@ -187,7 +187,7 @@ export const AUDIENCES: Audience[] = [
     strip: [
       { src: IMG.consultora, label: "Vistoria cautelar", pos: "50% 20%" },
       { src: IMG.se, label: "Sinistros", pos: "12% 60%" },
-      { src: IMG.celular, label: "Registro em campo", pos: "50% 20%" },
+      { src: IMG.celular, label: "Croqui e celular", pos: "62% 40%" },
       { src: IMG.engenheiro, label: "Assistência técnica", pos: "50% 20%" },
       { src: IMG.medindo, label: "Vícios construtivos" },
     ],

@@ -5,7 +5,7 @@ import { db, schema } from "@/lib/db";
 const { organizations, sites, orthophotos, damages, damageSuggestions, damageTypes } = schema;
 
 /**
- * Base de treino da detecção automática (só equipe do ArchRay), no formato do COCO:
+ * Base de treino da detecção automática (só equipe do HubScan), no formato do COCO:
  * imagens das vistas + danos validados (positivos) + sugestões rejeitadas (negativos),
  * apenas de organizações que autorizaram o uso. Serve para treinar um modelo de
  * segmentação próprio em GPU gratuita (Colab/Kaggle) e exportá-lo em ONNX para o navegador.
@@ -13,7 +13,7 @@ const { organizations, sites, orthophotos, damages, damageSuggestions, damageTyp
 export async function GET() {
   await requireOps();
   const orgs = await db.select({ id: organizations.id }).from(organizations).where(eq(organizations.trainingConsent, true));
-  const empty = { info: { description: "ArchRay · danos de fachada", orgs: 0 }, images: [], categories: [], annotations: [], negatives: [] };
+  const empty = { info: { description: "HubScan · danos de fachada", orgs: 0 }, images: [], categories: [], annotations: [], negatives: [] };
   if (!orgs.length) return Response.json(empty);
 
   const siteRows = await db.select({ id: sites.id }).from(sites).where(inArray(sites.orgId, orgs.map((o) => o.id)));
@@ -60,7 +60,7 @@ export async function GET() {
       return [{ id: r.id, image_id: image, category_id: catId.get(code)!, code, points: flat(p), bbox: bbox(p), ...extra(r as never) }];
     });
   return Response.json({
-    info: { description: "ArchRay · danos de fachada", orgs: orgs.length, generatedAt: new Date().toISOString() },
+    info: { description: "HubScan · danos de fachada", orgs: orgs.length, generatedAt: new Date().toISOString() },
     images: vistas.map((v) => ({
       id: imgId.get(v.id),
       file_name: v.url,

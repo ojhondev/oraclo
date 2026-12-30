@@ -30,7 +30,7 @@ export function NewProject({ go }: { go: (r: Route) => void }) {
           void create();
         }}
       >
-        <div className="grid gap-4 rounded-2xl border bg-card p-5">
+        <div className="grid gap-5 rounded-3xl bg-sand p-7 [&_input]:bg-card">
           <Field label="Nome do imóvel">
             <Input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex.: Igreja do Carmo" />
           </Field>
@@ -40,10 +40,10 @@ export function NewProject({ go }: { go: (r: Route) => void }) {
         </div>
         {error && <Notice>{error}</Notice>}
         <div className="flex gap-2">
-          <Button type="submit" disabled={!name.trim()}>
+          <Button type="submit" size="lg" variant="brand" disabled={!name.trim()}>
             Criar e adicionar fotos
           </Button>
-          <Button variant="ghost" onClick={() => go({ screen: "home" })}>
+          <Button size="lg" variant="ghost" onClick={() => go({ screen: "home" })}>
             Cancelar
           </Button>
         </div>

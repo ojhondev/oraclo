@@ -326,10 +326,10 @@ export const TECNOLOGIA = [
         ],
       },
       {
-        id: "archray",
+        id: "hubscan",
         title: "Como o HubScan faz",
         blocks: [
-          { p: "O HubScan oferece para impressão uma folha com dois marcadores ([archray.com.br/marcador](/marcador)) e uma barra de escala de 1 m em duas folhas. Depois da fotogrametria, o motor encontra os marcadores nos quadros, mede-os pelas posições das câmeras e aplica a escala ao modelo e à nuvem. Ele compara as medidas independentes (lados dos quadrados e distância entre eles) e avisa quando divergem: 'escala duvidosa, confira com trena'." },
+          { p: "O HubScan oferece para impressão uma folha com dois marcadores ([página do marcador](/marcador)) e uma barra de escala de 1 m em duas folhas. Depois da fotogrametria, o motor encontra os marcadores nos quadros, mede-os pelas posições das câmeras e aplica a escala ao modelo e à nuvem. Ele compara as medidas independentes (lados dos quadrados e distância entre eles) e avisa quando divergem: 'escala duvidosa, confira com trena'." },
           { p: "Se o marcador não aparecer, o modelo fica marcado como 'sem escala' e abre num passo a passo de três cliques para calibrar com uma medida de trena, como a largura de uma porta." },
         ],
       },
@@ -389,7 +389,7 @@ export const TECNOLOGIA = [
         ],
       },
       {
-        id: "archray",
+        id: "hubscan",
         title: "Como o HubScan usa (com transparência)",
         blocks: [
           { p: "A detecção atual do HubScan usa visão computacional clássica: segmenta a fachada em superfícies, mede desvios em relação ao padrão de cada superfície e descarta formas típicas de arquitetura. Cada sugestão vem com a justificativa e nunca vira dano sozinha: o profissional aceita ou rejeita." },

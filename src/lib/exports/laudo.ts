@@ -26,8 +26,8 @@ export type LaudoInput = {
   author: { name: string; professionalId: string | null };
   orgName: string;
   /**
-   * Escritório que emite o laudo (marca e dados do cliente do ArchRay). Com logo, ele vai na capa no
-   * lugar do ArchRay, que fica só como "gerado com ArchRay" no rodapé.
+   * Escritório que emite o laudo (marca e dados do cliente do HubScan). Com logo, ele vai na capa no
+   * lugar do HubScan, que fica só como "gerado com HubScan" no rodapé.
    */
   office?: { name: string; legalName?: string | null; document?: string | null; registry?: string | null; contact?: string | null; logo?: Uint8Array | null };
   /** Imagem de cada vista (id → bytes). Vistas sem imagem saem só com a tabela. */
@@ -49,11 +49,11 @@ export async function buildLaudo({ site, dx, author, orgName, office, images, te
   const pdf = await PDFDocument.create();
   pdf.setTitle(`${t.title} — ${site.name}`);
   pdf.setAuthor(t.signerName || author.name);
-  pdf.setCreator("ArchRay");
-  pdf.setProducer("ArchRay");
+  pdf.setCreator("HubScan");
+  pdf.setProducer("HubScan");
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
-  const archrayLogo = await pdf.embedPng(Buffer.from(LOGO_PNG_BASE64, "base64"));
+  const hubLogo = await pdf.embedPng(Buffer.from(LOGO_PNG_BASE64, "base64"));
   // logo do escritório (PNG ou JPG); ilegível ou ausente: o nome do escritório em texto
   let officeLogo: PDFImage | null = null;
   if (office?.logo) {
@@ -133,14 +133,14 @@ export async function buildLaudo({ site, dx, author, orgName, office, images, te
     page.drawText(fit(bold, officeName, 14, CW), { x: M, y: PH - M - 14, size: 14, font: bold, color: INK });
   } else {
     const lh = 16;
-    page.drawImage(archrayLogo, { x: M, y: PH - M - lh, width: (archrayLogo.width / archrayLogo.height) * lh, height: lh });
+    page.drawImage(hubLogo, { x: M, y: PH - M - lh, width: (hubLogo.width / hubLogo.height) * lh, height: lh });
   }
   if (office?.contact) page.drawText(fit(font, office.contact, 8, CW), { x: M, y: PH - M - 60, size: 8, font, color: MUTED });
-  // ArchRay como ferramenta: discreto, no pé da capa
+  // HubScan como ferramenta: discreto, no pé da capa
   if (office) {
-    const lh2 = 9;
+    const lh2 = 7.5;
     page.drawText("Gerado com", { x: M, y: M - 2, size: 7.5, font, color: MUTED });
-    page.drawImage(archrayLogo, { x: M + font.widthOfTextAtSize("Gerado com ", 7.5), y: M - 3.5, width: (archrayLogo.width / archrayLogo.height) * lh2, height: lh2 });
+    page.drawImage(hubLogo, { x: M + font.widthOfTextAtSize("Gerado com ", 7.5), y: M - 3.5, width: (hubLogo.width / hubLogo.height) * lh2, height: lh2 });
   }
   y = PH - 250;
   page.drawText(fit(bold, t.title.toUpperCase(), 11, CW), { x: M, y, size: 11, font: bold, color: MUTED });

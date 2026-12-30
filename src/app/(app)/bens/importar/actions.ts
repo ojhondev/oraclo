@@ -13,7 +13,7 @@ import { isStorageUrl } from "@/lib/storage";
 import { fmtDate } from "@/lib/format";
 
 /**
- * Importação do pacote .archray (app de campo). O navegador abre o zip e envia as imagens direto ao
+ * Importação do pacote .hubscan (ou .archray) (app de campo). O navegador abre o zip e envia as imagens direto ao
  * armazenamento; aqui entram o projeto, as vistas e os danos. As vistas mantêm o id do pacote, então
  * importar o mesmo arquivo de novo (ou retomar depois de uma queda) não duplica nada.
  */

@@ -1,10 +1,10 @@
 import { cn } from "@/lib/utils";
 
 /** Símbolo oficial: dois círculos sobrepostos, pêssego na frente e vinho atrás. Cores fixas da marca. */
-export function HubMark({ className }: { className?: string }) {
+export function HubMark({ className, onDark = false }: { className?: string; /** Fundo escuro: clareia o círculo de trás, que sumiria. */ onDark?: boolean }) {
   return (
     <svg viewBox="0 0 239 165" aria-hidden className={cn("h-6 w-auto shrink-0", className)}>
-      <circle cx="156.5" cy="82.5" r="82.5" fill="#73162f" />
+      <circle cx="156.5" cy="82.5" r="82.5" fill={onDark ? "#b8395c" : "#73162f"} />
       <circle cx="82.5" cy="82.5" r="82.5" fill="#ffc2ae" />
     </svg>
   );

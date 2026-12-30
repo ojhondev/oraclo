@@ -1,8 +1,8 @@
 import { strFromU8, unzip, type Unzipped } from "fflate";
 
 /**
- * Pacote .archray do ArchRay Campo (app Windows): zip com manifest.json, fotos/ e vistas/.
- * Quem grava é o app (desktop/src/lib/archray-file.ts); quem lê é o app e o site (/bens/importar).
+ * Pacote .hubscan do HubScan Campo (app Windows; o antigo .archray tem o mesmo conteúdo e continua abrindo): zip com manifest.json, fotos/ e vistas/.
+ * Quem grava é o app (desktop/src/lib/campo-file.ts); quem lê é o app e o site (/bens/importar).
  */
 export const FORMAT = "archray-campo";
 export const FORMAT_VERSION = 1;
@@ -69,18 +69,18 @@ export async function readPackage(source: Blob): Promise<{ manifest: CampoManife
   try {
     entries = await new Promise<Unzipped>((res, rej) => unzip(buf, (err, data) => (err ? rej(err) : res(data))));
   } catch {
-    throw new Error("Este arquivo não é um pacote ArchRay ou está danificado.");
+    throw new Error("Este arquivo não é um arquivo do HubScan Campo ou está danificado.");
   }
   const raw = entries["manifest.json"];
-  if (!raw) throw new Error("Este arquivo não é um pacote ArchRay (falta o manifest.json).");
+  if (!raw) throw new Error("Este arquivo não é um arquivo do HubScan Campo (falta o manifest.json).");
   let manifest: CampoManifest;
   try {
     manifest = JSON.parse(strFromU8(raw)) as CampoManifest;
   } catch {
-    throw new Error("Pacote ArchRay danificado (manifest ilegível).");
+    throw new Error("Arquivo de campo danificado (manifest ilegível).");
   }
-  if (manifest?.format !== FORMAT || !Array.isArray(manifest.project?.vistas)) throw new Error("Este arquivo não é um pacote do ArchRay Campo.");
-  if (manifest.version > FORMAT_VERSION) throw new Error("Este pacote foi feito numa versão mais nova do ArchRay Campo.");
+  if (manifest?.format !== FORMAT || !Array.isArray(manifest.project?.vistas)) throw new Error("Este arquivo não é um arquivo do HubScan Campo.");
+  if (manifest.version > FORMAT_VERSION) throw new Error("Este pacote foi feito numa versão mais nova do HubScan Campo.");
   const file = (path: string) => {
     const data = entries[path];
     if (!data) throw new Error(`Pacote incompleto: falta ${path}.`);

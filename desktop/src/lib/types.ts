@@ -1,6 +1,6 @@
 import type { CampoDamage, CampoDamageStatus, CampoRectification } from "@/lib/campo/format";
 
-// O formato gravado no .archray é o mesmo que o site lê (src/lib/campo/format.ts).
+// O formato gravado no .hubscan é o mesmo que o site lê (src/lib/campo/format.ts).
 export type DamageStatus = CampoDamageStatus;
 export type Damage = CampoDamage;
 export type Rectification = CampoRectification;

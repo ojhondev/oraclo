@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
 import type { Route } from "../App";
-import { unpackProject } from "./archray-file";
+import { unpackProject } from "./campo-file";
 import { getProject, saveProject } from "./store";
 
-/** Abre um .archray do computador e vai para o projeto. Renderize `input` uma vez na tela. */
+/** Abre um .hubscan (ou um .archray, da versão antiga) do computador e vai para o projeto. Renderize `input` uma vez na tela. */
 export function useOpenFile(go: (r: Route) => void) {
   const ref = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
@@ -25,7 +25,7 @@ export function useOpenFile(go: (r: Route) => void) {
     <input
       ref={ref}
       type="file"
-      accept=".archray,application/zip"
+      accept=".hubscan,.archray,application/zip"
       hidden
       onChange={(e) => {
         const f = e.target.files?.[0];

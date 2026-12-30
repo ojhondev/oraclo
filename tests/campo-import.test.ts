@@ -54,7 +54,7 @@ const vista = (damages: ReturnType<typeof damage>[], over = {}) => ({
   ...over,
 });
 
-describe("importação do .archray", () => {
+describe("importação do arquivo de campo", () => {
   beforeEach(() => {
     state.taken = [];
     state.batch = [];
@@ -104,7 +104,7 @@ describe("leitura do pacote", () => {
   });
 
   it("explica o que há de errado", async () => {
-    await expect(readPackage(new Blob(["não é zip"]))).rejects.toThrow("não é um pacote ArchRay");
+    await expect(readPackage(new Blob(["não é zip"]))).rejects.toThrow("não é um arquivo do HubScan Campo");
     await expect(readPackage(pack({ ...manifest, version: 9 }))).rejects.toThrow("versão mais nova");
     await expect(readPackage(pack(manifest))).rejects.toThrow("falta fotos/a.jpg");
   });

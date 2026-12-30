@@ -26,7 +26,7 @@ const OPTIONS = [
 export function ThemeSwitcher({ compact }: { compact?: boolean }) {
   const [theme, setTheme] = useState(read);
   return (
-    <div role="radiogroup" aria-label="Aparência" className={cx("grid gap-0.5 bg-muted p-0.5 dark:bg-background", compact ? "rounded-xl" : "grid-cols-3 rounded-full")}>
+    <div role="radiogroup" aria-label="Aparência" className={cx("grid gap-0.5 bg-sidebar-accent p-0.5", compact ? "rounded-xl" : "grid-cols-3 rounded-full")}>
       {OPTIONS.map(({ value, label, icon: Icon }) => (
         <button
           key={value}
@@ -40,7 +40,7 @@ export function ThemeSwitcher({ compact }: { compact?: boolean }) {
             setTheme(value);
             applyTheme();
           }}
-          className={cx("flex h-7 items-center justify-center gap-1 rounded-full text-[12px] transition-colors", theme === value ? "bg-card text-foreground shadow-sm ring-1 ring-border" : "text-muted-foreground hover:text-foreground")}
+          className={cx("flex h-7 items-center justify-center gap-1 rounded-full text-[12px] transition-colors", theme === value ? "bg-white font-semibold text-[#142127]" : "text-white/75 hover:text-white")}
         >
           <Icon className="size-3.5" />
           {!compact && label}

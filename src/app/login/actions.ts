@@ -21,13 +21,13 @@ export async function login(_: State, form: FormData): Promise<State> {
 }
 
 /**
- * Cadastro aberto (cria a organização e o primeiro admin). Fechado enquanto o ArchRay é de uso
+ * Cadastro aberto (cria a organização e o primeiro admin). Fechado enquanto o HubScan é de uso
  * interno do Estúdio Restaura: novas pessoas entram só por convite (/convite).
  */
 const SIGNUP_OPEN = false;
 
 export async function signup(_: State, form: FormData): Promise<State> {
-  if (!SIGNUP_OPEN) return { error: "O cadastro está fechado: o ArchRay é de uso interno do Estúdio Restaura. Peça um convite à equipe." };
+  if (!SIGNUP_OPEN) return { error: "O cadastro está fechado: o HubScan é de uso interno do Estúdio Restaura. Peça um convite à equipe." };
   const org = String(form.get("org") || "").trim();
   const name = String(form.get("name") || "").trim();
   const email = String(form.get("email") || "").trim().toLowerCase();

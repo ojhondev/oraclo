@@ -59,7 +59,7 @@ export function CornerPicker({ url, size, corners, onChange }: { url: string; si
           <polygon
             points={ordered.map((p) => p.join(",")).join(" ")}
             fill={ordered.length === 4 ? "rgb(219 120 87 / 0.18)" : "none"}
-            stroke="#db7857"
+            stroke="#ff4400"
             strokeWidth={r / 2.5}
             strokeLinejoin="round"
           />
@@ -67,7 +67,7 @@ export function CornerPicker({ url, size, corners, onChange }: { url: string; si
         {corners.map((c, i) => (
           <g key={i}>
             <circle cx={c[0]} cy={c[1]} r={r * 1.6} fill="rgb(20 20 19 / 0.35)" stroke="white" strokeWidth={r / 3} />
-            <circle cx={c[0]} cy={c[1]} r={r / 2.5} fill="#db7857" />
+            <circle cx={c[0]} cy={c[1]} r={r / 2.5} fill="#ff4400" />
           </g>
         ))}
       </svg>

@@ -58,8 +58,8 @@ export async function buildPdf(data: ExportData, image: Uint8Array) {
   const pdf = await PDFDocument.create();
   pdf.setTitle(`Mapa de danos — ${site.name} — ${ortho.name}`);
   pdf.setAuthor(author.name);
-  pdf.setCreator("ArchRay");
-  pdf.setProducer("ArchRay");
+  pdf.setCreator("HubScan");
+  pdf.setProducer("HubScan");
   const page = pdf.addPage(A3);
   const [PW, PH] = A3;
   const font = await pdf.embedFont(StandardFonts.Helvetica);
@@ -189,7 +189,7 @@ export async function buildPdf(data: ExportData, image: Uint8Array) {
   page.drawText(`DATA ${fmtDate(new Date())}`, { x: sx + 8, y: cy0 + 9, size: 7.5, font: bold, color: INK });
   page.drawText("FOLHA 01/01", { x: sx + sw / 2 - 20, y: cy0 + 9, size: 7.5, font: bold, color: INK });
   const logo = await pdf.embedPng(Buffer.from(LOGO_PNG_BASE64, "base64"));
-  const lh = 9;
+  const lh = 7;
   const lw = (logo.width / logo.height) * lh;
   page.drawImage(logo, { x: sx + sw - 8 - lw, y: cy0 + 7.5, width: lw, height: lh });
 

@@ -16,7 +16,7 @@ const clean = (s: string) => s.replace(/[^ -ÿ–—•·]/g, "");
 export async function sheetsToPdf(doc: CadDoc, sheets: Sheet[], fetchBytes: (url: string) => Promise<Uint8Array> = async (u) => new Uint8Array(await (await fetch(u)).arrayBuffer())) {
   const pdf = await PDFDocument.create();
   pdf.setTitle(sheets.length === 1 ? sheets[0]!.name : `Pranchas (${sheets.length})`);
-  pdf.setCreator("ArchRay");
+  pdf.setCreator("HubScan");
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
   const images = new Map<string, Awaited<ReturnType<PDFDocument["embedJpg"]>>>();

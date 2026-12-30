@@ -2,8 +2,8 @@ import { strToU8, zip, type Zippable } from "fflate";
 import { FORMAT, FORMAT_VERSION, readPackage, type CampoManifest, type CampoVista } from "@/lib/campo/format";
 import type { Project, Vista } from "./types";
 
-/** Grava e abre o pacote .archray. O formato e a leitura são os mesmos do site (src/lib/campo/format.ts). */
-export const APP_VERSION = "0.3.0";
+/** Grava e abre o pacote .hubscan. O formato e a leitura são os mesmos do site (src/lib/campo/format.ts). */
+export const APP_VERSION = "0.4.0";
 
 const ext = (b: Blob) => (b.type === "image/png" ? "png" : b.type === "image/webp" ? "webp" : "jpg");
 
@@ -26,7 +26,7 @@ export async function packProject(p: Project): Promise<Blob> {
   }
   const { vistas: _v, ...meta } = p;
   void _v;
-  const manifest: CampoManifest = { format: FORMAT, version: FORMAT_VERSION, app: `ArchRay Campo ${APP_VERSION}`, exportedAt: new Date().toISOString(), project: { ...meta, vistas } };
+  const manifest: CampoManifest = { format: FORMAT, version: FORMAT_VERSION, app: `HubScan Campo ${APP_VERSION}`, exportedAt: new Date().toISOString(), project: { ...meta, vistas } };
   files["manifest.json"] = strToU8(JSON.stringify(manifest, null, 2));
   const out = await new Promise<Uint8Array>((res, rej) => zip(files, (err, data) => (err ? rej(err) : res(data))));
   return new Blob([out as BlobPart], { type: "application/zip" });
@@ -50,14 +50,14 @@ const slug = (s: string) =>
  * Salva o pacote. No WebView2 (Tauri) e no Chrome/Edge abre a janela "Salvar como" do Windows;
  * em navegadores sem essa API, baixa o arquivo.
  */
-export async function saveArchray(p: Project) {
-  const name = `${slug(p.name)}.archray`;
+export async function saveCampoFile(p: Project) {
+  const name = `${slug(p.name)}.hubscan`;
   const w = window as unknown as { showSaveFilePicker?: (o: unknown) => Promise<FileSystemFileHandle> };
   if (w.showSaveFilePicker) {
     try {
       // a janela abre antes de montar o pacote: ela só é permitida logo após o clique, e um
       // projeto com muitas fotos demora mais que isso para empacotar
-      const h = await w.showSaveFilePicker({ suggestedName: name, types: [{ description: "Projeto ArchRay", accept: { "application/zip": [".archray"] } }] });
+      const h = await w.showSaveFilePicker({ suggestedName: name, types: [{ description: "Projeto HubScan Campo", accept: { "application/zip": [".hubscan"] } }] });
       const data = await packProject(p);
       const ws = await h.createWritable();
       await ws.write(data);

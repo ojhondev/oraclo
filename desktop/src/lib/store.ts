@@ -2,9 +2,9 @@ import type { Project } from "./types";
 
 /**
  * Projetos ficam no próprio computador (IndexedDB do WebView2/navegador), com fotos e vistas
- * como Blob. Nada vai para a internet: o pacote .archray é que leva o projeto para o site.
+ * como Blob. Nada vai para a internet: o pacote .hubscan é que leva o projeto para o site.
  */
-const DB = "archray-campo";
+const DB = "archray-campo"; // nome antigo de propósito: quem já usava não perde os projetos
 const STORE = "projetos";
 
 function open(): Promise<IDBDatabase> {

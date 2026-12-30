@@ -1,7 +1,7 @@
-# Gera o instalador do ArchRay Campo (Windows, .exe NSIS), instala e testa o programa de verdade.
+# Gera o instalador do HubScan Campo (Windows, .exe NSIS), instala e testa o programa de verdade.
 # Roda a cada push na main que mexe no app ou no motor. O .exe fica em Artifacts da execução.
 # Tag campo-v* (ex.: campo-v0.1.0) também publica uma Release com o instalador.
-name: ArchRay Campo (Windows)
+name: HubScan Campo (Windows)
 
 on:
   workflow_dispatch:
@@ -41,7 +41,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ArchRay-Campo-instalador
+          name: HubScan-Campo-instalador
           path: desktop/src-tauri/target/release/bundle/nsis/*.exe
           if-no-files-found: error
 
@@ -52,13 +52,13 @@ jobs:
           Add-Content "$env:SystemRoot/System32/drivers/etc/hosts" "`n127.0.0.1 huggingface.co"
           $setup = Get-ChildItem src-tauri/target/release/bundle/nsis/*.exe | Select-Object -First 1
           Start-Process $setup.FullName -ArgumentList "/S" -Wait
-          $exe = Get-ChildItem "$env:LOCALAPPDATA/ArchRay Campo/*.exe" | Where-Object Name -notlike "unins*" | Select-Object -First 1
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/HubScan Campo/*.exe" | Where-Object Name -notlike "unins*" | Select-Object -First 1
           if (-not $exe) { throw "programa não foi instalado" }
-          $env:ARCHRAY_TESTE_PORTA = "9222"
+          $env:HUBSCAN_TESTE_PORTA = "9222"
           Start-Process $exe.FullName
           node scripts/teste-fluxo.mjs 9222
           if ($LASTEXITCODE -ne 0) {
-            $procs = Get-Process | Where-Object { $_.Name -like "*archray*" -or $_.Name -eq "msedgewebview2" } | ForEach-Object { "$($_.Name) $($_.Id)" }
+            $procs = Get-Process | Where-Object { $_.Name -like "*campo*" -or $_.Name -eq "msedgewebview2" } | ForEach-Object { "$($_.Name) $($_.Id)" }
             $cmd = Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | Select-Object -First 1 -ExpandProperty CommandLine
             $evt = Get-WinEvent -FilterHashtable @{ LogName = "Application"; Level = 2 } -MaxEvents 3 -ErrorAction SilentlyContinue | ForEach-Object { $_.Message.Substring(0, [Math]::Min(300, $_.Message.Length)) -replace "\s+", " " }
             Write-Output "::error title=Diagnóstico::exe=$($exe.FullName)%0Aprocessos=$($procs -join '; ')%0Awebview=$cmd%0Aeventos=$($evt -join ' | ')"
@@ -71,7 +71,7 @@ jobs:
           name: teste-telas
           path: |
             desktop/teste-*.png
-            desktop/teste.archray
+            desktop/teste.hubscan
           if-no-files-found: ignore
 
       - name: Release (só em tag campo-v*)
@@ -79,4 +79,4 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" src-tauri/target/release/bundle/nsis/*.exe --title "ArchRay Campo ${GITHUB_REF_NAME#campo-v}" --notes "Instalador do ArchRay Campo para Windows."
+        run: gh release create "$GITHUB_REF_NAME" src-tauri/target/release/bundle/nsis/*.exe --title "HubScan Campo ${GITHUB_REF_NAME#campo-v}" --notes "Instalador do HubScan Campo para Windows."

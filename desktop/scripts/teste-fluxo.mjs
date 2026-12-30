@@ -1,7 +1,7 @@
-// Teste de ponta a ponta do ArchRay Campo pela porta de depuração (WebView2 instalado ou Edge).
+// Teste de ponta a ponta do HubScan Campo pela porta de depuração (WebView2 instalado ou Edge).
 // Uso: node scripts/teste-fluxo.mjs <porta>
-// projeto → foto → 4 cantos → vista → danos → contorno assistido → recarrega → salva o .archray.
-// Grava teste.archray (serve para testar a importação no site) e imagens teste-*.png.
+// projeto → foto → 4 cantos → vista → danos → contorno assistido → recarrega → salva o .hubscan.
+// Grava teste.hubscan (serve para testar a importação no site) e imagens teste-*.png.
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -35,7 +35,7 @@ const target = await until("abrir o programa", async () => {
   const list = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
   seen = JSON.stringify(list.map((t) => ({ type: t.type, title: t.title, url: t.url })));
   // com a janela recém-aberta o título ainda pode ser o endereço
-  return list.find((t) => t.type === "page" && (t.title.includes("ArchRay Campo") || t.url.includes("tauri.localhost")));
+  return list.find((t) => t.type === "page" && (t.title.includes("HubScan Campo") || t.url.includes("tauri.localhost")));
 }).catch((e) => {
   report(`${e.message} (${seen})`);
   process.exit(1);
@@ -138,10 +138,10 @@ try {
 
   // a janela "Salvar como" é do Windows: aqui ela é trocada por uma que guarda os bytes
   await js(`window.showSaveFilePicker = async (o) => ({ name: o.suggestedName, createWritable: async () => ({ write: async (b) => { window.__pacote = b; }, close: async () => {} }) }); true`);
-  await press("Salvar .archray");
-  await until("aviso de salvo", () => has("Arquivo teste-do-instalador.archray salvo"));
+  await press("Salvar arquivo");
+  await until("aviso de salvo", () => has("Arquivo teste-do-instalador.hubscan salvo"));
   const b64 = await js(`new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result.split(",")[1]); f.readAsDataURL(window.__pacote); })`);
-  writeFileSync("teste.archray", Buffer.from(b64, "base64"));
+  writeFileSync("teste.hubscan", Buffer.from(b64, "base64"));
   console.log("OK: fluxo completo e projeto guardado no computador");
 } catch (e) {
   await shot("erro").catch(() => {});

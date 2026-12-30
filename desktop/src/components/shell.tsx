@@ -1,7 +1,7 @@
 import { Building2, FolderOpen, PanelLeft, Plus, WifiOff } from "lucide-react";
 import { useEffect, useState, type ElementType, type ReactNode } from "react";
 import type { Route } from "../App";
-import { APP_VERSION } from "../lib/archray-file";
+import { APP_VERSION } from "../lib/campo-file";
 import { listProjects } from "../lib/store";
 import type { Project } from "../lib/types";
 import { useOpenFile } from "../lib/use-open-file";
@@ -37,9 +37,9 @@ export function Shell({ route, go, children }: { route: Route; go: (r: Route) =>
       aria-label={label}
       aria-current={active ? "page" : undefined}
       onClick={onClick}
-      className={cx("flex h-10 items-center gap-3 rounded-lg px-2.5 text-left text-[15px] transition-colors hover:bg-sidebar-accent [@media(max-height:860px)]:h-9 [@media(max-height:860px)]:text-[14px]", active && "bg-sidebar-accent", collapsed && "justify-center px-0")}
+      className={cx("flex h-10 items-center gap-3 rounded-full px-3.5 text-left text-[15px] font-medium transition-colors [@media(max-height:860px)]:h-9 [@media(max-height:860px)]:text-[14px]", active ? "bg-brand font-semibold" : "hover:bg-sidebar-accent", collapsed && "justify-center px-0!")}
     >
-      <Icon className={cx("size-[18px] shrink-0", active ? "text-brand" : "text-sidebar-foreground/80")} />
+      <Icon className={cx("size-[18px] shrink-0", !active && "text-sidebar-foreground/80")} />
       {!collapsed && label}
     </button>
   );
@@ -47,28 +47,30 @@ export function Shell({ route, go, children }: { route: Route; go: (r: Route) =>
 
   return (
     <div className="flex min-h-full">
-      <aside className={cx("sticky top-0 flex h-svh shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200", collapsed ? "w-[60px]" : "w-60")}>
+      <aside className={cx("sticky top-0 flex h-svh shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200", collapsed ? "w-[68px]" : "w-[248px]")}>
         <div className={cx("flex items-center px-3 pt-3.5 pb-4", collapsed ? "flex-col gap-2" : "justify-between")}>
-          <button type="button" aria-label="ArchRay Campo: início" onClick={() => go({ screen: "home" })} className={cx("flex h-9 items-center rounded-lg hover:bg-sidebar-accent", collapsed ? "w-9 justify-center" : "gap-2 px-2")}>
-            <img src="/icone.png" alt="" className="h-[26px] w-auto" />
-            {!collapsed && <img src="/logo.png" alt="ArchRay" className="h-[13px] w-auto dark:invert" />}
+          <button type="button" aria-label="HubScan Campo: início" onClick={() => go({ screen: "home" })} className={cx("flex h-9 items-center rounded-lg hover:bg-sidebar-accent", collapsed ? "w-9 justify-center" : "gap-2 px-2")}>
+            <img src={collapsed ? "/icone.svg" : "/logo.svg"} alt="HubScan" className={collapsed ? "h-[18px] w-auto" : "h-[19px] w-auto"} />
           </button>
           <button type="button" aria-label={collapsed ? "Expandir menu" : "Recolher menu"} title={collapsed ? "Expandir menu" : "Recolher menu"} onClick={toggle} className="grid size-8 place-items-center rounded-lg text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground">
             <PanelLeft className="size-[18px]" />
           </button>
         </div>
         <nav className="grid gap-0.5 px-3">
-          {item("Novo projeto", Plus, () => go({ screen: "novo" }), route.screen === "novo")}
+          <button type="button" aria-label="Novo projeto" title="Novo projeto" onClick={() => go({ screen: "novo" })} className={cx("mb-2 flex h-11 items-center justify-center gap-2 rounded-full bg-white text-[15px] font-semibold text-[#142127] hover:bg-peach dark:hover:bg-white/85")}>
+            <Plus className="size-[18px]" />
+            {!collapsed && "Novo projeto"}
+          </button>
           {item("Projetos", Building2, () => go({ screen: "home" }), route.screen === "home" || route.screen === "project")}
-          {item("Abrir .archray", FolderOpen, file.pick)}
+          {item("Abrir arquivo", FolderOpen, file.pick)}
         </nav>
         <div className="thin-scroll min-h-0 flex-1 overflow-y-auto px-3 pt-6 pb-4">
           {!collapsed && recent.length > 0 && (
             <>
-              <p className="px-2 py-1 text-[13px] text-sidebar-foreground/60">Projetos recentes</p>
+              <p className="px-3.5 py-1 text-[13px] text-sidebar-foreground/70">Projetos recentes</p>
               <div className="mt-1 grid gap-0.5">
                 {recent.map((p) => (
-                  <button key={p.id} type="button" onClick={() => go({ screen: "project", id: p.id })} className={cx("truncate rounded-md px-2 py-1.5 text-left text-[14px] hover:bg-sidebar-accent", openId === p.id && "bg-sidebar-accent")}>
+                  <button key={p.id} type="button" onClick={() => go({ screen: "project", id: p.id })} className={cx("truncate rounded-full px-3.5 py-1.5 text-left text-[14px] hover:bg-sidebar-accent", openId === p.id && "bg-sidebar-accent")}>
                     {p.name}
                   </button>
                 ))}
@@ -78,7 +80,7 @@ export function Shell({ route, go, children }: { route: Route; go: (r: Route) =>
         </div>
         <div className={cx("grid gap-2.5 border-t border-sidebar-border p-3", collapsed && "px-2")}>
           <ThemeSwitcher compact={collapsed} />
-          <p className={cx("flex items-center gap-1.5 text-[12px] text-sidebar-foreground/60", collapsed ? "justify-center" : "px-1")} title="Tudo roda neste computador, sem internet">
+          <p className={cx("flex items-center gap-1.5 text-[12px] text-sidebar-foreground/70", collapsed ? "justify-center" : "px-1")} title="Tudo roda neste computador, sem internet">
             <WifiOff className="size-3.5 shrink-0" />
             {!collapsed && `Funciona offline · ${APP_VERSION}`}
           </p>

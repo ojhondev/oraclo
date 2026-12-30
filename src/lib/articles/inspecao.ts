@@ -278,7 +278,7 @@ export const INSPECAO = [
         ],
       },
       {
-        id: "no-archray",
+        id: "no-hubscan",
         title: "GUT automática no HubScan",
         blocks: [
           { p: "No HubScan, cada tipo de dano já vem com notas G, U e T sugeridas, que podem ser ajustadas por projeto. A prioridade aparece no mapa, nas tabelas e no [laudo](/index/laudo-de-fachada)." },

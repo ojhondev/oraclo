@@ -3,7 +3,7 @@ import { measure as measureM } from "@/lib/geometry";
 
 /** Mesma legenda do site (siglas, nomes e cores). */
 const byCode = new Map(DEFAULT_DAMAGE_TYPES.map((t) => [t.code, t]));
-export const damageType = (code: string) => byCode.get(code) ?? { code, name: code, color: "#db7857", geometry: "area" as const };
+export const damageType = (code: string) => byCode.get(code) ?? { code, name: code, color: "#ff4400", geometry: "area" as const };
 
 /** Tipos que o contorno assistido desenha (manchas e lacunas têm área; fissura é linha). */
 export const AREA_TYPES = DEFAULT_DAMAGE_TYPES.filter((t) => t.geometry === "area");

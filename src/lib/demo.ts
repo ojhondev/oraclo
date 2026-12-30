@@ -62,7 +62,7 @@ export async function ensureDemo(orgId: string, userId: string) {
       protectionBody: "Região Autónoma dos Açores — Imóvel de Interesse Público",
       period: "Séculos XVII–XVIII",
       description: [
-        "PROJETO DE DEMONSTRAÇÃO do tour guiado do ArchRay. Pode ser apagado e recriado a qualquer momento em Ajuda › Demonstração guiada.",
+        "PROJETO DE DEMONSTRAÇÃO do tour guiado do HubScan. Pode ser apagado e recriado a qualquer momento em Ajuda › Demonstração guiada.",
         "Caso real: Igreja de Nossa Senhora do Carmo, na Horta (Açores), fotografada em 2010, antes da restauração. As medidas da fachada (18 × 18,7 m) são estimadas.",
         DEMO.credit,
       ].join("\n\n"),

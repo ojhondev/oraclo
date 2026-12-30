@@ -248,7 +248,7 @@ export function sheetPaper(d: CadDoc, s: Sheet): PaperDrawing & { layout: SheetL
   label(right + 2, S.y1 - 28.5, "FOLHA");
   value(right + 2, S.y1 - 38, st.numero || "01", 6, true);
   value(right + 2, S.y1 - 44, s.size, 2.4);
-  texts.push({ p: [S.x1 - 2, S.y0 + 2], size: 1.7, s: "ArchRay · archray.com.br", rot: 0, align: "right", muted: true });
+  texts.push({ p: [S.x1 - 2, S.y0 + 2], size: 1.7, s: "HubScan", rot: 0, align: "right", muted: true });
   if (st.obs) texts.push({ p: [S.x0 + 2, S.y0 + 2], size: 1.9, s: st.obs, rot: 0, align: "left", muted: true });
 
   // escala gráfica no canto inferior esquerdo da janela de desenho

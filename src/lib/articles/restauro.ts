@@ -248,7 +248,7 @@ export const RESTAURO = [
         ],
       },
       {
-        id: "archray",
+        id: "hubscan",
         title: "Comparar vistorias no HubScan",
         blocks: [
           { p: "No HubScan, a tela Comparar vistorias alinha duas datas da mesma fachada com pares de pontos, mostra o erro de cada par e classifica cada dano como novo, cresceu, estável, diminuiu ou não aparece. Há visualização em cortina (arrastando um divisor entre as datas) e lado a lado, com zoom sincronizado." },

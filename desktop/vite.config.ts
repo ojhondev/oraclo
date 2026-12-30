@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-// ArchRay Campo: interface offline do motor. Reaproveita o motor do site (../src/lib) pelo alias "@".
+// HubScan Campo: interface offline do motor. Reaproveita o motor do site (../src/lib) pelo alias "@".
 const src = fileURLToPath(new URL("../src", import.meta.url));
 
 // modelos do contorno dentro do app (scripts/recursos.mjs --baixar); sem eles, só em desenvolvimento, vêm da internet

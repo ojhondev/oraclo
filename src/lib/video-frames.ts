@@ -1,5 +1,5 @@
 /**
- * Captura por vídeo: em vez de guardar o arquivo inteiro (pesado para enviar do campo), o ArchRay
+ * Captura por vídeo: em vez de guardar o arquivo inteiro (pesado para enviar do campo), o HubScan
  * filma e guarda só o quadro mais nítido de cada janela de tempo. Os quadros usam a mesma fila
  * de envio das fotos e seguem para a fotogrametria no motor.
  */
@@ -132,7 +132,7 @@ export async function framesFromVideo(file: File, onFrame: (f: Frame) => Promise
   try {
     await new Promise<void>((resolve, reject) => {
       v.onloadeddata = () => resolve();
-      v.onerror = () => reject(new Error("Este navegador não abriu o vídeo. Tente MP4 ou grave pelo ArchRay."));
+      v.onerror = () => reject(new Error("Este navegador não abriu o vídeo. Tente MP4 ou grave pelo HubScan."));
     });
     const windowS = Math.max(FRAME_WINDOW_MS / 1000, v.duration / MAX_FRAMES);
     const seek = (t: number) =>

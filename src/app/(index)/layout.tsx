@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HubShell } from "@/components/hub/shell";
 
-/** Metadados do HubScan; o app logado ainda usa os do layout raiz (ArchRay) até ser refeito. */
+/** Metadados do site público. */
 export const metadata: Metadata = {
   title: { default: "Guias e novidades", template: "%s | HubScan" },
   applicationName: "HubScan",

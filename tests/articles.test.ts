@@ -51,7 +51,7 @@ describe("guias técnicos do Index", () => {
 
   it("título e resumo cabem no resultado do Google; capa, palavras-chave e perguntas presentes", () => {
     for (const a of ARTICLES) {
-      expect((a.seoTitle ?? a.title).length + " · ArchRay".length, a.slug).toBeLessThanOrEqual(70);
+      expect((a.seoTitle ?? a.title).length + " | HubScan".length, a.slug).toBeLessThanOrEqual(70);
       expect(a.summary.length, a.slug).toBeLessThanOrEqual(200);
       expect(a.keywords?.length, a.slug).toBeGreaterThanOrEqual(3);
       expect(a.faq?.length, a.slug).toBeGreaterThanOrEqual(2);

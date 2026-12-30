@@ -72,7 +72,7 @@ function AppFrame({ active, title, action, children }: { active: number; title: 
   return (
     <div className="flex h-full overflow-hidden rounded-t-[18px] bg-white text-left text-(--hub-ink) sm:rounded-[22px]">
       <div className="hidden w-[76px] shrink-0 flex-col items-center gap-1 bg-(--hub-ink) py-5 text-white sm:flex">
-        <HubMark className="mb-4 h-5" />
+        <HubMark onDark className="mb-4 h-5" />
         {SIDE.map(([I, l], i) => (
           <span key={l} className={cn("flex w-[62px] flex-col items-center gap-1 rounded-[11px] py-2 text-[10.5px] font-medium", i === active ? "bg-(--hub-orange)" : "text-white/60")}>
             <I className="size-[18px]" />

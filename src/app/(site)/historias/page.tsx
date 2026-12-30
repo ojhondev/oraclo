@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function HistoriasPage() {
   return (
     <>
-      <PageHero eyebrow="Casos" title="Imóveis reais, da foto ao orçamento" text="Cada caso mostra os dados e as imagens usados, com os créditos." cta={false} />
+      <PageHero eyebrow="Casos" title={["Imóveis reais,", "da foto ao orçamento."]} text="Cada caso mostra os dados e as imagens usados, com os créditos." cta={false} />
       <ul className="hub-wrap grid gap-16 py-20">
         {getStories("pt").map((s) => (
           <li key={s.slug}>

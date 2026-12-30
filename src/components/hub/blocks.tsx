@@ -7,23 +7,34 @@ import { CONVENTO, FACHADA } from "@/lib/hub/demo";
 import { BudgetBars, DamageImage, PanelBudget, PanelCompare, PanelCorners, PanelDetect, PanelFlat, PanelOutline, PanelPriority, PanelReport, PanelSheet, PanelVideo } from "./screens";
 import { FeatureSplit } from "./feature-split";
 
-/** Topo das páginas internas: faixa laranja com título serifado e, se houver, uma imagem. */
-export function PageHero({ eyebrow, title, text, children, cta = true }: { eyebrow: string; title: string; text?: string; children?: React.ReactNode; cta?: boolean }) {
+/** Título em duas vozes: primeira linha sem serifa, segunda serifada. */
+export function TwoVoice({ title, className, as: H = "h1" }: { title: [string, string]; className?: string; as?: "h1" | "h2" }) {
   return (
-    <section className="-mt-[14px] overflow-hidden bg-(--hub-orange) pt-[14px]">
-      <div className={cn("hub-wrap grid items-center gap-12 py-16 sm:py-24", children && "lg:grid-cols-[1.1fr_1fr] lg:gap-20")}>
-        <div>
-          <p className="hub-eyebrow">{eyebrow}</p>
-          <h1 className="hub-serif hub-h1 mt-5 max-w-[16ch]">{title}</h1>
-          {text && <p className="mt-6 max-w-[50ch] text-[18px] leading-[1.45] font-medium sm:text-[21px]">{text}</p>}
-          {cta && (
+    <H className={cn("hub-h1", className)}>
+      <span className="block tracking-[-0.055em]">{title[0]}</span>
+      <span className="hub-serif block">{title[1]}</span>
+    </H>
+  );
+}
+
+/** Topo das páginas internas: branco e centralizado. O laranja fica para a home e os números. */
+export function PageHero({ eyebrow, title, text, cta = true, children }: { eyebrow: string; title: [string, string]; text?: string; cta?: boolean; children?: React.ReactNode }) {
+  return (
+    <section>
+      <div className="hub-wrap pt-16 text-center sm:pt-24">
+        <p className="hub-eyebrow">{eyebrow}</p>
+        <TwoVoice title={title} className="mx-auto mt-5 max-w-[18ch]" />
+        {text && <p className="mx-auto mt-6 max-w-[46ch] text-[18px] leading-[1.4] font-medium sm:text-[21px]">{text}</p>}
+        {cta && (
+          <>
             <Link href={ACCESS.href} className="hub-btn mt-9">
               {ACCESS.label}
             </Link>
-          )}
-        </div>
-        {children}
+            <p className="mt-3 text-[14px] font-semibold">Entrada por convite nesta fase</p>
+          </>
+        )}
       </div>
+      {children && <div className="hub-wrap mt-14 sm:mt-16">{children}</div>}
     </section>
   );
 }
@@ -48,7 +59,7 @@ export function WorkSplits() {
         color="var(--hub-sky)"
         tabs={[
           { label: "Marcar os cantos", text: "Fotografe do chão, marque os quatro cantos e informe uma medida. O HubScan corrige a perspectiva e a lente.", panel: <PanelCorners /> },
-          { label: "Medir na imagem", text: "A vista fica plana, com milímetros por pixel e a precisão estimada à mostra. Dá para medir qualquer ponto.", panel: <PanelFlat /> },
+          { label: "Medir na imagem", text: "A vista fica plana, com milímetros por pixel e a precisão estimada à mostra. Dá para medir direto na tela.", panel: <PanelFlat /> },
           { label: "Trazer o que já tem", text: "Fotos de celular, vídeo, ortofoto de drone ou modelo 3D. Você começa com o que o imóvel já tem.", panel: <PanelVideo /> },
         ]}
       />

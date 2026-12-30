@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getArticles, POSTS } from "@/lib/updates";
 import { STORIES } from "@/lib/site/stories";
+import { AUDIENCES } from "@/lib/hub/audiences";
+import { FEATURES } from "@/lib/hub/features";
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://archray.com.br";
 
@@ -16,6 +18,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/", 1, "weekly"),
     page("/plataforma", 0.9),
     page("/para-quem", 0.8),
+    ...AUDIENCES.map((a) => page(`/para-quem/${a.id}`, 0.8)),
+    ...FEATURES.map((f) => page(`/recursos/${f.slug}`, 0.8)),
+    page("/integracoes", 0.8),
+    page("/ferramentas", 0.6),
     page("/planos", 0.8),
     page("/index", 0.8, "weekly"),
     page("/historias", 0.6),

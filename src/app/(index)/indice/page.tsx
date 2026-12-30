@@ -27,7 +27,7 @@ export default async function IndexPage() {
 
   return (
     <>
-    <section className="-mt-[14px] bg-(--hub-orange) pt-[14px]">
+    <section className="-mt-[14px] bg-(--hub-peri) pt-[14px]">
       <div className="hub-wrap py-16 sm:py-20">
         <p className="hub-eyebrow">Aprender</p>
         <h1 className="hub-serif hub-h1 mt-5 max-w-[16ch]">Guias e novidades</h1>

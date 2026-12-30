@@ -12,7 +12,7 @@ const NEXT = ["Lemos o seu pedido e respondemos no e-mail informado.", "Combinam
 /** Pedido de convite: grava na mesma tabela de contatos do site anterior. */
 export default function ContatoPage() {
   return (
-    <section className="-mt-[14px] bg-(--hub-orange) pt-[14px]">
+    <section className="-mt-[14px] bg-(--hub-lilac) pt-[14px]">
       <div className="hub-wrap grid gap-12 py-16 lg:grid-cols-[1fr_1.1fr] lg:gap-20 lg:py-24">
         <div>
           <p className="hub-eyebrow">Pedir acesso</p>

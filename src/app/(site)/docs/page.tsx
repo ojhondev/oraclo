@@ -73,7 +73,7 @@ export default async function DocsPage() {
   return (
     <div className="hub-prose px-5 pb-28 sm:px-6 lg:px-8">
       {/* abertura */}
-      <header className="-mx-5 -mt-[14px] bg-(--hub-orange) px-5 pt-20 pb-20 text-center sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+      <header className="-mx-5 -mt-[14px] bg-(--hub-sky) px-5 pt-20 pb-20 text-center sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
         <p className="hub-eyebrow">{t.title}</p>
         <h1 className="hub-serif hub-h1 mx-auto mt-5 max-w-[18ch]" style={{ "--d": "120ms" } as React.CSSProperties}>
           {t.h1(STEPS.length)}

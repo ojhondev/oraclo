@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const DUR = 7000;
 
 /** Abas da primeira dobra: a barra enche e passa para a próxima tela. Para ao passar o mouse, no foco, ao escolher uma aba ou no botão de pausa. */
-export function HeroTabs({ tabs }: { tabs: { label: string; screen: React.ReactNode }[] }) {
+export function HeroTabs({ tabs, light = false }: { tabs: { label: string; screen: React.ReactNode }[]; light?: boolean }) {
   const [on, setOn] = useState(0);
   const [hold, setHold] = useState(false);
   const [stopped, setStopped] = useState(false);
@@ -47,16 +47,16 @@ export function HeroTabs({ tabs }: { tabs: { label: string; screen: React.ReactN
               aria-selected={i === on}
               aria-controls="hero-p"
               onClick={() => pick(i)}
-              className="min-w-[132px] flex-1 pt-3 text-center text-[14.5px] font-semibold tracking-[-0.02em]"
+              className="min-w-[132px] flex-1 pt-3 text-center text-[15.5px] font-semibold tracking-[-0.02em]"
             >
               {t.label}
-              <span className="mt-3 block h-[3px] overflow-hidden rounded-full bg-(--hub-ink)/20">
-                {i === on && <span key={`${on}-${stopped}`} className={cn("block h-full bg-(--hub-ink)", !stopped && "hub-fill")} style={{ "--hub-dur": `${DUR}ms` } as React.CSSProperties} />}
+              <span className={cn("mt-3 block h-[3px] overflow-hidden rounded-full", light ? "bg-(--hub-ink)/20" : "bg-white/30")}>
+                {i === on && <span key={`${on}-${stopped}`} className={cn("block h-full", light ? "bg-(--hub-ink)" : "bg-white", !stopped && "hub-fill")} style={{ "--hub-dur": `${DUR}ms` } as React.CSSProperties} />}
               </span>
             </button>
           ))}
         </div>
-        <button type="button" onClick={() => setStopped((v) => !v)} aria-label={stopped ? "Continuar a troca de telas" : "Pausar a troca de telas"} className="hidden size-9 shrink-0 place-items-center rounded-full border-[1.5px] border-(--hub-ink) sm:grid">
+        <button type="button" onClick={() => setStopped((v) => !v)} aria-label={stopped ? "Continuar a troca de telas" : "Pausar a troca de telas"} className="hidden size-9 shrink-0 place-items-center rounded-full border-[1.5px] border-current sm:grid">
           {stopped ? <Play className="size-3.5 fill-current" /> : <Pause className="size-3.5 fill-current" />}
         </button>
       </div>

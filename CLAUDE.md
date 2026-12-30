@@ -5,7 +5,12 @@
 > O site público já foi refeito; a plataforma logada ainda é a do ArchRay e será refeita depois.
 > - Linguagem visual: referência HoneyBook, com laranja `#FF4400` no lugar do amarelo. Tokens e classes em `src/components/hub/hub.css`
 >   (`hub-btn`, `hub-serif`, `hub-h1`…). Blocos chapados, pílulas escuras, borda fina, sem sombra em cartão e sem degradê.
->   Texto pequeno sobre laranja é sempre `#142127` (branco só em texto grande). Fontes: Newsreader, Host Grotesk e Geist Mono.
+>   Texto sobre laranja é BRANCO (decisão do usuário, 2026-12-30): usar `hub-on-orange` e peso/tamanho maiores (contraste 3,4). Laranja só em momentos
+>   fortes (abertura da home, números, etiquetas, menu ativo). O resto da página usa as cores suaves (céu, periwinkle, areia, lilás, violeta, verde).
+>   Páginas internas abrem em BRANCO com título em duas vozes (`PageHero`/`TwoVoice`). Fontes: Newsreader, Host Grotesk e Geist Mono.
+> - Conteúdo em dados: `features.ts` (/recursos/[slug]), `audiences.ts` (/para-quem/[slug]), `programs.ts` (/integracoes), `pains.ts`, `plans.ts` (comparativo), `nav.ts`.
+> - Integrações: o HubScan exporta DXF/PDF/LAS/GLB. NÃO grava .PLN, .RVT nem .DWG e não se conecta aos programas. Nunca prometer isso.
+> - `testimonials.ts` fica vazio até haver depoimento real e autorizado (a seção some sozinha). Fotos de pessoas são do Pexels: sem nome, cargo ou fala.
 > - Código do site: `src/components/hub` (casca, blocos, telas do produto em HTML/SVG) e `src/lib/hub` (menus, planos, públicos, dados).
 > - As telas mostradas usam os dados reais do caso Carmo (`src/lib/hub/demo.ts`). Nunca inventar métricas, clientes ou depoimentos.
 > - `src/lib/hub/plans.ts` é PROPOSTA: nomes, recursos e preços ainda não foram decididos.

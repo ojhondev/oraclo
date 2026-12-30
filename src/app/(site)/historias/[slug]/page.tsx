@@ -100,7 +100,7 @@ export default async function StoryPage({ params }: PageProps<"/historias/[slug]
 
   return (
     <article className="hub-prose pb-24">
-      <header className="-mt-[14px] bg-(--hub-orange) px-[clamp(20px,5vw,96px)] pt-16 pb-16">
+      <header className="-mt-[14px] bg-(--hub-green) px-[clamp(20px,5vw,96px)] pt-16 pb-16">
         <Link href="/historias" className="inline-flex items-center gap-1.5 text-[15px] font-semibold hover:underline hover:underline-offset-4">
           <ArrowLeft className="size-3.5" /> {t.back}
         </Link>

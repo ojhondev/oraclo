@@ -12,6 +12,23 @@ export const IMG = {
   escritorio: "/hub/escritorio.webp",
   notebook: "/hub/notebook.webp",
   campo: "/hub/campo.webp",
+  // Pexels (licença gratuita, uso comercial). As pessoas são modelos: nunca dar nome, cargo ou fala a elas.
+  restauro: "/hub/restauro.webp",
+  arquiteta: "/hub/arquiteta.webp",
+  engenheira: "/hub/engenheira.webp",
+  inspecao: "/hub/inspecao.webp",
+  obra: "/hub/obra.webp",
+  pericia: "/hub/pericia.webp",
+  celular: "/hub/celular-fachada.webp",
+  mesa: "/hub/mesa.webp",
+  cad: "/hub/cad.webp",
+  cadNote: "/hub/cad-notebook.webp",
+  equipe: "/hub/equipe.webp",
+  tela: "/hub/tela.webp",
+  reboco: "/hub/fachada-reboco.webp",
+  mofo: "/hub/fachada-mofo.webp",
+  conservacao: "/hub/conservacao.webp",
+  maquete: "/hub/maquete.webp",
 };
 
 export const CONVENTO = CARMO.convento.damages;

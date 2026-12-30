@@ -20,7 +20,7 @@ export const PLANS: Plan[] = [
     price: null,
     featured: true,
     intro: "Tudo do Autônomo, mais:",
-    items: ["Equipe com papéis de acesso", "Tabela de preços do escritório", "Laudo com a sua marca e o seu registro", "Detecção automática e comparação de vistorias"],
+    items: ["Equipe com papéis de acesso", "Laudo com a sua marca e o seu registro", "Detecção automática", "Comparação de vistorias"],
   },
   {
     id: "instituicao",
@@ -29,5 +29,46 @@ export const PLANS: Plan[] = [
     price: null,
     intro: "Tudo do Escritório, mais:",
     items: ["Acesso só de leitura para clientes", "Agenda de próximas vistorias", "Modelo 3D e nuvem de pontos, em beta", "Implantação acompanhada"],
+  },
+];
+
+/** Comparativo: [recurso, explicação, autônomo, escritório, instituição]. */
+type Row = [string, string, boolean, boolean, boolean];
+export const COMPARE: { group: string; rows: Row[] }[] = [
+  {
+    group: "Levantamento",
+    rows: [
+      ["Vista em escala a partir de foto", "Correção de perspectiva e de lente, com precisão estimada.", true, true, true],
+      ["Ortofoto e planta", "Imagens que já vêm em escala ou calibradas por uma medida.", true, true, true],
+      ["Fotos e danos pelo celular", "Com fila para enviar depois, quando faltar sinal.", true, true, true],
+      ["Modelo 3D e nuvem de pontos", "Abrir e medir no navegador. Em beta.", false, false, true],
+    ],
+  },
+  {
+    group: "Mapa de danos e IA",
+    rows: [
+      ["Biblioteca com 22 tipos de dano", "Cor, hachura e tratamento de cada um.", true, true, true],
+      ["Contorno em um clique", "A IA desenha e você ajusta.", true, true, true],
+      ["Detecção automática", "Sugestões para aceitar ou rejeitar.", false, true, true],
+      ["Comparação de vistorias", "O que surgiu, cresceu ou foi tratado.", false, true, true],
+    ],
+  },
+  {
+    group: "Orçamento e documentos",
+    rows: [
+      ["Orçamento por tipo e por prazo", "Medida multiplicada pelo preço da sua tabela.", true, true, true],
+      ["Laudo em PDF editável", "Todos os textos podem mudar antes de gerar.", true, true, true],
+      ["Prancha A3 e DXF em camadas", "Para Archicad, AutoCAD, Revit e outros.", true, true, true],
+      ["Logotipo e registro do escritório", "Na capa, na assinatura e no rodapé.", false, true, true],
+    ],
+  },
+  {
+    group: "Equipe e acompanhamento",
+    rows: [
+      ["Equipe com papéis", "Administra, edita, só captura ou só vê.", false, true, true],
+      ["Acesso de leitura para clientes", "Compartilhar sem risco de alteração.", false, false, true],
+      ["Agenda de próximas vistorias", "Aviso na tela quando está perto ou atrasada.", false, false, true],
+      ["Implantação acompanhada", "Ajuda para trazer os primeiros imóveis.", false, false, true],
+    ],
   },
 ];

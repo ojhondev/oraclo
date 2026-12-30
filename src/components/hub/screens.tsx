@@ -73,7 +73,7 @@ const SIDE = [LayoutGrid, ImageIcon, Layers, Box, Ruler, FileText, Settings2];
 
 function AppFrame({ active, children }: { active: number; children: React.ReactNode }) {
   return (
-    <div className="flex h-full overflow-hidden rounded-t-[20px] bg-white text-left sm:rounded-[24px]">
+    <div className="flex h-full overflow-hidden rounded-t-[20px] bg-white text-left text-(--hub-ink) sm:rounded-[24px]">
       <div className="hidden w-[60px] shrink-0 flex-col items-center gap-1.5 bg-(--hub-ink) py-5 text-white sm:flex">
         <HubMark className="mb-4 h-6" />
         {SIDE.map((I, i) => (
@@ -119,8 +119,8 @@ export function ScreenProject() {
       <Bar title="Projeto" action="Gerar laudo" />
       <div className="hub-scroll flex gap-1.5 overflow-x-auto px-5 sm:px-8">
         {steps.map(([n, l], i) => (
-          <div key={l} className={cn("min-w-[128px] flex-1 border-t-[3px] px-4 py-4", i === 1 ? "border-(--hub-ink) bg-(--hub-ink) text-white" : "border-(--hub-sky) bg-(--hub-mist)")}>
-            <p className="text-[21px] leading-none font-medium tabular-nums sm:text-[25px]">{n}</p>
+          <div key={l} className={cn("min-w-[136px] flex-1 border-t-[3px] px-4 py-4", i === 1 ? "border-(--hub-ink) bg-(--hub-ink) text-white" : "border-(--hub-sky) bg-(--hub-mist)")}>
+            <p className={cn("leading-none font-medium whitespace-nowrap tabular-nums", n.length > 7 ? "py-0.5 text-[18px] xl:text-[23px]" : "text-[21px] sm:text-[25px]")}>{n}</p>
             <p className="mt-2 text-[12.5px] leading-tight sm:text-[13.5px]">{l}</p>
           </div>
         ))}
@@ -163,7 +163,7 @@ function PhotoCorners({ box = "0 0 3872 2592" }: { box?: string }) {
   return (
     <svg viewBox={box} preserveAspectRatio="xMidYMid slice" className="block size-full">
       <image href={IMG.igreja} width={3872} height={2592} preserveAspectRatio="none" />
-      <polygon points={CORNERS.join(" ")} fill="#ff4400" fillOpacity={0.16} stroke="#ff4400" strokeWidth={14} pathLength={1} className="hub-draw" />
+      <polygon points={CORNERS.join(" ")} fill="#ff4400" fillOpacity={0.12} stroke="#ff4400" strokeWidth={14} pathLength={1} className="hub-draw" />
       {CORNERS.map(([x, y], i) => (
         <g key={i}>
           <circle cx={x} cy={y} r={52} fill="#fff" stroke="#ff4400" strokeWidth={14} />
@@ -315,15 +315,15 @@ export function ReportPage({ className }: { className?: string }) {
 /** Prancha com a vista, a legenda e o carimbo. */
 export function SheetPage({ className }: { className?: string }) {
   return (
-    <div className={cn("grid aspect-[420/297] grid-cols-[1fr_26%] gap-[3%] bg-white p-[3.5%] text-(--hub-ink) ring-1 ring-(--hub-line)", className)}>
+    <div className={cn("grid aspect-[420/297] grid-cols-[minmax(0,1fr)_26%] gap-[3%] bg-white p-[3.5%] text-(--hub-ink) ring-1 ring-(--hub-line)", className)}>
       <div className="overflow-hidden border border-(--hub-ink)">
         <DamageImage view="fachada" damages={FACHADA} box={[0, 700, 2058, 1438]} />
       </div>
-      <div className="flex flex-col text-[8.5px]">
+      <div className="flex min-w-0 flex-col text-[8.5px]">
         <p className="font-bold">Legenda</p>
-        <div className="mt-2 grid gap-1.5">
+        <div className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-1.5">
           {BY_TYPE.map((r) => (
-            <span key={r.code} className="flex items-center gap-1.5">
+            <span key={r.code} className="flex min-w-0 items-center gap-1.5">
               <span className="size-2 shrink-0" style={{ background: r.color }} />
               <span className="truncate">
                 {r.code} {r.name}
@@ -514,7 +514,7 @@ export function PanelPriority() {
         <ul className="mt-4">
           {rows.map((d, i) => (
             <li key={i} className="flex items-center gap-4 border-t border-(--hub-fog) py-3 text-[14.5px]">
-              <span className={cn("grid h-8 w-12 place-items-center rounded-full text-[13.5px] font-bold tabular-nums", d.gut >= 64 ? "bg-(--hub-orange)" : "bg-(--hub-mist)")}>{d.gut}</span>
+              <span className={cn("grid h-8 w-12 place-items-center rounded-full text-[13.5px] font-bold tabular-nums", d.gut >= 64 ? "bg-(--hub-orange) text-white" : "bg-(--hub-mist)")}>{d.gut}</span>
               <span className="min-w-0 flex-1 truncate font-medium">{short[d.code]}</span>
               <span className="text-[13px] text-(--hub-mute)">{band(d.gut)}</span>
             </li>

@@ -1,53 +1,56 @@
-/** Menus, contato e textos comuns do site do HubScan (só português). */
+import { AUDIENCES } from "./audiences";
+import { IMG } from "./demo";
+import { FEATURES } from "./features";
+
+/** Menus, contato e links do site do HubScan (só português). */
 export const ACCESS = { href: "/contato", label: "Pedir acesso" };
 export const LOGIN = { href: "/login", label: "Entrar" };
 
 export type NavItem = { href: string; label: string; hint?: string };
-export type NavMenu = { label: string; href?: string; items?: NavItem[] };
 
-export const NAV: NavMenu[] = [
-  {
-    label: "Plataforma",
-    items: [
-      { href: "/plataforma", label: "Visão geral", hint: "Tudo o que o HubScan faz" },
-      { href: "/plataforma#levantamento", label: "Vista em escala", hint: "Da foto torta à fachada medida" },
-      { href: "/plataforma#diagnostico", label: "Mapa de danos com IA", hint: "Contorno, detecção e comparação" },
-      { href: "/plataforma#entrega", label: "Orçamento e laudo", hint: "Preços, prioridade e documentos" },
-      { href: "/plataforma#confianca", label: "Precisão e dados", hint: "Como medimos e o que guardamos" },
-    ],
-  },
-  {
-    label: "Para quem",
-    items: [
-      { href: "/para-quem#restauro", label: "Restauro e patrimônio" },
-      { href: "/para-quem#arquitetura", label: "Escritórios de arquitetura" },
-      { href: "/para-quem#engenharia", label: "Engenharia e patologia" },
-      { href: "/para-quem#inspecao", label: "Inspeção predial" },
-      { href: "/para-quem#obra", label: "Construtoras e retrofit" },
-      { href: "/para-quem#pericia", label: "Perícias e seguros" },
-    ],
-  },
-  { label: "Planos", href: "/planos" },
-  {
-    label: "Aprender",
-    items: [
-      { href: "/index", label: "Guias e novidades", hint: "Artigos sobre diagnóstico de fachadas" },
-      { href: "/docs", label: "Documentação", hint: "O passo a passo com as telas" },
-      { href: "/historias/carmo-da-horta", label: "Caso: Igreja do Carmo", hint: "Um diagnóstico completo" },
-    ],
-  },
-  { label: "Sobre", href: "/sobre" },
+const feat = (g: string) => FEATURES.filter((f) => f.group === g).map((f) => ({ href: `/recursos/${f.slug}`, label: f.menu }));
+
+/** Menu "Plataforma": três colunas e um cartão de destaque. */
+export const PLATFORM_COLS: { label: string; items: NavItem[] }[] = [
+  { label: "Levantar", items: [...feat("Levantar"), { href: "/plataforma", label: "Visão geral" }] },
+  { label: "Diagnosticar", items: feat("Diagnosticar") },
+  { label: "Entregar", items: [...feat("Entregar"), { href: "/integracoes", label: "Archicad, CAD e BIM" }] },
+];
+export const PLATFORM_CARD = { href: "/integracoes", title: "Usa Archicad?", text: "O mapa sai em DXF, com uma camada por tipo de dano.", img: IMG.cad };
+
+/** Menu "Para quem": seis áreas e três cartões com foto. */
+export const AUDIENCE_ITEMS: NavItem[] = AUDIENCES.map((a) => ({ href: `/para-quem/${a.id}`, label: a.title, hint: a.short }));
+export const AUDIENCE_CARDS = [
+  { href: "/historias/carmo-da-horta", title: "Igreja do Carmo", text: "Um caso completo com fotos públicas.", img: IMG.igreja, color: "var(--hub-sky)" },
+  { href: "/ferramentas", title: "Ferramentas grátis", text: "Calcule prioridade e horas gastas.", img: IMG.tela, color: "var(--hub-sand)" },
+  { href: "/recursos/inteligencia-artificial", title: "IA do HubScan", text: "O que ela faz e o que fica com você.", img: IMG.tablet, color: "var(--hub-lilac)" },
+];
+
+export const LEARN_ITEMS: NavItem[] = [
+  { href: "/index", label: "Guias e novidades" },
+  { href: "/docs", label: "Documentação" },
+  { href: "/historias", label: "Casos" },
+  { href: "/ferramentas", label: "Ferramentas grátis" },
+  { href: "/marcador", label: "Marcador de escala" },
+  { href: "/sobre", label: "Sobre o HubScan" },
 ];
 
 export const FOOTER: { label: string; items: NavItem[] }[] = [
-  NAV[1] as { label: string; items: NavItem[] },
-  NAV[0] as { label: string; items: NavItem[] },
+  { label: "Para quem", items: AUDIENCE_ITEMS.map(({ href, label }) => ({ href, label })) },
+  { label: "Plataforma", items: [{ href: "/plataforma", label: "Visão geral" }, ...FEATURES.map((f) => ({ href: `/recursos/${f.slug}`, label: f.menu })), { href: "/integracoes", label: "Integrações e formatos" }] },
   {
     label: "Aprender",
     items: [
       { href: "/index", label: "Guias e novidades" },
       { href: "/docs", label: "Documentação" },
       { href: "/historias", label: "Casos" },
+    ],
+  },
+  {
+    label: "Ferramentas grátis",
+    items: [
+      { href: "/ferramentas#gut", label: "Calculadora de prioridade" },
+      { href: "/ferramentas#horas", label: "Calculadora de horas" },
       { href: "/marcador", label: "Marcador de escala" },
     ],
   },

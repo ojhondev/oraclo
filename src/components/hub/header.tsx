@@ -3,68 +3,45 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
-import { ACCESS, LOGIN, NAV, type NavMenu } from "@/lib/hub/nav";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import type { NavItem } from "@/lib/hub/nav";
 import { cn } from "@/lib/utils";
 import { HubMark, HubWordmark } from "./brand";
 
-/** Arcada em traço, nas pontas da faixa de aviso. */
+/* eslint-disable @next/next/no-img-element */
+
+type Card = { href: string; title: string; text: string; img: string; color?: string };
+export type HeaderData = {
+  access: { href: string; label: string };
+  login: { href: string; label: string };
+  audiences: NavItem[];
+  audienceCards: Card[];
+  cols: { label: string; items: NavItem[] }[];
+  card: Card;
+  learn: NavItem[];
+};
+type Key = "quem" | "plataforma" | "aprender";
+
+/** Arcada nas pontas da faixa de aviso. */
 function Arcade({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 220 52" aria-hidden className={cn("absolute bottom-0 hidden h-full w-auto lg:block", className)} fill="none">
       <path d="M0 52V30a22 22 0 0 1 44 0v22z" fill="#ff4400" />
       <path d="M50 52V30a22 22 0 0 1 44 0v22z" fill="#fff" />
       <path d="M100 52V30a22 22 0 0 1 44 0v22z" fill="#142127" />
-      <path d="M150 52V30a22 22 0 0 1 44 0v22z" fill="#ffd5c2" />
+      <path d="M150 52V30a22 22 0 0 1 44 0v22z" fill="#dcd4f8" />
       <path d="M0 5h200" stroke="#142127" strokeWidth="2" />
     </svg>
   );
 }
 
-function Drop({ menu, path }: { menu: NavMenu; path: string }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  if (!menu.items) {
-    return (
-      <Link href={menu.href!} aria-current={path === menu.href ? "page" : undefined} className="rounded-full px-4 py-2 hover:bg-(--hub-mist) aria-[current=page]:bg-(--hub-mist)">
-        {menu.label}
-      </Link>
-    );
-  }
-  return (
-    <div
-      ref={ref}
-      className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onBlur={(e) => !ref.current?.contains(e.relatedTarget) && setOpen(false)}
-      onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-    >
-      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="flex items-center gap-1.5 rounded-full px-4 py-2 hover:bg-(--hub-mist)">
-        {menu.label} <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} />
-      </button>
-      {open && (
-        <div className="absolute top-full left-1/2 z-50 -translate-x-1/2 pt-3">
-          <ul className="hub-in w-[310px] rounded-[20px] border border-(--hub-line) bg-white p-2.5">
-            {menu.items.map((it) => (
-              <li key={it.href}>
-                <Link href={it.href} onClick={() => setOpen(false)} className="block rounded-[12px] px-4 py-3 hover:bg-(--hub-mist)">
-                  <span className="block text-[15.5px] leading-tight">{it.label}</span>
-                  {it.hint && <span className="mt-1 block text-[13.5px] leading-snug font-normal text-(--hub-mute)">{it.hint}</span>}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/** Aviso, marca à esquerda, menu no centro e ações à direita. Fica preso no topo. */
-export function HubHeader() {
+/** Aviso, marca, três menus grandes, ações. Fica preso no topo. */
+export function HubHeader({ data: d }: { data: HeaderData }) {
   const path = usePathname();
+  const [open, setOpen] = useState<Key | null>(null);
   const [menu, setMenu] = useState(false);
+  const nav = useRef<HTMLElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // com o menu do celular aberto, a página de trás não rola e Esc fecha
   useEffect(() => {
@@ -78,35 +55,159 @@ export function HubHeader() {
     };
   }, [menu]);
 
+  const enter = (k: Key) => {
+    clearTimeout(timer.current);
+    setOpen(k);
+  };
+  // pequena folga para o mouse atravessar do botão ao painel
+  const leave = () => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setOpen(null), 140);
+  };
+  const close = () => setOpen(null);
+
+  const trigger = (k: Key, label: string) => (
+    <button
+      type="button"
+      aria-expanded={open === k}
+      aria-controls={`painel-${k}`}
+      onMouseEnter={() => enter(k)}
+      onMouseLeave={leave}
+      onClick={() => setOpen(open === k ? null : k)}
+      className={cn("flex items-center gap-1.5 rounded-full px-3 py-2 whitespace-nowrap transition-colors xl:px-4", open === k && "bg-(--hub-orange) text-white")}
+    >
+      {label} <ChevronDown className={cn("size-4 transition-transform", open === k && "rotate-180")} />
+    </button>
+  );
+
   return (
     <>
-      <div className="relative overflow-hidden bg-(--hub-sky)">
+      <div className="relative overflow-hidden bg-(--hub-peri)">
         <Arcade className="left-0" />
         <Arcade className="right-0 -scale-x-100" />
         <p className="flex min-h-[52px] items-center justify-center gap-4 px-5 py-2.5 text-center text-[14.5px] leading-snug font-medium sm:text-[17px]">
           Estamos abrindo o HubScan por convite.
-          <Link href={ACCESS.href} className="shrink-0 rounded-full bg-white px-4 py-2 text-[12.5px] font-bold tracking-[0.02em] uppercase hover:bg-(--hub-ink) hover:text-white">
+          <Link href={d.access.href} className="shrink-0 rounded-full bg-white px-4 py-2 text-[12.5px] font-bold tracking-[0.02em] uppercase hover:bg-(--hub-ink) hover:text-white">
             Pedir convite
           </Link>
         </p>
       </div>
       <header className="sticky top-0 z-40 rounded-b-[14px] bg-white">
         <div className="flex h-[72px] items-center justify-between gap-4 px-5 sm:px-6">
-          <Link href="/" aria-label="HubScan, página inicial" className="flex items-center gap-2.5 lg:w-[250px]">
+          <Link href="/" aria-label="HubScan, página inicial" className="flex items-center gap-2.5 xl:w-[230px]">
             <HubMark className="h-[25px]" />
             <HubWordmark />
           </Link>
-          <nav aria-label="Principal" className="hidden items-center text-[15.5px] font-semibold tracking-[-0.02em] lg:flex">
-            {NAV.map((m) => (
-              <Drop key={m.label} menu={m} path={path} />
+          <nav
+            ref={nav}
+            aria-label="Principal"
+            className="hidden items-center gap-0.5 text-[15.5px] font-semibold tracking-[-0.02em] lg:flex"
+            onBlur={(e) => !nav.current?.contains(e.relatedTarget) && close()}
+            onKeyDown={(e) => e.key === "Escape" && close()}
+          >
+            {trigger("quem", "Para quem")}
+            {trigger("plataforma", "Plataforma")}
+            {[
+              ["/integracoes", "Integrações"],
+              ["/planos", "Planos"],
+            ].map(([href, label]) => (
+              <Link key={href} href={href!} onMouseEnter={leave} aria-current={path === href ? "page" : undefined} className="rounded-full px-3 py-2 hover:bg-(--hub-mist) xl:px-4 aria-[current=page]:bg-(--hub-mist)">
+                {label}
+              </Link>
             ))}
+            {trigger("aprender", "Aprender")}
+
+            {open && (
+              <div
+                key={open}
+                id={`painel-${open}`}
+                onMouseEnter={() => enter(open)}
+                onMouseLeave={leave}
+                onClick={(e) => (e.target as HTMLElement).closest("a") && close()}
+                className="hub-in absolute top-[68px] left-1/2 z-50 -translate-x-1/2 overflow-hidden rounded-[20px] bg-white shadow-[0_18px_50px_rgb(20_33_39/0.16)]"
+                style={{ width: open === "aprender" ? 720 : 960, maxWidth: "calc(100vw - 48px)", translate: "-50% 0" }}
+              >
+                {open === "quem" && (
+                  <div className="p-2.5">
+                    <ul className="grid grid-cols-3 gap-1 rounded-[14px] bg-(--hub-mist) p-3">
+                      {d.audiences.map((a) => (
+                        <li key={a.href}>
+                          <Link href={a.href} className="block h-full rounded-[10px] px-4 py-3 hover:bg-white">
+                            <span className="hub-serif block text-[20px] leading-tight tracking-[-0.02em]">{a.label}</span>
+                            <span className="mt-1 block text-[13px] leading-[1.35] font-medium text-(--hub-mute)">{a.hint}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <ul className="mt-2.5 grid grid-cols-3 gap-2.5">
+                      {d.audienceCards.map((c) => (
+                        <li key={c.href}>
+                          <Link href={c.href} className="group grid h-[142px] grid-cols-[1fr_88px] gap-3 rounded-[14px] p-3 pl-5" style={{ background: c.color }}>
+                            <span className="flex flex-col py-2">
+                              <span className="hub-serif text-[20px] leading-tight tracking-[-0.02em]">{c.title}</span>
+                              <span className="mt-1 text-[13px] leading-[1.3]">{c.text}</span>
+                              <span className="mt-auto grid size-8 place-items-center rounded-full bg-(--hub-orange) text-white">
+                                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                              </span>
+                            </span>
+                            <img src={c.img} alt="" className="size-full rounded-[10px] object-cover" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {open === "plataforma" && (
+                  <div className="grid grid-cols-[1fr_270px]">
+                    <div className="grid grid-cols-3 gap-4 p-8">
+                      {d.cols.map((c) => (
+                        <div key={c.label}>
+                          <p className="text-[15px] text-(--hub-mute)">{c.label}</p>
+                          <ul className="mt-3 grid gap-0.5">
+                            {c.items.map((it) => (
+                              <li key={it.href}>
+                                <Link href={it.href} className="hub-serif -mx-2 block rounded-[8px] px-2 py-1.5 text-[19px] leading-tight tracking-[-0.02em] hover:bg-(--hub-mist)">
+                                  {it.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                    <Link href={d.card.href} className="group relative bg-(--hub-violet) text-center">
+                      <img src={d.card.img} alt="" className="h-[170px] w-full rounded-b-[14px] object-cover" />
+                      <span className="absolute top-3 right-3 grid size-9 place-items-center rounded-full bg-(--hub-ink) text-white">
+                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                      <span className="hub-serif mt-5 block px-5 text-[21px] leading-tight tracking-[-0.02em]">{d.card.title}</span>
+                      <span className="mx-auto mt-1 block max-w-[26ch] pb-7 text-[13.5px] leading-[1.35]">{d.card.text}</span>
+                    </Link>
+                  </div>
+                )}
+                {open === "aprender" && (
+                  <div className="p-8">
+                    <p className="text-[15px] text-(--hub-mute)">Aprender</p>
+                    <ul className="mt-3 grid grid-cols-3 gap-x-4 gap-y-0.5">
+                      {d.learn.map((it) => (
+                        <li key={it.href}>
+                          <Link href={it.href} className="hub-serif -mx-2 block rounded-[8px] px-2 py-1.5 text-[19px] leading-tight tracking-[-0.02em] hover:bg-(--hub-mist)">
+                            {it.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
           </nav>
-          <div className="flex items-center justify-end gap-2.5 lg:w-[250px]">
-            <Link href={LOGIN.href} className="hidden border-b-[1.5px] border-(--hub-ink) px-3 py-2 text-[15.5px] font-semibold hover:border-(--hub-orange) sm:block">
-              {LOGIN.label}
+          <div className="flex items-center justify-end gap-2.5 xl:w-[230px]">
+            <Link href={d.login.href} className="hidden border-b-[1.5px] border-(--hub-ink) px-3 py-2 text-[15.5px] font-semibold hover:border-(--hub-orange) sm:block">
+              {d.login.label}
             </Link>
-            <Link href={ACCESS.href} className="hub-btn hub-btn-sm">
-              {ACCESS.label}
+            <Link href={d.access.href} className="hub-btn hub-btn-sm">
+              {d.access.label}
             </Link>
             <button type="button" onClick={() => setMenu((v) => !v)} aria-expanded={menu} aria-controls="menu-celular" aria-label={menu ? "Fechar menu" : "Abrir menu"} className="grid size-10 place-items-center rounded-full border border-(--hub-line) lg:hidden">
               {menu ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -114,31 +215,38 @@ export function HubHeader() {
           </div>
         </div>
         {menu && (
-          <nav id="menu-celular" aria-label="Menu" className="absolute inset-x-0 top-full h-[calc(100svh-72px)] overflow-y-auto bg-white px-5 pb-28 lg:hidden">
-            {NAV.map((m) => (
-              <div key={m.label} className="border-t border-(--hub-fog) py-5">
-                {m.items ? (
-                  <>
-                    <p className="hub-serif text-[26px]">{m.label}</p>
-                    <ul className="mt-2">
-                      {m.items.map((it) => (
-                        <li key={it.href}>
-                          <Link href={it.href} onClick={() => setMenu(false)} className="block py-2.5 text-[16.5px] font-medium">
-                            {it.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                ) : (
-                  <Link href={m.href!} onClick={() => setMenu(false)} className="hub-serif block text-[26px]">
-                    {m.label}
-                  </Link>
-                )}
-              </div>
+          <nav
+            id="menu-celular"
+            aria-label="Menu"
+            onClick={(e) => (e.target as HTMLElement).closest("a") && setMenu(false)}
+            className="absolute inset-x-0 top-full h-[calc(100svh-72px)] overflow-y-auto bg-white px-5 pb-28 lg:hidden"
+          >
+            {[{ label: "Para quem", items: d.audiences }, ...d.cols, { label: "Aprender", items: d.learn }].map((g) => (
+              <details key={g.label} className="group border-t border-(--hub-fog)">
+                <summary className="hub-serif flex cursor-pointer list-none items-center justify-between py-5 text-[26px] [&::-webkit-details-marker]:hidden">
+                  {g.label} <ChevronDown className="size-5 transition-transform group-open:rotate-180" />
+                </summary>
+                <ul className="pb-5">
+                  {g.items.map((it) => (
+                    <li key={it.href}>
+                      <Link href={it.href} className="block py-2.5 text-[16.5px] font-medium">
+                        {it.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
             ))}
-            <Link href={LOGIN.href} className="hub-btn hub-btn-ghost w-full">
-              {LOGIN.label}
+            {[
+              ["/integracoes", "Integrações"],
+              ["/planos", "Planos"],
+            ].map(([href, label]) => (
+              <Link key={href} href={href!} className="hub-serif block border-t border-(--hub-fog) py-5 text-[26px]">
+                {label}
+              </Link>
+            ))}
+            <Link href={d.login.href} className="hub-btn hub-btn-ghost mt-2 w-full">
+              {d.login.label}
             </Link>
           </nav>
         )}

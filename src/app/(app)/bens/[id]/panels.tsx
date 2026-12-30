@@ -30,13 +30,13 @@ export function AddElementForm({ siteId, empty }: { siteId: string; empty: boole
       <form ref={ref} action={action} className="flex flex-wrap gap-2">
         <Input name="name" placeholder="Ex.: Fachada principal" className="min-w-48 flex-1" required />
         <SimpleSelect name="kind" options={toOptions(elementKinds)} defaultValue="fachada" className="w-44" />
-        <Button type="submit" variant="secondary" disabled={pending}>
+        <Button type="submit" disabled={pending}>
           {pending ? <Loader2 className="animate-spin" /> : <Plus />} Adicionar
         </Button>
       </form>
-      {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
+      {state?.error && <p className="text-[15px] text-destructive">{state.error}</p>}
       {empty && (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]">
           <span className="flex items-center gap-1.5 text-muted-foreground">
             {tplPending ? <Loader2 className="size-3.5 animate-spin" /> : <Wand2 className="size-3.5" />}
             Usar áreas típicas de:
@@ -51,7 +51,7 @@ export function AddElementForm({ siteId, empty }: { siteId: string; empty: boole
               type="button"
               disabled={tplPending}
               onClick={() => start(() => addAreaTemplate(siteId, k))}
-              className="font-medium underline-offset-4 hover:underline"
+              className="rounded-full border px-3.5 py-1.5 font-medium text-foreground hover:border-foreground"
             >
               {label}
             </button>
@@ -71,11 +71,11 @@ export function AddCampaignForm({ siteId, today }: { siteId: string; today: stri
         <Input name="name" placeholder="Ex.: Vistoria inicial" className="min-w-48 flex-1" required />
         <SimpleSelect name="purpose" options={toOptions(purposes)} defaultValue="levantamento" className="w-44" />
         <Input name="date" type="date" defaultValue={today} className="w-40" required />
-        <Button type="submit" variant="secondary" disabled={pending}>
+        <Button type="submit" disabled={pending}>
           {pending ? <Loader2 className="animate-spin" /> : <Plus />} Nova vistoria
         </Button>
       </form>
-      {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
+      {state?.error && <p className="text-[15px] text-destructive">{state.error}</p>}
     </div>
   );
 }
@@ -100,7 +100,7 @@ export function NewCaptureForm({
   // ref: o clique define a origem antes do envio (o estado só atualizaria no próximo render)
   const origemRef = useRef<Origem>("celular");
   const btn = (o: Origem, icon: React.ReactNode, label: string, variant: "default" | "outline") => (
-    <Button type="submit" size="sm" variant={variant} className="h-9" disabled={pending} onClick={() => {
+    <Button type="submit" size="sm" variant={variant}  disabled={pending} onClick={() => {
         origemRef.current = o;
         setOrigem(o);
       }}>
@@ -113,14 +113,14 @@ export function NewCaptureForm({
         fd.set("origem", origemRef.current);
         start(() => action(fd));
       }}
-      className="mt-3 grid gap-2 rounded-xl bg-muted/60 p-2"
+      className="mt-4 grid gap-2 rounded-2xl bg-muted p-3"
     >
       <SimpleSelect
         name="elementId"
         options={elements}
         allowNone
         noneLabel="Área (opcional)"
-        className="h-9 w-full bg-card"
+        className="w-full bg-card"
       />
       <div className="flex flex-wrap gap-1.5" data-tour="captura">
         {btn("celular", <Camera />, "Fotos com o celular", "default")}

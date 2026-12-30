@@ -1,47 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Instrument_Sans, Source_Serif_4 } from "next/font/google";
+import { Geist_Mono, Host_Grotesk, Newsreader } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme";
 import "./globals.css";
 
-// fontes livres no lugar das proprietárias da Anthropic: sem serifa para a interface, serifada para manchetes
-const sans = Instrument_Sans({
-  variable: "--font-sans-ui",
-  subsets: ["latin"],
-  display: "swap",
-});
-const mono = IBM_Plex_Mono({
-  variable: "--font-mono-ui",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
-const serif = Source_Serif_4({
-  variable: "--font-serif-ui",
-  subsets: ["latin"],
-  display: "swap",
-});
+// as três fontes do site do HubScan: grotesca na interface, serifada nos títulos, mono nos rótulos
+const sans = Host_Grotesk({ variable: "--font-sans-ui", subsets: ["latin"], display: "swap" });
+const serif = Newsreader({ variable: "--font-serif-ui", subsets: ["latin"], axes: ["opsz"], style: ["normal"], display: "swap" });
+const mono = Geist_Mono({ variable: "--font-mono-ui", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://archray.com.br"),
-  title: { default: "ArchRay", template: "%s · ArchRay" },
-  applicationName: "ArchRay",
-  openGraph: { type: "website", siteName: "ArchRay", locale: "pt_BR", images: ["/site/showcase-fachada.jpg"] },
+  title: { default: "HubScan", template: "%s · HubScan" },
+  applicationName: "HubScan",
+  openGraph: { type: "website", siteName: "HubScan", locale: "pt_BR", images: ["/hub/ouro-preto.webp"] },
   twitter: { card: "summary_large_image" },
   // código do Google Search Console (Configurações → Propriedade → Verificação por tag HTML)
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   description:
-    "Levantamento 3D, mapa de danos e nuvem de pontos para arquitetos, engenheiros e patrimônio. Serviço do Estúdio Restaura com tecnologia própria e IA.",
-  appleWebApp: { capable: true, title: "ArchRay", statusBarStyle: "default" },
+    "IA que transforma a foto da fachada em mapa de danos, orçamento e laudo, com nuvem de pontos e desenho técnico na mesma plataforma.",
+  appleWebApp: { capable: true, title: "HubScan", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
   // o app desenha até as bordas do aparelho; as barras respeitam as áreas seguras (notch, indicador)
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf9f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#141413" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f191d" },
   ],
 };
 

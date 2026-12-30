@@ -6,8 +6,8 @@ import { db, schema } from "@/lib/db";
 import { siteKinds } from "@/lib/labels";
 import { todayISO } from "@/lib/format";
 import { inspectionState } from "@/lib/next-step";
-import { HomeSearch, type HomeMap, type HomeSite } from "./home-search";
-import { DemoLauncher } from "@/components/demo-tour";
+import type { HomeMap, HomeSite } from "./home-search";
+import { HomeView } from "./home-view";
 
 export const metadata: Metadata = { title: "Início" };
 
@@ -47,23 +47,5 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   }));
   const maps: HomeMap[] = mapRows;
 
-  return (
-    <div className="flex min-h-[calc(100svh-3.5rem)] flex-col lg:min-h-svh">
-      <div className="flex items-center px-4 pt-3.5 sm:px-6">
-        <span className="rounded-full bg-muted px-3.5 py-1.5 text-[13.5px]">
-          {user.orgName} <span className="text-muted-foreground">· Plano ateliê</span>
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col justify-center px-4 pt-10 pb-16 sm:px-6 lg:pt-0">
-        <div className="lg:-mt-[6vh]">
-          <HomeSearch sites={sites} maps={maps} canEdit={editors.includes(user.role)} autoFocus={buscar === "1"} />
-          {editors.includes(user.role) && (
-            <div className="mx-auto mt-6 w-full max-w-[640px]">
-              <DemoLauncher />
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  );
+  return <HomeView orgName={user.orgName} sites={sites} maps={maps} canEdit={editors.includes(user.role)} autoFocus={buscar === "1"} />;
 }

@@ -11,7 +11,7 @@ export function TextField({ id, label, ...props }: { id: string; label: string }
   return (
     <div className="grid gap-1.5">
       <Label htmlFor={id}>{label}</Label>
-      <Input id={id} name={id} required className="h-11 rounded-xl" {...props} />
+      <Input id={id} name={id} required className="h-12" {...props} />
     </div>
   );
 }
@@ -22,8 +22,8 @@ export function LoginForm() {
     <form action={action} className="grid gap-4">
       <TextField id="email" label="E-mail" type="email" autoComplete="email" />
       <TextField id="password" label="Senha" type="password" autoComplete="current-password" />
-      {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
-      <Button type="submit" size="lg" className="mt-2 h-11 rounded-[10px]" disabled={pending}>
+      {state?.error && <p role="alert" className="text-[15px] font-medium text-destructive">{state.error}</p>}
+      <Button type="submit" size="lg" variant="brand" className="mt-2 w-full" disabled={pending}>
         {pending && <Loader2 className="animate-spin" />}
         Entrar
       </Button>
@@ -39,8 +39,8 @@ export function SignupForm() {
       <TextField id="name" label="Seu nome" autoComplete="name" />
       <TextField id="email" label="E-mail" type="email" autoComplete="email" />
       <TextField id="password" label="Senha" type="password" autoComplete="new-password" minLength={8} />
-      {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
-      <Button type="submit" size="lg" className="mt-2 h-11 rounded-[10px]" disabled={pending}>
+      {state?.error && <p role="alert" className="text-[15px] font-medium text-destructive">{state.error}</p>}
+      <Button type="submit" size="lg" variant="brand" className="mt-2 w-full" disabled={pending}>
         {pending && <Loader2 className="animate-spin" />}
         Criar conta
       </Button>

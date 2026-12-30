@@ -56,7 +56,16 @@ const ITEMS: { href: string; label: string; icon: React.ElementType; match: (p: 
   { href: "/index", label: "Novidades", icon: Sparkles, match: (p: string) => p.startsWith("/index") },
 ];
 
+/** Nome curto embaixo do ícone, com a barra recolhida. */
+const SHORT: Record<string, string> = { "/mapas": "Mapas", "/modelos": "3D", "/biblioteca": "Preços", "/lab/cadastro": "Lab", "/solicitacoes": "Pedidos" };
+
 import { COLLAPSE_COOKIE } from "@/lib/ui-prefs";
+
+/** Rota da tela. Na prévia de desenvolvimento (/previa/...), devolve a rota que ela imita. */
+const useScreenPath = () => {
+  const p = usePathname();
+  return process.env.NODE_ENV !== "production" && p.startsWith("/previa") ? p.slice(7) || "/" : p;
+};
 
 function IconButton({ label, children, ...props }: { label: string } & React.ComponentProps<"button">) {
   return (
@@ -65,7 +74,7 @@ function IconButton({ label, children, ...props }: { label: string } & React.Com
         <button
           type="button"
           aria-label={label}
-          className="grid size-8 place-items-center rounded-lg text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
+          className="grid size-9 place-items-center rounded-full text-sidebar-foreground/75 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
           {...props}
         >
           {children}
@@ -83,14 +92,14 @@ function Group({ title, empty, children, collapsed }: { title: string; empty: st
     <div className={`mt-6 px-3 [@media(max-height:860px)]:mt-3`}>
       <button
         onClick={() => setOpen((o) => !o)}
-        className={`flex w-full items-center justify-between rounded-md px-2 py-1 text-[14px] text-sidebar-foreground/60 hover:text-sidebar-foreground [@media(max-height:860px)]:text-[13px]`}
+        className={`flex w-full items-center justify-between rounded-md px-2 py-1 text-[13.5px] font-semibold text-sidebar-foreground/65 hover:text-sidebar-foreground [@media(max-height:860px)]:text-[13px]`}
       >
         {title}
         <ChevronDown className={cn("size-4 transition-transform", !open && "-rotate-90")} />
       </button>
       {open && (
         <div className="mt-1 grid gap-0.5">
-          {children.length ? children : <p className="px-2 py-1 text-[13.5px] text-sidebar-foreground/45">{empty}</p>}
+          {children.length ? children : <p className="px-2 py-1 text-[13.5px] text-sidebar-foreground/65">{empty}</p>}
         </div>
       )}
     </div>
@@ -108,29 +117,29 @@ function AccountMenu({ user, collapsed, onNavigate }: { user: SessionUser; colla
       <PopoverTrigger asChild>
         <button
           className={cn(
-            "flex w-full items-center gap-2.5 rounded-lg p-1.5 text-left transition-colors hover:bg-sidebar-accent",
+            "flex w-full items-center gap-2.5 rounded-2xl p-2 text-left transition-colors hover:bg-sidebar-accent",
             open && "bg-sidebar-accent",
             collapsed && "justify-center",
           )}
         >
-          <Avatar className="size-7">
-            <AvatarFallback className="bg-primary text-[10.5px] font-medium text-primary-foreground">{initials(user.name)}</AvatarFallback>
+          <Avatar className="size-8 after:hidden">
+            <AvatarFallback className="bg-[#ffd9c8] text-[11px] font-bold text-[#142127]">{initials(user.name)}</AvatarFallback>
           </Avatar>
           {!collapsed && (
             <>
               <span className="grid min-w-0 flex-1 leading-tight">
                 <span className="truncate text-[14px]">{user.name}</span>
-                <span className="truncate text-[12px] text-sidebar-foreground/55">{user.orgName}</span>
+                <span className="truncate text-[12px] text-sidebar-foreground/70">{user.orgName}</span>
               </span>
-              <ChevronsUpDown className="size-4 text-sidebar-foreground/50" />
+              <ChevronsUpDown className="size-4 text-sidebar-foreground/70" />
             </>
           )}
         </button>
       </PopoverTrigger>
-      <PopoverContent side="top" align="start" sideOffset={8} className="w-[268px] rounded-xl p-1.5 shadow-lg">
+      <PopoverContent side="top" align="start" sideOffset={8} className="w-[280px] rounded-2xl p-2 shadow-lg">
         <div className="flex items-center gap-2.5 px-2.5 py-2">
           <Avatar className="size-9">
-            <AvatarFallback className="bg-primary text-[11px] font-medium text-primary-foreground">{initials(user.name)}</AvatarFallback>
+            <AvatarFallback className="bg-peach text-[12px] font-bold text-foreground">{initials(user.name)}</AvatarFallback>
           </Avatar>
           <span className="grid min-w-0 leading-tight">
             <span className="truncate text-[14px] font-medium">{user.name}</span>
@@ -152,7 +161,7 @@ function AccountMenu({ user, collapsed, onNavigate }: { user: SessionUser; colla
         <MenuLink href="/biblioteca" icon={Layers} onClick={go}>Biblioteca de danos</MenuLink>
         <div className="mx-1 my-1 border-t" />
         <form action={logout}>
-          <button className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[14px] hover:bg-muted">
+          <button className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[14.5px] hover:bg-muted">
             <LogOut className="size-4 text-muted-foreground" /> Sair
           </button>
         </form>
@@ -163,7 +172,7 @@ function AccountMenu({ user, collapsed, onNavigate }: { user: SessionUser; colla
 
 function MenuLink({ href, icon: Icon, children, onClick }: { href: string; icon: React.ElementType; children: React.ReactNode; onClick: () => void }) {
   return (
-    <Link href={href} onClick={onClick} className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[14px] hover:bg-muted">
+    <Link href={href} onClick={onClick} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[14.5px] hover:bg-muted">
       <Icon className="size-4 text-muted-foreground" /> {children}
     </Link>
   );
@@ -182,7 +191,7 @@ function NavContent({
   onToggle?: () => void;
   onNavigate?: () => void;
 }) {
-  const pathname = usePathname();
+  const pathname = useScreenPath();
   const { total: pendingUploads } = usePendingUploads();
   return (
     <div className="flex h-full flex-col">
@@ -190,14 +199,14 @@ function NavContent({
         <Link
           href="/"
           onClick={onNavigate}
-          aria-label="ArchRay — início"
-          className={cn("flex h-9 items-center rounded-lg hover:bg-sidebar-accent", collapsed ? "w-9 justify-center" : "gap-2 px-2")}
+          aria-label="HubScan: início"
+          className={cn("flex h-9 items-center rounded-lg hover:bg-sidebar-accent", collapsed ? "w-12 justify-center" : "gap-2 px-2")}
         >
-          <BrandMark className="h-[26px]" />
-          {!collapsed && <BrandLogo className="h-[13px]" />}
+          <BrandMark className={collapsed ? "h-6" : "h-4"} />
+          {!collapsed && <BrandLogo className="text-[19px]" />}
         </Link>
         <div className={cn("flex items-center gap-0.5", collapsed && "flex-col")}>
-          <Link href="/?buscar=1" onClick={onNavigate} aria-label="Buscar" className="grid size-8 place-items-center rounded-lg text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground">
+          <Link href="/?buscar=1" onClick={onNavigate} aria-label="Buscar" className="grid size-9 place-items-center rounded-full text-sidebar-foreground/75 hover:bg-sidebar-accent hover:text-sidebar-foreground">
             <Search className="size-[18px]" />
           </Link>
           {onToggle && (
@@ -214,13 +223,13 @@ function NavContent({
           onClick={onNavigate}
           data-tour="novo"
           className={cn(
-            `flex h-10 items-center gap-3 rounded-lg px-2.5 text-[15px] hover:bg-sidebar-accent [@media(max-height:860px)]:h-8 [@media(max-height:860px)]:text-[14px]`,
-            collapsed && "justify-center px-0",
+            `mb-2 flex h-11 items-center justify-center gap-2 rounded-full bg-white px-4 text-[15px] font-semibold text-[#142127] hover:bg-[#e0e5e7] [@media(max-height:860px)]:h-9 [@media(max-height:860px)]:text-[14px]`,
+            collapsed && "mx-auto size-11 px-0",
           )}
           title="Novo projeto"
         >
           <Plus className="size-[18px]" />
-          {!collapsed && "Novo"}
+          {!collapsed && "Novo projeto"}
         </Link>
         {[
           ...ITEMS,
@@ -228,7 +237,7 @@ function NavContent({
           ...(user.role === "admin"
             ? [{ href: "/lab/cadastro", label: "Laboratório", icon: FlaskConical, match: (p: string) => p.startsWith("/lab"), beta: true }]
             : []),
-          // pedidos de diagnóstico do site: só para a equipe do ArchRay
+          // pedidos de diagnóstico do site: só para a equipe do HubScan
           ...(user.platformRole === "operador"
             ? [{ href: "/solicitacoes", label: "Solicitações", icon: Inbox, match: (p: string) => p.startsWith("/solicitacoes"), beta: false }]
             : []),
@@ -239,24 +248,29 @@ function NavContent({
               key={href}
               href={href}
               onClick={onNavigate}
+              aria-current={active ? "page" : undefined}
               title={label}
               data-tour={href === "/" ? "nav-bens" : `nav-${href.slice(1)}`}
               className={cn(
-                `flex h-10 items-center gap-3 rounded-lg px-2.5 text-[15px] transition-colors hover:bg-sidebar-accent [@media(max-height:860px)]:h-8 [@media(max-height:860px)]:text-[14px]`,
-                active && "bg-sidebar-accent",
-                collapsed && "justify-center px-0",
+                "flex items-center rounded-xl transition-colors",
+                collapsed
+                  ? `min-h-[52px] flex-col justify-center gap-1 px-1 py-1.5 text-center text-[11px] leading-[1.1] font-semibold [@media(max-height:860px)]:min-h-[42px]`
+                  : `h-10 gap-3 px-3 text-[15px] font-medium [@media(max-height:860px)]:h-[33px] [@media(max-height:860px)]:text-[14px]`,
+                active ? "bg-sidebar-primary font-bold text-white" : "text-sidebar-foreground/85 hover:bg-sidebar-accent hover:text-white",
               )}
             >
               <span className="relative">
-                <Icon className={cn("size-[18px]", active ? "text-brand" : "text-sidebar-foreground/80")} />
+                <Icon className={cn(collapsed ? "size-5" : "size-[18px]")} />
                 {href === "/envios" && pendingUploads > 0 && collapsed && <span className="absolute -top-1 -right-1 size-2 rounded-full bg-brand" />}
               </span>
-              {!collapsed && (
+              {collapsed ? (
+                <span>{SHORT[href] ?? label}</span>
+              ) : (
                 <>
                   <span className="flex-1">{label}</span>
                   {beta && <BetaBadge />}
                   {href === "/envios" && pendingUploads > 0 && (
-                    <span className="rounded-full bg-brand px-1.5 text-[11px] leading-[18px] font-medium text-white tabular-nums" title="Quadros guardados neste aparelho, esperando envio">
+                    <span className="rounded-full bg-white px-1.5 text-[12px] leading-[18px] font-bold text-[#142127] tabular-nums" title="Quadros guardados neste aparelho, esperando envio">
                       {pendingUploads}
                     </span>
                   )}
@@ -294,8 +308,8 @@ export function AppSidebar({ user, recent, initialCollapsed }: { user: SessionUs
     <aside
       data-app-sidebar
       className={cn(
-        "sticky top-0 hidden h-svh shrink-0 border-r border-sidebar-border bg-sidebar transition-[width] duration-200 lg:block",
-        collapsed ? "w-[60px]" : "w-60",
+        "sticky top-0 hidden h-svh shrink-0 bg-sidebar text-sidebar-foreground transition-[width] duration-200 lg:block",
+        collapsed ? "w-[88px]" : "w-[248px]",
       )}
     >
       <NavContent user={user} recent={recent} collapsed={collapsed} onToggle={toggle} />
@@ -323,24 +337,24 @@ function screenOf(p: string): { title: string; back: string } | null {
 
 /** Barra superior do celular: marca nas telas principais, voltar e título nas internas. */
 export function MobileBar() {
-  const pathname = usePathname();
+  const pathname = useScreenPath();
   if (isImmersive(pathname)) return null;
   const screen = screenOf(pathname);
-  const iconBtn = "grid size-10 place-items-center rounded-full text-foreground/80 hover:bg-muted";
+  const iconBtn = "grid size-11 place-items-center rounded-full text-foreground hover:bg-muted";
   return (
-    <div className="sticky top-0 z-30 border-b bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur lg:hidden print:hidden">
+    <div className="sticky top-0 z-30 border-b bg-background pt-[env(safe-area-inset-top)] lg:hidden print:hidden">
       <div className="flex h-14 items-center gap-1 px-2">
         {screen ? (
           <>
             <Link href={screen.back} aria-label="Voltar" className={iconBtn}>
               <ChevronLeft className="size-6" />
             </Link>
-            <span className="min-w-0 flex-1 truncate text-[17px] font-medium">{screen.title}</span>
+            <span className="min-w-0 flex-1 truncate text-[17px] font-semibold">{screen.title}</span>
           </>
         ) : (
-          <Link href="/" aria-label="ArchRay — início" className="flex min-w-0 flex-1 items-center gap-2 px-2">
-            <BrandMark className="h-[24px]" />
-            <BrandLogo className="h-[12px]" />
+          <Link href="/" aria-label="HubScan: início" className="flex min-w-0 flex-1 items-center gap-2 px-2">
+            <BrandMark className="h-4" />
+            <BrandLogo className="text-[18px]" />
           </Link>
         )}
         <Link href="/?buscar=1" aria-label="Buscar" className={iconBtn}>
@@ -356,7 +370,7 @@ export function MobileBar() {
 
 /** Barra de abas do celular, como nos apps nativos; o resto do menu fica em "Mais". */
 export function MobileTabBar({ user, recent }: { user: SessionUser; recent: Recent }) {
-  const pathname = usePathname();
+  const pathname = useScreenPath();
   const [more, setMore] = useState(false);
   if (isImmersive(pathname)) return null;
   const close = () => setMore(false);
@@ -365,10 +379,12 @@ export function MobileTabBar({ user, recent }: { user: SessionUser; recent: Rece
     { href: "/mapas", label: "Mapas", icon: ImageIcon, on: pathname.startsWith("/mapas") },
     { href: "/academy", label: "Academy", icon: GraduationCap, on: pathname.startsWith("/academy") },
   ];
-  const tabClass = "flex min-w-0 flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium";
+  const tabClass = "flex min-w-0 flex-col items-center justify-center gap-1 text-[11.5px] font-semibold";
   const tab = (t: (typeof tabs)[number]) => (
     <Link key={t.href} href={t.href} aria-current={t.on ? "page" : undefined} className={cn(tabClass, t.on ? "text-foreground" : "text-muted-foreground")}>
-      <t.icon className={cn("size-[22px]", t.on && "text-brand")} />
+      <span className={cn("grid h-7 w-12 place-items-center rounded-full", t.on && "bg-brand text-white")}>
+        <t.icon className="size-5" />
+      </span>
       {t.label}
     </Link>
   );
@@ -385,28 +401,30 @@ export function MobileTabBar({ user, recent }: { user: SessionUser; recent: Rece
     <>
       {/* reserva o espaço da barra no fim da página */}
       <div className="h-[calc(3.75rem+env(safe-area-inset-bottom))] shrink-0 lg:hidden print:hidden" />
-      <nav aria-label="Navegação principal" className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden print:hidden">
+      <nav aria-label="Navegação principal" className="fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden">
         <div className="grid h-[3.75rem] grid-cols-5">
           {tabs.slice(0, 2).map(tab)}
           <Link href="/capturar" aria-label="Capturar" className={tabClass}>
-            <span className={cn("grid size-11 place-items-center rounded-full bg-foreground text-background shadow-sm", pathname === "/capturar" && "bg-brand")}>
+            <span className={cn("grid size-11 place-items-center rounded-full bg-foreground text-background", pathname === "/capturar" && "bg-brand text-white")}>
               <Video className="size-6" />
             </span>
           </Link>
           {tab(tabs[2]!)}
           <button onClick={() => setMore(true)} className={cn(tabClass, more ? "text-foreground" : "text-muted-foreground")}>
-            <Menu className="size-[22px]" />
+            <span className="grid h-7 w-12 place-items-center">
+              <Menu className="size-5" />
+            </span>
             Mais
           </button>
         </div>
       </nav>
       <Sheet open={more} onOpenChange={setMore}>
-        <SheetContent side="bottom" className="max-h-[85svh] gap-0 rounded-t-3xl p-0">
+        <SheetContent side="bottom" className="[--sidebar-accent:var(--muted)] [--sidebar-foreground:var(--foreground)] max-h-[85svh] gap-0 rounded-t-3xl p-0">
           <SheetTitle className="sr-only">Mais opções</SheetTitle>
           <div className="thin-scroll grid gap-5 overflow-y-auto px-4 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
             <div className="flex items-center gap-3 pr-8">
               <Avatar className="size-10">
-                <AvatarFallback className="bg-primary text-[12px] font-medium text-primary-foreground">{initials(user.name)}</AvatarFallback>
+                <AvatarFallback className="bg-peach text-[13px] font-bold text-foreground">{initials(user.name)}</AvatarFallback>
               </Avatar>
               <span className="grid min-w-0 leading-tight">
                 <span className="truncate text-[15px] font-medium">{user.name}</span>
@@ -417,7 +435,7 @@ export function MobileTabBar({ user, recent }: { user: SessionUser; recent: Rece
             </div>
             <div className="grid grid-cols-3 gap-2">
               {extra.map(({ href, label, icon: Icon }) => (
-                <Link key={href} href={href} onClick={close} className="grid justify-items-center gap-1.5 rounded-2xl bg-muted/70 px-1 py-3 text-center text-[12.5px] leading-tight">
+                <Link key={href} href={href} onClick={close} className="grid justify-items-center gap-1.5 rounded-2xl border px-1 py-3.5 text-center text-[13px] font-medium leading-tight">
                   <Icon className="size-5 text-foreground/80" />
                   {label}
                 </Link>
@@ -437,7 +455,7 @@ export function MobileTabBar({ user, recent }: { user: SessionUser; recent: Rece
               <ThemeSwitcher />
             </div>
             <form action={logout}>
-              <button className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border text-[15px]">
+              <button className="flex h-11 w-full items-center justify-center gap-2 rounded-full border border-input text-[15px] font-semibold">
                 <LogOut className="size-4 text-muted-foreground" /> Sair
               </button>
             </form>

@@ -1,5 +1,5 @@
 /**
- * Academy: aulas de uso do ArchRay, com passo a passo, prints anotados e teste rápido.
+ * Academy: aulas de uso do HubScan, com passo a passo, prints anotados e teste rápido.
  * Texto com **negrito** e [[termo]] / [[termo|texto]] (link para o glossário).
  */
 

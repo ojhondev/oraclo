@@ -54,7 +54,7 @@ export type JourneyInput = {
 };
 
 const COPY: Record<JourneyId, { title: string; body: string }> = {
-  levantamento: { title: "Comece pelo levantamento", body: "Filme a fachada com o celular, envie fotos ou importe um scan de outro app. O ArchRay mostra o que chegou e o passo seguinte." },
+  levantamento: { title: "Comece pelo levantamento", body: "Filme a fachada com o celular, envie fotos ou importe um scan de outro app. O HubScan mostra o que chegou e o passo seguinte." },
   modelo3d: { title: "Gere o modelo 3D e a nuvem", body: "A captura serve para 3D. Gere o modelo para tirar vistas de qualquer parede, já em escala." },
   vista: { title: "Prepare a vista retificada", body: "Use o modelo 3D ou uma foto de frente com 4 pontos e uma medida real. A imagem sai em escala." },
   danos: { title: "Procure os danos com IA", body: "A IA sugere, você aceita, recusa ou desenha. As áreas são medidas sozinhas." },

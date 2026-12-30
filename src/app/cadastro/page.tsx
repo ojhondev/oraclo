@@ -7,14 +7,14 @@ import { AuthShell } from "../login/auth-shell";
 
 export const metadata: Metadata = { title: "Acesso por convite" };
 
-/** Cadastro fechado: o ArchRay é, por enquanto, de uso interno do Estúdio Restaura. */
+/** Cadastro fechado: o HubScan é, por enquanto, de uso interno do Estúdio Restaura. */
 export default async function SignupPage() {
   if (await getUser()) redirect("/");
   return (
     <AuthShell
       eyebrow="Acesso por convite"
-      title="Uso interno, por enquanto."
-      description="O ArchRay é a ferramenta de diagnóstico do Estúdio Restaura. Por enquanto, novas contas são criadas só por convite da nossa equipe."
+      title="Entrada só por convite"
+      description="Por enquanto, novas contas são criadas só com um convite da nossa equipe."
       footer={
         <>
           Já tem conta?{" "}
@@ -24,10 +24,10 @@ export default async function SignupPage() {
         </>
       }
     >
-      <div className="grid gap-3 text-center text-[14.5px] leading-6">
+      <div className="grid gap-3 text-[16px] leading-relaxed">
         <p className="text-muted-foreground">Recebeu um convite? Abra o link que chegou por e-mail ou WhatsApp para criar a sua senha.</p>
         <p className="text-muted-foreground">Quer um diagnóstico do seu imóvel? Fale com um arquiteto do Estúdio Restaura.</p>
-        <Link href={whatsappUrl("pt")} target="_blank" rel="noreferrer" className="mt-2 inline-flex h-11 items-center justify-center rounded-[10px] bg-foreground px-5 font-medium text-background hover:opacity-85">
+        <Link href={whatsappUrl("pt")} target="_blank" rel="noreferrer" className="mt-3 inline-flex h-12 items-center justify-center rounded-full bg-brand px-6 font-bold text-white hover:bg-[#e63d00]">
           Orçamento no WhatsApp
         </Link>
       </div>

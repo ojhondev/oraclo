@@ -74,7 +74,7 @@ export const MISSIONS: Mission[] = [
     how: [
       "Clique na ferramenta Linha reta.",
       "Clique 3 ou mais pontos ao longo da cornija (a guia azul tracejada), de uma ponta à outra. Enter conclui.",
-      "No painel, veja a retidão melhorar: a lente do celular encurva as linhas retas, e o ArchRay desfaz isso.",
+      "No painel, veja a retidão melhorar: a lente do celular encurva as linhas retas, e o HubScan desfaz isso.",
     ],
     xp: 150,
     href: nova,
@@ -363,18 +363,18 @@ export function DemoTour() {
   if (!mission) {
     const mins = saved.finishedAt ? Math.max(1, Math.round((saved.finishedAt - saved.startedAt) / 60000)) : null;
     return (
-      <div className="fixed inset-0 z-[70] grid place-items-center bg-black/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Demonstração concluída">
+      <div className="fixed inset-0 z-[70] grid place-items-center bg-black/60 p-4 " role="dialog" aria-modal="true" aria-label="Demonstração concluída">
         <div className="w-full max-w-md rounded-2xl border bg-popover p-6 text-popover-foreground shadow-2xl">
           <div className="mb-4 grid size-12 place-items-center rounded-full bg-foreground text-background">
             <Trophy className="size-6" />
           </div>
-          <p className="text-[12.5px] text-muted-foreground">Demonstração concluída{mins ? ` em ${mins} min` : ""}</p>
-          <h2 className="mt-1 text-[22px] leading-tight font-medium">Você fez o fluxo inteiro do ArchRay</h2>
-          <p className="mt-2 text-[14px] text-muted-foreground">
+          <p className="text-[13.5px] text-muted-foreground">Demonstração concluída{mins ? ` em ${mins} min` : ""}</p>
+          <h2 className="mt-1 text-[22px] leading-tight font-medium">Você fez o fluxo inteiro do HubScan</h2>
+          <p className="mt-2 text-[15px] text-muted-foreground">
             Da foto em perspectiva ao laudo: retificação com lente e conferência, danos à mão e com IA, prioridade GUT, orçamento e painel.{" "}
             <b className="font-medium text-foreground">{saved.xp} de {TOTAL_XP} XP.</b>
           </p>
-          <ul className="mt-4 grid grid-cols-2 gap-1.5 text-[12.5px]">
+          <ul className="mt-4 grid grid-cols-2 gap-1.5 text-[13.5px]">
             {MISSIONS.map((m) => (
               <li key={m.id} className="flex items-center gap-1.5">
                 <Check className="size-3.5 shrink-0" /> <span className="truncate">{m.title}</span>
@@ -386,10 +386,10 @@ export function DemoTour() {
               {pending ? <Loader2 className="animate-spin" /> : <RotateCcw />} Refazer do zero
             </Button>
             <Button variant="outline" onClick={quit}>
-              Usar o ArchRay
+              Usar o HubScan
             </Button>
           </div>
-          <p className="mt-3 text-[11.5px] text-muted-foreground">
+          <p className="mt-3 text-[13px] text-muted-foreground">
             Refazer apaga a vista e os danos da demonstração e começa de novo da missão 1. Seus outros projetos não são tocados.
           </p>
         </div>
@@ -412,7 +412,7 @@ export function DemoTour() {
 
       <div className="fixed bottom-4 z-[56] w-[min(340px,calc(100vw-32px))]" style={{ left }}>
         {celebrate && (
-          <div className="mb-2 flex items-center gap-2 rounded-xl bg-foreground px-3 py-2 text-[13px] text-background shadow-lg animate-in fade-in slide-in-from-bottom-2">
+          <div className="mb-2 flex items-center gap-2 rounded-xl bg-foreground px-3 py-2 text-[14px] text-background shadow-lg animate-in fade-in slide-in-from-bottom-2">
             <Sparkles className="size-4 shrink-0" />
             <span className="min-w-0 flex-1 truncate">Missão concluída: {celebrate.title}</span>
             <b className="tabular-nums">+{celebrate.xp} XP</b>
@@ -420,10 +420,10 @@ export function DemoTour() {
         )}
         <div className="overflow-hidden rounded-2xl border bg-popover text-popover-foreground shadow-2xl">
           <div className="flex items-center gap-2 border-b px-3.5 py-2.5">
-            <span className="grid size-6 place-items-center rounded-full bg-foreground text-[11px] font-medium text-background tabular-nums">{saved.step + 1}</span>
+            <span className="grid size-6 place-items-center rounded-full bg-foreground text-[12.5px] font-medium text-background tabular-nums">{saved.step + 1}</span>
             <div className="min-w-0 flex-1 leading-tight">
-              <p className="truncate text-[11.5px] text-muted-foreground">Demonstração · Igreja do Carmo</p>
-              <p className="truncate text-[13.5px] font-medium">{mission.title}</p>
+              <p className="truncate text-[13px] text-muted-foreground">Demonstração · Igreja do Carmo</p>
+              <p className="truncate text-[14.5px] font-medium">{mission.title}</p>
             </div>
             <button onClick={() => minimize(!saved.min)} aria-label={saved.min ? "Abrir missão" : "Minimizar missão"} className="grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground">
               {saved.min ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
@@ -434,7 +434,7 @@ export function DemoTour() {
           </div>
           {/* progresso */}
           <div className="px-3.5 pt-2.5">
-            <div className="flex items-center justify-between text-[11.5px] text-muted-foreground tabular-nums">
+            <div className="flex items-center justify-between text-[13px] text-muted-foreground tabular-nums">
               <span>
                 Missão {saved.step + 1} de {MISSIONS.length}
               </span>
@@ -451,7 +451,7 @@ export function DemoTour() {
           </div>
           {!saved.min && (
             <div className="px-3.5 pt-3 pb-3.5">
-              <ol className="grid gap-1.5 text-[13px] leading-snug">
+              <ol className="grid gap-1.5 text-[14px] leading-snug">
                 {mission.how.map((h, i) => (
                   <li key={i} className="grid grid-cols-[18px_1fr] gap-1">
                     <span className="text-muted-foreground tabular-nums">{i + 1}.</span>
@@ -467,9 +467,9 @@ export function DemoTour() {
                     </Link>
                   </Button>
                 )}
-                <span className="ml-auto text-[11.5px] text-muted-foreground">+{mission.xp} XP</span>
+                <span className="ml-auto text-[13px] text-muted-foreground">+{mission.xp} XP</span>
               </div>
-              <div className="mt-3 flex items-center gap-3 border-t pt-2.5 text-[12px] text-muted-foreground">
+              <div className="mt-3 flex items-center gap-3 border-t pt-2.5 text-[13px] text-muted-foreground">
                 <button onClick={() => write({ ...saved, step: saved.step + 1 })} className="hover:text-foreground">
                   Pular missão
                 </button>
@@ -498,14 +498,14 @@ export function DemoLauncher({ variant = "card" }: { variant?: "card" | "button"
     <button
       onClick={() => run(false)}
       disabled={pending}
-      className="group flex w-full items-center gap-3 rounded-2xl border bg-card px-4 py-3 text-left transition-colors hover:border-foreground/40"
+      className="group flex w-full items-center gap-4 rounded-2xl bg-sand px-5 py-4 text-left transition-colors hover:bg-peach"
     >
       <span className="grid size-10 shrink-0 place-items-center rounded-full bg-foreground text-background">
         {pending ? <Loader2 className="size-4 animate-spin" /> : <Play className="size-4" />}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[14px] font-medium">Aprenda na prática: demonstração guiada</span>
-        <span className="block text-[12.5px] text-muted-foreground">13 missões com a Igreja do Carmo (Horta) — da foto em perspectiva ao laudo, com retificação profissional. Dá para refazer quantas vezes quiser.</span>
+        <span className="block text-[17px] font-semibold tracking-[-0.02em]">Aprenda na prática: demonstração guiada</span>
+        <span className="block text-[13.5px] text-muted-foreground">13 missões com a Igreja do Carmo (Horta), da foto em perspectiva ao laudo, com retificação profissional. Dá para refazer quantas vezes quiser.</span>
       </span>
     </button>
   );

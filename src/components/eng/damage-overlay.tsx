@@ -14,7 +14,7 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
 /**
  * Mapa de danos desenhado por cima do vídeo da primeira dobra, no lugar das curvas de nível.
- * Usa as siglas e cores da biblioteca de danos do ArchRay (src/lib/damage-library.ts): áreas com
+ * Usa as siglas e cores da biblioteca de danos do HubScan (src/lib/damage-library.ts): áreas com
  * hachura que corre devagar, fissuras que se traçam e etiquetas com sigla e nome. Desenho imperativo
  * (sem re-render) para ficar fluido na rolagem.
  */
@@ -71,7 +71,7 @@ export function DamageOverlay({ progress, className }: Props) {
           data-d={i}
           data-role="tag"
           style={{ left: `${it.tag[0] / 10}%`, top: `${it.tag[1] / 5}%`, opacity: 0 }}
-          className="absolute flex items-center gap-1.5 rounded-[5px] border border-white/35 bg-black/65 px-1.5 py-[3px] font-mono text-[10px] leading-none tracking-[0.04em] whitespace-nowrap text-white backdrop-blur-[2px] md:px-2 md:py-1 md:text-[11.5px]"
+          className="absolute flex items-center gap-1.5 rounded-[5px] border border-white/35 bg-black/65 px-1.5 py-[3px] font-mono text-[11.5px] leading-none tracking-[0.04em] whitespace-nowrap text-white backdrop-blur-[2px] md:px-2 md:py-1 md:text-[13px]"
         >
           <span className="size-[7px] shrink-0 rounded-full" style={{ background: it.color }} />
           <b className="font-semibold">{it.code}</b>

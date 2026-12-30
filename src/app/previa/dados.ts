@@ -1,0 +1,139 @@
+/**
+ * Dados FICTÍCIOS da prévia de desenvolvimento (/previa). Nada aqui vem do banco nem vai para ele.
+ * As fotos são as do projeto de exemplo do site: nunca dar nome, cidade ou "caso real" a elas.
+ */
+import type { InferSelectModel } from "drizzle-orm";
+import type { schema } from "@/lib/db";
+import type { SessionUser } from "@/lib/auth";
+import type { Diagnosis } from "@/lib/diagnosis";
+import { DEFAULT_DAMAGE_TYPES } from "@/lib/damage-defaults";
+import { budget, damageCostCents, gut, priceMap, priority } from "@/lib/pricing";
+import { laudoDefaults, resolveLaudo } from "@/lib/laudo-text";
+import { IMG, MATRIZ, TORRES, type Damage as Exemplo, type Pt } from "@/lib/hub/demo";
+
+type Row<K extends "sites" | "elements" | "campaigns" | "captures" | "outputs" | "orthophotos" | "damages" | "damageTypes" | "damageSuggestions" | "leads"> = InferSelectModel<(typeof schema)[K]>;
+
+const uid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+const dia = (d: string) => new Date(`${d}T14:20:00Z`);
+export const SITE = uid(1);
+export const VISTA = uid(31);
+export const ORG = uid(900);
+
+export const user: SessionUser = { id: uid(901), orgId: ORG, orgName: "Escritório Exemplo", name: "Marina Prado", email: "marina@exemplo.com.br", role: "admin", onboarded: true, platformRole: null };
+
+const site = (n: number, name: string, city: string | null, state: string | null, kind: Row<"sites">["kind"], next: string | null = null): Row<"sites"> => ({
+  id: uid(n), orgId: ORG, name, kind, city, state, address: null, lat: null, lng: null, protection: n === 1 ? "municipal" : "nenhuma",
+  protectionBody: null, processNumber: null, period: n === 1 ? "Século XVIII" : null, description: null, isDemo: false, nextInspectionAt: next, inspectionIntervalMonths: next ? 6 : null,
+  createdAt: dia("2026-10-02"), updatedAt: dia("2026-12-20"),
+});
+export const sites = [
+  site(1, "Igreja de exemplo", "Cidade Exemplo", "MG", "igreja", "2027-06-10"),
+  site(2, "Edifício de exemplo", "Cidade Exemplo", "SP", "outro"),
+  site(3, "Casarão de exemplo", null, null, "outro"),
+];
+export const recent = { sites: sites.map(({ id, name }) => ({ id, name })) };
+
+export const types: Row<"damageTypes">[] = DEFAULT_DAMAGE_TYPES.map((t, i) => ({ ...t, id: uid(100 + i), orgId: null, sortOrder: i }));
+const typeOf = (code: string) => types.find((t) => t.code === code) ?? types[0]!;
+export const prices = priceMap(types, []);
+
+const elements: Row<"elements">[] = ["Fachada principal", "Torres"].map((name, i) => ({ id: uid(11 + i), siteId: SITE, name, kind: "fachada", sortOrder: i, createdAt: dia("2026-10-02") }));
+const campaign = (n: number, name: string, date: string): Row<"campaigns"> => ({ id: uid(n), siteId: SITE, name, purpose: "levantamento", date, notes: null, createdBy: user.id, createdAt: dia(date) });
+const campaigns = [campaign(21, "Vistoria de dezembro", "2026-12-12"), campaign(22, "Vistoria de junho", "2026-06-10")];
+
+const vista = (n: number, name: string, url: string, w: number, h: number, camp: number, el: number): Row<"orthophotos"> => ({
+  id: uid(n), siteId: SITE, campaignId: uid(camp), kind: "imagem", sourceUrl: null, rectification: null, elementId: uid(el), outputId: null, name, plane: null, mmPerPixel: 10, calibration: null,
+  widthPx: w, heightPx: h, url, createdAt: dia("2026-12-12"),
+} as Row<"orthophotos">);
+export const vistas = [vista(31, "Fachada principal", IMG.matriz, 1350, 1950, 21, 11), vista(32, "Torres", IMG.se, 1950, 1330, 21, 12)];
+
+const nivel = (g: number): Pick<Row<"damages">, "severity" | "urgency" | "trend"> =>
+  g >= 75 ? { severity: "critica", urgency: 4, trend: 4 } : g >= 64 ? { severity: "alta", urgency: 4, trend: 4 } : g >= 48 ? { severity: "alta", urgency: 4, trend: 3 } : g >= 27 ? { severity: "media", urgency: 3, trend: 3 } : { severity: "media", urgency: 3, trend: 2 };
+const damage = (d: Exemplo, n: number, v: number, el: number): Row<"damages"> => ({
+  id: uid(n), siteId: SITE, orthophotoId: uid(v), elementId: uid(el), typeId: typeOf(d.code).id, geometry: { points: d.points }, ...nivel(d.gut), areaM2: d.areaM2, lengthM: null, cause: null,
+  recommendation: null, notes: null, source: "ia_deteccao" as const, aiConfidence: d.conf / 100, aiDetector: "exemplo", reviewedBy: user.id, reviewedAt: dia("2026-12-13"), createdBy: user.id, createdAt: dia("2026-12-13"),
+});
+const conhecidos = (l: Exemplo[]) => l.filter((d) => types.some((t) => t.code === d.code));
+/** Na vista principal, os três últimos ficam como sugestão da IA à espera de revisão. */
+const matriz = conhecidos(MATRIZ);
+export const damages = [...matriz.slice(0, -3).map((d, i) => damage(d, 200 + i, 31, 11)), ...conhecidos(TORRES).map((d, i) => damage(d, 260 + i, 32, 12))];
+export const suggestions: Row<"damageSuggestions">[] = matriz.slice(-3).map((d, i) => ({
+  id: uid(300 + i), siteId: SITE, orthophotoId: VISTA, typeId: typeOf(d.code).id, geometry: { points: d.points.length > 2 ? d.points : caixa(d.points[0]!) }, confidence: d.conf / 100, detector: "exemplo", reason: null,
+  status: "pendente", damageId: null, reviewedBy: null, reviewedAt: null, createdBy: user.id, createdAt: dia("2026-12-13"),
+}));
+function caixa([x, y]: Pt): Pt[] {
+  return [[x - 30, y - 26], [x + 26, y - 32], [x + 34, y + 20], [x - 22, y + 30]];
+}
+
+function diagnosis(vazio: boolean): Diagnosis {
+  const vs = vazio ? [] : vistas;
+  const el = (id: string | null) => elements.find((e) => e.id === id)?.name ?? null;
+  const list = (vazio ? [] : damages).map((d) => {
+    const score = gut(d);
+    return { ...d, type: types.find((t) => t.id === d.typeId)!, vistaName: vs.find((v) => v.id === d.orthophotoId)!.name, elementName: el(d.elementId), costCents: damageCostCents(d, prices), gut: score, priority: priority(score) };
+  });
+  const orc = budget(list, prices);
+  const cents = (l: typeof list) => l.reduce((s, d) => s + (d.costCents ?? 0), 0);
+  return {
+    types, prices,
+    campaigns: vazio ? [] : campaigns.map(({ id, name, date, purpose }) => ({ id, name, date, purpose })),
+    campaign: null,
+    vistas: vs.map((v) => { const ds = list.filter((d) => d.orthophotoId === v.id); return { ...v, elementName: el(v.elementId), damageCount: ds.length, costCents: cents(ds) }; }),
+    damages: list,
+    kpis: { damages: list.length, areaM2: list.reduce((s, d) => s + (d.areaM2 ?? 0), 0), cracksM: 0, totalCents: orc.totalCents, missing: orc.missing, urgent: list.filter((d) => d.priority.level === 1).length },
+    byType: orc.rows.map((r) => ({ ...r, type: types.find((t) => t.id === r.typeId)!, price: prices[r.typeId]! })),
+    bySeverity: (["critica", "alta", "media", "baixa"] as const).map((severity) => ({ severity, count: list.filter((d) => d.severity === severity).length })),
+    byPriority: [1, 2, 3, 4].map((level) => { const l = list.filter((d) => d.priority.level === level); return { level, count: l.length, cents: cents(l) }; }),
+    byElement: elements.map((e) => { const l = list.filter((d) => d.elementId === e.id); return { name: e.name, count: l.length, cents: cents(l) }; }).filter((e) => e.count).sort((a, b) => b.cents - a.cents),
+    priorities: [...list].sort((a, b) => b.gut - a.gut || (b.costCents ?? 0) - (a.costCents ?? 0)),
+  };
+}
+
+const output = (n: number, name: string, kind: string, format: string, bytes: number): Row<"outputs"> => ({
+  id: uid(n), siteId: SITE, captureId: null, kind: kind as Row<"outputs">["kind"], format, name, storageKey: "", url: null, bytes, pointCount: null, epsg: null, meta: { viewable: true }, createdAt: dia("2026-12-12"),
+});
+const outputs = [output(41, "Fachada principal", "malha", "glb", 48_000_000), output(42, "Nuvem da fachada", "nuvem", "laz", 210_000_000)];
+const capture: Row<"captures"> = {
+  id: uid(51), campaignId: uid(21), elementId: uid(11), mode: "video", status: "concluida", device: "Celular", fileCount: 2, totalBytes: 640_000_000, checklist: null, notes: null, submittedAt: dia("2026-12-12"), createdBy: user.id, createdAt: dia("2026-12-12"),
+} as Row<"captures">;
+
+export function project(vazio: boolean) {
+  const dx = diagnosis(vazio);
+  const s = vazio ? sites[2]! : sites[0]!;
+  const base = { summaryFacts: { ...dx.kpis, vistas: dx.vistas.length }, author: { name: user.name, professionalId: null } };
+  return {
+    user, site: s, dx,
+    elements: vazio ? [] : elements,
+    campaigns: vazio ? [] : campaigns.map((c, i) => ({ ...c, captures: i ? [] : [capture] })),
+    outputs: vazio ? [] : outputs,
+    optimizing: new Set<string | null>(),
+    siteDrawings: vazio ? [] : [{ id: uid(61), name: "Fachada principal", updatedAt: dia("2026-12-18"), vista: "Fachada principal" }],
+    hasLaudoDraft: false,
+    laudo: () => ({ defaults: laudoDefaults(base), initial: resolveLaudo(null, base) }),
+  };
+}
+
+export const maps = vistas.map((v) => ({ id: v.id, siteId: SITE, siteName: sites[0]!.name, elementName: elements.find((e) => e.id === v.elementId)!.name, name: v.name, kind: v.kind, url: v.url, mmPerPixel: v.mmPerPixel, createdAt: v.createdAt, damageCount: damages.filter((d) => d.orthophotoId === v.id).length }));
+export const models = outputs.map((o) => ({ id: o.id, siteId: SITE, siteName: sites[0]!.name, name: o.name, format: o.format, bytes: o.bytes, meta: o.meta, createdAt: o.createdAt }));
+export const members = [
+  { id: user.id, name: user.name, email: user.email, role: "admin" as const, active: true, professionalId: "CAU A00000-0" },
+  { id: uid(902), name: "Rafael Nunes", email: "rafael@exemplo.com.br", role: "admin" as const, active: true, professionalId: null },
+];
+export const invites = [{ id: uid(910), email: "obra@exemplo.com.br", role: "admin" as const, expiresAt: new Date(Date.now() + 5 * 864e5) }];
+export const org = { name: user.orgName, legalName: null, document: null, registry: null, contact: "contato@exemplo.com.br", logoUrl: null, consent: false, at: null };
+export const leads = [{ id: uid(920), name: "Pessoa Exemplo", email: "pessoa@exemplo.com.br", phone: null, message: "Gostaria de saber como funciona.", status: "novo", createdAt: dia("2026-12-20") }] as unknown as Row<"leads">[];
+
+/** Duas vistorias da mesma foto: na segunda, um dano cresceu, um sumiu e um apareceu. */
+export function comparison() {
+  const v = (n: number, date: string, label: string) => ({ id: uid(n), name: "Fachada principal", url: IMG.matriz, width: 1350, height: 1950, mmPerPixel: 10, label, date });
+  const base = damages.filter((d) => d.orthophotoId === VISTA).map((d) => ({ id: d.id, typeId: d.typeId, points: d.geometry!.points, areaM2: d.areaM2, lengthM: null }));
+  const maior = (p: [number, number][]) => { const cx = p.reduce((s, q) => s + q[0], 0) / p.length, cy = p.reduce((s, q) => s + q[1], 0) / p.length; return p.map(([x, y]): [number, number] => [cx + (x - cx) * 1.35, cy + (y - cy) * 1.35]); };
+  return {
+    a: v(71, "2026-06-10", "Vistoria de junho · 10/06/2026"), b: v(31, "2026-12-12", "Vistoria de dezembro · 12/12/2026"),
+    damagesA: base.slice(0, -1),
+    damagesB: base.slice(1).map((d, i) => (i === 2 ? { ...d, points: maior(d.points), areaM2: (d.areaM2 ?? 0) * 1.82 } : d)),
+    alignment: { pairs: [], matrix: [1, 0, 0, 0, 1, 0, 0, 0, 1], rmsPx: 0.8 },
+  };
+}
+
+export const home = sites.map((s, i) => ({ id: s.id, name: s.name, kind: i ? "Outro" : "Igreja", city: s.city, state: s.state, protection: i ? null : "Tombado", inspection: i ? null : { late: false, label: "Vistoria em 12 dias" }, elementCount: i ? 0 : 2, damageCount: i ? 0 : damages.length }));

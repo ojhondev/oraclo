@@ -161,20 +161,20 @@ export function ImportForm({ sites }: { sites: { id: string; name: string }[] })
             const f = e.dataTransfer.files[0];
             if (f) void open(f);
           }}
-          className={cn("grid place-items-center gap-2 rounded-2xl border border-dashed px-6 py-16 text-center transition-colors hover:border-brand", over && "border-brand bg-brand-soft")}
+          className={cn("grid place-items-center gap-2 rounded-3xl border-2 border-dashed border-input px-6 py-20 text-center transition-colors hover:border-foreground", over && "border-brand bg-brand-soft")}
         >
-          {stage ? <Loader2 className="size-7 animate-spin text-brand" /> : <FolderOpen className="size-7 text-brand" />}
-          <span className="text-[17px]">{stage ?? "Escolha o arquivo .archray"}</span>
-          <span className="text-[14px] text-muted-foreground">ou arraste para cá. No ArchRay Campo, use “Salvar .archray”.</span>
+          {stage ? <Loader2 className="size-8 animate-spin" /> : <span className="mb-2 grid size-16 place-items-center rounded-full bg-peach"><FolderOpen className="size-7" /></span>}
+          <span className="h-display text-[28px]">{stage ?? "Escolha o arquivo .archray"}</span>
+          <span className="text-[15px] text-muted-foreground">ou arraste para cá. No programa de campo, use “Salvar .archray”.</span>
         </button>
       )}
 
       {pack && (
-        <section className="grid gap-5 rounded-2xl border bg-card p-5 sm:p-6">
+        <section className="grid gap-5 rounded-3xl border bg-card p-5 sm:p-6">
           <div>
-            <p className="text-[13px] text-muted-foreground">{pack.fileName}</p>
-            <h2 className="mt-0.5 text-[20px]">{pack.manifest.project.name}</h2>
-            <p className="mt-1 text-[14.5px] text-muted-foreground">
+            <p className="text-[14px] text-muted-foreground">{pack.fileName}</p>
+            <h2 className="h-display mt-1 text-[30px]">{pack.manifest.project.name}</h2>
+            <p className="mt-1 text-[15.5px] text-muted-foreground">
               {[
                 plural(vistas.length, "vista", "vistas"),
                 plural(n.aceito, "dano confirmado", "danos confirmados"),
@@ -184,14 +184,14 @@ export function ImportForm({ sites }: { sites: { id: string; name: string }[] })
                 .join(" · ")}
             </p>
             {noScale > 0 && (
-              <p className="mt-2 text-[14px] text-muted-foreground">
+              <p className="mt-2 text-[15px] text-muted-foreground">
                 {noScale === 1 ? "1 foto está sem medidas e entra" : `${noScale} fotos estão sem medidas e entram`} como imagem sem escala. Dá para calibrar depois, no editor.
               </p>
             )}
           </div>
-          <label className="grid max-w-xl gap-1.5 text-[14px]">
+          <label className="grid max-w-xl gap-1.5 text-[15px]">
             Levar para
-            <select value={target} disabled={!!stage} onChange={(e) => setTarget(e.target.value)} className="h-10 rounded-lg border bg-background px-3 text-[15px]">
+            <select value={target} disabled={!!stage} onChange={(e) => setTarget(e.target.value)} className="h-11 rounded-xl border border-input bg-background px-3 text-[15px]">
               <option value={NEW}>Projeto novo: {pack.manifest.project.name}</option>
               {options.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -199,24 +199,24 @@ export function ImportForm({ sites }: { sites: { id: string; name: string }[] })
                 </option>
               ))}
             </select>
-            {again && !stage && target !== NEW && <span className="text-[13px] text-muted-foreground">Este levantamento já está na plataforma: só entram as vistas que faltam, e as que já estão lá não mudam.</span>}
+            {again && !stage && target !== NEW && <span className="text-[14px] text-muted-foreground">Este levantamento já está na plataforma: só entram as vistas que faltam, e as que já estão lá não mudam.</span>}
           </label>
           <div className="flex flex-wrap items-center gap-3">
-            <Button disabled={!!stage} onClick={() => void run()}>
+            <Button size="lg" variant="brand" disabled={!!stage} onClick={() => void run()}>
               {stage && <Loader2 className="size-4 animate-spin" />}
               {stage ?? "Importar"}
             </Button>
             {!stage && (
-              <Button variant="ghost" onClick={() => setPack(null)}>
+              <Button size="lg" variant="ghost" onClick={() => setPack(null)}>
                 Escolher outro arquivo
               </Button>
             )}
-            {stage && <span className="text-[13px] text-muted-foreground">Não feche esta página.</span>}
+            {stage && <span className="text-[14px] text-muted-foreground">Não feche esta página.</span>}
           </div>
         </section>
       )}
       {error && (
-        <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-[14px] text-destructive">
+        <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-[15px] text-destructive">
           {error}
         </p>
       )}

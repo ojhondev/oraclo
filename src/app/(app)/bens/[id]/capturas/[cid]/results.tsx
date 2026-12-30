@@ -72,7 +72,7 @@ export function CaptureResults({
       {/* arquivos */}
       <div className="grid gap-2">
         {results.length === 0 ? (
-          <p className="text-[13.5px] text-muted-foreground">
+          <p className="text-[14.5px] text-muted-foreground">
             Envie o modelo que você já tem — de um app gratuito de celular (ex.: Scaniverse), de drone ou de laser scanner. No
             visualizador dá para medir e gerar vistas em escala das paredes.
             Para ver no navegador, inclua uma versão em <b className="font-medium text-foreground">PLY, LAS, XYZ ou GLB</b>; E57, LAZ e OBJ ficam para download.
@@ -82,10 +82,10 @@ export function CaptureResults({
             {results.map((o) => {
               const meta = (o.meta ?? {}) as OutputMeta;
               return (
-                <li key={o.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2.5 text-[14px]">
+                <li key={o.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2.5 text-[15px]">
                   <Box className="size-4 text-muted-foreground" />
                   <span className="min-w-0 flex-1 truncate">{o.name}</span>
-                  <span className="text-[12.5px] text-muted-foreground">
+                  <span className="text-[13.5px] text-muted-foreground">
                     {MODEL_FORMATS[o.format]?.label ?? o.format.toUpperCase()} · {fmtBytes(o.bytes)}
                   </span>
                   <span className="flex items-center gap-1">
@@ -126,7 +126,7 @@ export function CaptureResults({
               {uploading ? <Loader2 className="animate-spin" /> : <FileUp />}
               {uploading ? `Enviando ${uploading.name} · ${Math.round(uploading.pct)}%` : "Enviar modelo 3D"}
             </Button>
-            <span className="text-[12.5px] text-muted-foreground">E57, LAS, LAZ, PLY, XYZ, PTS, GLB, OBJ, FBX, ZIP ou PDF · até 5 GB cada</span>
+            <span className="text-[13.5px] text-muted-foreground">E57, LAS, LAZ, PLY, XYZ, PTS, GLB, OBJ, FBX, ZIP ou PDF · até 5 GB cada</span>
             <input ref={inputRef} type="file" multiple accept={ACCEPTED_EXTENSIONS} className="sr-only" onChange={(e) => { void sendFiles(e.target.files); e.target.value = ""; }} />
           </div>
         )}

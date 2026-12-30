@@ -19,11 +19,11 @@ export function Field({
 }) {
   return (
     <div className={cn("grid content-start gap-1.5", className)}>
-      <Label htmlFor={htmlFor} className="text-[12.5px] font-medium text-foreground/80">
+      <Label htmlFor={htmlFor} className="text-[14px] font-semibold text-foreground">
         {label}
       </Label>
       {children}
-      {hint && <p className="text-[11.5px] text-muted-foreground">{hint}</p>}
+      {hint && <p className="text-[13px] text-muted-foreground">{hint}</p>}
     </div>
   );
 }

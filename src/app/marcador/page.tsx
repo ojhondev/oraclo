@@ -32,7 +32,7 @@ function Ruler() {
 }
 
 const Sheet = ({ children }: { children: React.ReactNode }) => (
-  <div className="relative mx-auto mb-6 h-[297mm] w-[210mm] overflow-hidden bg-white text-black shadow-sm break-after-page last:break-after-auto print:mb-0 print:shadow-none">{children}</div>
+  <div className="relative mx-auto mb-6 h-[297mm] w-[210mm] overflow-hidden bg-white text-black break-after-page last:break-after-auto print:mb-0 print:shadow-none">{children}</div>
 );
 
 /**
@@ -52,12 +52,12 @@ export default async function MarkerPage({ searchParams }: { searchParams: Promi
       <style>{`@page { size: A4; margin: 0 } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact } }`}</style>
 
       <div className="mx-auto mb-5 grid max-w-[210mm] gap-3 px-4 text-[14px] print:hidden">
-        <h1 className="text-[22px] font-semibold">Marcador de escala ArchRay</h1>
-        <div className="grid grid-cols-2 gap-1 rounded-lg bg-background p-1 text-[13.5px]">
-          <Link href="/marcador" className={cn("rounded-md px-3 py-2 text-center", !bar && "bg-foreground text-background")}>
+        <h1 className="h-display text-[36px]">Marcador de escala HubScan</h1>
+        <div className="grid gap-1 rounded-3xl bg-background p-1.5 text-[14.5px] font-semibold sm:grid-cols-2 sm:rounded-full">
+          <Link href="/marcador" className={cn("rounded-full px-4 py-2.5 text-center", !bar && "bg-foreground text-background")}>
             Folha única · fachadas pequenas
           </Link>
-          <Link href="/marcador?tipo=barra" className={cn("rounded-md px-3 py-2 text-center", bar && "bg-foreground text-background")}>
+          <Link href="/marcador?tipo=barra" className={cn("rounded-full px-4 py-2.5 text-center", bar && "bg-foreground text-background")}>
             Barra de 1 m · fachadas grandes
           </Link>
         </div>
@@ -97,7 +97,7 @@ export default async function MarkerPage({ searchParams }: { searchParams: Promi
               </span>
             ))}
             <div className="absolute inset-x-0 grid justify-items-center gap-[2mm] text-center" style={{ top: `${barTop + barBox + 14}mm` }}>
-              <p className="text-[12pt] font-semibold tracking-wide">ARCHRAY · BARRA DE ESCALA · FOLHA {i + 1} DE 2</p>
+              <p className="text-[12pt] font-semibold tracking-wide">HUBSCAN · BARRA DE ESCALA · FOLHA {i + 1} DE 2</p>
               <Ruler />
               <p className="max-w-[170mm] text-[9pt]">
                 Esta régua deve medir 10 cm. Cole esta folha e a outra na mesma altura, com as setas a exatamente 1,00 m uma da outra. Quadrado de {SCALE_BAR.sideMm / 10} cm.
@@ -110,7 +110,7 @@ export default async function MarkerPage({ searchParams }: { searchParams: Promi
           <Marker id={SCALE_MARKER.ids[0]} sideMm={SCALE_MARKER.sideMm} topMm={c1 - folhaBox / 2} />
           <Marker id={SCALE_MARKER.ids[1]} sideMm={SCALE_MARKER.sideMm} topMm={c2 - folhaBox / 2} />
           <div className="absolute inset-x-0 grid justify-items-center gap-[2mm]" style={{ top: `${c1 + folhaBox / 2 + 4}mm` }}>
-            <p className="text-[11pt] font-semibold tracking-wide">ARCHRAY · MARCADOR DE ESCALA</p>
+            <p className="text-[11pt] font-semibold tracking-wide">HUBSCAN · MARCADOR DE ESCALA</p>
             <Ruler />
             <p className="text-[8.5pt]">
               Esta régua deve medir 10 cm. Quadrados de {SCALE_MARKER.sideMm / 10} cm · centros a {SCALE_MARKER.gapMm / 10} cm.

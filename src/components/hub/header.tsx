@@ -95,7 +95,7 @@ export function HubHeader({ data: d }: { data: HeaderData }) {
       <header className="sticky top-0 z-40 rounded-[14px] bg-white">
         <div className="flex h-[72px] items-center justify-between gap-4 px-5 sm:px-6">
           <Link href="/" aria-label="HubScan, página inicial" className="flex items-center gap-2.5 xl:w-[230px]">
-            <HubLogo className="max-sm:h-[22px]" />
+            <HubLogo className="h-[20px] sm:h-[21px]" />
           </Link>
           <nav
             ref={nav}

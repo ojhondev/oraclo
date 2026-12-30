@@ -12,8 +12,8 @@ type Step = { target?: string; title: string; body: string };
 /** Alvos marcados com data-tour="…" na interface. Sem alvo visível, o passo aparece centralizado. */
 const STEPS: Step[] = [
   {
-    title: "Bem-vindo ao ArchRay",
-    body: "Mapa de danos com IA: o imóvel aparece na tela, você aponta os danos em cima e o ArchRay mede, orça o tratamento, prioriza e gera o laudo. Vamos ver onde fica cada coisa — leva 1 minuto.",
+    title: "Bem-vindo ao HubScan",
+    body: "Mapa de danos com IA: o imóvel aparece na tela, você aponta os danos em cima e o HubScan mede, orça o tratamento, prioriza e gera o laudo. Vamos ver onde fica cada coisa — leva 1 minuto.",
   },
   { target: "novo", title: "Comece por um projeto", body: "Em Novo você cadastra o imóvel — casa, prédio, igreja, galpão — e divide em áreas (fachadas, pavimentos, cobertura…)." },
   { target: "busca", title: "Encontre qualquer coisa", body: "Busque projetos por nome, cidade ou endereço — ou troque para Mapas de danos." },
@@ -112,13 +112,13 @@ export function Tour({ autoStart }: { autoStart: boolean }) {
           <X className="size-4" />
         </button>
         {i === 0 && <BrandMark className="mb-3 h-9" />}
-        <p className="mb-1 text-[12px] text-muted-foreground">
+        <p className="mb-1 text-[13px] text-muted-foreground">
           {i + 1} de {STEPS.length}
         </p>
         <h2 className="mb-1.5 pr-6 text-[17px] font-medium leading-tight">{step.title}</h2>
-        <p className="text-[14px] leading-relaxed text-muted-foreground">{step.body}</p>
+        <p className="text-[15px] leading-relaxed text-muted-foreground">{step.body}</p>
         <div className="mt-4 flex items-center gap-2">
-          <button onClick={finish} className="text-[13px] text-muted-foreground hover:text-foreground">
+          <button onClick={finish} className="text-[14px] text-muted-foreground hover:text-foreground">
             Pular
           </button>
           <span className="ml-auto flex gap-1.5">

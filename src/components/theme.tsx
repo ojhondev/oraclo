@@ -39,8 +39,8 @@ export function ThemeSwitcher({ className }: { className?: string }) {
             aria-checked={active}
             onClick={() => setTheme(value)}
             className={cn(
-              "flex h-7 items-center justify-center gap-1.5 rounded-full text-[12.5px] transition-colors",
-              active ? "bg-card text-foreground shadow-sm ring-1 ring-border" : "text-muted-foreground hover:text-foreground",
+              "flex h-7 items-center justify-center gap-1.5 rounded-full text-[13.5px] transition-colors",
+              active ? "bg-card text-foreground ring-1 ring-border" : "text-muted-foreground hover:text-foreground",
             )}
           >
             <Icon className="size-3.5" />

@@ -55,7 +55,7 @@ function Num({ label, value, onCommit, hint, step = 0.01 }: { label: string; val
         }}
         className="h-8 tabular-nums"
       />
-      {hint && <span className="text-[11px] text-muted-foreground">{hint}</span>}
+      {hint && <span className="text-[12px] text-muted-foreground">{hint}</span>}
     </label>
   );
 }
@@ -360,7 +360,7 @@ export function CadastroEditor({ vista }: { vista: Vista }) {
 
       <div className="flex min-h-0 flex-1">
         {/* tela */}
-        <div className="relative min-w-0 flex-1 bg-[#141413]">
+        <div className="relative min-w-0 flex-1 bg-[#142127]">
           <svg
             ref={svgRef}
             viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
@@ -435,7 +435,7 @@ export function CadastroEditor({ vista }: { vista: Vista }) {
           {tool === "modelo" || (!modelo?.tipos.length && !sel) ? (
             <div className="grid gap-3">
               <p className="font-medium">Janelas-modelo</p>
-              <p className="text-[13px] text-muted-foreground">Marque uma janela de cada tipo. O ArchRay procura as parecidas, alinha e detalha (caixilho, moldura e arco). Depois você ajusta cada medida.</p>
+              <p className="text-[13px] text-muted-foreground">Marque uma janela de cada tipo. O HubScan procura as parecidas, alinha e detalha (caixilho, moldura e arco). Depois você ajusta cada medida.</p>
               {seeds.length === 0 && <p className="text-[13px]">Nenhuma marcada ainda.</p>}
               <ul className="grid gap-1">
                 {seeds.map((s, i) => (

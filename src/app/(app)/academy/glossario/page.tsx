@@ -11,7 +11,7 @@ export default function GlossaryPage() {
   return (
     <>
       <PageHeader
-        eyebrow="ArchRay Academy"
+        crumbs={[{ href: "/academy", label: "Academy" }, { label: "Glossário" }]}
         title="Glossário"
         description={
           <>

@@ -8,11 +8,11 @@ import { setTrainingConsent } from "./actions";
 export function TrainingConsent({ consent, since, canManage }: { consent: boolean; since: string | null; canManage: boolean }) {
   const [busy, start] = useTransition();
   return (
-    <section className="grid gap-3 rounded-2xl border bg-card p-5">
+    <section className="grid gap-3 rounded-3xl border bg-card p-5 sm:p-7">
       <div className="flex items-start gap-4">
         <div className="min-w-0 flex-1">
-          <h2 className="text-[17px] font-medium">Ajudar a treinar a IA do ArchRay</h2>
-          <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+          <h2 className="text-[20px] font-semibold tracking-[-0.03em]">Ajudar a treinar a IA do HubScan</h2>
+          <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">
             Com a sua autorização, os danos que a equipe validou (a imagem da vista, o contorno e a classe) e as sugestões rejeitadas
             entram na base que treina a detecção automática. Nada é publicado, e você pode revogar quando quiser: a partir daí, seus dados deixam de entrar na base.
           </p>
@@ -33,7 +33,7 @@ export function TrainingConsent({ consent, since, canManage }: { consent: boolea
           }
         />
       </div>
-      <p className="text-[12.5px] text-muted-foreground">
+      <p className="text-[13.5px] text-muted-foreground">
         {consent
           ? `Autorizado${since ? ` em ${since}` : ""}.`
           : canManage

@@ -60,7 +60,7 @@ export function OptimizeCloud({
   if (watching) {
     const running = status?.job?.status === "rodando";
     return (
-      <div className="grid gap-1 text-[13px]">
+      <div className="grid gap-1 text-[14px]">
         <span className="flex items-center gap-2 font-medium">
           <Loader2 className="size-4 animate-spin" />
           {running ? `Otimizando… ${status?.job?.progress ?? 0}%` : "Na fila do motor"}
@@ -71,7 +71,7 @@ export function OptimizeCloud({
       </div>
     );
   }
-  if (!canEdit) return <span className="text-[13px] text-muted-foreground">Peça a um editor para otimizar esta nuvem.</span>;
+  if (!canEdit) return <span className="text-[14px] text-muted-foreground">Peça a um editor para otimizar esta nuvem.</span>;
   return (
     <div className="grid gap-1">
       <Button
@@ -88,7 +88,7 @@ export function OptimizeCloud({
       >
         {pending ? <Loader2 className="animate-spin" /> : <Zap />} {failed ? "Tentar de novo" : "Otimizar para o navegador"}
       </Button>
-      {failed && status?.job?.error && <span className="text-[12.5px] text-destructive">{status.job.error}</span>}
+      {failed && status?.job?.error && <span className="text-[13.5px] text-destructive">{status.job.error}</span>}
     </div>
   );
 }

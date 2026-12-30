@@ -46,7 +46,7 @@ export function TabBar({
     <nav
       aria-label="Seções do projeto"
       data-tour="project-tabs"
-      className="no-scrollbar sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 flex gap-1 overflow-x-auto border-b bg-background px-4 sm:px-8 lg:static lg:px-10"
+      className="no-scrollbar sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 flex gap-1.5 overflow-x-auto border-b bg-background px-4 py-3 sm:px-8 lg:top-0 lg:px-10"
     >
       <ScrollActiveTab />
       {TABS.map((t) => {
@@ -58,13 +58,13 @@ export function TabBar({
             href={tabHref(siteId, t.id, vistoria)}
             aria-current={on ? "page" : undefined}
             className={cn(
-              "-mb-px flex h-11 shrink-0 items-center gap-2 border-b-2 px-3 text-[14px] transition-colors",
-              on ? "border-foreground font-medium" : "border-transparent text-muted-foreground hover:text-foreground",
+              "flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[15px] font-semibold whitespace-nowrap transition-colors",
+              on ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >
             {t.label}
             {"beta" in t && t.beta && <BetaBadge />}
-            {n != null && n > 0 && <span className="rounded-full bg-muted px-1.5 text-[11.5px] tabular-nums text-muted-foreground">{n}</span>}
+            {n != null && n > 0 && <span className={cn("rounded-full px-2 text-[13px] tabular-nums", on ? "bg-primary-foreground/20" : "bg-muted text-foreground")}>{n}</span>}
           </Link>
         );
       })}
@@ -78,20 +78,29 @@ export function Section({
   children,
   action,
   className,
+  tone,
 }: {
   title?: string;
   description?: string;
   children: React.ReactNode;
   action?: React.ReactNode;
   className?: string;
+  /** ink = cartão escuro, para o quadro que mais importa na tela. */
+  tone?: "ink";
 }) {
   return (
-    <section className={cn("grid min-w-0 content-start gap-4 rounded-2xl border bg-card p-5", className)}>
+    <section
+      className={cn(
+        "grid min-w-0 content-start gap-5 rounded-3xl border bg-card p-5 sm:p-6",
+        tone === "ink" && "border-transparent bg-[#142127] text-white [--border:#2a3a41] [--muted-foreground:#b4c1c6] [--muted:#22323a] dark:border-border",
+        className,
+      )}
+    >
       {(title || action) && (
         <div className="flex flex-wrap items-start gap-3">
           <div className="min-w-0 flex-1">
-            {title && <h2 className="text-[16px] font-medium leading-tight">{title}</h2>}
-            {description && <p className="mt-1 text-[13px] text-muted-foreground">{description}</p>}
+            {title && <h2 className="text-[20px] leading-tight font-semibold tracking-[-0.03em]">{title}</h2>}
+            {description && <p className="mt-1.5 max-w-[80ch] text-[15px] leading-relaxed text-muted-foreground">{description}</p>}
           </div>
           {action}
         </div>
@@ -101,12 +110,14 @@ export function Section({
   );
 }
 
-export function Kpi({ label, value, hint }: { label: string; value: string; hint?: string }) {
+const KPI_TONES = { sky: "bg-sky", lilac: "bg-lilac", mint: "bg-mint", sand: "bg-sand", peach: "bg-peach" };
+
+export function Kpi({ label, value, hint, tone = "sand", className }: { label: string; value: string; hint?: string; tone?: keyof typeof KPI_TONES; className?: string }) {
   return (
-    <div className="min-w-0 rounded-2xl border bg-card px-4 py-3.5">
-      <div className="truncate text-[12px] text-muted-foreground">{label}</div>
-      <div className="mt-1 truncate text-[22px] font-medium leading-none tabular-nums">{value}</div>
-      {hint && <div className="mt-1.5 truncate text-[11.5px] text-muted-foreground">{hint}</div>}
+    <div className={cn("min-w-0 rounded-2xl px-4 py-4 sm:px-5", KPI_TONES[tone], className)}>
+      <div className="truncate text-[14.5px] font-semibold">{label}</div>
+      <div className="h-display mt-2 truncate pb-1 text-[clamp(28px,2.8vw,40px)] tabular-nums">{value}</div>
+      {hint && <div className="mt-1 text-[13.5px] leading-snug text-foreground/75">{hint}</div>}
     </div>
   );
 }
@@ -115,11 +126,11 @@ export function Kpi({ label, value, hint }: { label: string; value: string; hint
 export function Bar({ label, value, max, right, color }: { label: React.ReactNode; value: number; max: number; right: string; color?: string }) {
   return (
     <li className="grid min-w-0 gap-1">
-      <div className="flex min-w-0 items-baseline gap-2 text-[12.5px]">
+      <div className="flex min-w-0 items-baseline gap-2 text-[15px]">
         <span className="min-w-0 flex-1 truncate">{label}</span>
-        <span className="shrink-0 text-muted-foreground tabular-nums">{right}</span>
+        <span className="shrink-0 font-semibold tabular-nums">{right}</span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-muted">
+      <div className="h-2.5 overflow-hidden rounded-full bg-muted">
         <div
           className="h-full rounded-full bg-foreground"
           style={{ width: `${max > 0 ? Math.max(2, (value / max) * 100) : 0}%`, ...(color && { background: color }) }}
@@ -129,7 +140,7 @@ export function Bar({ label, value, max, right, color }: { label: React.ReactNod
   );
 }
 
-export const PRIORITY_SHADES = ["bg-foreground", "bg-foreground/70", "bg-foreground/45", "bg-foreground/20"];
+export const PRIORITY_SHADES = ["bg-[#ff4400]", "bg-[#f2b81d]", "bg-[#5aa9e6]", "bg-[#9aa8ae]"];
 export const PRIORITY_NAMES = ["Imediata", "Curto prazo", "Médio prazo", "Monitorar"];
 
 /** Faixa empilhada com a distribuição das prioridades GUT e a legenda. */
@@ -137,13 +148,13 @@ export function PriorityBar({ rows, fmt }: { rows: { level: number; count: numbe
   const total = rows.reduce((s, r) => s + r.count, 0);
   return (
     <div className="grid min-w-0 gap-3">
-      <div className="flex h-3 overflow-hidden rounded-full bg-muted">
+      <div className="flex h-4 gap-0.5 overflow-hidden rounded-full bg-muted">
         {rows.map((r, i) => (r.count ? <div key={r.level} className={PRIORITY_SHADES[i]} style={{ width: `${(r.count / total) * 100}%` }} /> : null))}
       </div>
-      <ul className="grid gap-1 text-[12.5px]">
+      <ul className="grid gap-2.5 text-[15px]">
         {rows.map((r, i) => (
           <li key={r.level} className="flex min-w-0 items-center gap-2">
-            <span className={cn("size-2.5 shrink-0 rounded-full", PRIORITY_SHADES[i])} />
+            <span className={cn("size-3 shrink-0 rounded-full", PRIORITY_SHADES[i])} />
             <span className="min-w-0 flex-1 truncate">{PRIORITY_NAMES[i]}</span>
             <span className="shrink-0 text-muted-foreground tabular-nums">
               {r.count} · {fmt(r.cents)}

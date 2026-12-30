@@ -43,23 +43,24 @@ export default async function NewVistaPage({ params, searchParams }: PageProps<"
   return (
     <>
       <PageHeader
-        eyebrow={site.name}
+        crumbs={[{ href: "/", label: "Projetos" }, { href: `/bens/${site.id}`, label: site.name }, { label: "Nova vista" }]}
         title="Nova vista"
         description="A imagem em escala do imóvel onde você aponta os danos. Escolha de onde ela vem."
       />
       <PageBody>
-        <div className="mb-6 grid gap-2 sm:grid-cols-3">
+        <div className="mb-8 grid gap-3 sm:grid-cols-3">
           {TIPOS.map((t) => (
             <Link
               key={t.id}
+              aria-current={t.id === tipo ? "true" : undefined}
               href={`/bens/${site.id}/ortofotos/nova?tipo=${t.id}${qs}`}
               className={cn(
-                "rounded-xl border px-4 py-3 transition-colors",
-                t.id === tipo ? "border-foreground bg-card" : "text-muted-foreground hover:border-foreground/40",
+                "rounded-2xl border px-5 py-4 transition-colors",
+                t.id === tipo ? "border-foreground bg-sand" : "text-muted-foreground hover:border-foreground",
               )}
             >
-              <div className="text-sm font-medium text-foreground">{t.label}</div>
-              <div className="mt-0.5 text-[12px]">{t.hint}</div>
+              <div className="text-[17px] font-semibold tracking-[-0.025em] text-foreground">{t.label}</div>
+              <div className="mt-1 text-[14.5px] leading-snug">{t.hint}</div>
             </Link>
           ))}
         </div>

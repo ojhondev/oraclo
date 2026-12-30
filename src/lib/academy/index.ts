@@ -5,7 +5,7 @@ import type { AcademyLesson, AcademyTrack, GlossaryTerm } from "./types";
 export type * from "./types";
 
 export const TRACKS: AcademyTrack[] = [
-  { id: "fundamentos", title: "Fundamentos", description: "O que é o ArchRay, os conceitos e como se movimentar na plataforma." },
+  { id: "fundamentos", title: "Fundamentos", description: "O que é o HubScan, os conceitos e como se movimentar na plataforma." },
   { id: "projeto", title: "Projeto e vistoria", description: "Cadastrar o imóvel, organizar áreas e registrar cada visita." },
   { id: "vistas", title: "Vistas em escala", description: "Da foto, da planta ou do modelo 3D à imagem onde tudo pode ser medido." },
   { id: "mapa", title: "Mapa de danos", description: "Desenhar, contornar com IA, revisar sugestões e editar cada dano." },

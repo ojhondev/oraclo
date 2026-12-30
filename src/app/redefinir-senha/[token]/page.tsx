@@ -12,7 +12,7 @@ export default async function ResetPage({ params }: PageProps<"/redefinir-senha/
   if (!r) {
     return (
       <AuthShell eyebrow="Acesso" title="Link expirado." description="Este link de nova senha expirou ou já foi usado. Links valem por 1 hora." footer={<Link href="/login" className="font-medium text-foreground underline underline-offset-4">Voltar ao login</Link>}>
-        <Link href="/esqueci-senha" className="grid h-11 place-items-center rounded-full bg-primary text-[14px] font-medium text-primary-foreground">Pedir um novo link</Link>
+        <Link href="/esqueci-senha" className="grid h-11 place-items-center rounded-full bg-primary text-[15px] font-medium text-primary-foreground">Pedir um novo link</Link>
       </AuthShell>
     );
   }

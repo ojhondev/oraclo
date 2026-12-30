@@ -189,7 +189,7 @@ export function CompareView({
     <img src={a.url} alt={a.name} draggable={false} className="absolute top-0 left-0 max-w-none" style={{ width: a.width, height: a.height }} />
   );
   const imgB = (clip?: string) => (
-    <div className="absolute top-0 left-0 overflow-hidden bg-[#141413]" style={{ width: a.width, height: a.height, clipPath: clip }}>
+    <div className="absolute top-0 left-0 overflow-hidden bg-[#142127]" style={{ width: a.width, height: a.height, clipPath: clip }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={b.url}
@@ -271,8 +271,8 @@ export function CompareView({
           </Link>
         </Button>
         <div className="mr-auto grid min-w-0 leading-tight">
-          <span className="truncate text-[11.5px] text-muted-foreground">{siteName}</span>
-          <span className="truncate text-[16px] font-medium">Comparar vistorias</span>
+          <span className="truncate text-[13px] text-muted-foreground">{siteName}</span>
+          <span className="truncate text-[17px] font-semibold tracking-[-0.025em]">Comparar vistorias</span>
         </div>
         <div className="flex min-w-0 flex-wrap items-center gap-1.5">
           <div className="w-60 min-w-0 2xl:w-72">
@@ -285,7 +285,7 @@ export function CompareView({
             <SimpleSelect options={vistas.filter((v) => v.id !== a.id).map((v) => ({ value: v.id, label: `Depois: ${v.label}` }))} value={b.id} onValueChange={(v) => go(a.id, v)} />
           </div>
         </div>
-        <div className="flex rounded-full border p-0.5 text-[12.5px]" role="radiogroup" aria-label="Modo">
+        <div className="flex rounded-full bg-muted p-1 text-[14px]" role="radiogroup" aria-label="Modo">
           {(
             [
               ["cortina", "Cortina"],
@@ -298,7 +298,7 @@ export function CompareView({
               role="radio"
               aria-checked={mode === m}
               onClick={() => mode !== m && setMode(m)}
-              className={cn("rounded-full px-3 py-1", mode === m ? "bg-foreground font-medium text-background" : "text-muted-foreground hover:text-foreground")}
+              className={cn("rounded-full px-3.5 py-1.5 font-semibold", mode === m ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground")}
             >
               {label}
             </button>
@@ -317,7 +317,7 @@ export function CompareView({
       <div className="flex min-h-0 flex-1">
         <div className="flex min-w-0 flex-1 flex-col">
           {!alignment && mode !== "alinhar" && (
-            <p className="border-b bg-muted px-4 py-2 text-[12.5px] text-muted-foreground">
+            <p className="border-b bg-muted px-4 py-2 text-[13.5px] text-muted-foreground">
               Prévia sem alinhamento (só pela escala). Para comparar os danos,{" "}
               <button onClick={() => setMode("alinhar")} className="font-medium text-foreground underline-offset-4 hover:underline">
                 alinhe as vistas com 4 pontos
@@ -391,16 +391,16 @@ export function CompareView({
         </div>
 
         {/* no celular o painel vira uma gaveta que sobe */}
-        {panelOpen && <button aria-label="Fechar painel" onClick={() => setPanelOpen(false)} className="fixed inset-0 z-30 bg-black/40 lg:hidden" />}
+        {panelOpen && <button aria-label="Fechar painel" onClick={() => setPanelOpen(false)} className="fixed inset-0 z-30 bg-[#142127]/50 lg:hidden" />}
         <aside
           className={cn(
-            "thin-scroll w-80 shrink-0 overflow-y-auto border-l bg-background 2xl:w-96",
-            "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:max-h-[75svh] max-lg:w-full max-lg:rounded-t-3xl max-lg:border-t max-lg:border-l-0 max-lg:pb-[env(safe-area-inset-bottom)] max-lg:shadow-2xl max-lg:transition-transform",
+            "thin-scroll w-[336px] shrink-0 overflow-y-auto border-l bg-background lg:pb-20 2xl:w-96",
+            "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:max-h-[75svh] max-lg:w-full max-lg:rounded-t-3xl max-lg:border-t max-lg:border-l-0 max-lg:pb-[env(safe-area-inset-bottom)] max-lg:transition-transform",
             !panelOpen && "max-lg:invisible max-lg:translate-y-full",
           )}
         >
           <div className="grid min-w-0 gap-5 p-4 pb-16">
-            <p className={cn("rounded-lg px-3 py-2 text-[12.5px]", alignment ? "bg-muted" : "border border-dashed text-muted-foreground")}>{quality}</p>
+            <p className={cn("rounded-lg px-3 py-2 text-[13.5px]", alignment ? "bg-muted" : "border border-dashed text-muted-foreground")}>{quality}</p>
 
             {mode === "alinhar" ? (
               <AlignPanel
@@ -423,16 +423,16 @@ export function CompareView({
             ) : (
               <>
                 <section>
-                  <p className="label mb-2">O que mudou</p>
+                  <p className="mb-3 text-[20px] font-semibold tracking-[-0.03em]">O que mudou</p>
                   <ul className="grid gap-1.5">
                     {ORDER.map((s) => (
-                      <li key={s} className="flex items-start gap-2.5 text-[13px]" title={STATUS[s].hint}>
+                      <li key={s} className="flex items-start gap-2.5 text-[15px]" title={STATUS[s].hint}>
                         <span className="mt-1 size-2.5 shrink-0 rounded-full" style={{ background: STATUS[s].color }} />
                         <span className="min-w-0 flex-1">
                           {STATUS[s].label}
-                          <span className="block text-[11.5px] leading-snug text-muted-foreground">{STATUS[s].hint}</span>
+                          <span className="block text-[13px] leading-snug text-muted-foreground">{STATUS[s].hint}</span>
                         </span>
-                        <span className="font-medium tabular-nums">{diff.counts[s]}</span>
+                        <span className="h-display text-[26px] tabular-nums">{diff.counts[s]}</span>
                       </li>
                     ))}
                   </ul>
@@ -441,9 +441,9 @@ export function CompareView({
                 {byType.length > 0 && (
                   <section className="min-w-0">
                     <p className="label mb-1">Quantitativos (área comum)</p>
-                    <table className="w-full table-fixed text-[12.5px]">
+                    <table className="w-full table-fixed text-[13.5px]">
                       <thead>
-                        <tr className="text-left text-[11px] text-muted-foreground">
+                        <tr className="text-left text-[12px] text-muted-foreground">
                           <th className="py-1 font-normal">Tipo</th>
                           <th className="w-[5.5rem] py-1 text-right font-normal">Antes</th>
                           <th className="w-[5.5rem] py-1 text-right font-normal">Depois</th>
@@ -489,7 +489,7 @@ export function CompareView({
                             <span className="min-w-0 flex-1 truncate text-[13px]" title={c.type.name}>
                               {c.type.name}
                             </span>
-                            <span className="shrink-0 text-[11.5px] text-muted-foreground">
+                            <span className="shrink-0 text-[12px] text-muted-foreground">
                               {c.status === "novo"
                                 ? "novo"
                                 : c.status === "sumiu"
@@ -507,7 +507,7 @@ export function CompareView({
                   </section>
                 )}
 
-                <p className="text-[11.5px] leading-snug text-muted-foreground">
+                <p className="text-[12px] leading-snug text-muted-foreground">
                   Só entra o que aparece nas duas vistas. Os danos são casados pela posição e pela categoria (fissura com trinca, umidade com umidade).
                   Confira na imagem antes de concluir: sombra, ângulo e resolução mudam o que a foto mostra.
                 </p>
@@ -517,7 +517,7 @@ export function CompareView({
         </aside>
       </div>
       <div className="shrink-0 border-t bg-background px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
-        <Button variant="secondary" className="h-11 w-full" onClick={() => setPanelOpen(true)}>
+        <Button className="h-12 w-full" onClick={() => setPanelOpen(true)}>
           O que mudou
         </Button>
       </div>
@@ -635,7 +635,7 @@ function Stage({
       {labels && (
         <div className="pointer-events-none absolute inset-x-3 top-3 flex justify-between gap-2">
           {labels.map((l) => (
-            <span key={l} className="rounded-full bg-black/65 px-2.5 py-1 text-[12px] text-white backdrop-blur">
+            <span key={l} className="rounded-full bg-[#142127]/90 px-2.5 py-1 text-[12px] text-white">
               {l}
             </span>
           ))}
@@ -711,21 +711,21 @@ function AlignPanel({
   return (
     <section className="grid gap-3">
       <div>
-        <p className="label">Alinhar as vistas</p>
-        <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
+        <p className="text-[20px] font-semibold tracking-[-0.03em]">Alinhar as vistas</p>
+        <p className="mt-1 text-[13.5px] leading-relaxed text-muted-foreground">
           Marque pontos iguais nas duas imagens: cantos de janelas, de portas, de cornijas. Use pelo menos 4, espalhados pela fachada (não
           todos numa linha). A rodinha do mouse aproxima; arraste para mover.
         </p>
       </div>
       {canEdit ? (
-        <p className="rounded-lg border border-dashed px-3 py-2 text-[12.5px]">
+        <p className="rounded-lg border border-dashed px-3 py-2 text-[13.5px]">
           Par {pairs.length + 1}: clique {next}.
         </p>
       ) : (
-        <p className="text-[12.5px] text-muted-foreground">Somente técnicos e administradores alinham vistas.</p>
+        <p className="text-[13.5px] text-muted-foreground">Somente técnicos e administradores alinham vistas.</p>
       )}
       {pairs.length > 0 && (
-        <ul className="grid gap-0.5 text-[12.5px]">
+        <ul className="grid gap-0.5 text-[13.5px]">
           {pairs.map((p, i) => {
             const err = live ? (() => {
               const [mx, my] = mapPoints(live, [p.b])[0]!;
@@ -733,7 +733,7 @@ function AlignPanel({
             })() : null;
             return (
               <li key={i} className="flex items-center gap-2">
-                <span className="grid size-5 place-items-center rounded-full bg-foreground text-[10.5px] font-bold text-background">{i + 1}</span>
+                <span className="grid size-5 place-items-center rounded-full bg-foreground text-[11.5px] font-bold text-background">{i + 1}</span>
                 <span className="flex-1 text-muted-foreground tabular-nums">
                   {err == null ? "—" : mmPerPixel ? `erro ${fmtMm(err * mmPerPixel)}` : `erro ${err.toFixed(1)} px`}
                 </span>
@@ -748,7 +748,7 @@ function AlignPanel({
         </ul>
       )}
       {liveRms != null && (
-        <p className="text-[12.5px]">
+        <p className="text-[13.5px]">
           Erro médio: <b className="font-medium">{mmPerPixel ? fmtMm(liveRms * mmPerPixel) : `${liveRms.toFixed(1)} px`}</b>
           {pairs.length < 4 && <span className="text-muted-foreground"> · com {pairs.length} pares a perspectiva não é corrigida</span>}
           {pairs.length === 4 && <span className="text-muted-foreground"> · com 4 pares o erro é sempre zero: um 5º par confere o alinhamento</span>}

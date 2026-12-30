@@ -28,11 +28,11 @@ export function ImportModelForm({
         start(() => action(campaignId, fd));
       }}
     >
-      <label className="grid gap-1 text-[13px]">
+      <label className="grid gap-1 text-[14px]">
         <span className="text-muted-foreground">Vistoria</span>
         <SimpleSelect options={campaigns} value={campaignId} onValueChange={setCampaignId} />
       </label>
-      <label className="grid gap-1 text-[13px]">
+      <label className="grid gap-1 text-[14px]">
         <span className="text-muted-foreground">Área (opcional)</span>
         <SimpleSelect options={elements} value={elementId || "__none"} onValueChange={setElementId} allowNone noneLabel="Nenhuma" />
       </label>

@@ -19,8 +19,8 @@ type Result = { error?: string; ok?: string; link?: string } | null;
 function CopyLink({ link }: { link: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div className="flex items-center gap-2 rounded-xl border bg-muted/50 p-1.5 pl-3">
-      <code className="min-w-0 flex-1 truncate text-[12.5px]">{link}</code>
+    <div className="flex items-center gap-2 rounded-xl bg-sand p-2 pl-4">
+      <code className="min-w-0 flex-1 truncate text-[13.5px]">{link}</code>
       <Button
         size="sm"
         variant="secondary"
@@ -38,10 +38,10 @@ function CopyLink({ link }: { link: string }) {
 
 function Feedback({ r }: { r: Result }) {
   if (!r) return null;
-  if (r.error) return <p className="text-sm text-destructive">{r.error}</p>;
+  if (r.error) return <p className="text-[15px] text-destructive">{r.error}</p>;
   return (
     <div className="grid gap-2">
-      {r.ok && <p className="text-sm">{r.ok}</p>}
+      {r.ok && <p className="text-[15px]">{r.ok}</p>}
       {r.link && <CopyLink link={r.link} />}
     </div>
   );
@@ -76,18 +76,18 @@ export function MemberRow({ member, isMe, canManage }: { member: Member; isMe: b
       else if (r?.ok) toast.success(r.ok);
     });
   return (
-    <li className="grid gap-2 px-5 py-3">
+    <li className="grid gap-2 px-5 py-4 sm:px-7">
       <div className="flex flex-wrap items-center gap-3">
-        <Avatar className="size-9">
-          <AvatarFallback className="bg-primary text-[11px] text-primary-foreground">{initials(member.name)}</AvatarFallback>
+        <Avatar className="size-11">
+          <AvatarFallback className="bg-peach text-[13px] font-bold text-foreground">{initials(member.name)}</AvatarFallback>
         </Avatar>
         <div className="grid min-w-0 flex-1 leading-tight max-sm:basis-[calc(100%-3rem)]">
-          <span className="flex items-center gap-2 truncate text-[14.5px]">
+          <span className="flex items-center gap-2 truncate text-[16px] font-semibold tracking-[-0.02em]">
             {member.name}
-            {isMe && <span className="text-[12px] text-muted-foreground">(você)</span>}
+            {isMe && <span className="text-[13px] text-muted-foreground">(você)</span>}
             {!member.active && <Badge variant="outline">desativado</Badge>}
           </span>
-          <span className="truncate text-[12.5px] text-muted-foreground">
+          <span className="truncate text-[13.5px] text-muted-foreground">
             {member.email}
             {member.professionalId && ` · ${member.professionalId}`}
           </span>
@@ -98,7 +98,7 @@ export function MemberRow({ member, isMe, canManage }: { member: Member; isMe: b
               options={roleOptions}
               value={member.role}
               onValueChange={(v) => run(() => updateMemberRole(member.id, v))}
-              className="h-8 w-44"
+              className="h-10 w-44"
             />
             <Button size="icon-sm" variant="ghost" title="Gerar link de nova senha" aria-label="Gerar link de nova senha" onClick={() => run(() => issueResetLink(member.id))}>
               <KeyRound />
@@ -120,7 +120,7 @@ export function MemberRow({ member, isMe, canManage }: { member: Member; isMe: b
       </div>
       {result?.link && (
         <div className="grid gap-1.5 sm:pl-12">
-          <p className="text-[13px]">{result.ok}</p>
+          <p className="text-[14px]">{result.ok}</p>
           <CopyLink link={result.link} />
         </div>
       )}
@@ -133,11 +133,11 @@ export function InviteRow({ invite }: { invite: { id: string; email: string; rol
   const [result, setResult] = useState<Result>(null);
   const days = invite.daysLeft;
   return (
-    <li className="grid gap-2 px-5 py-3">
+    <li className="grid gap-2 px-5 py-4 sm:px-7">
       <div className="flex flex-wrap items-center gap-3">
         <div className="grid min-w-0 flex-1 leading-tight max-sm:basis-[calc(100%-3rem)]">
-          <span className="truncate text-[14.5px]">{invite.email}</span>
-          <span className="text-[12.5px] text-muted-foreground">
+          <span className="truncate text-[16px] font-semibold tracking-[-0.02em]">{invite.email}</span>
+          <span className="text-[13.5px] text-muted-foreground">
             {roles[invite.role]} · expira em {days} dia{days === 1 ? "" : "s"}
           </span>
         </div>

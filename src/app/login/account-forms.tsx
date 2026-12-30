@@ -10,7 +10,7 @@ import { acceptInvite, requestPasswordReset, resetPassword } from "./account-act
 
 function Submit({ pending, children }: { pending: boolean; children: React.ReactNode }) {
   return (
-    <Button type="submit" size="lg" className="mt-2 h-11 rounded-[10px]" disabled={pending}>
+    <Button type="submit" size="lg" variant="brand" className="mt-2 w-full" disabled={pending}>
       {pending && <Loader2 className="animate-spin" />}
       {children}
     </Button>
@@ -23,11 +23,11 @@ export function AcceptInviteForm({ token, email }: { token: string; email: strin
     <form action={action} className="grid gap-4">
       <div className="grid gap-1.5">
         <Label>E-mail</Label>
-        <Input value={email} readOnly disabled className="h-11 rounded-xl" />
+        <Input value={email} readOnly disabled className="h-12" />
       </div>
       <TextField id="name" label="Seu nome completo" autoComplete="name" />
       <TextField id="password" label="Crie uma senha" type="password" autoComplete="new-password" minLength={8} />
-      {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
+      {state?.error && <p role="alert" className="text-[15px] font-medium text-destructive">{state.error}</p>}
       <Submit pending={pending}>Entrar na equipe</Submit>
     </form>
   );
@@ -35,11 +35,11 @@ export function AcceptInviteForm({ token, email }: { token: string; email: strin
 
 export function ForgotForm() {
   const [state, action, pending] = useActionState(requestPasswordReset, null);
-  if (state?.ok) return <p className="text-[14px] leading-relaxed">{state.ok}</p>;
+  if (state?.ok) return <p className="text-[15px] leading-relaxed">{state.ok}</p>;
   return (
     <form action={action} className="grid gap-4">
       <TextField id="email" label="E-mail da sua conta" type="email" autoComplete="email" />
-      {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
+      {state?.error && <p role="alert" className="text-[15px] font-medium text-destructive">{state.error}</p>}
       <Submit pending={pending}>Enviar link</Submit>
     </form>
   );
@@ -51,7 +51,7 @@ export function ResetForm({ token }: { token: string }) {
     <form action={action} className="grid gap-4">
       <TextField id="password" label="Nova senha" type="password" autoComplete="new-password" minLength={8} />
       <TextField id="confirm" label="Repita a nova senha" type="password" autoComplete="new-password" minLength={8} />
-      {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
+      {state?.error && <p role="alert" className="text-[15px] font-medium text-destructive">{state.error}</p>}
       <Submit pending={pending}>Salvar e entrar</Submit>
     </form>
   );

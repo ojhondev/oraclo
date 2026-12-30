@@ -456,7 +456,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
         ) : (
           <>
             {demo ? (
-              <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card px-3 py-2 text-[13px]">
+              <div className="flex flex-wrap items-center gap-2 rounded-2xl border bg-card px-3 py-2 text-[13px]">
                 <Target className="size-4 shrink-0" />
                 <span className="min-w-0 flex-1">
                   Arraste cada ponto branco até um <b className="font-medium">alvo tracejado</b> — os cantos da fachada da igreja. Ao chegar perto, ele encaixa.
@@ -473,7 +473,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
             )}
 
             {/* ferramentas */}
-            <div className="flex flex-wrap items-center gap-1 rounded-xl border bg-card p-1" role="radiogroup" aria-label="Ferramenta">
+            <div className="flex flex-wrap items-center gap-1 rounded-2xl border bg-card p-1" role="radiogroup" aria-label="Ferramenta">
               {TOOLS.map((t) => (
                 <button
                   key={t.id}
@@ -553,7 +553,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
               </svg>
               {loupeAt && hover && <Loupe img={img} p={loupeAt} right={hover.left} />}
             </div>
-            {demo && <p className="text-[11.5px] text-muted-foreground">{demo.credit}</p>}
+            {demo && <p className="text-[12px] text-muted-foreground">{demo.credit}</p>}
             <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-muted-foreground">
               <span>
                 Foto {W} × {H} px · cantos: {ordered.map((_, i) => LABELS[i]).join(", ")}
@@ -575,14 +575,14 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
 
             {/* resultado */}
             {sol && (
-              <section className="grid gap-3 rounded-xl border bg-card p-3">
+              <section className="grid gap-3 rounded-2xl border bg-card p-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-[13px] font-medium">Resultado</p>
                   <div className="ml-auto flex rounded-lg bg-muted p-0.5 text-[12px]" role="radiogroup" aria-label="Recorte">
-                    <button type="button" role="radio" aria-checked={mode === "ref"} onClick={() => setMode("ref")} className={cn("rounded-md px-2.5 py-1", mode === "ref" && "bg-background font-medium shadow-sm")}>
+                    <button type="button" role="radio" aria-checked={mode === "ref"} onClick={() => setMode("ref")} className={cn("rounded-md px-2.5 py-1", mode === "ref" && "bg-background font-medium")}>
                       Só o retângulo
                     </button>
-                    <button type="button" role="radio" aria-checked={mode === "parede"} onClick={useWholeWall} className={cn("rounded-md px-2.5 py-1", mode === "parede" && "bg-background font-medium shadow-sm")}>
+                    <button type="button" role="radio" aria-checked={mode === "parede"} onClick={useWholeWall} className={cn("rounded-md px-2.5 py-1", mode === "parede" && "bg-background font-medium")}>
                       Parede inteira
                     </button>
                   </div>
@@ -597,12 +597,12 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
                         ["b", "Abaixo"],
                       ] as const
                     ).map(([k, label]) => (
-                      <label key={k} className="grid gap-1 text-[11.5px] text-muted-foreground">
+                      <label key={k} className="grid gap-1 text-[12px] text-muted-foreground">
                         {label} (m)
                         <Input inputMode="decimal" className="h-8 text-[13px]" value={margins[k]} onChange={(e) => setMargins((m) => ({ ...m, [k]: e.target.value }))} />
                       </label>
                     ))}
-                    <p className="col-span-4 text-[11.5px] text-muted-foreground">
+                    <p className="col-span-4 text-[12px] text-muted-foreground">
                       Quanto a vista se estende além do retângulo de referência (tracejado). Elementos fora do plano da parede
                       (outras fachadas, telhados, céu) saem deformados — reduza as margens para cortá-los.
                     </p>
@@ -643,7 +643,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
           <Input ref={nameRef} id="name" name="name" required placeholder="Ex.: Fachada principal" />
         </Field>
         {demo && (
-          <div className="rounded-xl border bg-card px-3 py-2.5 text-[12.5px]">
+          <div className="rounded-2xl border bg-card px-3 py-2.5 text-[12.5px]">
             <p className="font-medium">Medidas da fachada (trena)</p>
             <p className="text-muted-foreground">
               Largura <b className="font-medium text-foreground">{String(demo.widthM).replace(".", ",")} m</b> · altura{" "}
@@ -684,7 +684,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
           <section className="grid gap-3 rounded-xl border p-3">
             <div>
               <p className="text-[13px] font-medium">Precisão profissional</p>
-              <p className="text-[11.5px] text-muted-foreground">Opcional, mas recomendado para laudos: confere a escala, ajusta por mínimos quadrados e corrige a lente.</p>
+              <p className="text-[12px] text-muted-foreground">Opcional, mas recomendado para laudos: confere a escala, ajusta por mínimos quadrados e corrige a lente.</p>
             </div>
 
             {/* conferências */}
@@ -695,7 +695,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
                   <Plus /> Adicionar
                 </Button>
               </div>
-              {checks.length === 0 && <p className="text-[11.5px] text-muted-foreground">Meça com trena algo que apareça na foto (uma porta) e marque as duas pontas: o erro real aparece aqui.</p>}
+              {checks.length === 0 && <p className="text-[12px] text-muted-foreground">Meça com trena algo que apareça na foto (uma porta) e marque as duas pontas: o erro real aparece aqui.</p>}
               {checks.map((c, i) => {
                 const r = sol?.checks[checks.slice(0, i).filter((x) => x.b && num(x.m) > 0).length];
                 const valid = !!c.b && num(c.m) > 0;
@@ -732,7 +732,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
                   <Plus /> Adicionar
                 </Button>
               </div>
-              {controls.length === 0 && <p className="text-[11.5px] text-muted-foreground">Pontos com posição medida (x, y em metros, a partir do canto superior esquerdo). Com 5 ou mais pontos, o ajuste mostra o erro de cada um.</p>}
+              {controls.length === 0 && <p className="text-[12px] text-muted-foreground">Pontos com posição medida (x, y em metros, a partir do canto superior esquerdo). Com 5 ou mais pontos, o ajuste mostra o erro de cada um.</p>}
               {controls.map((c, i) => (
                 <div key={i} className="flex items-center gap-1.5 text-[12px]">
                   <span className="w-6 shrink-0 font-medium text-pink-400">P{i + 5}</span>
@@ -760,7 +760,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
                 </Button>
               </div>
               {lines.length === 0 ? (
-                <p className="text-[11.5px] text-muted-foreground">Marque 2 ou 3 arestas retas, de preferência perto das bordas da foto, para corrigir o encurvamento da lente.</p>
+                <p className="text-[12px] text-muted-foreground">Marque 2 ou 3 arestas retas, de preferência perto das bordas da foto, para corrigir o encurvamento da lente.</p>
               ) : (
                 <div className="flex flex-wrap items-center gap-2 text-[12px]">
                   <label className="flex items-center gap-1.5">
@@ -785,7 +785,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
 
         {/* precisão */}
         {sol && q && (
-          <div className="grid gap-1 rounded-xl border bg-card px-3 py-2.5 text-[12.5px]" data-tour="precisao">
+          <div className="grid gap-1 rounded-2xl border bg-card px-3 py-2.5 text-[12.5px]" data-tour="precisao">
             <div className="flex items-baseline justify-between gap-2">
               <span className="font-medium">Precisão estimada</span>
               <span className="text-[15px] font-medium tabular-nums">{fmtPrecision(sol.precisionMm)}</span>
@@ -795,7 +795,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
               {q.label}
               <span className="text-muted-foreground">· 95% de confiança</span>
             </p>
-            <p className="text-[11.5px] text-muted-foreground">
+            <p className="text-[12px] text-muted-foreground">
               {sol.checkRmsMm != null
                 ? `Medida em ${sol.checks.length} conferência(s): erro médio ${Math.round(sol.checkRmsMm)} mm.`
                 : "Sem conferência: estimada só pela marcação dos pontos. Adicione uma medida de conferência para medir o erro real."}
@@ -803,7 +803,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
               {sol.residualRmsMm != null ? ` Ajuste com ${4 + controls.filter((c) => c.x.trim() && c.y.trim()).length} pontos (resíduo ${Math.round(sol.residualRmsMm)} mm).` : ""}
             </p>
             {sol.suspects.length > 0 && (
-              <p className="rounded-lg bg-destructive/10 px-2.5 py-1.5 text-[11.5px] leading-snug text-destructive">
+              <p className="rounded-lg bg-destructive/10 px-2.5 py-1.5 text-[12px] leading-snug text-destructive">
                 {sol.suspects.map((i) => (i < 4 ? ["o canto superior esquerdo", "o canto superior direito", "o canto inferior direito", "o canto inferior esquerdo"][i] : `o ponto P${i + 1}`)).join(", ")} parece mal marcado: sem ele, os demais pontos se ajustam bem melhor. Confira a posição na foto e a medida digitada.
               </p>
             )}
@@ -820,7 +820,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
             <Link href={`/bens/${siteId}`}>Cancelar</Link>
           </Button>
         </div>
-        <p className="text-[11.5px] text-muted-foreground">A correção vale para o plano da parede: elementos salientes (marquises, beirais) ficam levemente deslocados.</p>
+        <p className="text-[12px] text-muted-foreground">A correção vale para o plano da parede: elementos salientes (marquises, beirais) ficam levemente deslocados.</p>
       </div>
     </form>
   );
@@ -856,7 +856,7 @@ function Loupe({ img, p, right }: { img: HTMLImageElement; p: Pt; right: boolean
   return (
     <div className={cn("pointer-events-none absolute top-2 overflow-hidden rounded-full border-2 border-white shadow-xl", right ? "right-2" : "left-2")}>
       <canvas ref={ref} width={SIZE} height={SIZE} className="block" />
-      <span className="absolute inset-x-0 bottom-2 text-center text-[10px] text-white tabular-nums [text-shadow:0_0_3px_black]">
+      <span className="absolute inset-x-0 bottom-2 text-center text-[11px] text-white tabular-nums [text-shadow:0_0_3px_black]">
         {Math.round(p[0])}, {Math.round(p[1])}
       </span>
     </div>

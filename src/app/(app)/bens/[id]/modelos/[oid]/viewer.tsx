@@ -103,7 +103,7 @@ export function ModelViewer({
   const [scale, setScale] = useState<ModelScale | null>(output.meta?.scale ?? null);
   const [realM, setRealM] = useState("");
   const [savingScale, setSavingScale] = useState(false);
-  /** Metros por unidade do modelo: 1 enquanto não calibrado (o ArchRay presume metros). */
+  /** Metros por unidade do modelo: 1 enquanto não calibrado (o HubScan presume metros). */
   const k = scale?.factor ?? 1;
   // fotogrametria sem marcador sai em escala arbitrária: não dá para presumir metros
   const fromMotor = output.meta?.source === "motor";
@@ -721,7 +721,7 @@ export function ModelViewer({
             <button
               key={k}
               onClick={() => setTool(k)}
-              className={cn("flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px]", tool === k ? "bg-card shadow-sm ring-1 ring-border" : "text-muted-foreground hover:text-foreground")}
+              className={cn("flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px]", tool === k ? "bg-card ring-1 ring-border" : "text-muted-foreground hover:text-foreground")}
             >
               <Icon className="size-3.5" /> {label}
             </button>
@@ -743,7 +743,7 @@ export function ModelViewer({
             onPointerUp={pick}
             onDoubleClick={recenter}
           />
-          <div className="absolute top-3 left-1/2 flex -translate-x-1/2 gap-0.5 rounded-full bg-black/65 p-1 text-[12.5px] text-white">
+          <div className="absolute top-3 left-1/2 flex -translate-x-1/2 gap-0.5 rounded-full bg-[#142127]/90 p-1 text-[12.5px] text-white">
             {VIEWS.map((v) => (
               <button key={v.id} onClick={() => goTo(v.id)} className="h-8 rounded-full px-3 hover:bg-white/20">
                 {v.label}
@@ -752,7 +752,7 @@ export function ModelViewer({
           </div>
           {progress != null && (
             <div className="absolute inset-0 grid place-items-center text-[14px] text-white">
-              <span className="flex items-center gap-2 rounded-full bg-black/70 px-4 py-2">
+              <span className="flex items-center gap-2 rounded-full bg-[#142127]/90 px-4 py-2">
                 <Loader2 className="size-4 animate-spin" /> Carregando modelo… {progress}%
               </span>
             </div>
@@ -762,7 +762,7 @@ export function ModelViewer({
               onClick={() => setTool("medir")}
               className={cn(
                 "absolute top-3 left-3 z-10 flex max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-medium",
-                scaleState.tone === "ok" ? "bg-emerald-600 text-white" : scaleState.tone === "warn" ? "bg-amber-400 text-black" : "bg-black/65 text-white",
+                scaleState.tone === "ok" ? "bg-emerald-600 text-white" : scaleState.tone === "warn" ? "bg-amber-400 text-black" : "bg-[#142127]/90 text-white",
               )}
               title="Ver ou ajustar a escala"
             >
@@ -790,7 +790,7 @@ export function ModelViewer({
             </div>
           )}
           {info && (
-            <div className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/65 px-3 py-1.5 text-[12px] text-white">
+            <div className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-[#142127]/90 px-3 py-1.5 text-[12px] text-white">
               {info.count.toLocaleString("pt-BR")} {output.format === "glb" ? "vértices" : "pontos"}
               {info.total > info.count && ` (de ${info.total.toLocaleString("pt-BR")})`} · {nf(info.dims[0] * k, 1)} × {nf(info.dims[1] * k, 1)} × {nf(info.dims[2] * k, 1)} m
             </div>
@@ -833,7 +833,7 @@ export function ModelViewer({
                 </label>
               )}
               {!scale && info && Math.max(...info.dims) > 2000 && (
-                <p className="rounded-lg bg-muted p-3">As dimensões parecem grandes demais — o arquivo pode estar em milímetros. O ArchRay considera metros.</p>
+                <p className="rounded-xl bg-muted p-3">As dimensões parecem grandes demais — o arquivo pode estar em milímetros. O HubScan considera metros.</p>
               )}
             </div>
           )}
@@ -852,7 +852,7 @@ export function ModelViewer({
                       const current = i === Math.min(2, measure.length);
                       return (
                         <li key={s} className={cn("flex gap-2", current ? "text-foreground" : "text-muted-foreground")}>
-                          <span className={cn("grid size-5 shrink-0 place-items-center rounded-full border text-[11px]", (done || current) && "border-foreground", done && "bg-foreground text-background")}>
+                          <span className={cn("grid size-5 shrink-0 place-items-center rounded-full border text-[12px]", (done || current) && "border-foreground", done && "bg-foreground text-background")}>
                             {i + 1}
                           </span>
                           <span className={cn(current && "font-medium")}>{s}</span>
@@ -878,7 +878,7 @@ export function ModelViewer({
                 <p className="font-medium">Escala do modelo</p>
                 {scale?.source === "marcador" ? (
                   <p className="text-muted-foreground">
-                    Calculada sozinha pelo marcador ArchRay ({scale.markers} {scale.markers === 1 ? "quadrado" : "quadrados"} em {scale.images} quadros
+                    Calculada sozinha pelo marcador HubScan ({scale.markers} {scale.markers === 1 ? "quadrado" : "quadrados"} em {scale.images} quadros
                     {scale.spread != null && <>, medidas independentes divergindo {nf(scale.spread * 100, 1)}%</>}).{" "}
                     {scale.doubtful ? "A divergência está alta: confira medindo algo com trena e recalibre se precisar." : "Para conferir, meça algo conhecido com a ferramenta acima."}
                   </p>
@@ -893,7 +893,7 @@ export function ModelViewer({
                   </p>
                 ) : (
                   <p className="text-muted-foreground">
-                    Sem calibração: o ArchRay presume que o arquivo está em metros. Meça algo de tamanho conhecido (um vão de porta, por exemplo) e informe a medida real.
+                    Sem calibração: o HubScan presume que o arquivo está em metros. Meça algo de tamanho conhecido (um vão de porta, por exemplo) e informe a medida real.
                   </p>
                 )}
                 {canEdit ? (
@@ -927,7 +927,7 @@ export function ModelViewer({
               <ol className="grid gap-1.5">
                 {["Canto inferior esquerdo da fachada", "Canto inferior direito", "Um ponto na altura do topo"].map((s, i) => (
                   <li key={s} className={cn("flex items-center gap-2", orthoPts.length > i ? "text-foreground" : "text-muted-foreground")}>
-                    <span className={cn("grid size-5 place-items-center rounded-full border text-[11px]", orthoPts.length > i && "border-foreground bg-foreground text-background")}>{i + 1}</span>
+                    <span className={cn("grid size-5 place-items-center rounded-full border text-[12px]", orthoPts.length > i && "border-foreground bg-foreground text-background")}>{i + 1}</span>
                     {s}
                   </li>
                 ))}

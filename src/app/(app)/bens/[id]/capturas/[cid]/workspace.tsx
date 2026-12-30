@@ -132,8 +132,8 @@ export function CaptureWorkspace({
   return (
     <div className="mx-auto grid w-full max-w-2xl gap-4">
       {/* status do envio — sempre visível */}
-      <div className="sticky top-14 z-20 -mx-1 rounded-2xl border bg-card/95 px-4 py-3 backdrop-blur lg:top-2">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13.5px]">
+      <div className="sticky top-14 z-20 -mx-1 rounded-2xl border bg-card/95 px-4 py-3 lg:top-2">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14.5px]">
           <span className="font-medium tabular-nums">{total} {capture.mode === "video" ? "quadros" : "fotos"}</span>
           <span className="text-muted-foreground tabular-nums">{uploaded} enviadas</span>
           {up.pending > 0 && (
@@ -144,7 +144,7 @@ export function CaptureWorkspace({
           )}
         </div>
         {up.pending > 0 && (
-          <p className="mt-1 text-[12px] text-muted-foreground">
+          <p className="mt-1 text-[13px] text-muted-foreground">
             {up.online
               ? "Enviando. A tela fica acesa sozinha. Se precisar sair, pode fechar: o que faltar fica guardado no celular e você termina em "
               : "Sem conexão. Está tudo guardado no celular: continue gravando e envie depois, com Wi-Fi, em "}
@@ -155,7 +155,7 @@ export function CaptureWorkspace({
           </p>
         )}
         {up.error && (
-          <p className="mt-1 flex items-center gap-2 text-[12.5px]">
+          <p className="mt-1 flex items-center gap-2 text-[13.5px]">
             <span className="font-medium">Erro no envio:</span> {up.error}
             <button onClick={up.retry} className="ml-auto inline-flex items-center gap-1 underline">
               <RotateCw className="size-3" /> tentar de novo
@@ -169,8 +169,8 @@ export function CaptureWorkspace({
       {canCapture && (
         <section className="rounded-2xl border bg-card p-4 sm:p-5">
           <h2 className="text-[16px] font-medium">Filmar a fachada</h2>
-          <p className="mb-3 text-[13px] text-muted-foreground">
-            Grave andando devagar de ponta a ponta. O ArchRay guarda os quadros mais nítidos para gerar o modelo 3D. Não use zoom.
+          <p className="mb-3 text-[14px] text-muted-foreground">
+            Grave andando devagar de ponta a ponta. O HubScan guarda os quadros mais nítidos para gerar o modelo 3D. Não use zoom.
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
             <Button size="lg" className="h-12" onClick={() => setRecorder(true)}>
@@ -190,7 +190,7 @@ export function CaptureWorkspace({
         <details open={capture.mode !== "video"} className="group rounded-2xl border bg-card p-4 sm:p-5">
           <summary className="cursor-pointer list-none text-[15px] font-medium [&::-webkit-details-marker]:hidden">{capture.mode === "video" ? "Prefiro enviar fotos" : "Fotos de campo"}</summary>
           <div className="mt-2">
-          <p className="mb-3 text-[13px] text-muted-foreground">
+          <p className="mb-3 text-[14px] text-muted-foreground">
             Detalhes dos danos e fotos de frente das paredes. As fotos de frente podem virar vistas retificadas no projeto.
           </p>
           <div
@@ -211,7 +211,7 @@ export function CaptureWorkspace({
               <Images /> Da galeria
             </Button>
           </div>
-          <p className="mt-2 text-[12.5px] text-muted-foreground">
+          <p className="mt-2 text-[13.5px] text-muted-foreground">
             <b className="font-medium text-foreground">Câmera</b>: rápida, avisa se a foto ficou tremida.{" "}
             <b className="font-medium text-foreground">Foto em alta</b>: câmera do celular na resolução máxima.{" "}
             <b className="font-medium text-foreground">Da galeria</b>: fotos já tiradas — no computador, arraste para cá.
@@ -244,7 +244,7 @@ export function CaptureWorkspace({
                       <img src={f.url} alt="" loading="lazy" className="size-full object-cover" />
                     </a>
                   )}
-                  {blurry && <span className="absolute inset-x-0 bottom-0 bg-foreground text-center text-[10px] text-background">tremida</span>}
+                  {blurry && <span className="absolute inset-x-0 bottom-0 bg-foreground text-center text-[11.5px] text-background">tremida</span>}
                   {canEdit && (
                     <button
                       aria-label="Excluir foto"
@@ -275,7 +275,7 @@ export function CaptureWorkspace({
       {recorder && <VideoCamera total={total} pending={up.pending} onFrame={addFrame} onClose={() => setRecorder(false)} />}
       {camera && <GuidedCamera total={total} pending={up.pending} recent={recent} onShot={addShot} onClose={() => setCamera(false)} />}
       {!camera && up.pending > 0 && !up.online && (
-        <p className="flex items-center justify-center gap-2 text-[12.5px] text-muted-foreground">
+        <p className="flex items-center justify-center gap-2 text-[13.5px] text-muted-foreground">
           <CloudUpload className="size-3.5" /> As fotos não enviadas continuam salvas neste aparelho.
         </p>
       )}

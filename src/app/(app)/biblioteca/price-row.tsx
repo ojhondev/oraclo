@@ -20,7 +20,7 @@ export function PriceRow({ typeId, price, canEdit }: { typeId: string; price: Pr
 
   if (!canEdit) {
     return (
-      <p className="text-[12px] text-muted-foreground">
+      <p className="text-[13px] text-muted-foreground">
         {price.treatment || "Tratamento"} · <b className="font-medium text-foreground">R$ {toReais(price.priceCents)}</b>/{unitLabels[price.unit]}
       </p>
     );
@@ -40,28 +40,28 @@ export function PriceRow({ typeId, price, canEdit }: { typeId: string; price: Pr
   }
 
   return (
-    <div className="mt-1.5 grid gap-1.5">
+    <div className="mt-2 grid gap-2">
       <Input
         value={treatment}
         onChange={(e) => setTreatment(e.target.value)}
         placeholder="Tratamento (ex.: recomposição de reboco)"
-        className="h-8 text-[12.5px]"
+        className="h-10 text-[15px]"
         aria-label="Tratamento"
       />
       <div className="flex items-center gap-1.5">
-        <span className="text-[12px] text-muted-foreground">R$</span>
+        <span className="text-[13px] text-muted-foreground">R$</span>
         <Input
           value={value}
           onChange={(e) => setValue(e.target.value)}
           inputMode="decimal"
-          className="h-8 w-24 text-right text-[12.5px] tabular-nums"
+          className="h-10 w-28 text-right text-[15px] tabular-nums"
           aria-label="Preço unitário"
           onKeyDown={(e) => e.key === "Enter" && dirty && save()}
         />
         <select
           value={unit}
           onChange={(e) => setUnit(e.target.value as PriceUnit)}
-          className="h-8 rounded-md border bg-background px-1.5 text-[12.5px]"
+          className="h-10 rounded-xl border border-input bg-background px-2 text-[15px]"
           aria-label="Unidade"
         >
           {(Object.keys(unitLabels) as PriceUnit[]).map((u) => (
@@ -70,7 +70,7 @@ export function PriceRow({ typeId, price, canEdit }: { typeId: string; price: Pr
             </option>
           ))}
         </select>
-        {price.suggested && !dirty && <span className="text-[11px] text-muted-foreground">sugerido</span>}
+        {price.suggested && !dirty && <span className="text-[12.5px] text-muted-foreground">sugerido</span>}
         <div className="ml-auto flex gap-1">
           {!price.suggested && !dirty && (
             <Button

@@ -18,7 +18,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
       <div className="flex min-w-0 flex-1 flex-col">
         <MobileBar />
         <UpdatesBanner slug={latestPost.slug} text={latestPost.banner} />
-        {children}
+        <main className="flex min-w-0 flex-1 flex-col">{children}</main>
         <MobileTabBar user={user} recent={recent} />
       </div>
       <HelpCenter />

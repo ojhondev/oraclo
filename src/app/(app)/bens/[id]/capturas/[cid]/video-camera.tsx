@@ -16,7 +16,7 @@ const GUIDE: { icon: typeof QrCode; title: string; text: string; href?: string; 
   {
     icon: QrCode,
     title: "Prenda o marcador de escala",
-    text: "Folha impressa em tamanho real, lisa na parede na altura da cintura. Comece a gravar perto dela, de ângulos diferentes. Com ela o ArchRay mede a fachada sozinho; sem ela, você mede uma porta com trena depois.",
+    text: "Folha impressa em tamanho real, lisa na parede na altura da cintura. Comece a gravar perto dela, de ângulos diferentes. Com ela o HubScan mede a fachada sozinho; sem ela, você mede uma porta com trena depois.",
     href: "/marcador",
     link: "Imprimir o marcador",
   },
@@ -28,7 +28,7 @@ const GUIDE: { icon: typeof QrCode; title: string; text: string; href?: string; 
 ];
 
 /**
- * Gravação em tela cheia: o profissional filma a fachada andando, e o ArchRay guarda o quadro mais
+ * Gravação em tela cheia: o profissional filma a fachada andando, e o HubScan guarda o quadro mais
  * nítido de cada janela. A tela guia a captura: passos antes de gravar e instruções ao vivo.
  * O vídeo inteiro não é salvo.
  */
@@ -152,7 +152,7 @@ export function VideoCamera({ total, pending, onFrame, onClose }: { total: numbe
             <div className="h-1.5 overflow-hidden rounded-full bg-white/20">
               <div className={cn("h-full rounded-full transition-[width]", tip.tone === "done" ? "bg-emerald-400" : "bg-white")} style={{ width: `${pct}%` }} />
             </div>
-            <div className="grid grid-cols-[45fr_30fr_25fr] text-[11px] text-white/60">
+            <div className="grid grid-cols-[45fr_30fr_25fr] text-[12px] text-white/60">
               {COACH_STEPS.map((s, i) => (
                 <span key={s} className={cn(i === tip.step && "font-medium text-white")}>
                   {s}
@@ -168,7 +168,7 @@ export function VideoCamera({ total, pending, onFrame, onClose }: { total: numbe
 
       {/* guia antes de gravar */}
       {guide && !recording && (
-        <div className="absolute inset-0 z-20 overflow-y-auto bg-black/80 backdrop-blur-sm">
+        <div className="absolute inset-0 z-20 overflow-y-auto bg-black/80 ">
           <div className="mx-auto grid max-w-md gap-4 p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
             <div className="flex items-center justify-between">
               <p className="text-[20px] font-semibold">Como capturar</p>
@@ -207,7 +207,7 @@ export function VideoCamera({ total, pending, onFrame, onClose }: { total: numbe
       <div className="relative z-10 flex items-center justify-between gap-4 bg-gradient-to-t from-black/80 to-transparent px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <div className="grid w-16 text-[13px] leading-tight tabular-nums">
           <span className="font-medium">{mmss(seconds)}</span>
-          <span className="text-[11px] text-white/75">{recording ? "gravando" : kept ? "pausado" : "pronto"}</span>
+          <span className="text-[12px] text-white/75">{recording ? "gravando" : kept ? "pausado" : "pronto"}</span>
         </div>
         <button
           onClick={() => setRecording((r) => !r)}
@@ -219,15 +219,15 @@ export function VideoCamera({ total, pending, onFrame, onClose }: { total: numbe
         </button>
         <div className="grid w-16 justify-items-center text-center leading-tight">
           <span className="text-[22px] font-medium tabular-nums">{started ? kept : total}</span>
-          <span className="text-[11px] text-white/75">{started ? `de ${TARGET_FRAMES}` : "quadros"}</span>
+          <span className="text-[12px] text-white/75">{started ? `de ${TARGET_FRAMES}` : "quadros"}</span>
           {pending > 0 && (
-            <span className="mt-1 flex items-center gap-1 text-[10.5px] text-white/75">
+            <span className="mt-1 flex items-center gap-1 text-[11.5px] text-white/75">
               <CloudUpload className="size-3" /> {pending}
             </span>
           )}
         </div>
       </div>
-      {res && <span className="absolute right-3 bottom-1 z-10 text-[10px] text-white/50">{res}</span>}
+      {res && <span className="absolute right-3 bottom-1 z-10 text-[11px] text-white/50">{res}</span>}
     </div>
   );
 }

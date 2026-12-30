@@ -11,15 +11,15 @@ export default async function NewSitePage() {
   await requireUser(editors);
   return (
     <>
-      <PageHeader eyebrow="Projetos" title="Novo projeto" description="A edificação, obra ou instalação a levantar — reforma, retrofit, indústria ou patrimônio." />
+      <PageHeader title="Novo projeto" crumbs={[{ href: "/", label: "Projetos" }, { label: "Novo projeto" }]} description="Diga qual é o imóvel. Só o nome é obrigatório: o resto você completa quando quiser." />
       <PageBody>
-        <p className="mb-6 text-[14px] text-muted-foreground">
+        <SiteForm action={createSite} cancelHref="/" />
+        <p className="mt-8 max-w-3xl rounded-2xl bg-sand px-5 py-4 text-[15px]">
           Fez o levantamento no notebook?{" "}
-          <Link href="/bens/importar" className="text-brand hover:underline">
+          <Link href="/bens/importar" className="font-semibold underline underline-offset-4">
             Abrir arquivo .archray
           </Link>
         </p>
-        <SiteForm action={createSite} cancelHref="/" />
       </PageBody>
     </>
   );

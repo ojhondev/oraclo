@@ -141,7 +141,7 @@ export function GuidedCamera({
             // eslint-disable-next-line @next/next/no-img-element
             <img src={last.url} alt="Última foto" className="size-full object-cover" />
           )}
-          {last?.blurry && <span className="absolute inset-x-0 bottom-0 bg-white text-center text-[10px] font-semibold text-black">tremida</span>}
+          {last?.blurry && <span className="absolute inset-x-0 bottom-0 bg-white text-center text-[11px] font-semibold text-black">tremida</span>}
         </div>
         <button
           onClick={shoot}
@@ -153,16 +153,16 @@ export function GuidedCamera({
         </button>
         <div className="grid w-14 justify-items-center text-center leading-tight">
           <span className="text-[22px] font-medium tabular-nums">{total}</span>
-          <span className="text-[11px] text-white/75">fotos</span>
+          <span className="text-[12px] text-white/75">fotos</span>
           {pending > 0 && (
-            <span className="mt-1 flex items-center gap-1 text-[10.5px] text-white/75">
+            <span className="mt-1 flex items-center gap-1 text-[11.5px] text-white/75">
               <CloudUpload className="size-3" /> {pending}
             </span>
           )}
         </div>
       </div>
       {busy && <Loader2 className="absolute top-1/2 left-1/2 z-10 size-8 -translate-1/2 animate-spin" />}
-      {res && <span className="absolute right-3 bottom-1 z-10 text-[10px] text-white/50">{res}</span>}
+      {res && <span className="absolute right-3 bottom-1 z-10 text-[11px] text-white/50">{res}</span>}
     </div>
   );
 }

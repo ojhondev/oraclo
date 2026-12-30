@@ -95,25 +95,25 @@ export function UploadForm({ siteId, orgId, elements, campaigns, defaultCampaign
   return (
     <form action={submit} className="grid max-w-3xl gap-6">
       <label
-        className="grid cursor-pointer place-items-center gap-2 rounded-xl border border-dashed bg-card px-6 py-10 text-center transition-colors hover:border-foreground/40"
+        className="grid cursor-pointer place-items-center gap-2 rounded-3xl border-2 border-dashed border-input px-6 py-14 text-center transition-colors focus-within:border-foreground hover:border-foreground"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
           e.preventDefault();
           pick(e.dataTransfer.files[0]);
         }}
       >
-        <span className="grid size-11 place-items-center rounded-full bg-muted">
+        <span className="grid size-14 place-items-center rounded-full bg-peach">
           <ImageUp className="size-5" />
         </span>
         {file && size ? (
-          <span className="text-sm">
+          <span className="text-[15px]">
             <b className="font-medium">{file.name}</b>
             <span className="text-muted-foreground"> · {size.width} × {size.height} px · {fmtBytes(file.size)}</span>
           </span>
         ) : (
           <>
-            <span className="text-sm font-medium">{kind === "planta" ? "Arraste a planta aqui ou clique para escolher" : "Arraste a imagem aqui ou clique para escolher"}</span>
-            <span className="text-[12.5px] text-muted-foreground">
+            <span className="text-[15px] font-medium">{kind === "planta" ? "Arraste a planta aqui ou clique para escolher" : "Arraste a imagem aqui ou clique para escolher"}</span>
+            <span className="text-[13.5px] text-muted-foreground">
               {kind === "planta"
                 ? "JPG ou PNG, até 200 MB. Planta baixa, corte ou elevação exportada do CAD ou escaneada."
                 : "JPG ou PNG, até 200 MB. Imagem já sem perspectiva (ortofoto de drone, software de fotogrametria, laser)."}
@@ -148,13 +148,13 @@ export function UploadForm({ siteId, orgId, elements, campaigns, defaultCampaign
         </Field>
       </div>
 
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && <p className="text-[15px] text-destructive">{error}</p>}
       <div className="flex items-center gap-3">
-        <Button type="submit" disabled={pending || !file}>
+        <Button type="submit" size="lg" variant="brand" disabled={pending || !file}>
           {pending && <Loader2 className="animate-spin" />}
           {pending ? (progress !== null && progress < 100 ? `Enviando ${Math.round(progress)}%` : "Salvando…") : "Enviar e abrir no editor"}
         </Button>
-        <Button variant="ghost" asChild>
+        <Button size="lg" variant="ghost" asChild>
           <Link href={`/bens/${siteId}`}>Cancelar</Link>
         </Button>
       </div>

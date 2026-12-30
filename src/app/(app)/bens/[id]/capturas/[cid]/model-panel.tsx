@@ -86,12 +86,12 @@ export function ModelPanel({
     <section className="grid gap-3 rounded-2xl border bg-card p-4 sm:p-5">
       <div>
         <h2 className="text-[16px] font-medium">Modelo 3D e nuvem de pontos</h2>
-        <p className="text-[13px] text-muted-foreground">O motor do ArchRay transforma os quadros da captura em modelo 3D e nuvem de pontos.</p>
+        <p className="text-[14px] text-muted-foreground">O motor do HubScan transforma os quadros da captura em modelo 3D e nuvem de pontos.</p>
       </div>
 
       {active && job && (
         <div className="grid gap-2">
-          <div className="flex items-center gap-2 text-[14px]">
+          <div className="flex items-center gap-2 text-[15px]">
             <Loader2 className="size-4 animate-spin" />
             {job.status === "na_fila" ? "Na fila do motor" : STAGES[job.stage]}
             <span className="ml-auto text-muted-foreground tabular-nums">{job.progress}%</span>
@@ -99,7 +99,7 @@ export function ModelPanel({
           <div className="h-1.5 overflow-hidden rounded-full bg-muted">
             <div className="h-full bg-foreground transition-[width] duration-500" style={{ width: `${job.progress}%` }} />
           </div>
-          <p className="text-[12.5px] text-muted-foreground">
+          <p className="text-[13.5px] text-muted-foreground">
             {online === false
               ? "O computador do motor está desligado ou com o programa fechado. O processamento continua quando ele voltar."
               : `${job.status === "rodando" && job.log ? `${job.log}. ` : ""}Pode fechar esta página: o resultado aparece aqui.`}
@@ -108,13 +108,13 @@ export function ModelPanel({
       )}
 
       {job?.status === "falhou" && (
-        <p className="flex gap-2 rounded-xl bg-muted/60 p-3 text-[13px]">
+        <p className="flex gap-2 rounded-xl bg-muted/60 p-3 text-[14px]">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" /> <span className="min-w-0 break-words">Não foi possível gerar o modelo. {job.error}</span>
         </p>
       )}
 
       {report && report.photosUsed + report.photosDiscarded > 0 && (
-        <p className="text-[13px] text-muted-foreground">
+        <p className="text-[14px] text-muted-foreground">
           {report.photosUsed} de {report.photosUsed + report.photosDiscarded} quadros aproveitados.
           {report.photosDiscarded > report.photosUsed && " Muitos ficaram de fora: se o modelo saiu incompleto, grave de novo mais devagar."}
         </p>
@@ -123,7 +123,7 @@ export function ModelPanel({
       {results.length > 0 && (
         <ul className="grid divide-y rounded-xl border">
           {results.map((o) => (
-            <li key={o.id} className="flex items-center gap-3 px-3 py-2.5 text-[13.5px]">
+            <li key={o.id} className="flex items-center gap-3 px-3 py-2.5 text-[14.5px]">
               <Box className="size-4 shrink-0 text-muted-foreground" />
               <span className="min-w-0 flex-1 truncate">
                 {o.name} <span className="text-muted-foreground">· {fmtBytes(o.bytes)}</span>
@@ -146,7 +146,7 @@ export function ModelPanel({
       )}
 
       {results.some((o) => (o.meta as OutputMeta | null)?.viewable) && (
-        <p className="text-[13px] text-muted-foreground">Próximo passo: abra o modelo, informe uma medida real e gere a imagem da fachada.</p>
+        <p className="text-[14px] text-muted-foreground">Próximo passo: abra o modelo, informe uma medida real e gere a imagem da fachada.</p>
       )}
 
       {canCapture && !active && (
@@ -158,7 +158,7 @@ export function ModelPanel({
             Gerar em alta qualidade (bem mais lento)
           </Button>
           {blocked && (
-            <p className="text-[12.5px] text-muted-foreground">
+            <p className="text-[13.5px] text-muted-foreground">
               {pending > 0 ? "Aguarde o envio terminar." : `Faltam ${missing} quadros: grave mais um trecho da fachada.`}
             </p>
           )}

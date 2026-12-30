@@ -15,17 +15,17 @@ export default async function InvitePage({ params }: PageProps<"/convite/[token]
 
   if (!inv) {
     return (
-      <AuthShell eyebrow="Convite" title="Convite inválido." description="O link expirou, já foi usado ou foi cancelado. Peça um novo convite ao administrador da equipe." footer={<Link href="/login" className="font-medium text-foreground underline underline-offset-4">Ir para o login</Link>}>
-        <p className="text-[14px] text-muted-foreground">Convites valem por 7 dias.</p>
+      <AuthShell eyebrow="Convite" title="Este convite não vale mais" description="O link expirou, já foi usado ou foi cancelado. Peça um novo convite ao administrador da equipe." footer={<Link href="/login" className="font-medium text-foreground underline underline-offset-4">Ir para o login</Link>}>
+        <p className="text-[15px] text-muted-foreground">Convites valem por 7 dias.</p>
       </AuthShell>
     );
   }
 
   if (user) {
     return (
-      <AuthShell eyebrow={inv.orgName} title="Você já está conectado." description={`Este convite é para ${inv.email}. Saia da conta atual (${user.email}) para aceitá-lo.`} footer={<Link href="/" className="font-medium text-foreground underline underline-offset-4">Voltar ao ArchRay</Link>}>
+      <AuthShell eyebrow={inv.orgName} title="Você já está conectado" description={`Este convite é para ${inv.email}. Saia da conta atual (${user.email}) para aceitá-lo.`} footer={<Link href="/" className="font-medium text-foreground underline underline-offset-4">Voltar ao HubScan</Link>}>
         <form action={logoutToInvite.bind(null, token)}>
-          <button className="h-11 w-full rounded-full bg-primary text-[14px] font-medium text-primary-foreground">Sair e aceitar o convite</button>
+          <button className="h-12 w-full rounded-full bg-primary text-[16px] font-semibold text-primary-foreground">Sair e aceitar o convite</button>
         </form>
       </AuthShell>
     );
@@ -34,7 +34,7 @@ export default async function InvitePage({ params }: PageProps<"/convite/[token]
   return (
     <AuthShell
       eyebrow={`Convite · ${roles[inv.role]}`}
-      title={`Entre na equipe ${inv.orgName}.`}
+      title={`Entre na equipe ${inv.orgName}`}
       description="Crie sua senha para acessar os projetos, capturas e modelos da equipe."
       footer={<>Já tem conta? <Link href="/login" className="font-medium text-foreground underline underline-offset-4">Entrar</Link></>}
     >

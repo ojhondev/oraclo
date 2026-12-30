@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowLeft, Circle, Copy, DoorOpen, CopyPlus, LayoutTemplate, Download, FlipHorizontal2, Maximize, Minus, MousePointer2, Move, Redo2, Ruler, Spline, Square, Type, Undo2, CircleDashed,
+  ArrowLeft, Circle, Copy, DoorOpen, CopyPlus, LayoutTemplate, Download, FlipHorizontal2, Maximize, Minus, MousePointer2, Move, Redo2, Ruler, Spline, Square, Type, Undo2, CircleDashed, PanelRight,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -748,6 +748,8 @@ export function CadEditor({ drawing, back }: { drawing: Drawing; back: { href: s
 
   // ── IA assistente ─────────────────────────────────────────────────────
   const [busy, setBusy] = useState<string | null>(null);
+  /** Telas estreitas: o painel da direita vira gaveta. */
+  const [panelOpen, setPanelOpen] = useState(false);
   const [sheetsOpen, setSheetsOpenState] = useState(false);
   const sheetsOpenRef = useRef(false);
   const setSheetsOpen = (v: boolean) => {
@@ -811,10 +813,10 @@ export function CadEditor({ drawing, back }: { drawing: Drawing; back: { href: s
   ];
 
   return (
-    <div className="flex h-full select-none">
+    <div className="relative flex h-full select-none">
       {/* ferramentas (substitui a barra da plataforma) */}
-      <aside className="flex w-12 shrink-0 flex-col items-center gap-1 border-r bg-card py-2">
-        <Link href={back.href} title={`Voltar: ${back.label}`} className="mb-1 grid size-9 place-items-center rounded-md hover:bg-muted">
+      <aside className="flex w-[60px] shrink-0 flex-col items-center gap-1 overflow-y-auto border-r bg-card py-2 [scrollbar-width:none] [@media(max-height:760px)]:gap-0">
+        <Link href={back.href} title={`Voltar: ${back.label}`} className="mb-1 grid size-11 shrink-0 place-items-center rounded-xl hover:bg-muted">
           <BrandMark className="h-5" />
         </Link>
         {tools.map((t, i) => (
@@ -823,20 +825,22 @@ export function CadEditor({ drawing, back }: { drawing: Drawing; back: { href: s
             <button
               onClick={() => (t.id === "block" ? startBlock() : setTool(t.id))}
               title={`${t.label} (${t.key})`}
-              className={cn("grid size-9 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground", tool === t.id && "bg-foreground text-background hover:bg-foreground hover:text-background")}
+              aria-label={t.label}
+              aria-pressed={tool === t.id}
+              className={cn("grid size-10 shrink-0 place-items-center rounded-xl text-foreground hover:bg-muted [@media(max-height:760px)]:size-[34px]", tool === t.id && "bg-brand text-white hover:bg-brand")}
             >
               <t.icon className="size-[18px]" />
             </button>
           </div>
         ))}
         <div className="mt-auto flex flex-col items-center gap-1">
-          <button onClick={undo} disabled={!hist.u} title="Desfazer (Ctrl+Z)" className="grid size-9 place-items-center rounded-md text-muted-foreground hover:bg-muted disabled:opacity-30">
+          <button onClick={undo} disabled={!hist.u} title="Desfazer (Ctrl+Z)" aria-label="Desfazer" className="grid size-10 shrink-0 place-items-center rounded-xl text-foreground hover:bg-muted [@media(max-height:760px)]:size-[34px] disabled:opacity-30">
             <Undo2 className="size-[18px]" />
           </button>
-          <button onClick={redo} disabled={!hist.r} title="Refazer (Ctrl+Y)" className="grid size-9 place-items-center rounded-md text-muted-foreground hover:bg-muted disabled:opacity-30">
+          <button onClick={redo} disabled={!hist.r} title="Refazer (Ctrl+Y)" aria-label="Refazer" className="grid size-10 shrink-0 place-items-center rounded-xl text-foreground hover:bg-muted [@media(max-height:760px)]:size-[34px] disabled:opacity-30">
             <Redo2 className="size-[18px]" />
           </button>
-          <button onClick={zoomExtents} title="Mostrar tudo (Z + Enter)" className="grid size-9 place-items-center rounded-md text-muted-foreground hover:bg-muted">
+          <button onClick={zoomExtents} title="Mostrar tudo (Z + Enter)" aria-label="Mostrar tudo" className="grid size-10 shrink-0 place-items-center rounded-xl text-foreground hover:bg-muted [@media(max-height:760px)]:size-[34px]">
             <Maximize className="size-[18px]" />
           </button>
         </div>
@@ -844,32 +848,41 @@ export function CadEditor({ drawing, back }: { drawing: Drawing; back: { href: s
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* topo */}
-        <header className="flex h-11 shrink-0 items-center gap-3 border-b px-3">
-          <Link href={back.href} className="flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="size-4" /> {back.label}
+        <header className="flex h-[60px] shrink-0 items-center gap-3 border-b px-4 max-sm:gap-1.5 max-sm:px-2">
+          <Link href={back.href} className="flex items-center gap-1.5 rounded text-[14px] text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="size-4 shrink-0" /> <span className="max-w-48 truncate max-lg:sr-only">{back.label}</span>
           </Link>
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
             onBlur={() => name.trim() && name !== drawing.name && void renameDrawing(drawing.id, name)}
             onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
-            className="h-7 min-w-0 max-w-[360px] flex-1 rounded-md border border-transparent bg-transparent px-2 text-[14px] font-medium hover:border-border focus:border-border focus:outline-none"
+            className="h-10 min-w-0 max-w-[360px] flex-1 rounded-xl border border-transparent bg-transparent px-3 text-[17px] font-semibold tracking-[-0.025em] hover:border-input focus:border-foreground focus:outline-none"
           />
-          <span className={cn("text-[12px]", save === "conflito" || save === "erro" ? "text-destructive" : "text-muted-foreground")}>
+          <span role="status" className={cn("text-[13px] whitespace-nowrap max-sm:sr-only", save === "conflito" || save === "erro" ? "text-destructive" : "text-muted-foreground")}>
             {{ salvo: "Salvo", pendente: "Alterações não salvas…", salvando: "Salvando…", conflito: "Conflito: recarregue a página", erro: "Erro ao salvar" }[save]}
           </span>
-          <span className="ml-auto flex items-center gap-2 text-[12px] text-muted-foreground">
+          <span className="ml-auto flex items-center gap-2 text-[13px] whitespace-nowrap text-muted-foreground max-xl:hidden">
             Camada atual:
             <span className="flex items-center gap-1.5 text-foreground">
               <span className="size-2.5 rounded-full" style={{ background: currentLayer?.color }} />
               {currentLayer?.name}
             </span>
           </span>
-          <button onClick={() => setSheetsOpen(true)} className="flex h-8 items-center gap-1.5 rounded-md border px-3 text-[13px] hover:bg-muted">
-            <LayoutTemplate className="size-4" /> Pranchas{doc.sheets?.length ? ` (${doc.sheets.length})` : ""}
+          <button onClick={() => setSheetsOpen(true)} className="flex h-10 items-center gap-2 rounded-full border border-input px-4 text-[14px] font-semibold whitespace-nowrap hover:border-foreground max-xl:ml-auto">
+            <LayoutTemplate className="size-4" /> <span className="max-sm:sr-only">Pranchas</span>{doc.sheets?.length ? ` (${doc.sheets.length})` : ""}
           </button>
-          <button onClick={exportDxf} className="flex h-8 items-center gap-1.5 rounded-md bg-foreground px-3 text-[13px] text-background hover:opacity-90">
-            <Download className="size-4" /> DXF
+          <button onClick={exportDxf} className="flex h-10 items-center gap-2 rounded-full bg-foreground px-5 text-[14px] font-semibold text-background hover:opacity-90">
+            <Download className="size-4" /> <span className="max-sm:sr-only">DXF</span>
+          </button>
+          <button
+            onClick={() => setPanelOpen((v) => !v)}
+            aria-label="Camadas e propriedades"
+            title="Camadas e propriedades"
+            aria-expanded={panelOpen}
+            className={cn("grid size-10 shrink-0 place-items-center rounded-full border border-input hover:border-foreground lg:hidden", panelOpen && "bg-muted")}
+          >
+            <PanelRight className="size-4" />
           </button>
         </header>
 
@@ -893,13 +906,13 @@ export function CadEditor({ drawing, back }: { drawing: Drawing; back: { href: s
             onAuxClick={(e) => e.preventDefault()}
           />
           {typed && tool !== "select" && (
-            <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-md bg-black/80 px-3 py-1.5 font-mono text-[13px] text-white">
+            <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#142127] px-4 py-2 font-mono text-[14px] text-white">
               {typed}
               <span className="animate-pulse">▏</span> <span className="text-white/60">Enter aplica</span>
             </div>
           )}
           {textAsk && (
-            <div className="absolute z-10 flex items-center gap-2 rounded-md border bg-card p-1.5 shadow-lg" style={{ left: textAsk.left, top: textAsk.top }}>
+            <div className="absolute z-10 flex items-center gap-2 rounded-2xl border bg-card p-2 shadow-lg" style={{ left: textAsk.left, top: textAsk.top }}>
               <input
                 autoFocus
                 ref={focusOnMount}
@@ -911,10 +924,10 @@ export function CadEditor({ drawing, back }: { drawing: Drawing; back: { href: s
                   if (e.key === "Escape") setTextAskState(null);
                 }}
                 placeholder="Digite o texto e Enter"
-                className="h-7 w-56 rounded border bg-background px-2 text-[13px]"
+                className="h-9 w-56 rounded-xl border border-input bg-background px-3 text-[14px]"
               />
               {!textAsk.editId && (
-                <label className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                <label className="flex items-center gap-1 text-[12px] text-muted-foreground">
                   altura
                   <input
                     defaultValue={fmtM(textH)}
@@ -933,7 +946,7 @@ export function CadEditor({ drawing, back }: { drawing: Drawing; back: { href: s
         </div>
 
         {/* rodapé: coordenadas, modos, instrução e linha de comando */}
-        <footer className="flex h-8 shrink-0 items-center gap-3 border-t px-3 text-[12px]">
+        <footer className="flex h-11 shrink-0 items-center gap-3 border-t px-4 text-[13px]">
           <span className="w-44 font-mono tabular-nums text-muted-foreground">
             X {fmtM(coords[0], 3)} · Y {fmtM(coords[1], 3)}
           </span>
@@ -942,7 +955,7 @@ export function CadEditor({ drawing, back }: { drawing: Drawing; back: { href: s
             { on: orthoOn, set: setOrthoOn, label: "Orto", key: "F8" },
             { on: gridOn, set: setGridOn, label: "Grade", key: "F7" },
           ].map((m) => (
-            <button key={m.label} onClick={() => m.set((v: boolean) => !v)} title={m.key} className={cn("rounded px-1.5 py-0.5", m.on ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted")}>
+            <button key={m.label} aria-pressed={m.on} onClick={() => m.set((v: boolean) => !v)} title={m.key} className={cn("rounded-full px-3 py-1 font-semibold", m.on ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted")}>
               {m.label}
             </button>
           ))}
@@ -952,14 +965,14 @@ export function CadEditor({ drawing, back }: { drawing: Drawing; back: { href: s
             </label>
           )}
           <span className="min-w-0 flex-1 truncate text-muted-foreground">{tool === "offset" ? `${offD ? `Distância ${fmtM(offD)} m (digite outra para trocar) · ` : ""}${prompt(tool, !offD ? 0 : offSrc ? 2 : 1)}` : prompt(tool, pts.length)}</span>
-          <span className={cn("w-64 truncate whitespace-nowrap rounded border px-2 py-0.5 font-mono", tool === "select" && typed ? "border-foreground" : "text-muted-foreground")}>
-            {tool === "select" ? (typed ? `Comando: ${typed}` : "Comando: L, PL, REC, C, T…") : `${typed || "—"}`}
+          <span className={cn("w-64 truncate whitespace-nowrap rounded-full border px-3 py-1 font-mono", tool === "select" && typed ? "border-foreground" : "text-muted-foreground")}>
+            {tool === "select" ? (typed ? `Comando: ${typed}` : "Comando: L, PL, REC, C, T…") : `${typed || "…"}`}
           </span>
         </footer>
       </div>
 
       {/* camadas e propriedades */}
-      <aside className="flex w-72 shrink-0 flex-col overflow-y-auto border-l bg-card">
+      <aside className={cn("thin-scroll flex w-[300px] shrink-0 flex-col overflow-y-auto border-l bg-card max-lg:absolute max-lg:top-[60px] max-lg:right-0 max-lg:bottom-0 max-lg:z-20", !panelOpen && "max-lg:hidden")}>
         <LayersPanel
           doc={doc}
           onLayer={(id, patch: Partial<Layer>) => commit(updateLayer(docRef.current, id, patch))}

@@ -7,14 +7,21 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans-ui), "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  /* serifada para manchetes e títulos de página (como a Anthropic: serifa no texto-manifesto) */
-  --font-serif: var(--font-serif-ui), "Source Serif 4", ui-serif, Georgia, serif;
+  --font-sans: var(--font-sans-ui), ui-sans-serif, system-ui, sans-serif;
+  /* serifada para títulos de página e números grandes */
+  --font-serif: var(--font-serif-ui), ui-serif, Georgia, serif;
   --font-heading: var(--font-sans);
-  /* rótulos técnicos (como os "OUR PURPOSE" da Anthropic) */
-  --font-mono: var(--font-mono-ui), "IBM Plex Mono", ui-monospace, monospace;
+  --font-mono: var(--font-mono-ui), ui-monospace, monospace;
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-sky: var(--sky);
+  --color-peri: var(--peri);
+  --color-lilac: var(--lilac);
+  --color-violet: var(--violet);
+  --color-mint: var(--mint);
+  --color-peach: var(--peach);
+  --color-sand: var(--sand);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-canvas: var(--canvas);
@@ -56,92 +63,115 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ArchRay — marfim, grafite e o terracota da marca (#DB7857, a cor do ícone) como destaque.
-   Escuro: fundo #141413 (nunca preto puro) e #1F1E1D nas superfícies secundárias (cartões, barras, painéis).
+/* HubScan, área logada: a mesma linguagem do site (src/components/hub/hub.css). Branco, tinta #142127 e
+   laranja #FF4400 só nos momentos fortes (item ativo, próximo passo). Texto sobre o laranja é branco e
+   em peso maior; laranja como TEXTO usa brand-ink, que tem contraste suficiente. As cores suaves
+   (céu, periwinkle, lilás, verde, pêssego, areia) marcam grupos. Sem sombra em cartão e sem degradê.
    As cores da legenda de danos continuam sendo as do desenho técnico. */
 :root {
-  --background: #faf9f5;
-  --foreground: #141413;
+  --background: #ffffff;
+  --foreground: #142127;
   --card: #ffffff;
-  --card-foreground: #141413;
+  --card-foreground: #142127;
   --popover: #ffffff;
-  --popover-foreground: #141413;
-  --primary: #141413;
-  --primary-foreground: #faf9f5;
-  --secondary: #f0eee6;
-  --secondary-foreground: #141413;
-  --muted: #f0eee6;
-  --muted-foreground: #5e5d59;
-  --accent: #e8e6dc;
-  --accent-foreground: #141413;
-  --destructive: #b5432f;
-  --border: #e8e6dc;
-  --input: #dedcd1;
-  --ring: #db7857;
-  --brand: #db7857;
-  --brand-soft: #fbeee8;
-  --success: #b4593c;
-  --warning: #c48a2c;
-  --canvas: #1f1e1d;
-  --chart-1: #db7857;
-  --chart-2: #b4593c;
-  --chart-3: #6a9bcc;
-  --chart-4: #e9a58b;
-  --chart-5: #b0aea5;
-  --radius: 0.625rem;
-  --sidebar: #f5f4ed;
-  --sidebar-foreground: #141413;
-  --sidebar-primary: #141413;
-  --sidebar-primary-foreground: #faf9f5;
-  --sidebar-accent: #e8e6dc;
-  --sidebar-accent-foreground: #141413;
-  --sidebar-border: #e8e6dc;
-  --sidebar-ring: #db7857;
-  --shadow-soft: 0 1px 2px rgb(20 20 19 / 0.04), 0 4px 16px rgb(20 20 19 / 0.05);
-  --shadow-focus: 0 2px 24px rgb(20 20 19 / 0.08);
+  --popover-foreground: #142127;
+  --primary: #142127;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f3;
+  --secondary-foreground: #142127;
+  --muted: #eef2f3;
+  --muted-foreground: #56636a;
+  --accent: #e0e5e7;
+  --accent-foreground: #142127;
+  --destructive: #c0291c;
+  --border: #dbe4e7;
+  --input: #c7d5d9;
+  --ring: #142127;
+  --brand: #ff4400;
+  --brand-ink: #c23400;
+  --brand-soft: #ffe7dc;
+  --sky: #a9d2ee;
+  --peri: #9db9ee;
+  --lilac: #dcd4f8;
+  --violet: #c2aef7;
+  --mint: #a0d6b1;
+  --peach: #ffd9c8;
+  --sand: #f4eae0;
+  --success: #17734b;
+  --warning: #d99a00;
+  --canvas: #142127;
+  --chart-1: #ff4400;
+  --chart-2: #7c5cf0;
+  --chart-3: #2f8ff0;
+  --chart-4: #1f9d6b;
+  --chart-5: #f2b81d;
+  --radius: 0.75rem;
+  --sidebar: #142127;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ff4400;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #22323a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #142127;
+  --sidebar-ring: #ffffff;
+  --shadow-soft: none;
+  --shadow-focus: 0 0 0 3px rgb(20 33 39 / 0.08);
   color-scheme: light;
 }
 
 .dark {
-  --background: #141413;
-  --foreground: #faf9f5;
-  --card: #1f1e1d;
-  --card-foreground: #faf9f5;
-  --popover: #1f1e1d;
-  --popover-foreground: #faf9f5;
-  --primary: #faf9f5;
-  --primary-foreground: #141413;
-  --secondary: #1f1e1d;
-  --secondary-foreground: #faf9f5;
-  --muted: #1f1e1d;
-  --muted-foreground: #b0aea5;
-  --accent: #30302e;
-  --accent-foreground: #faf9f5;
-  --destructive: #e07a63;
-  --border: #30302e;
-  --input: #3d3d3a;
-  --ring: #db7857;
-  --brand: #db7857;
-  --brand-soft: #33231d;
-  --success: #e9a58b;
-  --warning: #e0a84a;
-  --canvas: #141413;
-  --chart-1: #db7857;
-  --chart-2: #e9a58b;
-  --chart-3: #90c3f6;
-  --chart-4: #f0cbbd;
-  --chart-5: #87867f;
-  --sidebar: #1f1e1d;
-  --sidebar-foreground: #faf9f5;
-  --sidebar-primary: #faf9f5;
-  --sidebar-primary-foreground: #141413;
-  --sidebar-accent: #30302e;
-  --sidebar-accent-foreground: #faf9f5;
-  --sidebar-border: #30302e;
-  --sidebar-ring: #db7857;
-  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.5);
-  --shadow-focus: 0 0 0 1px rgb(255 255 255 / 0.06);
+  --background: #0f191d;
+  --foreground: #f1f5f6;
+  --card: #17242a;
+  --card-foreground: #f1f5f6;
+  --popover: #1a282f;
+  --popover-foreground: #f1f5f6;
+  --primary: #ffffff;
+  --primary-foreground: #142127;
+  --secondary: #22323a;
+  --secondary-foreground: #f1f5f6;
+  --muted: #1f2d34;
+  --muted-foreground: #a7b5ba;
+  --accent: #2a3b43;
+  --accent-foreground: #f1f5f6;
+  --destructive: #ff8a75;
+  --border: #2a3a41;
+  --input: #3b4d55;
+  --ring: #ffffff;
+  --brand: #ff4400;
+  --brand-ink: #ff8a5c;
+  --brand-soft: #3d231a;
+  --sky: #24485c;
+  --peri: #2c4169;
+  --lilac: #3b3560;
+  --violet: #4a3d78;
+  --mint: #23503a;
+  --peach: #54301f;
+  --sand: #2c2a27;
+  --success: #6fd3a2;
+  --warning: #f2b81d;
+  --canvas: #0a1215;
+  --chart-1: #ff4400;
+  --chart-2: #7c5cf0;
+  --chart-3: #2f8ff0;
+  --chart-4: #1f9d6b;
+  --chart-5: #f2b81d;
+  --sidebar: #0a1215;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ff4400;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1f2d34;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #22323a;
+  --sidebar-ring: #ffffff;
+  --shadow-soft: none;
+  --shadow-focus: 0 0 0 3px rgb(255 255 255 / 0.1);
   color-scheme: dark;
+}
+
+/* o site público tem os próprios tokens; aqui só ficam presos os que ele não redefine */
+.site-theme {
+  --radius: 0.625rem;
 }
 
 @layer base {
@@ -157,12 +187,24 @@
   }
   html {
     @apply font-sans;
+    letter-spacing: -0.012em;
+  }
+  /* foco sempre visível na área logada (o site tem a própria regra) */
+  html:not(:has(.site-theme)) {
+    accent-color: #ff4400;
+  }
+  html:not(:has(.site-theme)) :is(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  html:not(:has(.site-theme)) [data-app-sidebar] :is(a, button):focus-visible {
+    outline-color: #ffffff;
   }
 }
 
 ::selection {
-  background: #f3d3c6;
-  color: #141413;
+  background: #142127;
+  color: #ffffff;
 }
 
 /* rolagem lateral sem barra (abas e filtros no celular) */
@@ -212,14 +254,30 @@
 .h-display {
   font-family: var(--font-serif);
   font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  font-optical-sizing: auto;
+  text-wrap: balance;
 }
 
-/* Rótulo discreto acima de títulos e grupos (sem caixa-alta, como no restante da UI) */
+/* Rótulo discreto acima de títulos e grupos */
 .label {
-  font-size: 13px;
-  font-weight: 400;
+  font-size: 13.5px;
+  font-weight: 600;
   color: var(--muted-foreground);
 }
 
+/* papel milimetrado dos espaços de desenho e dos estados vazios */
+.paper-grid {
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(:has(.site-theme)) *,
+  html:not(:has(.site-theme)) *::before,
+  html:not(:has(.site-theme)) *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

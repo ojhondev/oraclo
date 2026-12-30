@@ -21,14 +21,14 @@ export default async function CapturePage({ params, searchParams }: PageProps<"/
   return (
     <div className="px-4 pt-5 pb-16 sm:px-8 lg:px-10">
       <div className="mx-auto mb-5 grid max-w-2xl gap-1">
-        <Link href={`/bens/${id}`} className="mb-2 inline-flex w-fit items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground">
+        <Link href={`/bens/${id}`} className="mb-2 inline-flex w-fit items-center gap-1.5 text-[14px] text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-3.5" /> {site.name}
         </Link>
         <p className="label">
           {campaign.name} · {fmtDate(campaign.date)}
         </p>
         <h1 className="h-display text-[24px] sm:text-[28px]">{elementName ?? (capture.mode === "laser" ? "Modelo 3D" : video ? "Captura em vídeo" : "Fotos de campo")}</h1>
-        <p className="text-[13px] text-muted-foreground">
+        <p className="text-[14px] text-muted-foreground">
           {capture.mode === "laser"
             ? "Modelo 3D importado (laser, drone ou outro software)"
             : capture.device === IMPORT_DEVICE

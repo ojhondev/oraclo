@@ -15,7 +15,7 @@ export default async function EditSitePage({ params }: PageProps<"/bens/[id]/edi
   return (
     <>
       <PageHeader
-        eyebrow={site.name}
+        crumbs={[{ href: "/", label: "Projetos" }, { href: `/bens/${id}`, label: site.name }, { label: "Editar" }]}
         title="Editar projeto"
         actions={
           user.role === "admin" && (

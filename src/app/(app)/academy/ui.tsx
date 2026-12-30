@@ -30,7 +30,7 @@ export function Rich({ text }: { text: string }) {
 /** Número das marcas dos prints (mesma cor do print). */
 export function MarkBadge({ n }: { n: number }) {
   return (
-    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#db7857] text-[11px] font-semibold text-white tabular-nums">{n}</span>
+    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-brand text-[12.5px] font-semibold text-white tabular-nums">{n}</span>
   );
 }
 
@@ -41,17 +41,17 @@ function Figure({ img }: { img: AcademyImage }) {
       <a href={src} target="_blank" rel="noreferrer" className="group relative block overflow-hidden rounded-xl border bg-muted" title="Abrir a imagem em tamanho real">
         {/* eslint-disable-next-line @next/next/no-img-element -- prints já otimizados (JPG), servidos como arquivo estático */}
         <img src={src} alt={img.alt} loading="lazy" className="block h-auto w-full" />
-        <span className="absolute top-2 right-2 grid size-7 place-items-center rounded-md bg-background/90 text-muted-foreground opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
+        <span className="absolute top-2 right-2 grid size-7 place-items-center rounded-md bg-background/90 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100">
           <ExternalLink className="size-3.5" />
         </span>
       </a>
       {(img.caption || img.marks?.length) && (
         <figcaption className="grid gap-2">
-          {img.caption && <p className="text-[13px] text-muted-foreground">{img.caption}</p>}
+          {img.caption && <p className="text-[14px] text-muted-foreground">{img.caption}</p>}
           {img.marks?.length ? (
             <ol className="grid gap-1.5 sm:grid-cols-2">
               {img.marks.map((m, i) => (
-                <li key={m} className="flex items-start gap-2 text-[13px] leading-snug">
+                <li key={m} className="flex items-start gap-2 text-[14px] leading-snug">
                   <MarkBadge n={i + 1} />
                   <span className="pt-px">{m}</span>
                 </li>
@@ -65,7 +65,7 @@ function Figure({ img }: { img: AcademyImage }) {
 }
 
 export function Block({ block }: { block: AcademyBlock }) {
-  if ("h" in block) return <h2 className="pt-4 text-[19px] font-medium">{block.h}</h2>;
+  if ("h" in block) return <h2 className="h-display pt-5 text-[28px]">{block.h}</h2>;
   if ("p" in block)
     return (
       <p className="text-[15px] leading-7 text-foreground/85">
@@ -87,8 +87,8 @@ export function Block({ block }: { block: AcademyBlock }) {
       <ol className="grid gap-2.5">
         {block.steps.map((t, i) => (
           <li key={t} className="flex gap-3 rounded-xl border bg-card px-4 py-3">
-            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-foreground text-[12px] font-semibold text-background tabular-nums">{i + 1}</span>
-            <span className="text-[14.5px] leading-6 text-foreground/85">
+            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-foreground text-[13px] font-semibold text-background tabular-nums">{i + 1}</span>
+            <span className="text-[15.5px] leading-6 text-foreground/85">
               <Rich text={t} />
             </span>
           </li>
@@ -98,18 +98,18 @@ export function Block({ block }: { block: AcademyBlock }) {
   if ("img" in block) return <Figure img={block.img} />;
   if ("tip" in block)
     return (
-      <div className="flex gap-3 rounded-xl bg-muted/70 px-4 py-3">
+      <div className="flex gap-3 rounded-xl bg-sand px-4 py-3">
         <Lightbulb className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-        <p className="text-[14px] leading-6 text-foreground/85">
+        <p className="text-[15px] leading-6 text-foreground/85">
           <Rich text={block.tip} />
         </p>
       </div>
     );
   if ("warn" in block)
     return (
-      <div className="flex gap-3 rounded-xl bg-amber-500/10 px-4 py-3 text-amber-950 dark:text-amber-100">
+      <div className="flex gap-3 rounded-xl bg-peach px-4 py-3">
         <AlertTriangle className="mt-0.5 size-4 shrink-0" />
-        <p className="text-[14px] leading-6">
+        <p className="text-[15px] leading-6">
           <Rich text={block.warn} />
         </p>
       </div>
@@ -120,9 +120,9 @@ export function Block({ block }: { block: AcademyBlock }) {
         <p className="label border-b bg-muted/50 px-4 py-2">Atalhos</p>
         <dl className="divide-y">
           {block.keys.map(([k, v]) => (
-            <div key={k} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 px-4 py-2 text-[14px]">
+            <div key={k} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 px-4 py-2 text-[15px]">
               <dt>
-                <kbd className="rounded-md border bg-muted px-1.5 py-0.5 font-mono text-[12px]">{k}</kbd>
+                <kbd className="rounded-md border bg-muted px-1.5 py-0.5 font-mono text-[13px]">{k}</kbd>
               </dt>
               <dd className="text-foreground/85">{v}</dd>
             </div>
@@ -133,7 +133,7 @@ export function Block({ block }: { block: AcademyBlock }) {
   if ("table" in block)
     return (
       <div className="thin-scroll overflow-x-auto rounded-xl border">
-        <table className="w-full min-w-[520px] text-left text-[14px]">
+        <table className="w-full min-w-[520px] text-left text-[15px]">
           <thead className="bg-muted/50">
             <tr>
               {block.table.head.map((h) => (
@@ -163,7 +163,7 @@ export function Block({ block }: { block: AcademyBlock }) {
 /** Barra de progresso fina. */
 export function Progress({ value, className }: { value: number; className?: string }) {
   return (
-    <div className={`h-1.5 overflow-hidden rounded-full bg-muted ${className ?? ""}`} role="progressbar" aria-valuenow={Math.round(value * 100)} aria-valuemin={0} aria-valuemax={100}>
+    <div className={`h-2 overflow-hidden rounded-full bg-muted ${className ?? ""}`} role="progressbar" aria-valuenow={Math.round(value * 100)} aria-valuemin={0} aria-valuemax={100}>
       <div className="h-full rounded-full bg-foreground transition-all" style={{ width: `${Math.round(value * 100)}%` }} />
     </div>
   );

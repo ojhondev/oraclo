@@ -32,7 +32,7 @@ export default async function LessonPage({ params }: PageProps<"/academy/[aula]"
 
   return (
     <PageBody className="mx-auto grid w-full max-w-3xl gap-6 pt-8 xl:max-w-4xl">
-      <nav className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground" aria-label="Caminho">
+      <nav className="flex flex-wrap items-center gap-1.5 text-[14px] text-muted-foreground" aria-label="Caminho">
         <Link href="/academy" className="hover:text-foreground">
           Academy
         </Link>
@@ -46,18 +46,18 @@ export default async function LessonPage({ params }: PageProps<"/academy/[aula]"
         <p className="label">
           Aula {pos} de {inTrack.length}
         </p>
-        <h1 className="h-display text-[28px] leading-tight sm:text-[34px]">{lesson.title}</h1>
+        <h1 className="h-display text-[clamp(34px,4vw,54px)]">{lesson.title}</h1>
         <p className="text-[16px] text-muted-foreground">{lesson.summary}</p>
-        <p className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
+        <p className="flex items-center gap-1.5 text-[14px] text-muted-foreground">
           <Clock className="size-3.5" /> {lesson.minutes} min
         </p>
       </header>
 
-      <section className="grid gap-2 rounded-2xl border bg-card p-5">
-        <p className="flex items-center gap-2 text-[14px] font-medium">
+      <section className="grid gap-2 rounded-3xl bg-sky p-6">
+        <p className="flex items-center gap-2 text-[15px] font-medium">
           <Target className="size-4 text-muted-foreground" /> Nesta aula você vai
         </p>
-        <ul className="grid gap-1 pl-6 text-[14px] text-foreground/85">
+        <ul className="grid gap-1 pl-6 text-[15px] text-foreground/85">
           {lesson.objectives.map((o) => (
             <li key={o} className="list-disc marker:text-muted-foreground">
               {o}
@@ -74,14 +74,14 @@ export default async function LessonPage({ params }: PageProps<"/academy/[aula]"
 
       {lesson.pitfalls?.length ? (
         <section className="grid gap-2">
-          <h2 className="text-[19px] font-medium">Problemas comuns</h2>
+          <h2 className="h-display text-[28px]">Problemas comuns</h2>
           {lesson.pitfalls.map((p) => (
             <details key={p.q} className="group rounded-xl border bg-card px-4 py-3">
-              <summary className="cursor-pointer list-none text-[14.5px] font-medium marker:hidden">
+              <summary className="cursor-pointer list-none text-[15.5px] font-medium marker:hidden">
                 <span className="mr-2 inline-block text-muted-foreground transition-transform group-open:rotate-90">›</span>
                 {p.q}
               </summary>
-              <p className="mt-2 pl-4 text-[14px] text-foreground/85">{p.a}</p>
+              <p className="mt-2 pl-4 text-[15px] text-foreground/85">{p.a}</p>
             </details>
           ))}
         </section>
@@ -89,11 +89,11 @@ export default async function LessonPage({ params }: PageProps<"/academy/[aula]"
 
       {lesson.check?.length ? <Quiz questions={lesson.check} /> : null}
 
-      <section className="flex flex-wrap items-center gap-3 rounded-2xl border bg-muted/40 p-5">
+      <section className="flex flex-wrap items-center gap-3 rounded-3xl bg-muted p-6">
         <DoneButton lessonId={lesson.id} initial={!!row} />
         {lesson.id === "demonstracao" && <DemoLauncher variant="button" />}
         {lesson.practice && (
-          <Link href={lesson.practice.href} className="inline-flex h-9 items-center gap-2 rounded-lg border bg-background px-4 text-[14px] font-medium hover:bg-muted">
+          <Link href={lesson.practice.href} className="inline-flex h-10 items-center gap-2 rounded-full border border-input bg-background px-4 text-[15px] font-medium hover:bg-muted">
             <ExternalLink className="size-4" /> Praticar: {lesson.practice.label}
           </Link>
         )}
@@ -102,25 +102,25 @@ export default async function LessonPage({ params }: PageProps<"/academy/[aula]"
       <nav className="grid gap-3 border-t pt-5 sm:grid-cols-2" aria-label="Outras aulas">
         {prev ? (
           <Link href={`/academy/${prev.id}`} className="grid gap-0.5 rounded-xl border p-4 hover:bg-muted/60">
-            <span className="flex items-center gap-1 text-[12.5px] text-muted-foreground">
+            <span className="flex items-center gap-1 text-[13.5px] text-muted-foreground">
               <ArrowLeft className="size-3.5" /> Anterior
             </span>
-            <span className="text-[14.5px]">{prev.title}</span>
+            <span className="text-[15.5px]">{prev.title}</span>
           </Link>
         ) : (
           <span />
         )}
         {next ? (
           <Link href={`/academy/${next.id}`} className="grid gap-0.5 rounded-xl border p-4 text-right hover:bg-muted/60">
-            <span className="flex items-center justify-end gap-1 text-[12.5px] text-muted-foreground">
+            <span className="flex items-center justify-end gap-1 text-[13.5px] text-muted-foreground">
               Próxima <ArrowRight className="size-3.5" />
             </span>
-            <span className="text-[14.5px]">{next.title}</span>
+            <span className="text-[15.5px]">{next.title}</span>
           </Link>
         ) : (
           <Link href="/academy" className="grid gap-0.5 rounded-xl border p-4 text-right hover:bg-muted/60">
-            <span className="text-[12.5px] text-muted-foreground">Fim das aulas</span>
-            <span className="text-[14.5px]">Voltar à Academy</span>
+            <span className="text-[13.5px] text-muted-foreground">Fim das aulas</span>
+            <span className="text-[15.5px]">Voltar à Academy</span>
           </Link>
         )}
       </nav>

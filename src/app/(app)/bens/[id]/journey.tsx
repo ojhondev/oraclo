@@ -7,61 +7,51 @@ import { cn } from "@/lib/utils";
 export type StepLinks = Partial<Record<JourneyId, string>>;
 
 /**
- * Jornada do projeto: as 8 etapas sempre visíveis, numa linha só. Feita = marcada; a de agora em
- * destaque; opcional e depois em tom neutro; indisponível (3D só com fotos) acinzentada com aviso.
- * O cartão abaixo traz o título, a explicação e a ação do próximo passo (`children`).
+ * Jornada do projeto. Em cima, o próximo passo em destaque: título, explicação e um botão laranja
+ * (`children`). Embaixo, as 8 etapas sempre visíveis: feita = marcada; a de agora em laranja; opcional
+ * e depois em tom neutro; indisponível (3D só com fotos) acinzentada com aviso.
  */
 export function Journey({ steps, current, done, links, children }: { steps: JourneyStep[]; current: JourneyId; done: number; links: StepLinks; children?: React.ReactNode }) {
   const cur = steps.find((s) => s.id === current)!;
   return (
-    <section className="grid gap-4 rounded-2xl border bg-card p-5" aria-label="Jornada do projeto">
-      <div className="flex items-baseline justify-between gap-3">
-        <span className="label">Jornada do projeto</span>
-        <span className="text-[12px] tabular-nums text-muted-foreground">
-          {done} de {steps.length} etapas
-        </span>
+    <section className="overflow-hidden rounded-3xl border bg-card" aria-label="Jornada do projeto">
+      <div className="grid gap-6 bg-sand p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div>
+          <p className="text-[15px] font-semibold">
+            Próximo passo <span className="font-normal text-foreground/75">· {done} de {steps.length} etapas feitas</span>
+          </p>
+          <h2 className="h-display mt-2 text-[clamp(30px,3.2vw,44px)]">{cur.title}</h2>
+          <p className="mt-3 max-w-[60ch] text-[16.5px] leading-relaxed text-pretty text-foreground/80">{cur.body}</p>
+        </div>
+        {children && <div className="lg:max-w-md">{children}</div>}
       </div>
-      <ol className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 lg:grid lg:grid-cols-8 lg:overflow-visible">
+      <ol className="relative no-scrollbar flex gap-1 overflow-x-auto p-3 xl:grid xl:grid-cols-8 xl:overflow-visible">
         {steps.map((s, i) => {
           const href = s.status === "indisponivel" ? undefined : links[s.id];
           const body = (
             <>
               <span
                 className={cn(
-                  "h-1 rounded-full",
-                  s.status === "feito" && "bg-foreground",
-                  s.status === "agora" && "bg-brand",
-                  (s.status === "depois" || s.status === "opcional") && "bg-muted",
-                  s.status === "indisponivel" && "bg-muted opacity-60",
+                  "grid size-7 shrink-0 place-items-center rounded-full border text-[13px] font-semibold tabular-nums",
+                  s.status === "feito" && "border-primary bg-primary text-primary-foreground",
+                  s.status === "agora" && "border-brand bg-brand font-bold text-white",
                 )}
-              />
-              <span className="flex items-start gap-1.5">
-                <span
-                  className={cn(
-                    "mt-px grid size-4 shrink-0 place-items-center rounded-full border text-[10px] tabular-nums",
-                    s.status === "feito" && "border-foreground bg-foreground text-background",
-                    s.status === "agora" && "border-brand text-brand",
-                  )}
-                >
-                  {s.status === "feito" ? <Check className="size-2.5" strokeWidth={3} /> : i + 1}
-                </span>
-                <span className={cn("text-[12px] leading-tight", s.status === "agora" ? "font-medium" : "text-muted-foreground")}>
-                  {s.label}
-                  {s.status === "opcional" && <span className="block text-[11px] text-muted-foreground/80">opcional</span>}
-                </span>
+              >
+                {s.status === "feito" ? <Check className="size-3.5" strokeWidth={3} /> : i + 1}
+              </span>
+              <span className={cn("text-[14px] leading-tight", s.status === "agora" ? "font-bold" : s.status === "feito" ? "font-medium" : "text-muted-foreground")}>
+                {s.label}
+                {s.status === "opcional" && <span className="block text-[13px]">opcional</span>}
+                {s.status === "feito" && <span className="sr-only"> (feita)</span>}
               </span>
               {s.flag && (
-                <span className="flex items-start gap-1 rounded-md border border-warning/40 bg-warning/10 px-1.5 py-1 text-[10.5px] leading-tight text-foreground/80">
-                  <AlertTriangle className="mt-px size-3 shrink-0 text-warning" /> {s.flag}
+                <span className="flex items-start gap-1 text-[12.5px] leading-tight text-muted-foreground">
+                  <AlertTriangle className="mt-px size-3.5 shrink-0 text-warning" /> {s.flag}
                 </span>
               )}
             </>
           );
-          const cls = cn(
-            "grid min-w-[8.5rem] content-start gap-1.5 rounded-lg p-1.5 lg:min-w-0",
-            s.status === "indisponivel" && "cursor-not-allowed opacity-55 grayscale",
-            href && "transition-colors hover:bg-muted/60",
-          );
+          const cls = cn("grid w-36 shrink-0 content-start gap-2 rounded-xl p-3 xl:w-auto", s.status === "indisponivel" && "cursor-not-allowed", href && "transition-colors hover:bg-muted");
           return (
             <li key={s.id} className="contents">
               {href ? (
@@ -77,11 +67,6 @@ export function Journey({ steps, current, done, links, children }: { steps: Jour
           );
         })}
       </ol>
-      <div>
-        <h2 className="text-[19px] leading-snug font-medium">{cur.title}</h2>
-        <p className="mt-1 text-[14px] text-muted-foreground">{cur.body}</p>
-      </div>
-      {children}
     </section>
   );
 }

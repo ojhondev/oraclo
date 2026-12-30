@@ -6,16 +6,16 @@ export const LESSONS_A: AcademyLesson[] = [
   {
     id: "bem-vindo",
     track: "fundamentos",
-    title: "O que é o ArchRay e como o trabalho flui",
+    title: "O que é o HubScan e como o trabalho flui",
     summary: "A esteira inteira, da foto ao laudo, em cinco minutos.",
     minutes: 5,
-    objectives: ["Entender o que o ArchRay entrega", "Conhecer as etapas do trabalho", "Saber onde começar"],
+    objectives: ["Entender o que o HubScan entrega", "Conhecer as etapas do trabalho", "Saber onde começar"],
     blocks: [
-      { p: "O ArchRay transforma fotos de um imóvel em um **mapa de danos em escala**: cada patologia é desenhada sobre a imagem, medida automaticamente e convertida em **quantitativos**, **prioridade** e **orçamento**. No fim, o laudo em PDF, a prancha A3 e o DXF saem prontos, sem montar nada no editor de texto ou no CAD." },
+      { p: "O HubScan transforma fotos de um imóvel em um **mapa de danos em escala**: cada patologia é desenhada sobre a imagem, medida automaticamente e convertida em **quantitativos**, **prioridade** e **orçamento**. No fim, o laudo em PDF, a prancha A3 e o DXF saem prontos, sem montar nada no editor de texto ou no CAD." },
       { h: "A esteira" },
       {
         table: {
-          head: ["Etapa", "O que você faz", "O que o ArchRay faz"],
+          head: ["Etapa", "O que você faz", "O que o HubScan faz"],
           rows: [
             ["1. Projeto", "Cadastra o imóvel e as áreas", "Organiza tudo o que vier depois"],
             ["2. Vistoria", "Registra a visita e as fotos de campo", "Guarda as fotos, mesmo sem sinal"],
@@ -27,8 +27,8 @@ export const LESSONS_A: AcademyLesson[] = [
           ],
         },
       },
-      { img: { src: "inicio", alt: "Tela inicial do ArchRay", caption: "A tela inicial: o ponto de partida de tudo.", marks: ["Novo: cria um projeto (imóvel)", "Busca de projetos e mapas de danos", "Seus projetos, com o número de danos de cada um", "Demonstração guiada: um caso real para praticar", "Projetos recentes, sempre à mão na barra lateral", "Ajuda: dicas da tela em que você está"] } },
-      { tip: "Nunca usou o ArchRay? Faça antes a **demonstração guiada** (marca 4). Em 13 missões ela leva você por todo o fluxo num caso real, sem mexer nos seus projetos." },
+      { img: { src: "inicio", alt: "Tela inicial do HubScan", caption: "A tela inicial: o ponto de partida de tudo.", marks: ["Novo: cria um projeto (imóvel)", "Busca de projetos e mapas de danos", "Seus projetos, com o número de danos de cada um", "Demonstração guiada: um caso real para praticar", "Projetos recentes, sempre à mão na barra lateral", "Ajuda: dicas da tela em que você está"] } },
+      { tip: "Nunca usou o HubScan? Faça antes a **demonstração guiada** (marca 4). Em 13 missões ela leva você por todo o fluxo num caso real, sem mexer nos seus projetos." },
       { p: "Um princípio atravessa a plataforma inteira: **a tecnologia mede, sugere e organiza; a decisão é sua**. Nenhuma sugestão da IA entra no orçamento ou no laudo sem o seu aceite." },
     ],
     check: [
@@ -40,7 +40,7 @@ export const LESSONS_A: AcademyLesson[] = [
     id: "conceitos",
     track: "fundamentos",
     title: "Projeto, área, vistoria, vista e dano",
-    summary: "Os cinco conceitos que organizam tudo no ArchRay.",
+    summary: "Os cinco conceitos que organizam tudo no HubScan.",
     minutes: 6,
     objectives: ["Diferenciar projeto, área, vistoria, vista e dano", "Saber onde cada coisa fica guardada"],
     blocks: [
@@ -59,7 +59,7 @@ export const LESSONS_A: AcademyLesson[] = [
       },
       { p: "Cada **vista** pertence a uma **vistoria** (a data em que a foto foi tirada) e pode estar ligada a uma **área**. Cada **dano** pertence a uma vista. Assim, o painel do projeto consegue mostrar os números por área, por vistoria ou do imóvel inteiro." },
       { img: { src: "projeto-resumo", alt: "Painel do projeto", caption: "O painel do projeto reúne tudo: abas, indicadores e ações.", marks: ["Abas do projeto: Resumo, Vistas, Danos, Vistorias, Áreas, Laudo, Modelo 3D e Ficha", "Indicadores do imóvel", "Prioridades pela matriz GUT", "Custo por tipo de dano", "Nova vista", "Gerar laudo"] } },
-      { tip: "Comece sempre pela vistoria: ao criar uma vista ou enviar fotos de campo, o ArchRay pede a vistoria, e é ela que permite comparar o antes e o depois." },
+      { tip: "Comece sempre pela vistoria: ao criar uma vista ou enviar fotos de campo, o HubScan pede a vistoria, e é ela que permite comparar o antes e o depois." },
     ],
     check: [
       { q: "Você voltou ao mesmo imóvel seis meses depois para fotografar a mesma fachada. O que deve criar?", options: ["Um novo projeto", "Uma nova vistoria no mesmo projeto", "Uma nova área"], answer: 1, explain: "O imóvel é o mesmo (mesmo projeto); a visita é nova (nova vistoria). Assim você poderá comparar as duas datas." },
@@ -74,8 +74,8 @@ export const LESSONS_A: AcademyLesson[] = [
     minutes: 4,
     objectives: ["Encontrar cada seção pela barra lateral", "Usar a busca e a ajuda contextual", "Trocar o tema e sair da conta"],
     blocks: [
-      { img: { src: "navegacao", alt: "Barra lateral do ArchRay", marks: ["Projetos: a lista de imóveis", "Mapas de danos: todas as vistas, de todos os projetos", "Modelo 3D (beta): modelos importados", "Danos e preços: a legenda e a tabela de preços do escritório", "Equipe: convites e papéis", "Novidades: o que mudou na plataforma", "Buscar: encontra projetos e mapas pelo nome, cidade ou endereço"] } },
-      { p: "O item **Academy**, logo acima de Novidades, abre estas aulas. A barra lateral pode ser recolhida pelo ícone ao lado da busca, para ganhar espaço. No celular, a navegação fica numa barra de abas embaixo (veja a aula Usar o ArchRay no celular)." },
+      { img: { src: "navegacao", alt: "Barra lateral do HubScan", marks: ["Projetos: a lista de imóveis", "Mapas de danos: todas as vistas, de todos os projetos", "Modelo 3D (beta): modelos importados", "Danos e preços: a legenda e a tabela de preços do escritório", "Equipe: convites e papéis", "Novidades: o que mudou na plataforma", "Buscar: encontra projetos e mapas pelo nome, cidade ou endereço"] } },
+      { p: "O item **Academy**, logo acima de Novidades, abre estas aulas. A barra lateral pode ser recolhida pelo ícone ao lado da busca, para ganhar espaço. No celular, a navegação fica numa barra de abas embaixo (veja a aula Usar o HubScan no celular)." },
       { img: { src: "menu-conta", alt: "Menu da conta", caption: "Clique no seu nome, no canto inferior esquerdo, para abrir o menu da conta.", marks: ["Aparência: claro, escuro ou do sistema", "Meu perfil: nome e registro profissional (CAU/CREA) que saem no laudo", "Sair"] } },
       { h: "A ajuda contextual" },
       { p: "O botão **Ajuda**, no canto inferior direito, mostra primeiro as dicas da tela em que você está e dá acesso à demonstração guiada e a esta Academy." },
@@ -90,13 +90,13 @@ export const LESSONS_A: AcademyLesson[] = [
   {
     id: "celular",
     track: "fundamentos",
-    title: "Usar o ArchRay no celular",
+    title: "Usar o HubScan no celular",
     summary: "Instalar na tela inicial, navegar pelas abas e desenhar com o dedo.",
     minutes: 4,
-    objectives: ["Instalar o ArchRay como app", "Usar a barra de abas e o menu Mais", "Desenhar danos e dar zoom com os dedos"],
+    objectives: ["Instalar o HubScan como app", "Usar a barra de abas e o menu Mais", "Desenhar danos e dar zoom com os dedos"],
     blocks: [
       { h: "Instalar na tela inicial" },
-      { p: "O ArchRay abre sem a barra do navegador, como um aplicativo, quando você o adiciona à tela inicial:" },
+      { p: "O HubScan abre sem a barra do navegador, como um aplicativo, quando você o adiciona à tela inicial:" },
       { list: ["**iPhone (Safari)**: toque em Compartilhar e em Adicionar à Tela de Início.", "**Android (Chrome)**: abra o menu de três pontos e toque em Instalar app ou Adicionar à tela inicial."] },
       { h: "Navegação" },
       { p: "A barra de abas fica embaixo: **Projetos**, **Mapas**, o botão **+** (novo projeto), **Academy** e **Mais**. Em **Mais** estão Danos e preços, Modelo 3D, Equipe, Meu perfil, os projetos recentes, a aparência e Sair. A busca e a Ajuda ficam no topo." },
@@ -270,14 +270,14 @@ export const LESSONS_A: AcademyLesson[] = [
       { h: "2. Pontos de controle extras" },
       { p: "Em **Ponto de controle** (2), marque pontos cuja posição você mediu (x e y, em metros, a partir do canto superior esquerdo do retângulo). Com 5 ou mais pontos no total, o ajuste é feito por mínimos quadrados e cada ponto mostra o seu erro. Um ponto mal marcado aparece destacado." },
       { h: "3. Correção da lente" },
-      { p: "Celulares curvam as retas perto das bordas da foto. Em **Linha reta** (3), marque 2 ou 3 arestas que deveriam ser retas (uma cornija, uma prumada), de preferência perto das bordas, com 3 ou mais pontos cada. O ArchRay estima e corrige essa distorção." },
+      { p: "Celulares curvam as retas perto das bordas da foto. Em **Linha reta** (3), marque 2 ou 3 arestas que deveriam ser retas (uma cornija, uma prumada), de preferência perto das bordas, com 3 ou mais pontos cada. O HubScan estima e corrige essa distorção." },
       { h: "A precisão estimada" },
-      { p: "O ArchRay calcula a [[precisao|precisão]] da vista com 95 % de confiança (por exemplo, ±1,2 cm) e a classifica como excelente, boa, regular ou fraca, em relação ao tamanho do retângulo de referência. Esse número fica gravado na vista e sai no laudo." },
+      { p: "O HubScan calcula a [[precisao|precisão]] da vista com 95 % de confiança (por exemplo, ±1,2 cm) e a classifica como excelente, boa, regular ou fraca, em relação ao tamanho do retângulo de referência. Esse número fica gravado na vista e sai no laudo." },
       { tip: "Sem conferência, a precisão é só uma estimativa da incerteza de marcação. Com conferência, é o erro medido." },
     ],
     check: [
       { q: "O que torna a precisão de uma vista \"medida\", e não só estimada?", options: ["Marcar linhas retas", "Uma medida de conferência tirada com trena", "Usar uma foto de alta resolução"], answer: 1, explain: "A conferência compara a vista com uma distância real medida em campo: o erro passa a ser conhecido." },
-      { q: "Para que servem as linhas retas?", options: ["Para corrigir a distorção da lente", "Para desenhar fissuras", "Para definir a escala"], answer: 0, explain: "Arestas que deveriam ser retas revelam a curvatura causada pela lente, que o ArchRay corrige." },
+      { q: "Para que servem as linhas retas?", options: ["Para corrigir a distorção da lente", "Para desenhar fissuras", "Para definir a escala"], answer: 0, explain: "Arestas que deveriam ser retas revelam a curvatura causada pela lente, que o HubScan corrige." },
     ],
   },
   {
@@ -306,7 +306,7 @@ export const LESSONS_A: AcademyLesson[] = [
     minutes: 5,
     objectives: ["Importar um modelo 3D", "Navegar, medir e gerar uma ortofoto"],
     blocks: [
-      { p: "Se você já tem um modelo 3D do imóvel (de um app de celular, de drone ou de laser), pode importá-lo e gerar vistas em escala das paredes. É um módulo em teste: o núcleo do ArchRay continua sendo o mapa de danos 2D." },
+      { p: "Se você já tem um modelo 3D do imóvel (de um app de celular, de drone ou de laser), pode importá-lo e gerar vistas em escala das paredes. É um módulo em teste: o núcleo do HubScan continua sendo o mapa de danos 2D." },
       { steps: ["No projeto, abra a aba **Modelo 3D** e clique em **Importar modelo 3D** (escolha a vistoria e, se quiser, a área).", "Arquivos GLB, LAS, PLY, XYZ e PTS abrem no visualizador; outros formatos ficam só para download.", "No visualizador, use **Navegar** (1) para girar (arrastar), mover (botão direito) e aproximar (roda do mouse).", "Use **Medir** (2) para conferir distâncias e calibrar a escala do modelo.", "Use **Gerar ortofoto** (3) para criar uma vista em escala de uma parede, em três cliques.", "**Baixar** (4) baixa o arquivo original."] },
       { img: { src: "modelo-3d", alt: "Visualizador de modelo 3D", marks: ["Navegar", "Medir", "Gerar ortofoto", "Baixar"] } },
       { img: { src: "modelo-3d-importar", alt: "Importar modelo 3D", marks: ["Importar modelo 3D"] } },

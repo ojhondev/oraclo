@@ -20,7 +20,7 @@ export function Quiz({ questions }: { questions: AcademyQuestion[] }) {
           Teste rápido
         </h2>
         {answered === questions.length && (
-          <span className="text-[13px] text-muted-foreground">
+          <span className="text-[14px] text-muted-foreground">
             {right} de {questions.length} {right === 1 ? "acerto" : "acertos"}
           </span>
         )}
@@ -29,7 +29,7 @@ export function Quiz({ questions }: { questions: AcademyQuestion[] }) {
         const p = picked[qi];
         return (
           <fieldset key={q.q} className="grid gap-2">
-            <legend className="mb-2 text-[14.5px] font-medium">
+            <legend className="mb-2 text-[15.5px] font-medium">
               {qi + 1}. {q.q}
             </legend>
             {q.options.map((o, oi) => {
@@ -42,25 +42,25 @@ export function Quiz({ questions }: { questions: AcademyQuestion[] }) {
                   disabled={p != null}
                   onClick={() => setPicked((arr) => arr.map((v, k) => (k === qi ? oi : v)))}
                   className={cn(
-                    "flex items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-[14px] transition-colors",
+                    "flex items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-[15px] transition-colors",
                     p == null && "hover:bg-muted",
-                    p != null && correct && "border-emerald-600/50 bg-emerald-600/10",
+                    p != null && correct && "border-success/50 bg-success/10",
                     chosen && !correct && "border-red-600/40 bg-red-600/10",
                   )}
                 >
-                  <span className="grid size-5 shrink-0 place-items-center rounded-full border text-[11px]">
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full border text-[12.5px]">
                     {p != null && correct ? <Check className="size-3" /> : chosen ? <X className="size-3" /> : String.fromCharCode(65 + oi)}
                   </span>
                   {o}
                 </button>
               );
             })}
-            {p != null && <p className={cn("rounded-lg px-3 py-2 text-[13.5px]", p === q.answer ? "bg-emerald-600/10" : "bg-muted")}>{q.explain}</p>}
+            {p != null && <p className={cn("rounded-lg px-3 py-2 text-[14.5px]", p === q.answer ? "bg-success/10" : "bg-muted")}>{q.explain}</p>}
           </fieldset>
         );
       })}
       {answered > 0 && (
-        <button type="button" onClick={() => setPicked(questions.map(() => null))} className="inline-flex items-center gap-1.5 justify-self-start text-[13px] text-muted-foreground hover:text-foreground">
+        <button type="button" onClick={() => setPicked(questions.map(() => null))} className="inline-flex items-center gap-1.5 justify-self-start text-[14px] text-muted-foreground hover:text-foreground">
           <RotateCcw className="size-3.5" /> Responder de novo
         </button>
       )}

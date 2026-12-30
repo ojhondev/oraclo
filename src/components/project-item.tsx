@@ -96,7 +96,7 @@ export function ProjectItem({
       setConfirmDelete(false);
     });
 
-  const item = "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[14px] hover:bg-muted disabled:opacity-40";
+  const item = "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[15px] hover:bg-muted disabled:opacity-40";
 
   if (renaming) {
     return (
@@ -113,7 +113,7 @@ export function ProjectItem({
           }
         }}
         aria-label="Novo nome do projeto"
-        className="h-8 w-full rounded-md border border-ring bg-background px-2 text-[14px] outline-none"
+        className="h-8 w-full rounded-md border border-ring bg-background px-2 text-[15px] text-foreground outline-none"
       />
     );
   }
@@ -121,7 +121,7 @@ export function ProjectItem({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverAnchor asChild>
-        <div className={cn("group/item relative flex min-w-0 items-center rounded-md", (active || open) && "bg-sidebar-accent", className)}>
+        <div className={cn("group/item relative flex min-w-0 items-center rounded-lg", (active || open) && "bg-sidebar-accent", className)}>
           <Link
             href={`/bens/${site.id}`}
             onClick={(e) => {
@@ -144,7 +144,7 @@ export function ProjectItem({
             }}
             draggable={false}
             className={cn(
-              "min-w-0 flex-1 touch-manipulation truncate rounded-md py-1.5 pr-8 pl-2 text-[14px] text-sidebar-foreground/80 select-none hover:bg-sidebar-accent hover:text-sidebar-foreground [-webkit-touch-callout:none]",
+              "min-w-0 flex-1 touch-manipulation truncate rounded-lg py-1.5 pr-8 pl-2 text-[15px] text-sidebar-foreground/85 select-none hover:bg-sidebar-accent hover:text-sidebar-foreground [-webkit-touch-callout:none]",
               active && "text-sidebar-foreground",
             )}
           >
@@ -156,7 +156,7 @@ export function ProjectItem({
             aria-label={`Ações de ${site.name}`}
             onClick={() => setOpen((o) => !o)}
             className={cn(
-              "absolute right-1 grid size-6 place-items-center rounded text-sidebar-foreground/60 hover:bg-background/70 hover:text-sidebar-foreground",
+              "absolute right-1 grid size-7 place-items-center rounded-full text-sidebar-foreground/75 hover:bg-sidebar-foreground/15 hover:text-sidebar-foreground",
               open ? "opacity-100" : "opacity-0 group-hover/item:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-60",
             )}
           >
@@ -164,8 +164,8 @@ export function ProjectItem({
           </button>
         </div>
       </PopoverAnchor>
-      <PopoverContent side="right" align="start" sideOffset={6} className="w-56 rounded-xl p-1.5">
-        <p className="truncate px-2 pt-1 pb-1.5 text-[12px] text-muted-foreground">{site.name}</p>
+      <PopoverContent side="right" align="start" sideOffset={6} className="w-60 rounded-2xl p-2">
+        <p className="truncate px-2 pt-1 pb-1.5 text-[13px] text-muted-foreground">{site.name}</p>
         <Link href={`/bens/${site.id}`} onClick={() => (setOpen(false), onNavigate?.())} className={item}>
           <ExternalLink className="size-4 text-muted-foreground" /> Abrir
         </Link>
@@ -182,7 +182,7 @@ export function ProjectItem({
         <button className={cn(item, "text-destructive")} disabled={!canDelete} onClick={() => (setOpen(false), setConfirmDelete(true))}>
           <Trash2 className="size-4" /> Excluir
         </button>
-        {!canDelete && <p className="px-2 pb-1 text-[11.5px] text-muted-foreground">Só administradores excluem projetos.</p>}
+        {!canDelete && <p className="px-2 pb-1 text-[13px] text-muted-foreground">Só administradores excluem projetos.</p>}
       </PopoverContent>
 
       <Dialog open={confirmDelete} onOpenChange={setConfirmDelete}>

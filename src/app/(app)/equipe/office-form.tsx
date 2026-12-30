@@ -12,8 +12,8 @@ export type Office = { name: string; legalName: string | null; document: string 
 
 /**
  * Marca e dados do escritório no laudo. Quem assina o laudo é o escritório (e o responsável técnico),
- * não o ArchRay: com isto preenchido, a capa sai com o logo do escritório e o ArchRay vira só
- * "gerado com ArchRay" no pé.
+ * não o HubScan: com isto preenchido, a capa sai com o logo do escritório e o HubScan vira só
+ * "gerado com HubScan" no pé.
  */
 export function OfficeForm({ orgId, office, canManage }: { orgId: string; office: Office; canManage: boolean }) {
   const [state, action, pending] = useActionState(updateOffice, null);
@@ -40,11 +40,11 @@ export function OfficeForm({ orgId, office, canManage }: { orgId: string; office
   };
 
   return (
-    <section className="grid gap-4 rounded-2xl border bg-card p-5">
+    <section className="grid gap-4 rounded-3xl border bg-card p-5 sm:p-7">
       <div>
-        <h2 className="text-[17px] font-medium">Escritório no laudo</h2>
-        <p className="mt-1 text-[13px] text-muted-foreground">
-          O laudo sai com a marca e os dados do seu escritório. O ArchRay aparece só como &ldquo;gerado com ArchRay&rdquo; no pé da capa.
+        <h2 className="text-[20px] font-semibold tracking-[-0.03em]">Escritório no laudo</h2>
+        <p className="mt-1 text-[14px] text-muted-foreground">
+          O laudo sai com a marca e os dados do seu escritório. O HubScan aparece só como &ldquo;gerado com HubScan&rdquo; no pé da capa.
         </p>
       </div>
       <form action={action} className="grid gap-4">
@@ -52,7 +52,7 @@ export function OfficeForm({ orgId, office, canManage }: { orgId: string; office
         <div className="flex flex-wrap items-center gap-4">
           <div className="grid h-20 w-44 place-items-center overflow-hidden rounded-lg border bg-white p-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {logo ? <img src={logo} alt="Logo do escritório" className="max-h-full max-w-full object-contain" /> : <span className="text-[12px] text-neutral-500">Sem logo</span>}
+            {logo ? <img src={logo} alt="Logo do escritório" className="max-h-full max-w-full object-contain" /> : <span className="text-[13px] text-neutral-500">Sem logo</span>}
           </div>
           {canManage && (
             <div className="flex flex-wrap gap-2">
@@ -68,7 +68,7 @@ export function OfficeForm({ orgId, office, canManage }: { orgId: string; office
             </div>
           )}
         </div>
-        {err && <p className="text-[13px] text-destructive">{err}</p>}
+        {err && <p className="text-[14px] text-destructive">{err}</p>}
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Nome do escritório" name="name" defaultValue={office.name} disabled={!canManage} required />
           <Field label="Razão social" name="legalName" defaultValue={office.legalName} disabled={!canManage} />
@@ -83,8 +83,8 @@ export function OfficeForm({ orgId, office, canManage }: { orgId: string; office
             <Button type="submit" disabled={pending || sending}>
               {pending && <Loader2 className="animate-spin" />} Salvar
             </Button>
-            {state?.ok && <span className="text-[13px] text-muted-foreground">{state.ok}</span>}
-            {state?.error && <span className="text-[13px] text-destructive">{state.error}</span>}
+            {state?.ok && <span className="text-[14px] text-muted-foreground">{state.ok}</span>}
+            {state?.error && <span className="text-[14px] text-destructive">{state.error}</span>}
           </div>
         )}
       </form>

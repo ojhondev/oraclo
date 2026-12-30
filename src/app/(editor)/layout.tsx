@@ -6,5 +6,5 @@ import { requireUser } from "@/lib/auth";
  */
 export default async function EditorLayout({ children }: { children: React.ReactNode }) {
   await requireUser(["admin"]);
-  return <div className="h-dvh overflow-hidden bg-background text-foreground">{children}</div>;
+  return <main className="h-dvh overflow-hidden bg-background text-foreground">{children}</main>;
 }

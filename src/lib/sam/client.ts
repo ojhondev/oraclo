@@ -40,11 +40,13 @@ class SamClient {
   private onInitStart: (() => void) | null = null;
   backend: Backend | null = null;
   threads = 1;
+  private last: { url: string; region: SamRegion } | null = null;
 
   private spawn() {
     this.worker?.terminate();
     const w = new Worker(new URL("./sam.worker.ts", import.meta.url), { type: "module" });
     w.onmessage = (e: MessageEvent<SamResponse>) => {
+      if (this.worker !== w) return;
       const m = e.data;
       if (m.type === "progress") {
         if (m.label === "iniciando") this.onInitStart?.();
@@ -58,6 +60,8 @@ class SamClient {
     };
     w.onerror = (e) => {
       e.preventDefault();
+      // cada thread que não sobe manda o seu erro: o que sobra do worker antigo não pode derrubar a nova tentativa
+      if (this.worker !== w) return;
       for (const p of this.pending.values()) p.reject(new Error(e.message || "Falha no worker da IA."));
       this.pending.clear();
     };
@@ -93,6 +97,14 @@ class SamClient {
     }
   }
 
+  /** Se nem assim iniciar, o próximo toque tenta do zero (sem guardar a falha). */
+  private retriable<T>(p: Promise<T>) {
+    return p.catch((e) => {
+      this.ready = null;
+      throw e;
+    });
+  }
+
   private async startWasm() {
     try {
       return await this.start("wasm");
@@ -126,6 +138,7 @@ class SamClient {
   }
 
   async encode(url: string, region: SamRegion) {
+    this.last = { url, region };
     await this.load();
     for (;;) {
       try {
@@ -146,10 +159,10 @@ class SamClient {
           // WebGPU carregou mas falhou ao rodar (ex.: "device lost"): refaz na CPU e lembra
           console.warn("[contorno IA] WebGPU falhou ao codificar, usando WASM:", e);
           markGpuFailed();
-          this.ready = this.startWasm();
+          this.ready = this.retriable(this.startWasm());
         } else if (this.threads > 1) {
           console.warn("[contorno IA] WASM com várias threads falhou ao codificar, tentando com 1:", e);
-          this.ready = this.start("wasm", 1);
+          this.ready = this.retriable(this.start("wasm", 1));
         } else {
           throw e;
         }
@@ -159,7 +172,18 @@ class SamClient {
   }
 
   async decode(points: XY[], labels: number[], clip?: SamRegion): Promise<SamMask[]> {
-    return (await this.call<"decoded">({ type: "decode", points, labels, clip })).masks;
+    const run = async () => (await this.call<"decoded">({ type: "decode", points, labels, clip })).masks;
+    try {
+      return await run();
+    } catch (e) {
+      if (this.threads <= 1 || !this.last) throw e;
+      // o decodificador roda sempre na CPU: refaz tudo com 1 thread
+      console.warn("[contorno IA] falhou ao decodificar, tentando com 1 thread:", e);
+      this.pending.clear();
+      this.ready = this.retriable(this.start("wasm", 1));
+      await this.encode(this.last.url, this.last.region);
+      return await run();
+    }
   }
 
   /** "Mancha" por cor: não precisa do modelo (nada a baixar), só do worker. */

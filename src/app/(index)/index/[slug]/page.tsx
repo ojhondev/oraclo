@@ -97,7 +97,7 @@ export default async function PostPage({ params }: PageProps<"/index/[slug]">) {
   // artigos sugerem outros artigos da mesma categoria primeiro
   const pool = article ? getArticles() : getPosts(lang);
   const more = [...pool.filter((p) => p.slug !== post.slug && p.category === post.category), ...pool.filter((p) => p.slug !== post.slug && p.category !== post.category)].slice(0, 3);
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://archray.com.br";
+  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://hubscan.app.br";
   const jsonLd = [
     {
       "@context": "https://schema.org",

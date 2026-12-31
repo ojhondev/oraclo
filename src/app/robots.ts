@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://archray.com.br";
+const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://hubscan.app.br";
 
 /** O site público e o Index são indexados; a plataforma (área logada) e a API, não. */
 export default function robots(): MetadataRoute.Robots {

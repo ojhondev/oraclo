@@ -4,7 +4,7 @@ import { STORIES } from "@/lib/site/stories";
 import { AUDIENCES } from "@/lib/hub/audiences";
 import { FEATURES } from "@/lib/hub/features";
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://archray.com.br";
+const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://hubscan.app.br";
 
 /** Mapa do site para o Google: páginas públicas, publicações do Index, artigos e histórias. */
 export default function sitemap(): MetadataRoute.Sitemap {

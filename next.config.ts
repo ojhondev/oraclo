@@ -14,6 +14,14 @@ const nextConfig: NextConfig = {
   // endereços do site antigo (ArchRay) que mudaram no HubScan
   async redirects() {
     return [
+      // domínio antigo → novo: links de laudo já enviados continuam abrindo. /api fica de fora para não cortar o
+      // envio de quem está com uma aba antiga aberta
+      ...["archray.com.br", "www.archray.com.br"].map((value) => ({
+        source: "/:path((?!api/|_next/).*)",
+        has: [{ type: "host" as const, value }],
+        destination: "https://hubscan.app.br/:path",
+        permanent: true,
+      })),
       { source: "/recursos", destination: "/plataforma", permanent: false },
       { source: "/tecnologia", destination: "/plataforma", permanent: false },
       { source: "/empresas", destination: "/para-quem", permanent: false },

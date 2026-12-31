@@ -11,7 +11,7 @@ const display = Bricolage_Grotesque({ variable: "--font-app-display", subsets: [
 const mono = JetBrains_Mono({ variable: "--font-app-mono", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://archray.com.br"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://hubscan.app.br"),
   title: { default: "HubScan", template: "%s · HubScan" },
   applicationName: "HubScan",
   openGraph: { type: "website", siteName: "HubScan", locale: "pt_BR", images: ["/hub/ouro-preto.webp"] },

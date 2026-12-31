@@ -11,8 +11,9 @@ import { HubMark } from "./brand";
 import { AppIcon, ProgramMarquee } from "./marquee";
 import { PainDeck } from "./pain-deck";
 import { PhoneCloud, PhoneFilm, PhoneMap } from "./phones";
+import { Shot } from "./shot";
 import { PointCloud } from "./point-cloud";
-import { FacadeDrawing, PanelBudget, PanelCompare, PanelCorners, PanelDetect, PanelDraw, PanelOutline } from "./screens";
+import { PanelBudget, PanelCompare, PanelCorners, PanelDetect, PanelDraw, PanelOutline } from "./screens";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -217,8 +218,8 @@ export function DrawingBand() {
             Conhecer o editor
           </Link>
         </div>
-        <div aria-hidden className="hub-grid relative aspect-[5/4] rounded-[20px] sm:aspect-[4/3]">
-          <FacadeDrawing dims damage box={[-40, 740, 1420, 1245]} className="absolute inset-0 p-4 sm:p-7" />
+        <div aria-hidden className="relative aspect-[720/615] overflow-hidden rounded-[14px]">
+          <Shot name="desenho-c" align="center" />
         </div>
       </div>
       <a href="https://estudiorestaura.com.br" target="_blank" rel="noreferrer" className="relative flex w-fit items-center gap-4 rounded-r-[12px] bg-(--hub-orange) py-3 pr-7 pl-5 text-white lg:absolute lg:bottom-10 lg:left-0">

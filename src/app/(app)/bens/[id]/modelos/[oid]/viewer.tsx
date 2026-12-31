@@ -8,6 +8,7 @@ import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { upload } from "@/lib/upload-client";
 import { toast } from "sonner";
+import { HelpButton } from "@/components/help";
 import { ArrowLeft, Box as BoxIcon, ChevronDown, ChevronUp, Download, Frame, Grid3x3, Loader2, Move3d, Ruler, Sparkles, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -740,6 +741,7 @@ export function ModelViewer({
             <Download /> <span className="hidden sm:inline">Baixar</span>
           </a>
         </Button>
+        <HelpButton />
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
@@ -841,7 +843,7 @@ export function ModelViewer({
               {output.format !== "glb" && (
                 <label className="grid gap-1.5">
                   <span className="font-medium">Tamanho do ponto: {pointSize}px</span>
-                  <input type="range" min={1} max={8} step={0.5} value={pointSize} onChange={(e) => setPointSize(Number(e.target.value))} className="h-8 accent-foreground" />
+                  <input type="range" min={1} max={8} step={0.5} value={pointSize} onChange={(e) => setPointSize(Number(e.target.value))} className="h-8 accent-primary" />
                 </label>
               )}
               {!scale && info && Math.max(...info.dims) > 2000 && (

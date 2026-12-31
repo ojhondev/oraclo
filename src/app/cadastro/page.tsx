@@ -27,7 +27,7 @@ export default async function SignupPage() {
       <div className="grid gap-3 text-[14px] leading-relaxed">
         <p className="text-muted-foreground">Recebeu um convite? Abra o link que chegou por e-mail ou WhatsApp para criar a sua senha.</p>
         <p className="text-muted-foreground">Quer um diagnóstico do seu imóvel? Fale com um arquiteto do Estúdio Restaura.</p>
-        <Link href={whatsappUrl("pt")} target="_blank" rel="noreferrer" className="mt-3 inline-flex h-11 lg:h-9 items-center justify-center rounded-md bg-brand px-6 font-bold text-white hover:bg-[#e63d00]">
+        <Link href={whatsappUrl("pt")} target="_blank" rel="noreferrer" className="mt-3 inline-flex h-11 lg:h-9 items-center justify-center rounded-md bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary-hover">
           Orçamento no WhatsApp
         </Link>
       </div>

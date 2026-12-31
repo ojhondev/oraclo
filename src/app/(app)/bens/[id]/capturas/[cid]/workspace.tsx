@@ -133,7 +133,7 @@ export function CaptureWorkspace({
   return (
     <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-5">
       {/* status do envio — sempre visível */}
-      <div className={cn("sticky top-16 z-20 rounded-2xl px-4 py-3.5 lg:top-14", up.pending > 0 || up.error ? "bg-primary text-primary-foreground" : "border bg-card")}>
+      <div className={cn("sticky top-14 z-20 max-lg:-mx-4 max-lg:rounded-none max-lg:border-x-0 rounded-2xl px-4 py-3.5 lg:top-14", up.pending > 0 || up.error ? "bg-primary text-primary-foreground" : "border bg-card")}>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px]">
           <span className="text-[16px] font-semibold tabular-nums">{total} {capture.mode === "video" ? "quadros" : "fotos"}</span>
           <span className="tabular-nums opacity-80">{uploaded} {capture.mode === "video" ? "enviados" : "enviadas"}</span>

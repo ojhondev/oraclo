@@ -428,12 +428,12 @@ export function CadastroEditor({ vista }: { vista: Vista }) {
               </p>
             </div>
           )}
-          <p className="pointer-events-none absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-2xl bg-[#201515] px-4 py-2 text-[14px] text-white">
+          <p className="pointer-events-none absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-2xl max-sm:text-[13px] max-sm:py-1.5 bg-[#201515] px-4 py-2 text-[14px] text-white">
             {tool === "modelo" && "Arraste um retângulo sobre UMA janela de cada tipo. Depois, toque em Procurar janelas."}
             {tool === "janela" && "Clique onde fica o centro da nova janela."}
             {tool === "faixa" && "Clique na altura da faixa (cornija, friso, peitoril corrido)."}
             {tool === "ornamento" && "Clique para marcar os pontos. Duplo clique ou Enter termina; Esc cancela."}
-            {tool === "selecionar" && "Clique num objeto para editar as medidas. Arraste o fundo para mover; roda do mouse para zoom."}
+            {tool === "selecionar" && "Clique num objeto para editar as medidas. Arraste o fundo para mover e aproxime com a roda do mouse ou com dois dedos."}
           </p>
         </div>
 
@@ -482,7 +482,7 @@ export function CadastroEditor({ vista }: { vista: Vista }) {
                 )}
                 <label className="grid gap-1.5">
                   <span className="text-[14px] font-medium">Tipo</span>
-                  <select className="h-10 lg:h-8 rounded-xl border border-input bg-background px-3 text-[14px]" value={vaoSel.tipo} onChange={(e) => mudar(alterarVao(modelo, vaoSel.id, { tipo: e.target.value, largura: undefined, altura: undefined }))}>
+                  <select className="h-10 lg:h-8 native-select text-[14px]" value={vaoSel.tipo} onChange={(e) => mudar(alterarVao(modelo, vaoSel.id, { tipo: e.target.value, largura: undefined, altura: undefined }))}>
                     {modelo.tipos.map((t) => (
                       <option key={t.id} value={t.id}>
                         {t.nome}
@@ -536,7 +536,7 @@ export function CadastroEditor({ vista }: { vista: Vista }) {
               {modelo.tipos.length > 0 && (
                 <label className="grid gap-1.5">
                   <span className="text-[14px] font-medium">Tipo para “Adicionar janela”</span>
-                  <select className="h-10 lg:h-8 rounded-xl border border-input bg-background px-3 text-[14px]" value={tipoNovo ?? modelo.tipos[0]!.id} onChange={(e) => setTipoNovo(e.target.value)}>
+                  <select className="h-10 lg:h-8 native-select text-[14px]" value={tipoNovo ?? modelo.tipos[0]!.id} onChange={(e) => setTipoNovo(e.target.value)}>
                     {modelo.tipos.map((t) => (
                       <option key={t.id} value={t.id}>
                         {t.nome}

@@ -79,7 +79,7 @@ export function MemberRow({ member, isMe, canManage }: { member: Member; isMe: b
     <li className="grid gap-2 px-5 py-4 sm:px-7">
       <div className="flex flex-wrap items-center gap-3">
         <Avatar className="size-11">
-          <AvatarFallback className="bg-peach text-[13px] font-bold text-foreground">{initials(member.name)}</AvatarFallback>
+          <AvatarFallback className="bg-lilac text-[13px] font-bold text-foreground">{initials(member.name)}</AvatarFallback>
         </Avatar>
         <div className="grid min-w-0 flex-1 leading-tight max-sm:basis-[calc(100%-3rem)]">
           <span className="flex items-center gap-2 truncate text-[14px] font-semibold">

@@ -42,7 +42,7 @@ export function PageHeader({
         <h1 className="h-display text-[28px] lg:text-[32px]">{title}</h1>
         {description && <p className="mt-2 max-w-[80ch] text-[16px] leading-6 text-pretty text-muted-foreground">{description}</p>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2 max-sm:[&_a]:flex-1 max-sm:[&_button]:flex-1 max-sm:[&>*]:flex-1">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2 max-lg:has-[>.max-lg\:hidden:only-child]:hidden max-sm:[&_a]:flex-1 max-sm:[&_button]:flex-1 max-sm:[&>*]:flex-1">{actions}</div>}
     </header>
   );
 }

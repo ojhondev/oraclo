@@ -58,10 +58,13 @@ const conhecidos = (l: Exemplo[]) => l.filter((d) => types.some((t) => t.code ==
 /** Na vista principal, os três últimos ficam como sugestão da IA à espera de revisão. */
 const matriz = conhecidos(MATRIZ);
 export const damages = [...matriz.slice(0, -3).map((d, i) => damage(d, 200 + i, 31, 11)), ...conhecidos(TORRES).map((d, i) => damage(d, 260 + i, 32, 12))];
-export const suggestions: Row<"damageSuggestions">[] = matriz.slice(-3).map((d, i) => ({
+const sugestao = (d: Exemplo, i: number): Row<"damageSuggestions"> => ({
   id: uid(300 + i), siteId: SITE, orthophotoId: VISTA, typeId: typeOf(d.code).id, geometry: { points: d.points.length > 2 ? d.points : caixa(d.points[0]!) }, confidence: d.conf / 100, detector: "exemplo", reason: null,
   status: "pendente", damageId: null, reviewedBy: null, reviewedAt: null, createdBy: user.id, createdAt: dia("2026-12-13"),
-}));
+});
+export const suggestions = matriz.slice(-3).map(sugestao);
+/** Todos os danos da vista ainda como sugestão, um de cada tipo primeiro (?ia=1, prints do site). */
+export const todasSugestoes = [...matriz].sort((a, b) => matriz.filter((d) => d.code === a.code).indexOf(a) - matriz.filter((d) => d.code === b.code).indexOf(b)).map((d, i) => sugestao(d, i + 20));
 function caixa([x, y]: Pt): Pt[] {
   return [[x - 30, y - 26], [x + 26, y - 32], [x + 34, y + 20], [x - 22, y + 30]];
 }

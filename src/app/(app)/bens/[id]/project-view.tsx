@@ -135,7 +135,7 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
     levantamento: (
       <div className="flex flex-wrap gap-2">
         {canCapture && (
-          <form action={quickCapture.bind(null, site.id)}>
+          <form action={quickCapture.bind(null, site.id)} className="w-full sm:w-auto">
             <Button type="submit" size="lg" variant="brand" className="w-full sm:w-auto">
               <Video /> Filmar a fachada
             </Button>
@@ -531,14 +531,14 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
               ) : (
                 campaigns.map((c) => (
                   <section key={c.id} className="min-w-0 rounded-3xl border bg-card p-5">
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="relative flex flex-wrap items-center gap-2 pr-9">
                       <Link href={tabHref(site.id, "resumo", c.id)} className="text-[16px] font-semibold hover:underline">
                         {c.name}
                       </Link>
                       <Badge variant="secondary">{purposes[c.purpose]}</Badge>
                       <span className="text-[13px] text-muted-foreground">{fmtDate(c.date)}</span>
                       {canEdit && (
-                        <span className="ml-auto">
+                        <span className="absolute top-0 right-0">
                           <ConfirmButton
                             action={deleteCampaign.bind(null, site.id, c.id)}
                             title="Excluir esta vistoria?"
@@ -752,7 +752,7 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
                   return (
                     <li key={o.id} className="flex min-w-0 flex-wrap items-center gap-3 px-3 py-3 text-[14px]">
                       <Orbit className="size-4 shrink-0 text-muted-foreground" />
-                      <span className="min-w-0 flex-1">
+                      <span className="min-w-0 flex-1 max-sm:basis-[calc(100%-2rem)]">
                         <span className="block truncate">{o.name}</span>
                         <span className="text-[13px] text-muted-foreground">
                           {points ? `${points.toLocaleString("pt-BR")} pontos · ` : ""}

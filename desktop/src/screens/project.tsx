@@ -44,9 +44,9 @@ function Journey({ at, title, body, children }: { at: number; title: string; bod
       <ol className="grid grid-cols-4 gap-3">
         {STEPS.map((s, i) => (
           <li key={s} aria-current={i === at ? "step" : undefined} className="grid content-start gap-1.5">
-            <span className={cx("h-1 rounded-full", i < at ? "bg-foreground" : i === at ? "bg-brand" : "bg-foreground/15")} />
+            <span className={cx("h-1", i < at ? "bg-foreground" : i === at ? "bg-brand" : "bg-foreground/15")} />
             <span className="flex items-center gap-1.5">
-              <span className={cx("grid size-5 shrink-0 place-items-center rounded-full border border-foreground/40 text-[11px] font-semibold tabular-nums", i < at && "border-foreground bg-foreground text-background", i === at && "border-brand bg-brand text-white")}>{i < at ? <Check className="size-2.5" strokeWidth={3} /> : i + 1}</span>
+              <span className={cx("grid size-5 shrink-0 place-items-center rounded-md border border-foreground/40 text-[11px] font-semibold tabular-nums", i < at && "border-foreground bg-foreground text-background", i === at && "border-brand bg-brand text-white")}>{i < at ? <Check className="size-2.5" strokeWidth={3} /> : i + 1}</span>
               <span className={cx("text-[13.5px] leading-tight", i === at ? "font-semibold" : "text-foreground/75")}>{s}</span>
             </span>
           </li>
@@ -54,7 +54,7 @@ function Journey({ at, title, body, children }: { at: number; title: string; bod
       </ol>
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-0 flex-1">
-          <h2 className="h-display text-[32px]">{title}</h2>
+          <h2 className="h-display text-[26px]">{title}</h2>
           <p className="mt-2 text-[15.5px] text-foreground/80">{body}</p>
         </div>
         {children}
@@ -202,7 +202,7 @@ export function ProjectView({ id, go }: { id: string; go: (r: Route) => void }) 
                         </span>
                       </span>
                     </button>
-                    <button type="button" onClick={() => void removeVista(v)} aria-label={`Tirar ${v.name}`} title="Tirar do projeto" className="absolute top-3 right-3 grid size-9 place-items-center rounded-full bg-background text-foreground hover:text-destructive">
+                    <button type="button" onClick={() => void removeVista(v)} aria-label={`Tirar ${v.name}`} title="Tirar do projeto" className="absolute top-3 right-3 grid size-9 place-items-center rounded-md bg-background text-foreground hover:text-destructive">
                       <Trash2 className="size-3.5" />
                     </button>
                   </li>

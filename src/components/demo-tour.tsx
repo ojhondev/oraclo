@@ -498,9 +498,9 @@ export function DemoLauncher({ variant = "choice" }: { variant?: "choice" | "but
     <button
       onClick={() => run(false)}
       disabled={pending}
-      className="flex min-h-[104px] w-full flex-col items-start justify-between gap-3 rounded-2xl border bg-background p-4 text-left shadow-(--shadow-soft) transition-colors hover:border-primary-line hover:bg-primary-soft sm:min-h-[124px]"
+      className="flex min-h-[104px] w-full flex-col items-start gap-4 rounded-2xl border bg-background p-4 text-left shadow-(--shadow-soft) transition-colors hover:border-primary-line hover:bg-primary-soft sm:min-h-[124px]"
     >
-      <span className="grid size-9 shrink-0 place-items-center rounded-xl border bg-background text-brand text-foreground">
+      <span className="grid size-9 shrink-0 place-items-center rounded-xl border bg-background text-brand">
         {pending ? <Loader2 className="size-5 animate-spin" /> : <Play className="size-5" />}
       </span>
       <span className="grid gap-0.5">

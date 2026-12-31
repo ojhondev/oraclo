@@ -89,7 +89,7 @@ export function LayersPanel({ doc, onLayer, onCurrent, onAdd, onRemove }: {
               {(hasImage || l.opacity < 1) && (
                 <label className="flex items-center gap-2 pb-2.5 pl-8 text-[13px] text-muted-foreground">
                   Opacidade
-                  <input type="range" min={0} max={1} step={0.05} value={l.opacity} onChange={(e) => onLayer(l.id, { opacity: Number(e.target.value) })} className="flex-1 accent-foreground" />
+                  <input type="range" min={0} max={1} step={0.05} value={l.opacity} onChange={(e) => onLayer(l.id, { opacity: Number(e.target.value) })} className="flex-1 accent-primary" />
                 </label>
               )}
             </li>
@@ -156,7 +156,7 @@ export function PropertiesPanel({ doc, selected, focus, onEntity, onLayerOf, onD
     <label className="grid gap-1">
       <span className="text-[13px] text-muted-foreground">Camada</span>
       <select
-        className="h-9 lg:h-8 rounded-lg border border-input bg-background px-1.5 text-[14px]"
+        className="h-9 lg:h-8 native-select text-[14px]"
         value={selected.every((e) => e.layer === selected[0]!.layer) ? selected[0]!.layer : ""}
         onChange={(e) => e.target.value && onLayerOf(e.target.value)}
       >
@@ -231,7 +231,7 @@ export function PropertiesPanel({ doc, selected, focus, onEntity, onLayerOf, onD
               </div>
             )}
             <label className="flex items-center gap-2 text-[13px]">
-              <input type="checkbox" className="size-4 accent-foreground" checked={e.closed} onChange={(ev) => onEntity(e.id, { closed: ev.target.checked })} /> Fechada
+              <input type="checkbox" className="size-4 accent-primary" checked={e.closed} onChange={(ev) => onEntity(e.id, { closed: ev.target.checked })} /> Fechada
             </label>
             <p className="text-[13px] text-muted-foreground">
               {e.pts.length} vértices · perímetro {fmtM(m.per, 2)} m{e.closed ? ` · área ${fmtM(m.area, 2)} m²` : ""}

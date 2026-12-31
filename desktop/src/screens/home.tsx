@@ -33,10 +33,10 @@ export function Home({ go }: { go: (r: Route) => void }) {
 
   return (
     <div className="px-8 pt-10 pb-12 lg:px-10">
-      <div className="flex flex-wrap items-end justify-between gap-5">
+      <div className="flex flex-wrap items-start justify-between gap-5">
         <div>
-          <p className="label mb-1">Mapa de danos com IA, sem internet</p>
-          <h1 className="h-display max-w-[14ch] text-[clamp(44px,5vw,68px)]">Qual imóvel vamos diagnosticar?</h1>
+          <h1 className="h-display text-[32px]">Projetos</h1>
+          <p className="mt-2 text-[15px] text-muted-foreground">Mapa de danos com IA, sem internet. Tudo fica neste computador.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button size="lg" variant="outline" onClick={file.pick}>
@@ -51,14 +51,14 @@ export function Home({ go }: { go: (r: Route) => void }) {
 
       {(projects?.length ?? 0) > 0 && (
         <form
-          className="mt-9 flex h-14 items-center gap-3 rounded-full border border-input px-5 focus-within:border-foreground focus-within:shadow-(--shadow-focus)"
+          className="mt-7 flex h-10 items-center gap-3 rounded-md border border-field px-3 focus-within:border-foreground focus-within:shadow-(--shadow-focus)"
           onSubmit={(e) => {
             e.preventDefault();
             open(results[0]);
           }}
         >
           <Search className="size-[18px] text-muted-foreground" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busque um projeto ou endereço" aria-label="Buscar projeto" className="h-full w-full bg-transparent text-[16px] outline-none placeholder:text-muted-foreground" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busque um projeto ou endereço" aria-label="Buscar projeto" className="h-full w-full bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
         </form>
       )}
 
@@ -73,12 +73,12 @@ export function Home({ go }: { go: (r: Route) => void }) {
           <>
             <p className="label mb-3">{q ? plural(results.length, "resultado", "resultados") : "Projetos neste computador"}</p>
             <ul className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
-              {results.map((p, i) => {
+              {results.map((p) => {
                 const damages = p.vistas.reduce((s, v) => s + v.damages.filter((d) => d.status !== "recusado").length, 0);
                 return (
                   <li key={p.id} className="flex min-w-0 items-center rounded-3xl border transition-colors hover:border-foreground">
                     <button type="button" aria-label={`Abrir ${p.name}`} onClick={() => open(p)} className="flex min-w-0 flex-1 items-center gap-4 py-5 pl-5 text-left">
-                      <span className={cx("grid size-14 shrink-0 place-items-center rounded-2xl", ["bg-sky", "bg-lilac", "bg-peach", "bg-mint"][i % 4])}>
+                      <span className={cx("grid size-12 shrink-0 place-items-center rounded-2xl", "border bg-background text-brand")}>
                         <Building2 className="size-5" />
                       </span>
                       <span className="grid min-w-0 flex-1 gap-1">
@@ -93,7 +93,7 @@ export function Home({ go }: { go: (r: Route) => void }) {
                         </span>
                       </span>
                     </button>
-                    <button type="button" onClick={() => void remove(p)} aria-label={`Apagar ${p.name}`} title="Apagar deste computador" className="mx-3 grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-destructive">
+                    <button type="button" onClick={() => void remove(p)} aria-label={`Apagar ${p.name}`} title="Apagar deste computador" className="mx-3 grid size-10 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-destructive">
                       <Trash2 className="size-4" />
                     </button>
                   </li>

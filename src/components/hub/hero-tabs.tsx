@@ -60,7 +60,7 @@ export function HeroTabs({ tabs, light = false }: { tabs: { label: string; scree
           {stopped ? <Play className="size-3.5 fill-current" /> : <Pause className="size-3.5 fill-current" />}
         </button>
       </div>
-      <div id="hero-p" role="tabpanel" aria-labelledby={`hero-t${on}`} className="relative mt-7 h-[470px] sm:h-[600px] lg:h-[640px]">
+      <div id="hero-p" role="tabpanel" aria-labelledby={`hero-t${on}`} className="relative mt-7 h-[470px] sm:aspect-[1600/754] sm:h-auto">
         <div key={on} aria-hidden className={cn("hub-in absolute inset-0", light && "overflow-hidden rounded-[20px] ring-1 ring-(--hub-line)")}>
           {tabs[on]!.screen}
         </div>

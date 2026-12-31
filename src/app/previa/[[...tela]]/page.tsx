@@ -181,9 +181,9 @@ export default async function PreviewPage({ params, searchParams }: { params: Pr
         </PageBody>
       </>
     ),
-    // ?dano=1 abre com um dano selecionado (print da Academy)
+    // ?dano=1 abre com um dano selecionado (print da Academy); ?ia=1 traz tudo como sugestão (prints do site)
     "bens/exemplo/ortofotos/fachada": () => (
-      <DamageMapEditor siteId={d.SITE} siteName={d.sites[0]!.name} ortho={d.vistas[0]!} types={d.types} initialDamages={d.damages.filter((x) => x.orthophotoId === d.VISTA)} initialSuggestions={d.suggestions} initialSelected={sp.dano ? d.damages.find((x) => x.orthophotoId === d.VISTA && x.severity === "alta" && x.trend === 4)?.id : null} people={{ [d.user.id]: d.user.name }} canEdit prices={d.prices} />
+      <DamageMapEditor siteId={d.SITE} siteName={d.sites[0]!.name} ortho={d.vistas[0]!} types={d.types} initialDamages={sp.ia === "1" ? [] : d.damages.filter((x) => x.orthophotoId === d.VISTA)} initialSuggestions={sp.ia === "1" ? d.todasSugestoes : d.suggestions} initialSelected={sp.dano ? d.damages.find((x) => x.orthophotoId === d.VISTA && x.severity === "alta" && x.trend === 4)?.id : null} people={{ [d.user.id]: d.user.name }} canEdit prices={d.prices} />
     ),
     comparar: () => {
       const c = d.comparison();

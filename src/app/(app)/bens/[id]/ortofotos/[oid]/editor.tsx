@@ -35,6 +35,7 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { SimpleSelect } from "@/components/form";
+import { HelpButton } from "@/components/help";
 import { ConfirmButton } from "@/components/confirm-button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { centroid, fmtArea, fmtLength, fmtMmPerPixel, fmtPlusMinus, measure, measureUncertainty, minPoints, pointInPolygon, polygonAreaPx, scaleFromCalibration, selfIntersects, type Pt } from "@/lib/geometry";
@@ -1012,7 +1013,7 @@ export function DamageMapEditor({
         <Button variant="ghost" size="icon-sm" className="hidden md:inline-flex" onClick={() => togglePanel("lib")} aria-label={panels.lib ? "Recolher biblioteca de danos" : "Mostrar biblioteca de danos"} title={panels.lib ? "Recolher biblioteca de danos" : "Mostrar biblioteca de danos"}>
           {panels.lib ? <PanelLeftClose /> : <PanelLeftOpen />}
         </Button>
-        <div className="mr-auto grid min-w-0 leading-tight max-sm:basis-[calc(100%-5.5rem)]">
+        <div className="grid min-w-0 flex-1 leading-tight max-sm:basis-[calc(100%-8.5rem)]">
           <span className="truncate text-[13px] text-muted-foreground">{siteName} › Mapa de danos</span>
           <span className="truncate text-[15px] font-semibold">{ortho.name}</span>
         </div>
@@ -1093,7 +1094,7 @@ export function DamageMapEditor({
         </Button>
         <Button size="sm" asChild className="max-sm:order-2 max-sm:px-3">
           <a href={`/bens/${siteId}/ortofotos/${ortho.id}/pdf`} target="_blank" rel="noreferrer">
-            <FileDown /> Prancha PDF
+            <FileDown /> <span><span className="max-sm:sr-only">Prancha </span>PDF</span>
           </a>
         </Button>
         {canEdit && (
@@ -1106,6 +1107,7 @@ export function DamageMapEditor({
             />
           </div>
         )}
+        <HelpButton className="max-sm:order-1" />
         <Button variant="ghost" size="icon-sm" className="hidden lg:inline-flex" onClick={() => togglePanel("side")} aria-label={panels.side ? "Recolher painel de orçamento" : "Mostrar painel de orçamento"} title={panels.side ? "Recolher painel de orçamento" : "Mostrar painel de orçamento"}>
           {panels.side ? <PanelRightClose /> : <PanelRightOpen />}
         </Button>
@@ -1353,7 +1355,7 @@ export function DamageMapEditor({
                       step={1}
                       value={tol}
                       onChange={(e) => changeTol(Number(e.target.value))}
-                      className="h-1 w-24 cursor-pointer accent-[#ff4400]"
+                      className="h-1 w-24 cursor-pointer accent-primary"
                     />
                     <span className="w-5 text-right tabular-nums">{tol}</span>
                   </label>
@@ -1974,7 +1976,7 @@ function SuggestionsCard({
           step={5}
           value={Math.round(minConf * 100)}
           onChange={(e) => onMinConf(Number(e.target.value) / 100)}
-          className="h-1 min-w-0 flex-1 cursor-pointer accent-[#ff4400]"
+          className="h-1 min-w-0 flex-1 cursor-pointer accent-primary"
         />
         <span className="w-8 shrink-0 text-right tabular-nums">{Math.round(minConf * 100)}%</span>
       </label>

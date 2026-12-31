@@ -32,7 +32,7 @@ function Ruler() {
 }
 
 const Sheet = ({ children }: { children: React.ReactNode }) => (
-  <div className="relative mx-auto mb-6 h-[297mm] w-[210mm] overflow-hidden bg-white text-black break-after-page last:break-after-auto print:mb-0 print:shadow-none">{children}</div>
+  <div className="relative mx-auto mb-6 h-[297mm] w-[210mm] overflow-hidden bg-white text-black break-after-page last:break-after-auto print:mb-0 print:shadow-none max-sm:[zoom:0.44] print:[zoom:1]!">{children}</div>
 );
 
 /**
@@ -53,11 +53,11 @@ export default async function MarkerPage({ searchParams }: { searchParams: Promi
 
       <div className="mx-auto mb-5 grid max-w-[210mm] gap-3 px-4 text-[14px] print:hidden">
         <h1 className="h-display text-[36px]">Marcador de escala HubScan</h1>
-        <div className="grid gap-1 rounded-3xl bg-background p-1.5 text-[14.5px] font-semibold sm:grid-cols-2 sm:rounded-full">
-          <Link href="/marcador" className={cn("rounded-full px-4 py-2.5 text-center", !bar && "bg-foreground text-background")}>
+        <div className="grid gap-1 rounded-xl border bg-background p-1 text-[14px] font-semibold sm:grid-cols-2">
+          <Link href="/marcador" className={cn("rounded-md px-4 py-2 text-center", !bar && "bg-primary text-primary-foreground")}>
             Folha única · fachadas pequenas
           </Link>
-          <Link href="/marcador?tipo=barra" className={cn("rounded-full px-4 py-2.5 text-center", bar && "bg-foreground text-background")}>
+          <Link href="/marcador?tipo=barra" className={cn("rounded-md px-4 py-2 text-center", bar && "bg-primary text-primary-foreground")}>
             Barra de 1 m · fachadas grandes
           </Link>
         </div>

@@ -22,6 +22,16 @@ export type HeaderData = {
 };
 type Key = "quem" | "plataforma" | "aprender";
 
+/** Os dois círculos da marca, grandes e cortados pela borda da faixa. */
+function Circles({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 200 52" aria-hidden className={cn("absolute inset-y-0 hidden h-full w-auto lg:block", className)}>
+      <circle cx="82" cy="26" r="58" fill="#ff4400" />
+      <circle cx="18" cy="26" r="58" fill="#ffc2ae" />
+    </svg>
+  );
+}
+
 /** Aviso, marca, três menus grandes, ações. Fica preso no topo. */
 export function HubHeader({ data: d }: { data: HeaderData }) {
   const path = usePathname();
@@ -69,16 +79,15 @@ export function HubHeader({ data: d }: { data: HeaderData }) {
 
   return (
     <>
-      <div className="relative -mb-[14px] overflow-hidden bg-black pb-[14px] text-white">
-        {/* o traço laranja da logo */}
-        <span aria-hidden className="absolute bottom-[14px] left-0 h-2.5 w-[9vw] bg-(--hub-orange) max-sm:hidden" />
-        <span aria-hidden className="absolute right-0 bottom-[14px] h-2.5 w-[9vw] bg-(--hub-orange) max-sm:hidden" />
+      <div className="relative -mb-[14px] overflow-hidden bg-[#73162f] pb-[14px] text-white">
+        <Circles className="left-0" />
+        <Circles className="right-0 -scale-x-100" />
         <p className="relative flex min-h-[52px] items-center justify-center gap-4 px-5 py-2.5 text-[14.5px] leading-snug font-semibold sm:text-[16.5px]">
           <span>
             HubScan Campo para Windows<span className="max-sm:hidden">: leve a IA para a obra, mesmo sem internet</span>
             <span className="block sm:hidden">IA na obra, sem internet</span>
           </span>
-          <Link href="/campo" className="shrink-0 rounded-full bg-white px-4 py-2 text-[14px] font-bold text-black hover:bg-(--hub-peach)">
+          <Link href="/campo" className="shrink-0 rounded-full bg-(--hub-peach) px-4 py-2 text-[14px] font-bold text-[#73162f] hover:bg-white">
             Conhecer
           </Link>
         </p>

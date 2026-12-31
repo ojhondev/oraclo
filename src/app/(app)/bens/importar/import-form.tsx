@@ -205,7 +205,7 @@ export function ImportForm({ sites, initial }: { sites: { id: string; name: stri
           <div className="grid content-start gap-5">
           <label className="grid gap-2 text-[14px]">
             <span className="text-[15px] font-semibold">Para qual projeto?</span>
-            <select value={target} disabled={!!stage} onChange={(e) => setTarget(e.target.value)} className="h-11 lg:h-9 w-full rounded-xl border border-input bg-background px-3 text-[14px]">
+            <select value={target} disabled={!!stage} onChange={(e) => setTarget(e.target.value)} className="h-11 lg:h-9 w-full native-select text-[14px]">
               <option value={NEW}>Projeto novo: {pack.manifest.project.name}</option>
               {options.map((s) => (
                 <option key={s.id} value={s.id}>

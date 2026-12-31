@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { ArrowLeft, ArrowLeftRight, Eye, EyeOff, Loader2, Maximize, Undo2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { HelpButton } from "@/components/help";
 import { SimpleSelect } from "@/components/form";
 import { alignmentRms, compareDamages, fitAlignment, mapPoints, scaleGuess, toMatrix3d, type DiffStatus, type Pair } from "@/lib/compare";
 import { fmtArea, fmtLength, type Pt } from "@/lib/geometry";
@@ -274,14 +275,14 @@ export function CompareView({
           <span className="truncate text-[13px] text-muted-foreground">{siteName}</span>
           <span className="truncate text-[15px] font-semibold">Comparar vistorias</span>
         </div>
-        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-          <div className="w-60 min-w-0 2xl:w-72">
+        <div className="flex min-w-0 items-center gap-1.5 max-sm:order-last max-sm:w-full max-sm:flex-col">
+          <div className="w-full min-w-0 sm:w-72">
             <SimpleSelect options={vistas.filter((v) => v.id !== b.id).map((v) => ({ value: v.id, label: `Antes: ${v.label}` }))} value={a.id} onValueChange={(v) => go(v, b.id)} />
           </div>
           <Button variant="ghost" size="icon-sm" onClick={() => go(b.id, a.id)} aria-label="Trocar antes e depois" title="Trocar antes e depois">
             <ArrowLeftRight />
           </Button>
-          <div className="w-60 min-w-0 2xl:w-72">
+          <div className="w-full min-w-0 sm:w-72">
             <SimpleSelect options={vistas.filter((v) => v.id !== a.id).map((v) => ({ value: v.id, label: `Depois: ${v.label}` }))} value={b.id} onValueChange={(v) => go(a.id, v)} />
           </div>
         </div>
@@ -312,6 +313,7 @@ export function CompareView({
         <Button variant="ghost" size="icon-sm" onClick={() => (setView(null), setViewB(null))} aria-label="Enquadrar" title="Enquadrar">
           <Maximize />
         </Button>
+        <HelpButton />
       </header>
 
       <div className="flex min-h-0 flex-1">

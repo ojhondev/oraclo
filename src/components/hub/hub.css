@@ -157,3 +157,16 @@
   }
   .hub .hub-stack:not(:last-child) { margin-bottom: 28px; }
 }
+
+/* Animações sobre os prints da plataforma: contorno, preenchimento e etiqueta em ciclo de 9 s */
+.hub .hub-trace { stroke-dasharray: 1; animation: hub-trace 9s ease-in-out var(--d, 0s) infinite backwards; }
+@keyframes hub-trace { 0% { stroke-dashoffset: 1; opacity: 1; } 14%, 88% { stroke-dashoffset: 0; opacity: 1; } 94%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.hub .hub-fillin { fill-opacity: 0.4; animation: hub-fillin 9s ease-out var(--d, 0s) infinite backwards; }
+@keyframes hub-fillin { 0%, 10% { fill-opacity: 0; } 18%, 88% { fill-opacity: 0.4; } 94%, 100% { fill-opacity: 0; } }
+.hub .hub-tag { animation: hub-tag 9s ease-out var(--d, 0s) infinite backwards; }
+@keyframes hub-tag { 0%, 13% { opacity: 0; } 18%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+.hub .hub-scan { animation: hub-scanline 9s ease-in-out infinite; }
+@keyframes hub-scanline { 0% { transform: translateY(0); } 45%, 100% { transform: translateY(var(--scan)); } }
+.hub .hub-cursor { translate: 0 0; animation: hub-cursor 9s ease-in-out infinite; }
+@keyframes hub-cursor { 0%, 88%, 100% { translate: 46px 60px; opacity: 0; } 8%, 82% { translate: 0 0; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hub :is(.hub-trace, .hub-fillin, .hub-tag, .hub-cursor) { animation: none; stroke-dashoffset: 0; } .hub .hub-scan { display: none; } }

@@ -157,7 +157,7 @@ export function ModelPanel({
           <Button size="lg" variant={blocked || results.length ? "outline" : "brand"} className="h-14 text-[15px]" disabled={blocked || busy} onClick={() => send("rapido")}>
             {busy ? <Loader2 className="animate-spin" /> : job ? <RotateCw /> : <Box />} {job ? "Gerar de novo" : "Gerar modelo 3D"}
           </Button>
-          <Button size="lg" variant="ghost" className="h-auto min-h-12 whitespace-normal" disabled={blocked || busy} onClick={() => send("alta")}>
+          <Button size="lg" variant="ghost" className="h-auto min-h-11 whitespace-normal lg:min-h-9" disabled={blocked || busy} onClick={() => send("alta")}>
             Gerar em alta qualidade (bem mais lento)
           </Button>
           {blocked && (

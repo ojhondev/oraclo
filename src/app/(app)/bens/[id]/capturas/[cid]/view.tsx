@@ -19,11 +19,15 @@ export function CaptureDetailView({ site, orgId, capture, campaign, elementName,
 }) {
   const video = capture.mode === "video";
   return (
-    <div className="px-4 pt-5 pb-16 sm:px-8 sm:pt-8 lg:px-10">
+    <div className="px-4 pt-5 pb-16 sm:px-8 sm:pt-8 lg:px-12">
       <header className="mb-6 grid gap-2">
-        <Link href={`/bens/${site.id}`} className="-ml-2 inline-flex h-10 lg:h-8 w-fit items-center gap-2 rounded-md px-2 text-[14px] font-medium hover:bg-muted">
-          <ArrowLeft className="size-4" /> {site.name}
-        </Link>
+        <nav aria-label="Caminho" className="flex flex-wrap items-center gap-2 text-[14px] text-muted-foreground">
+          <Link href="/" className="rounded hover:text-foreground hover:underline hover:underline-offset-4">Projetos</Link>
+          <span aria-hidden>›</span>
+          <Link href={`/bens/${site.id}`} className="rounded hover:text-foreground hover:underline hover:underline-offset-4">{site.name}</Link>
+          <span aria-hidden>›</span>
+          <span aria-current="page" className="font-semibold text-foreground">Captura</span>
+        </nav>
         <h1 className="h-display text-[28px] lg:text-[32px]">{elementName ?? (capture.mode === "laser" ? "Modelo 3D" : video ? "Captura em vídeo" : "Fotos de campo")}</h1>
         <p className="text-[14px] text-muted-foreground">
           {campaign.name} · {fmtDate(campaign.date)} ·{" "}

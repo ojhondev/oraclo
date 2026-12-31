@@ -56,7 +56,7 @@ export function VistaFlow({ projectId, vistaId, go }: { projectId: string; vista
           <span className="truncate text-[13px] text-muted-foreground">{p.name} · mapa de danos</span>
           <span className="truncate text-[17px] font-semibold tracking-[-0.02em]">{v.name}</span>
         </div>
-        <nav aria-label="Etapas da vista" className="flex rounded-full bg-muted p-1">
+        <nav aria-label="Etapas da vista" className="flex rounded-xl bg-muted p-1">
           {STEPS.map((s, i) => (
             <button
               key={s.id}
@@ -64,7 +64,7 @@ export function VistaFlow({ projectId, vistaId, go }: { projectId: string; vista
               disabled={s.id !== "medidas" && !v.rect}
               aria-current={step === s.id ? "step" : undefined}
               onClick={() => setStep(s.id)}
-              className={cx("flex h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-medium transition-colors disabled:opacity-40", step === s.id ? "bg-foreground font-semibold text-background" : "text-muted-foreground enabled:hover:text-foreground")}
+              className={cx("flex h-9 items-center gap-1.5 rounded-md px-4 text-[14px] font-medium transition-colors disabled:opacity-40", step === s.id ? "bg-primary font-semibold text-primary-foreground" : "text-muted-foreground enabled:hover:text-foreground")}
             >
               <span className={"tabular-nums"}>{i + 1}</span> {s.label}
             </button>
@@ -97,12 +97,12 @@ function Stage({ left, canvas, children }: { left?: ReactNode; canvas: ReactNode
 }
 
 function ToolBtn({ active, className, ...props }: React.ComponentProps<"button"> & { active?: boolean }) {
-  return <button type="button" title={props["aria-label"]} className={cx("grid size-10 place-items-center rounded-full disabled:opacity-40", active ? "bg-brand text-white" : "hover:bg-muted", className)} {...props} />;
+  return <button type="button" title={props["aria-label"]} className={cx("grid size-9 place-items-center rounded-md disabled:opacity-40", active ? "bg-primary text-primary-foreground" : "hover:bg-muted", className)} {...props} />;
 }
 
 function Tools({ canvas, children }: { canvas: RefObject<CanvasHandle | null>; children?: ReactNode }) {
   return (
-    <div className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-background p-1.5 text-foreground [&_svg]:size-[18px]">
+    <div className="absolute top-3 left-3 flex items-center gap-1 rounded-xl border bg-background p-1 text-foreground [&_svg]:size-[18px]">
       <ToolBtn aria-label="Aproximar" onClick={() => canvas.current?.zoom(1 / 1.4)}>
         <ZoomIn />
       </ToolBtn>
@@ -117,7 +117,7 @@ function Tools({ canvas, children }: { canvas: RefObject<CanvasHandle | null>; c
   );
 }
 
-const Hint = ({ children }: { children: ReactNode }) => <p className="max-w-full rounded-2xl bg-[#142127] px-4 py-2 text-center text-[13.5px] font-medium text-balance text-white">{children}</p>;
+const Hint = ({ children }: { children: ReactNode }) => <p className="max-w-full rounded-2xl bg-[#201515] px-4 py-2 text-center text-[13.5px] font-medium text-balance text-white">{children}</p>;
 
 /* ───────────── 1. medidas ───────────── */
 
@@ -169,10 +169,10 @@ function Medidas({ v, onDone }: { v: Vista; onDone: (patch: Partial<Vista>) => P
   return (
     <Stage canvas={<div className="absolute inset-0 grid place-items-center p-5">{url && <CornerPicker url={url} size={v.photoSize} corners={corners} onChange={setCorners} />}</div>}>
       <div>
-        <h2 className="h-display text-[27px]">Marque um retângulo conhecido</h2>
+        <h2 className="h-display text-[22px]">Marque um retângulo conhecido</h2>
         <p className="mt-2.5 text-[14.5px] leading-normal text-muted-foreground">Clique nos 4 cantos de algo retangular que você mediu na parede: uma porta, uma janela, a régua de escala ou a fachada inteira. Arraste os pontos para ajustar.</p>
         <div className="mt-3 flex items-center gap-2 text-[12.5px]">
-          <span className={cx("rounded-full px-2.5 py-0.5 tabular-nums", corners.length === 4 ? "bg-foreground font-medium text-background" : "bg-muted")}>{corners.length}/4 cantos</span>
+          <span className={cx("rounded-md px-2.5 py-0.5 tabular-nums", corners.length === 4 ? "bg-foreground font-medium text-background" : "bg-muted")}>{corners.length}/4 cantos</span>
           {corners.length > 0 && (
             <button type="button" className="flex items-center gap-1 text-muted-foreground hover:text-foreground" onClick={() => setCorners([])}>
               <RotateCcw className="size-3.5" /> Recomeçar
@@ -266,7 +266,7 @@ function VistaStep({ v, update, onRedo, onDanos }: { v: Vista; update: (p: Parti
       }
     >
       <div>
-        <h2 className="h-display text-[27px]">A vista está em escala</h2>
+        <h2 className="h-display text-[22px]">A vista está em escala</h2>
         <p className="mt-2.5 text-[14.5px] leading-normal text-muted-foreground">Confira se as linhas da fachada ficaram retas. Se algo saiu torto, refaça as medidas.</p>
       </div>
       <div className="rounded-2xl border bg-card p-4">
@@ -382,7 +382,7 @@ function Danos({ v, update, onFinish }: { v: Vista; update: (p: Partial<Vista>) 
     const t = damageType(d.code);
     const m = measure(d.kind, d.points, r.mmPerPixel);
     return (
-      <li key={d.id} className={cx("flex min-w-0 items-center gap-0.5 rounded-xl hover:bg-muted", sel === d.id && "bg-muted ring-1 ring-brand")}>
+      <li key={d.id} className={cx("flex min-w-0 items-center gap-0.5 rounded-xl hover:bg-muted", sel === d.id && "bg-muted ring-1 ring-primary")}>
         <button type="button" onClick={() => open(d)} className="flex min-w-0 flex-1 items-start gap-2 px-1.5 py-1.5 text-left">
           <span className="mt-[3px] flex">
             <Swatch color={t.color} geometry={t.geometry} />
@@ -401,12 +401,12 @@ function Danos({ v, update, onFinish }: { v: Vista; update: (p: Partial<Vista>) 
     );
   };
   const act = (label: string, icon: ReactNode, onClick: () => void) => (
-    <button type="button" aria-label={label} title={label} onClick={onClick} className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground [&_svg]:size-4">
+    <button type="button" aria-label={label} title={label} onClick={onClick} className="grid size-9 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground [&_svg]:size-4">
       {icon}
     </button>
   );
 
-  const pill = "rounded-full px-2.5 py-1 hover:bg-white/15 disabled:opacity-40";
+  const pill = "rounded-md px-2.5 py-1 hover:bg-white/15 disabled:opacity-40";
   return (
     <Stage
       left={
@@ -419,7 +419,7 @@ function Danos({ v, update, onFinish }: { v: Vista; update: (p: Partial<Vista>) 
             <div key={c} className="px-2 py-2">
               <p className="px-2 pb-1 text-[12.5px] font-semibold text-muted-foreground">{c}</p>
               {AREA_TYPES.filter((t) => t.category === c).map((t) => (
-                <button key={t.code} type="button" disabled={!!busy} onClick={() => start(t.code)} className={cx("flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[14px] hover:bg-muted", drawing && code === t.code && "bg-foreground font-semibold text-background hover:bg-foreground")}>
+                <button key={t.code} type="button" disabled={!!busy} onClick={() => start(t.code)} className={cx("flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[14px] hover:bg-muted", drawing && code === t.code && "bg-primary font-semibold text-primary-foreground hover:bg-primary")}>
                   <Swatch color={t.color} geometry={t.geometry} />
                   <span className="line-clamp-2 min-w-0 flex-1 leading-tight" title={t.name}>
                     {t.name}
@@ -443,7 +443,7 @@ function Danos({ v, update, onFinish }: { v: Vista; update: (p: Partial<Vista>) 
                   ))}
                   {ai.mask && <polygon points={ai.mask.points.map((p) => p.join(",")).join(" ")} fill={damageType(code).color} fillOpacity={0.45} stroke="white" strokeWidth={unit * 2} strokeLinejoin="round" />}
                   {ai.points.map((q, i) => (
-                    <circle key={i} cx={q.p[0]} cy={q.p[1]} r={unit * 6} fill={q.add ? "#ff4400" : "#142127"} stroke="white" strokeWidth={unit * 2} />
+                    <circle key={i} cx={q.p[0]} cy={q.p[1]} r={unit * 6} fill={q.add ? "#ff4400" : "#201515"} stroke="white" strokeWidth={unit * 2} />
                   ))}
                 </>
               )}
@@ -463,11 +463,11 @@ function Danos({ v, update, onFinish }: { v: Vista; update: (p: Partial<Vista>) 
           </Tools>
           <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-col items-center gap-2">
             {drawing && ai.points.length > 0 && (
-              <div data-contorno className="pointer-events-auto flex flex-wrap items-center justify-center gap-1 rounded-3xl bg-[#142127] p-1.5 text-[13.5px] font-medium text-white">
+              <div data-contorno className="pointer-events-auto flex flex-wrap items-center justify-center gap-1 rounded-3xl bg-[#201515] p-1.5 text-[13.5px] font-medium text-white">
                 {ai.masks.length > 1 && (
-                  <div className="flex rounded-full bg-white/10 p-0.5" role="radiogroup" aria-label="Tamanho do contorno">
+                  <div className="flex rounded-xl bg-white/10 p-0.5" role="radiogroup" aria-label="Tamanho do contorno">
                     {ai.masks.map((_, i) => (
-                      <button key={i} type="button" role="radio" aria-checked={ai.index === i} onClick={() => ai.setIndex(i)} className={cx("rounded-full px-2.5 py-1", ai.index === i ? "bg-white font-medium text-black" : "hover:bg-white/15")}>
+                      <button key={i} type="button" role="radio" aria-checked={ai.index === i} onClick={() => ai.setIndex(i)} className={cx("rounded-md px-2.5 py-1", ai.index === i ? "bg-white font-medium text-black" : "hover:bg-white/15")}>
                         {SIZES[ai.masks.length]?.[i] ?? i + 1}
                       </button>
                     ))}
@@ -479,14 +479,14 @@ function Danos({ v, update, onFinish }: { v: Vista; update: (p: Partial<Vista>) 
                 <button type="button" onClick={() => ai.run(ai.points.slice(0, -1))} className={cx(pill, "flex items-center gap-1")}>
                   <Undo2 className="size-3.5" /> Desfazer
                 </button>
-                <select aria-label="Tipo de dano" value={code} onChange={(e) => setCode(e.target.value)} className="h-7 max-w-48 rounded-full bg-white/10 px-2.5 outline-none [&_option]:bg-canvas">
+                <select aria-label="Tipo de dano" value={code} onChange={(e) => setCode(e.target.value)} className="h-7 max-w-48 rounded-md bg-white/10 px-2.5 outline-none [&_option]:bg-canvas">
                   {AREA_TYPES.map((t) => (
                     <option key={t.code} value={t.code}>
                       {t.name}
                     </option>
                   ))}
                 </select>
-                <button type="button" onClick={() => void save()} disabled={!ai.mask || !!ai.status} className="rounded-full bg-brand px-3.5 py-1 font-semibold text-white tabular-nums hover:bg-[#e63d00] disabled:opacity-40">
+                <button type="button" onClick={() => void save()} disabled={!ai.mask || !!ai.status} className="rounded-md bg-[#decbd9] px-3.5 py-1 font-semibold text-[#201515] tabular-nums hover:bg-white disabled:opacity-40">
                   Salvar dano{draft ? ` (${fmt(draft.value)} m²)` : ""}
                 </button>
               </div>

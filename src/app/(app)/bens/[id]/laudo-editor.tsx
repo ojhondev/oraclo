@@ -111,7 +111,7 @@ export function LaudoEditor({
         </label>
       </div>
 
-      <div className="sticky bottom-0 z-10 -mx-4 flex max-lg:pr-20 flex-wrap items-center gap-2 border-t bg-background px-4 py-4 sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
+      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap max-sm:[&>button]:flex-1 max-sm:[&>button]:px-2 items-center gap-2 border-t bg-background px-4 py-3 sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
         {canEdit ? (
           <>
             <Button variant="outline" disabled={pending} onClick={() => start(() => save(false))}>
@@ -120,7 +120,7 @@ export function LaudoEditor({
             <Button variant="brand" disabled={pending} onClick={() => start(() => save(true))}>
               <FileText /> Salvar e gerar PDF
             </Button>
-            <span className="text-[13px] text-muted-foreground">{nChanged ? `${nChanged} campo(s) diferente(s) do padrão` : "Tudo no texto padrão"}</span>
+            <span className="text-[13px] text-muted-foreground max-sm:hidden">{nChanged ? `${nChanged} campo(s) diferente(s) do padrão` : "Tudo no texto padrão"}</span>
           </>
         ) : (
           <Button asChild>

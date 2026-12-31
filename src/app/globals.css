@@ -224,6 +224,17 @@ html:not(:has(.site-theme)) {
   --font-mono-ui: var(--font-app-mono);
 }
 
+/* seletor nativo com a mesma cara do Select da plataforma */
+@layer components {
+  .native-select {
+    appearance: none;
+    border: 1px solid var(--field);
+    border-radius: var(--r-md);
+    padding: 0 1.75rem 0 0.75rem;
+    background: var(--background) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23847b77' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.5rem center;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

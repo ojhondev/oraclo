@@ -192,7 +192,7 @@ export function ReportView({ data, pdfHref }: { data: ReportData; pdfHref: strin
           {data.pdf && (
             <Button asChild className="max-lg:ml-auto">
               <a href={pdfHref} target="_blank" rel="noreferrer">
-                <Download /> <span className="max-sm:hidden">Baixar </span>PDF
+                <Download /> <span><span className="max-sm:hidden">Baixar </span>PDF</span>
               </a>
             </Button>
           )}
@@ -320,7 +320,7 @@ export function ReportView({ data, pdfHref }: { data: ReportData; pdfHref: strin
                 </div>
               )}
               <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_400px]">
-                <DamageMap key={view.id} view={view} damages={shown} selected={selected} onSelect={setSelected} className="h-[68svh] min-h-96 rounded-2xl lg:h-[78svh]" />
+                <DamageMap key={view.id} view={view} damages={shown} selected={selected} onSelect={setSelected} className={cn("rounded-2xl lg:h-[78svh]", current ? "h-[44svh] min-h-72" : "h-[68svh] min-h-96")} />
                 <div className="flex min-w-0 flex-col gap-4 lg:h-[78svh]">
                   {current && current.viewId === viewId && <DamageCard d={current} onClose={() => setSelected(null)} onStep={shown.length > 1 ? step : undefined} />}
                   <div className="flex min-h-0 flex-1 flex-col rounded-2xl border bg-card max-lg:max-h-[60svh]">
@@ -421,8 +421,10 @@ export function ReportView({ data, pdfHref }: { data: ReportData; pdfHref: strin
                     {budget.map((r) => (
                       <tr key={r.typeId} className="border-b max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:py-3">
                         <td className="py-3 pr-4 font-medium max-sm:py-0">
-                          <span className="mr-2.5 inline-block size-3 rounded-sm align-[-1px]" style={{ background: r.color }} />
-                          {r.name}
+                          <span className="flex gap-2.5">
+                            <span className="mt-1.5 size-3 shrink-0 rounded-sm" style={{ background: r.color }} />
+                            {r.name}
+                          </span>
                         </td>
                         <td className="py-3 pr-4 text-muted-foreground max-sm:order-3 max-sm:col-span-2 max-sm:py-0 max-sm:text-[14px]">{r.treatment}</td>
                         <td className="py-3 pr-4 text-right whitespace-nowrap tabular-nums max-sm:hidden">{r.quantity}</td>

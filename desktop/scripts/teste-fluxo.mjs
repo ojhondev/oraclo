@@ -77,7 +77,7 @@ try {
   await cdp("Log.enable");
   if (process.env.TEMA) await js(`localStorage.setItem("archray-tema", ${JSON.stringify(process.env.TEMA)}); location.reload(); true`);
   // a janela responde antes de carregar o programa: só vale olhar depois da tela inicial
-  await until("tela inicial", () => has("Qual imóvel vamos diagnosticar?"));
+  await until("tela inicial", () => has("Tudo fica neste computador"));
   const env = await js(ENV);
   console.log("ambiente", env);
   await shot("0-inicio");

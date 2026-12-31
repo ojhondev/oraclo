@@ -100,6 +100,8 @@ const CREATE = [
 
 function CreateMenu({ wide, onOpenChange, onNavigate }: { wide: boolean; onOpenChange?: (o: boolean) => void; onNavigate?: () => void }) {
   const [open, setOpenState] = useState(false);
+  // na gaveta do celular o painel abre embaixo do botão: ao lado ele sairia da tela
+  const drawer = !onOpenChange;
   const setOpen = (o: boolean) => {
     setOpenState(o);
     onOpenChange?.(o);
@@ -117,7 +119,7 @@ function CreateMenu({ wide, onOpenChange, onNavigate }: { wide: boolean; onOpenC
           {wide && "Criar"}
         </button>
       </PopoverTrigger>
-      <PopoverContent side="right" align="start" sideOffset={8} collisionPadding={12} className="w-[320px] gap-0 p-2 max-lg:w-[calc(100vw-5rem)]">
+      <PopoverContent side={drawer ? "bottom" : "right"} align="start" sideOffset={8} collisionPadding={12} className={cn("gap-0 p-2", drawer ? "w-(--radix-popover-trigger-width)" : "w-[320px]")}>
         {CREATE.map(({ href, icon: Icon, title, body }) => (
           <Link
             key={href}
@@ -394,7 +396,7 @@ function Topbar({ user, recent, pinned, onPin }: { user: SessionUser; recent: Re
             </span>
           </button>
         </div>
-        <button type="button" onClick={openHelp} aria-label="Ajuda" className={cn(icon, "xl:flex xl:w-auto xl:gap-1.5 xl:px-2 xl:text-[14px] xl:font-medium")}>
+        <button type="button" data-tour="ajuda" onClick={openHelp} aria-label="Ajuda" className={cn(icon, "xl:flex xl:w-auto xl:gap-1.5 xl:px-2 xl:text-[14px] xl:font-medium")}>
           <CircleHelp className="size-5 lg:size-[18px]" />
           <span className="max-xl:hidden">Ajuda</span>
         </button>

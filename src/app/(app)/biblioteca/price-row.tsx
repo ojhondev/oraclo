@@ -42,6 +42,7 @@ export function PriceRow({ typeId, price, canEdit }: { typeId: string; price: Pr
   return (
     <div className="mt-2 grid min-w-0 gap-2">
       <Input
+        title={treatment}
         value={treatment}
         onChange={(e) => setTreatment(e.target.value)}
         placeholder="Tratamento (ex.: recomposição de reboco)"
@@ -61,7 +62,7 @@ export function PriceRow({ typeId, price, canEdit }: { typeId: string; price: Pr
         <select
           value={unit}
           onChange={(e) => setUnit(e.target.value as PriceUnit)}
-          className="h-10 lg:h-8 rounded-xl border border-input bg-background px-2 text-[14px]"
+          className="h-10 lg:h-8 native-select text-[14px]"
           aria-label="Unidade"
         >
           {(Object.keys(unitLabels) as PriceUnit[]).map((u) => (

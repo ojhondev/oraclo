@@ -28,7 +28,7 @@ function TextField({ label, value, onCommit, hint }: { label: string; value: str
           e.stopPropagation();
           if (e.key === "Enter") (e.target as HTMLInputElement).blur();
         }}
-        className="h-10 lg:h-8 rounded-xl border border-input bg-background px-3 text-[14px]"
+        className="h-10 lg:h-8 rounded-md border border-field bg-background px-2.5 text-[14px]"
       />
     </label>
   );
@@ -219,7 +219,7 @@ export function SheetsView({ doc, name, onChange, onClose, newId }: {
           <div className="grid grid-cols-2 gap-2">
             <label className="grid gap-1">
               <span className="text-[13px] text-muted-foreground">Folha</span>
-              <select value={cur.size} onChange={(e) => patch({ size: e.target.value as SheetSize })} className="h-10 lg:h-8 rounded-xl border border-input bg-background px-2.5">
+              <select value={cur.size} onChange={(e) => patch({ size: e.target.value as SheetSize })} className="h-10 lg:h-8 native-select">
                 {SIZES.map((s) => (
                   <option key={s}>{s}</option>
                 ))}
@@ -227,14 +227,14 @@ export function SheetsView({ doc, name, onChange, onClose, newId }: {
             </label>
             <label className="grid gap-1">
               <span className="text-[13px] text-muted-foreground">Orientação</span>
-              <select value={cur.orient} onChange={(e) => patch({ orient: e.target.value as Sheet["orient"] })} className="h-10 lg:h-8 rounded-xl border border-input bg-background px-2.5">
+              <select value={cur.orient} onChange={(e) => patch({ orient: e.target.value as Sheet["orient"] })} className="h-10 lg:h-8 native-select">
                 <option value="paisagem">Paisagem</option>
                 <option value="retrato">Retrato</option>
               </select>
             </label>
             <label className="grid gap-1">
               <span className="text-[13px] text-muted-foreground">Escala</span>
-              <select value={cur.scale} onChange={(e) => patch({ scale: Number(e.target.value) })} className="h-10 lg:h-8 rounded-xl border border-input bg-background px-2.5">
+              <select value={cur.scale} onChange={(e) => patch({ scale: Number(e.target.value) })} className="h-10 lg:h-8 native-select">
                 {[...new Set([...SCALES, cur.scale])].sort((a, b) => a - b).map((k) => (
                   <option key={k} value={k}>
                     1:{k}
@@ -252,7 +252,7 @@ export function SheetsView({ doc, name, onChange, onClose, newId }: {
               <label key={l.id} className="flex min-h-9 items-center gap-2.5">
                 <input
                   type="checkbox"
-                  className="size-4 accent-foreground"
+                  className="size-4 accent-primary"
                   checked={!cur.hidden.includes(l.id)}
                   onChange={(e) => patch({ hidden: e.target.checked ? cur.hidden.filter((x) => x !== l.id) : [...cur.hidden, l.id] })}
                 />
@@ -262,7 +262,7 @@ export function SheetsView({ doc, name, onChange, onClose, newId }: {
             ))}
             {doc.entities.some((e) => e.t === "image") && (
               <label className="flex min-h-9 items-center gap-2.5">
-                <input type="checkbox" className="size-4 accent-foreground" checked={cur.photo} onChange={(e) => patch({ photo: e.target.checked })} /> Foto clareada por baixo
+                <input type="checkbox" className="size-4 accent-primary" checked={cur.photo} onChange={(e) => patch({ photo: e.target.checked })} /> Foto clareada por baixo
               </label>
             )}
           </div>

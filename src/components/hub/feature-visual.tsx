@@ -1,15 +1,5 @@
-import { DamageImage, PanelBudget, PanelCloud, PanelCompare, PanelCorners, PanelDetect, PanelDraw, PanelFlat, PanelInputs, PanelOutline, PanelPriority, PanelReport, PanelSheet } from "./screens";
+import { PanelBudget, PanelCloud, PanelCompare, PanelCorners, PanelDetect, PanelDraw, PanelFlat, PanelInputs, PanelMap, PanelOutline, PanelPriority, PanelReport, PanelSheet } from "./screens";
 import { PhoneCloud, PhoneFilm, PhoneMap, PhoneQueue } from "./phones";
-
-function PanelMap() {
-  return (
-    <div className="absolute inset-0 px-[7%] pt-[8%]">
-      <div className="h-full overflow-hidden rounded-t-[14px]">
-        <DamageImage box={[40, 280, 1270, 980]} />
-      </div>
-    </div>
-  );
-}
 
 function PanelPhones() {
   return (

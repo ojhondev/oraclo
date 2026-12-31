@@ -6,6 +6,7 @@ import {
   ArrowLeft, Circle, Copy, DoorOpen, CopyPlus, LayoutTemplate, Download, FlipHorizontal2, Maximize, Minus, MousePointer2, Move, Redo2, Ruler, Spline, Square, Type, Undo2, CircleDashed, PanelRight,
 } from "lucide-react";
 import { toast } from "sonner";
+import { HelpButton } from "@/components/help";
 import { cn } from "@/lib/utils";
 import { BrandMarkAuto } from "@/components/brand";
 import type { Block, CadDoc, Entity, Layer, P } from "@/lib/cad/types";
@@ -857,7 +858,7 @@ export function CadEditor({ drawing, back }: { drawing: Drawing; back: { href: s
             onChange={(e) => setName(e.target.value)}
             onBlur={() => name.trim() && name !== drawing.name && void renameDrawing(drawing.id, name)}
             onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
-            className="h-10 lg:h-8 min-w-0 max-w-[360px] flex-1 rounded-xl border border-transparent bg-transparent px-3 text-[15px] font-semibold hover:border-input focus:border-foreground focus:outline-none"
+            className="h-10 lg:h-8 min-w-0 max-w-[360px] flex-1 truncate rounded-xl border border-transparent bg-transparent px-3 text-[15px] font-semibold hover:border-input focus:border-foreground focus:outline-none"
           />
           <span role="status" className={cn("text-[13px] whitespace-nowrap max-sm:sr-only", save === "conflito" || save === "erro" ? "text-destructive" : "text-muted-foreground")}>
             {{ salvo: "Salvo", pendente: "Alterações não salvas…", salvando: "Salvando…", conflito: "Conflito: recarregue a página", erro: "Erro ao salvar" }[save]}
@@ -884,6 +885,7 @@ export function CadEditor({ drawing, back }: { drawing: Drawing; back: { href: s
           >
             <PanelRight className="size-4" />
           </button>
+          <HelpButton />
         </header>
 
         {/* área de desenho */}
@@ -965,7 +967,7 @@ export function CadEditor({ drawing, back }: { drawing: Drawing; back: { href: s
             </label>
           )}
           <span className="min-w-0 flex-1 truncate text-muted-foreground">{tool === "offset" ? `${offD ? `Distância ${fmtM(offD)} m (digite outra para trocar) · ` : ""}${prompt(tool, !offD ? 0 : offSrc ? 2 : 1)}` : prompt(tool, pts.length)}</span>
-          <span className={cn("w-64 truncate whitespace-nowrap rounded-md border px-3 py-1 font-mono", tool === "select" && typed ? "border-foreground" : "text-muted-foreground")}>
+          <span className={cn("w-64 truncate max-lg:hidden whitespace-nowrap rounded-md border px-3 py-1 font-mono", tool === "select" && typed ? "border-foreground" : "text-muted-foreground")}>
             {tool === "select" ? (typed ? `Comando: ${typed}` : "Comando: L, PL, REC, C, T…") : `${typed || "…"}`}
           </span>
         </footer>

@@ -1,3 +1,4 @@
+import { HelpCenter } from "@/components/help";
 import { requireUser } from "@/lib/auth";
 
 /**
@@ -6,5 +7,10 @@ import { requireUser } from "@/lib/auth";
  */
 export default async function EditorLayout({ children }: { children: React.ReactNode }) {
   await requireUser(["admin"]);
-  return <main className="h-dvh overflow-hidden bg-background text-foreground">{children}</main>;
+  return (
+    <>
+      <main className="h-dvh overflow-hidden bg-background text-foreground">{children}</main>
+      <HelpCenter />
+    </>
+  );
 }

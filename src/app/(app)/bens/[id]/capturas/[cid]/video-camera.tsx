@@ -198,7 +198,7 @@ export function VideoCamera({ total, pending, onFrame, onClose }: { total: numbe
             </ol>
             <p className="text-[14px] text-muted-foreground">Durante a gravação, o topo da tela diz o que fazer a cada momento.</p>
             <div className="sticky bottom-0 -mx-5 border-t bg-background px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-              <button onClick={closeGuide} className="h-14 w-full rounded-md bg-brand text-[16px] font-semibold text-white">
+              <button onClick={closeGuide} className="h-14 w-full rounded-md bg-primary text-[16px] font-semibold text-primary-foreground">
                 Entendi
               </button>
             </div>

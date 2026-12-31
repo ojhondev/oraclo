@@ -1,7 +1,7 @@
 @AGENTS.md
 
 > **HubScan (branch `hubscan`, desde 2026-12-30).** O ArchRay vai virar SaaS com o nome HubScan. Esta pasta
-> (`A:\Claude Code\HubScan`) é uma worktree do repositório do ArchRay, porta **3035**. **Só local: não fazer push nem deploy sem o usuário pedir.**
+> (`A:\Claude Code\HubScan`) é uma worktree do repositório do ArchRay, porta **3035**. Desde 2026-12-31 o HubScan é a versão publicada (branch `hubscan` juntado na `main`); o domínio novo ainda será trocado pelo usuário. **Deploy só quando o usuário pedir.**
 > O site público segue a HoneyBook (abertura branca); a **plataforma logada segue a Zapier** (pedido do usuário, 2026-12-31).
 > - Plataforma: tokens em `src/app/globals.css` (papel #FFFEFB, moldura creme #F8F4F0, ação em berinjela #451D3F, laranja só no botão Criar, no ícone ativo e no
 >   sublinhado das abas). Controles de 32 px com canto de 2 px, cartões com 6 px, Inter na interface e Bricolage Grotesque nos títulos (`h-display`, 24/32 px).
@@ -25,7 +25,10 @@
 > - Telas ilustradas: `screens.tsx`, `phones.tsx`, `facade.tsx` (foto com danos e desenho em SVG), `point-cloud.tsx` (WebGL puro lendo `public/hub/nuvem.bin`).
 > - `src/lib/hub/plans.ts` é PROPOSTA: nomes, recursos e preços ainda não foram decididos.
 > - Marca oficial (usuário, 2026-12-31): traço laranja no chão + "HubScan" em preto (branco no escuro), em `src/components/hub/brand.tsx` (`HubLogo`, `HubMark` = traço + H) e
->   `public/hub/logo.svg`. Os dois círculos (pêssego e vinho) foram aposentados. Faixa do topo do site preta, com o traço laranja nas pontas.
+>   `public/hub/logo.svg`. Os dois círculos (pêssego e vinho) foram aposentados. A faixa do topo do site continua vinho #73162F com os círculos nas pontas (o usuário prefere assim).
+> - **Telas do site são prints reais** (pedido do usuário, 2026-12-31): `scripts/site-shots.mjs` (lista em `site-shots.lista.mjs`; precisa do `npm run dev`) e `scripts/site-shots-campo.mjs` (programa de Windows) gravam `public/hub/telas` e as posições em `src/lib/hub/telas.json`. `src/components/hub/shot.tsx` anima por cima (contorno, varredura, cursor). Mudou a interface: refazer os prints, poucos por vez.
+> - **Laudo interativo**: link privado `/r/[token]` (tabela `report_shares`), preços ocultos por padrão e removidos no servidor (`src/lib/report.ts`); painel na aba Laudo.
+> - Ajuda: `HelpButton` nas telas cheias e botão no topo nas demais; não existe mais o botão redondo flutuante.
 > - /campo é a página pública do programa para Windows. O instalador PUBLICADO ainda é o 0.3.0 ("ArchRay Campo") e a página avisa isso.
 >   O código em `desktop/` já é o **HubScan Campo 0.4.0** (visual da plataforma, arquivo `.hubscan`; lê também `.archray`). Para sair o
 >   instalador novo: push + tag `campo-v0.4.0` e depois atualizar `src/lib/campo/release.ts` e o aviso da página. Mantidos de propósito: o

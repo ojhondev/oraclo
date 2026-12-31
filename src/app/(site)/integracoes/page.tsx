@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Faq, PageHero } from "@/components/hub/blocks";
-import { FacadeDrawing } from "@/components/hub/facade";
 import { HubMark } from "@/components/hub/brand";
 import { AppIcon } from "@/components/hub/marquee";
 import { KeepExploring } from "@/components/hub/sections";
-import { SheetPage } from "@/components/hub/screens";
+import { Shot } from "@/components/hub/shot";
 import { EXPORTS, IMPORTS, PROGRAMS } from "@/lib/hub/programs";
 
 export const metadata: Metadata = {
@@ -43,7 +42,9 @@ export default function IntegracoesPage() {
               <HubMark className="h-4" /> mapa-de-danos.dxf
             </div>
             <div className="mt-5 grid gap-6 sm:grid-cols-[1fr_190px]">
-              <FacadeDrawing damage className="aspect-[5/4]" box={[-20, 740, 1390, 1200]} />
+              <div className="relative aspect-[720/615] overflow-hidden rounded-[10px]">
+                <Shot name="mapa" outline k={0.95} align="center" />
+              </div>
               <ul className="hidden content-start gap-2.5 text-[13px] font-semibold sm:grid">
                 <li className="text-(--hub-mute)">Camadas</li>
                 {[
@@ -111,7 +112,9 @@ export default function IntegracoesPage() {
             </dl>
           </div>
           <div aria-hidden className="-rotate-2">
-            <SheetPage />
+            <div className="relative aspect-[1000/754] overflow-hidden rounded-[10px]">
+              <Shot name="prancha" align="center" />
+            </div>
           </div>
         </div>
       </section>

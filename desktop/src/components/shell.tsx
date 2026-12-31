@@ -37,9 +37,9 @@ export function Shell({ route, go, children }: { route: Route; go: (r: Route) =>
       aria-label={label}
       aria-current={active ? "page" : undefined}
       onClick={onClick}
-      className={cx("flex h-10 items-center gap-3 rounded-full px-3.5 text-left text-[15px] font-medium transition-colors [@media(max-height:860px)]:h-9 [@media(max-height:860px)]:text-[14px]", active ? "bg-brand font-semibold" : "hover:bg-sidebar-accent", collapsed && "justify-center px-0!")}
+      className={cx("flex h-9 items-center gap-3 rounded-md px-2.5 text-left text-[14px] font-medium transition-colors", active ? "bg-sidebar-accent font-semibold" : "hover:bg-sidebar-accent", collapsed && "justify-center px-0!")}
     >
-      <Icon className={cx("size-[18px] shrink-0", !active && "text-sidebar-foreground/80")} />
+      <Icon className={cx("size-[18px] shrink-0", active ? "text-brand" : "text-sidebar-foreground/80")} />
       {!collapsed && label}
     </button>
   );
@@ -50,14 +50,21 @@ export function Shell({ route, go, children }: { route: Route; go: (r: Route) =>
       <aside className={cx("sticky top-0 flex h-svh shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200", collapsed ? "w-[68px]" : "w-[248px]")}>
         <div className={cx("flex items-center px-3 pt-3.5 pb-4", collapsed ? "flex-col gap-2" : "justify-between")}>
           <button type="button" aria-label="HubScan Campo: início" onClick={() => go({ screen: "home" })} className={cx("flex h-9 items-center rounded-lg hover:bg-sidebar-accent", collapsed ? "w-9 justify-center" : "gap-2 px-2")}>
-            <img src={collapsed ? "/icone.svg" : "/logo.svg"} alt="HubScan" className={collapsed ? "h-[18px] w-auto" : "h-[19px] w-auto"} />
+            {collapsed ? (
+              <img src="/icone.svg" alt="HubScan" className="size-7" />
+            ) : (
+              <>
+                <img src="/logo.svg" alt="HubScan" className="h-[17px] w-auto dark:hidden" />
+                <img src="/logo-claro.svg" alt="HubScan" className="hidden h-[17px] w-auto dark:block" />
+              </>
+            )}
           </button>
           <button type="button" aria-label={collapsed ? "Expandir menu" : "Recolher menu"} title={collapsed ? "Expandir menu" : "Recolher menu"} onClick={toggle} className="grid size-8 place-items-center rounded-lg text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground">
             <PanelLeft className="size-[18px]" />
           </button>
         </div>
         <nav className="grid gap-0.5 px-3">
-          <button type="button" aria-label="Novo projeto" title="Novo projeto" onClick={() => go({ screen: "novo" })} className={cx("mb-2 flex h-11 items-center justify-center gap-2 rounded-full bg-white text-[15px] font-semibold text-[#142127] hover:bg-peach dark:hover:bg-white/85")}>
+          <button type="button" aria-label="Novo projeto" title="Novo projeto" onClick={() => go({ screen: "novo" })} className={cx("mb-2 flex h-9 items-center justify-center gap-2 rounded-md bg-brand text-[14px] font-semibold text-white hover:bg-brand-hover")}>
             <Plus className="size-[18px]" />
             {!collapsed && "Novo projeto"}
           </button>
@@ -67,10 +74,10 @@ export function Shell({ route, go, children }: { route: Route; go: (r: Route) =>
         <div className="thin-scroll min-h-0 flex-1 overflow-y-auto px-3 pt-6 pb-4">
           {!collapsed && recent.length > 0 && (
             <>
-              <p className="px-3.5 py-1 text-[13px] text-sidebar-foreground/70">Projetos recentes</p>
+              <p className="px-2.5 py-1 text-[13px] text-sidebar-foreground/70">Projetos recentes</p>
               <div className="mt-1 grid gap-0.5">
                 {recent.map((p) => (
-                  <button key={p.id} type="button" onClick={() => go({ screen: "project", id: p.id })} className={cx("truncate rounded-full px-3.5 py-1.5 text-left text-[14px] hover:bg-sidebar-accent", openId === p.id && "bg-sidebar-accent")}>
+                  <button key={p.id} type="button" onClick={() => go({ screen: "project", id: p.id })} className={cx("truncate rounded-md px-2.5 py-1.5 text-left text-[14px] hover:bg-sidebar-accent", openId === p.id && "bg-sidebar-accent")}>
                     {p.name}
                   </button>
                 ))}

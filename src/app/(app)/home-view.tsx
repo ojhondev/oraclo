@@ -19,7 +19,7 @@ export function HomeView({ sites, maps, canEdit, autoFocus, initialQuery = "" }:
           <ul className="grid grid-cols-2 gap-3 xl:grid-cols-4">
             {START.map(({ href, icon: Icon, title, body }) => (
               <li key={href} className="grid">
-                <Link href={href} className="flex min-h-[104px] flex-col items-start justify-between gap-3 rounded-2xl border bg-background p-4 shadow-(--shadow-soft) transition-colors hover:border-primary-line hover:bg-primary-soft sm:min-h-[124px]">
+                <Link href={href} className="flex min-h-[104px] flex-col items-start gap-4 rounded-2xl border bg-background p-4 shadow-(--shadow-soft) transition-colors hover:border-primary-line hover:bg-primary-soft sm:min-h-[124px]">
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl border bg-background text-brand">
                     <Icon className="size-5" />
                   </span>

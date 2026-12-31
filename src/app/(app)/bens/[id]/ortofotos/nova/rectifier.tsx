@@ -786,7 +786,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
               ) : (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px]">
                   <label className="flex h-10 lg:h-8 items-center gap-2 font-medium">
-                    <input type="checkbox" className="size-4 accent-foreground" checked={lensOn} onChange={(e) => setLensOn(e.target.checked)} /> Corrigir
+                    <input type="checkbox" className="size-4 accent-primary" checked={lensOn} onChange={(e) => setLensOn(e.target.checked)} /> Corrigir
                   </label>
                   {lensEst && (
                     <span className="text-muted-foreground tabular-nums">

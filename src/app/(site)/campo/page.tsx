@@ -64,13 +64,13 @@ export default function CampoPage() {
       >
         <div aria-hidden className="overflow-hidden rounded-[20px] bg-(--hub-peach) px-[4%] pt-[5%] lg:px-[9%]">
           <div className="rounded-t-[20px] bg-(--hub-ink) p-2.5 pb-0 sm:p-3.5 sm:pb-0">
-            <div className="h-[400px] overflow-hidden rounded-t-[10px] sm:h-[560px]">
+            <div className="relative aspect-[1280/652] overflow-hidden rounded-t-[10px] max-sm:aspect-square">
               <ScreenCampo />
             </div>
           </div>
-          <div className="-mx-[3%] h-4 rounded-t-[4px] bg-black sm:h-5" />
+          <div className="-mx-[3%] h-4 rounded-t-[4px] bg-[#73162f] sm:h-5" />
         </div>
-        <p className="mt-4 text-center text-[14px] font-medium text-(--hub-mute)">Imagem ilustrativa, com medidas de exemplo</p>
+        <p className="mt-4 text-center text-[14px] font-medium text-(--hub-mute)">Tela do programa, com um projeto de exemplo</p>
       </PageHero>
 
       <section className="hub-wrap py-20 lg:py-28">

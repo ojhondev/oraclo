@@ -69,11 +69,18 @@ function TopicButton({ t, onClick }: { t: HelpTopic; onClick: () => void }) {
 /** Evento que abre a ajuda de fora do componente (barra superior do celular). */
 export const HELP_EVENT = "archray:abrir-ajuda";
 
-/** Botão "Ajuda" fixo no canto inferior direito + painel lateral com os tópicos. */
+/** Botão de ajuda para as telas cheias, que não têm a barra do topo. */
+export function HelpButton({ className }: { className?: string }) {
+  return (
+    <Button type="button" variant="ghost" size="icon-sm" data-tour="ajuda" aria-label="Ajuda" title="Ajuda" className={className} onClick={() => window.dispatchEvent(new Event(HELP_EVENT))}>
+      <CircleHelp />
+    </Button>
+  );
+}
+
+/** Painel lateral com os tópicos de ajuda, aberto por HELP_EVENT. */
 export function HelpCenter() {
   const pathname = usePathname();
-  // nas telas cheias do celular o botão cobriria as ferramentas
-  const fullScreen = /\/ortofotos\/(?!nova)[^/]+$|\/comparar$|\/bens\/[^/]+\/modelos\/[^/]+$|\/app-captura/.test(pathname);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [topicId, setTopicId] = useState<string | null>(null);
@@ -96,15 +103,6 @@ export function HelpCenter() {
 
   return (
     <>
-      <button
-        data-tour="ajuda"
-        aria-label="Abrir a ajuda"
-        title="Ajuda"
-        onClick={() => setOpen(true)}
-        className={cn("fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 grid size-12 place-items-center rounded-full bg-[#451d3f] text-white shadow-(--shadow-float) transition-colors hover:bg-[#572d4e] print:hidden", fullScreen && "max-lg:hidden")}
-      >
-        <CircleHelp className="size-6" />
-      </button>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="right" className="w-full gap-0 border-l p-0 sm:max-w-[420px]">
           <SheetTitle className="sr-only">Ajuda</SheetTitle>

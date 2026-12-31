@@ -119,7 +119,7 @@ export function BlockProps({ doc, b, autoFocus, fk, onParams, onTypeName, onRese
               e.stopPropagation();
               if (e.key === "Enter") (e.target as HTMLInputElement).blur();
             }}
-            className="h-9 lg:h-8 min-w-0 flex-1 rounded-lg border border-input bg-background px-2 text-[14px]"
+            className="h-9 lg:h-8 min-w-0 flex-1 rounded-md border border-field bg-background px-2 text-[14px]"
           />
           <button onClick={onSelectType} className="h-9 lg:h-8 rounded-md border border-input font-medium px-2 text-[13px] hover:bg-muted" title="Selecionar todas as cópias deste tipo">
             {n} no desenho
@@ -149,7 +149,7 @@ export function BlockProps({ doc, b, autoFocus, fk, onParams, onTypeName, onRese
         <NumField label="Altura do vão (m)" value={p.h} min={0.1} onCommit={(v) => set({ h: v })} />
         <label className="col-span-2 grid gap-1">
           <span className="text-[13px] text-muted-foreground">Verga</span>
-          <select value={p.top} onChange={(e) => set({ top: e.target.value as BlockTop })} className="h-9 lg:h-8 rounded-lg border border-input bg-background px-1.5 text-[14px]">
+          <select value={p.top} onChange={(e) => set({ top: e.target.value as BlockTop })} className="h-9 lg:h-8 native-select text-[14px]">
             {TOPS.map((t) => (
               <option key={t.v} value={t.v}>
                 {t.label}

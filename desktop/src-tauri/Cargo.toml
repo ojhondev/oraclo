@@ -1,6 +1,6 @@
 [package]
 name = "archray-campo"
-version = "0.4.0"
+version = "0.4.1"
 description = "HubScan Campo: motor offline de retificação e mapa de danos"
 edition = "2021"
 

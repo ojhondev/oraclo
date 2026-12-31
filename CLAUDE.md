@@ -34,8 +34,8 @@
 > - **Laudo interativo**: link privado `/r/[token]` (tabela `report_shares`), preços ocultos por padrão e removidos no servidor (`src/lib/report.ts`); painel na aba Laudo.
 > - Ajuda: `HelpButton` nas telas cheias e botão no topo nas demais; não existe mais o botão redondo flutuante.
 > - /campo é a página pública do programa para Windows. O instalador PUBLICADO ainda é o 0.3.0 ("ArchRay Campo") e a página avisa isso.
->   O código em `desktop/` já é o **HubScan Campo 0.4.0** (visual da plataforma, arquivo `.hubscan`; lê também `.archray`). Para sair o
->   instalador novo: push + tag `campo-v0.4.0` e depois atualizar `src/lib/campo/release.ts` e o aviso da página. Mantidos de propósito: o
+>   O código em `desktop/` já é o **HubScan Campo 0.4.1** (visual da plataforma, arquivo `.hubscan`; lê também `.archray`). Para sair o
+>   próximo instalador: subir a versão, push + tag `campo-vX.Y.Z` e depois atualizar `src/lib/campo/release.ts` e o aviso da página. Mantidos de propósito: o
 >   identificador `br.com.archray.campo`, o IndexedDB `archray-campo` e o `format` do manifesto (quem já usa não perde projetos).
 > - Prints das aulas e da documentação: `node scripts/academy-shots.mjs` e `node scripts/academy-shots-celular.mjs` (usam /previa na 3035, sem login nem banco).
 > - Prévia da área logada sem login: /previa (só em desenvolvimento).

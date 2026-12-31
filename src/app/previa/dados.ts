@@ -135,7 +135,7 @@ export function project(vazio: boolean) {
     optimizing: new Set<string | null>(),
     siteDrawings: vazio ? [] : [{ id: uid(61), name: "Fachada principal", updatedAt: dia("2026-12-18"), vista: "Fachada principal" }],
     hasLaudoDraft: false,
-    laudo: () => ({ defaults: laudoDefaults(base), initial: resolveLaudo(null, base) }),
+    laudo: () => ({ defaults: laudoDefaults(base), initial: resolveLaudo(null, base), previous: { references: "ABNT NBR 5674" } }),
   };
 }
 
@@ -164,21 +164,41 @@ export function comparison() {
 
 export const home = sites.map((s, i) => ({ id: s.id, name: s.name, kind: i ? "Outro" : "Igreja", city: s.city, state: s.state, protection: i ? null : "Tombado", inspection: i ? null : { late: false, label: "Vistoria em 12 dias" }, elementCount: i ? 0 : 2, damageCount: i ? 0 : damages.length }));
 
-/** Laudo interativo de exemplo. O modelo 3D (nuvem fictícia) é montado no navegador, em telas-cliente. */
-export function relatorio(precos: boolean, extra: Partial<typeof DEFAULT_SHARE> = {}) {
+/** Texto e diagnóstico do laudo de exemplo, usados na página interativa e no PDF. */
+export function laudoExemplo(precos: boolean, extra: Partial<typeof DEFAULT_SHARE> = {}) {
   const dx = diagnosis(false);
   const options = { ...DEFAULT_SHARE, ...extra, showPrices: precos };
   const draft = {
     summary: "A fachada está estável, mas a água já entra pelo alto das torres e pela base. Três pontos pedem ação imediata; os demais podem seguir um plano de obra por etapas.",
     conclusion: "Recomenda-se começar pela origem da umidade: rever calhas, rufos e o arremate das cúpulas antes de qualquer pintura.\n\nCom a água controlada, seguir para a consolidação do reboco e, por fim, a limpeza e a repintura com material compatível.",
-    limitations: "A cobertura e o interior das torres não foram vistoriados nesta visita.",
+    limitations: "A cobertura e o interior das torres não foram vistoriados nesta visita.\n\nNão foram feitos ensaios, sondagens nem abertura de prospecções. As medidas valem para a data da vistoria.",
+    docNumber: "EX-2026-014", revision: "01", issueDate: "2026-12-18", accent: "#1f4e5f",
+    clientName: "Contratante de exemplo", clientDocument: "00.000.000/0000-00", clientContact: "contratante@exemplo.com.br", companions: "Zelador do imóvel",
+    scope: "Avaliar o estado de conservação das fachadas e das torres, registrar os danos visíveis e indicar a ordem das intervenções, para orientar a contratação da obra.",
+    building: "Edificação religiosa em alvenaria, com duas torres laterais, fachada rebocada e pintada, cunhais e molduras em pedra e esquadrias de madeira.",
+    history: "Segundo o contratante, a última pintura das fachadas foi feita há cerca de oito anos. Não há registro de manutenção das calhas.",
+    documents: "Levantamento arquitetônico fornecido pelo contratante\nFotografias da vistoria de junho de 2026",
+    conditions: "Vistoria feita de dia, com tempo seco e luz natural. As fachadas foram observadas do nível do solo, sem andaime.",
+    equipment: "Câmera fotográfica\nTrena a laser\nBinóculo",
+    conservation: "regular" as const,
+    maintenance: "Não foi apresentado plano de manutenção. Recomenda-se limpar as calhas a cada seis meses e revisar a pintura e as juntas uma vez por ano.",
+    deadline1: "Até 30 dias", deadline2: "Até 6 meses", deadline3: "Até 12 meses",
+    team: "Marina Prado, arquiteta\nRafael Nunes, levantamento em campo",
+    revisions: "Rev. 00, 15/12/2026: emissão inicial\nRev. 01, 18/12/2026: inclusão do histórico do imóvel",
+    extras: [{ title: "Orientações para a obra", body: "Antes de iniciar, proteger os elementos de pedra e testar a argamassa em uma área pequena e pouco visível." }],
   };
   const author = { name: user.name, professionalId: "CAU A00000-0" };
   const text = resolveLaudo(draftFor(draft, options), { author, summaryFacts: { ...dx.kpis, vistas: dx.vistas.length } });
+  return { dx: { ...dx, campaign: dx.campaigns[0]! }, author, text, options, site: sites[0]! };
+}
+
+/** Laudo interativo de exemplo. O modelo 3D (nuvem fictícia) é montado no navegador, em telas-cliente. */
+export function relatorio(precos: boolean, extra: Partial<typeof DEFAULT_SHARE> = {}) {
+  const { dx, text, options } = laudoExemplo(precos, extra);
   const c = comparison();
   const plane = { origin: [0, -0.3, 0], normal: [0, -1, 0], up: [0, 0, 1] };
   return buildReport({
-    site: sites[0]!, office: org, dx: { ...dx, campaign: dx.campaigns[0]!, vistas: dx.vistas.map((v) => (v.id === VISTA ? { ...v, plane, outputId: uid(42) } : v)) }, text, options,
+    site: sites[0]!, office: org, dx: { ...dx, vistas: dx.vistas.map((v) => (v.id === VISTA ? { ...v, plane, outputId: uid(42) } : v)) }, text, options,
     outputs: [{ ...outputs[1]!, format: "xyz", url: "exemplo", bytes: 4_000_000, meta: { viewable: true, upAxis: "z" } }],
     compare: { before: { ...c.a, label: "Vistoria de junho", damages: c.damagesA }, after: { ...c.b, label: "Vistoria de dezembro", damages: c.damagesB }, matrix: c.alignment.matrix },
   });

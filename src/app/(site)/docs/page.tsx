@@ -152,7 +152,7 @@ export default async function DocsPage() {
                   ))}
                   {s.issues?.map((x) => (
                     <details key={x.q} className="group rounded-xl border px-4 py-3 text-[14.5px] leading-6">
-                      <summary className="flex cursor-pointer list-none items-center gap-3 font-medium">
+                      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 font-medium">
                         <Wrench className="size-4 shrink-0" />
                         <span className="flex-1">{t.wrong}{x.q}</span>
                         <ChevronRight className="size-4 shrink-0 transition-transform group-open:rotate-90" />
@@ -186,7 +186,7 @@ export default async function DocsPage() {
             <div className="mt-8 grid max-w-[760px]" data-reveal>
               {FAQ.map((f) => (
                 <details key={f.q} className="group border-b py-4">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-medium">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-medium">
                     {f.q}
                     <ChevronRight className="size-4 shrink-0 transition-transform group-open:rotate-90" />
                   </summary>

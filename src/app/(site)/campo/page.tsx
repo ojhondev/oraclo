@@ -32,7 +32,7 @@ const SPLIT: { label: string; items: string[]; color: string }[] = [
 const INSTALL: [string, string][] = [
   ["Baixe antes de ir a campo", "O instalador tem cerca de 340 MB, porque a IA vai junto."],
   ["Abra o arquivo baixado", "Se aparecer “O Windows protegeu o computador”, clique em “Mais informações” e em “Executar assim mesmo”. O programa ainda não tem assinatura digital."],
-  ["Pode desligar a internet", "Nesta versão de teste, a janela ainda mostra o nome antigo, ArchRay Campo. É o mesmo programa."],
+  ["Pode desligar a internet", "A IA já vem dentro do programa. Na obra, nada depende de conexão."],
 ];
 
 const FAQ: [string, string][] = [

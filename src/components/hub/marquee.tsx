@@ -40,3 +40,28 @@ export function ProgramMarquee({ programs }: { programs: Program[] }) {
     </div>
   );
 }
+
+/** Faixa de logos da abertura: cinza, correndo para a esquerda; a logo sob o mouse fica laranja. */
+export function ProgramStrip({ programs }: { programs: Program[] }) {
+  // quatro voltas para não sobrar vazio em tela muito larga
+  return (
+    <div className="hub-strip pt-9 pb-2 sm:pt-11">
+      <p className="px-5 text-center text-[15.5px] font-semibold tracking-[-0.02em] text-(--hub-mute)">Compatível com os programas que você já usa</p>
+      <div className="hub-marquee-box mt-6 overflow-hidden">
+        <ul className="hub-marquee flex w-max">
+          {[0, 1, 2, 3].flatMap((k) =>
+            programs.map((p) => {
+              const m = `url(${p.icon}) center / contain no-repeat`;
+              return (
+                <li key={`${k}-${p.id}`} aria-hidden={k > 0} className="hub-strip-item flex shrink-0 items-center gap-3 px-6 py-3 sm:px-8">
+                  <span aria-hidden className="block size-8 bg-current" style={{ mask: m, WebkitMask: m }} />
+                  <span className="text-[17px] font-semibold tracking-[-0.03em] whitespace-nowrap">{p.name}</span>
+                </li>
+              );
+            }),
+          )}
+        </ul>
+      </div>
+    </div>
+  );
+}

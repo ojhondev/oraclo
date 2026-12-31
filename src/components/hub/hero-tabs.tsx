@@ -28,6 +28,14 @@ export function HeroTabs({ tabs, light = false }: { tabs: { label: string; scree
     };
   }, [on, paused, tabs.length]);
 
+  // no celular a lista rola: a aba da vez fica sempre à vista
+  const list = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = list.current;
+    const el = box?.children[on] as HTMLElement | undefined;
+    if (box && el && box.scrollWidth > box.clientWidth) box.scrollTo({ left: el.offsetLeft - box.offsetLeft - (box.clientWidth - el.offsetWidth) / 2, behavior: "smooth" });
+  }, [on]);
+
   const pick = (i: number) => {
     left.current = DUR;
     setOn(i);
@@ -37,7 +45,7 @@ export function HeroTabs({ tabs, light = false }: { tabs: { label: string; scree
   return (
     <div data-paused={paused} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
       <div className="flex items-end gap-3">
-        <div className="hub-scroll -mx-5 flex min-w-0 flex-1 gap-3 overflow-x-auto px-5 sm:mx-0 sm:px-0" role="tablist" aria-label="Telas do HubScan">
+        <div ref={list} className="hub-scroll -mx-5 flex min-w-0 flex-1 gap-3 overflow-x-auto px-5 sm:mx-0 sm:px-0" role="tablist" aria-label="Telas do HubScan">
           {tabs.map((t, i) => (
             <button
               key={t.label}
@@ -47,7 +55,7 @@ export function HeroTabs({ tabs, light = false }: { tabs: { label: string; scree
               aria-selected={i === on}
               aria-controls="hero-p"
               onClick={() => pick(i)}
-              className="min-w-[132px] flex-1 pt-3 text-center text-[15.5px] font-semibold tracking-[-0.02em]"
+              className="min-w-[132px] flex-1 pt-3 text-center text-[15.5px] whitespace-nowrap sm:min-w-0 sm:max-lg:text-[14px] font-semibold tracking-[-0.02em]"
             >
               {t.label}
               <span className={cn("mt-3 block h-[3px] overflow-hidden rounded-full", light ? "bg-(--hub-ink)/20" : "bg-white/30")}>

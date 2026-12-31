@@ -3,6 +3,7 @@ import { Faq, PageHero } from "@/components/hub/blocks";
 import { HubMark } from "@/components/hub/brand";
 import { AppIcon } from "@/components/hub/marquee";
 import { KeepExploring } from "@/components/hub/sections";
+import { SheetPage } from "@/components/hub/illustrations";
 import { Shot } from "@/components/hub/shot";
 import { EXPORTS, IMPORTS, PROGRAMS } from "@/lib/hub/programs";
 
@@ -39,7 +40,7 @@ export default function IntegracoesPage() {
           ))}
           <div className="mx-auto max-w-[820px] rounded-t-[14px] bg-white p-5 sm:p-8">
             <div className="flex items-center gap-3 border-b border-(--hub-line) pb-4 text-[14px] font-semibold">
-              <HubMark className="h-4" /> mapa-de-danos.dxf
+              <HubMark className="h-5" /> mapa-de-danos.dxf
             </div>
             <div className="mt-5 grid gap-6 sm:grid-cols-[1fr_190px]">
               <div className="relative aspect-[720/615] overflow-hidden rounded-[10px]">
@@ -112,9 +113,7 @@ export default function IntegracoesPage() {
             </dl>
           </div>
           <div aria-hidden className="-rotate-2">
-            <div className="relative aspect-[1000/754] overflow-hidden rounded-[10px]">
-              <Shot name="prancha" align="center" />
-            </div>
+            <SheetPage />
           </div>
         </div>
       </section>

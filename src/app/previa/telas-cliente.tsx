@@ -84,12 +84,12 @@ export function CameraExemplo({ tipo }: { tipo: "video" | "foto" }) {
 function desenhoExemplo(): CadDoc {
   const doc = newDoc({ url: IMG.matriz, w: 13.5, h: 19.5 });
   const camada = (n: string) => doc.layers.find((l) => l.name === n)!.id;
-  const janela = BLOCK_PRESETS[1]!;
-  const tipo = { id: "tipo-a", name: "Janela em arco", params: janela.params };
+  const janela = BLOCK_PRESETS[2]!;
+  const tipo = { id: "tipo-a", name: "Janela abatida", params: { ...janela.params, w: 1, h: 2.05 } };
   const entities: Entity[] = [
-    { id: "contorno", layer: camada("Contorno"), t: "poly", closed: true, pts: [[1.2, 2], [12.3, 2], [12.3, 12], [1.2, 12]] },
-    ...[2.4, 6.2, 10].map((x, i): Entity => ({ id: `j${i}`, layer: camada("Esquadrias"), t: "block", type: tipo.id, p: [x, 7.2], params: tipo.params })),
-    { id: "cota", layer: camada("Cotas"), t: "dim", a: [1.2, 2], b: [12.3, 2], off: -0.8 } as Entity,
+    { id: "contorno", layer: camada("Contorno"), t: "poly", closed: true, pts: [[0.85, 0.75], [12.3, 0.75], [12.3, 9], [0.85, 9]] },
+    ...[4.3, 8.5].map((x, i): Entity => ({ id: `j${i}`, layer: camada("Esquadrias"), t: "block", type: tipo.id, p: [x, 5.55], params: tipo.params })),
+    { id: "cota", layer: camada("Cotas"), t: "dim", a: [0.85, 0.75], b: [12.3, 0.75], off: -0.5 } as Entity,
   ];
   return { ...doc, blockTypes: [tipo], entities: [...doc.entities, ...entities] };
 }

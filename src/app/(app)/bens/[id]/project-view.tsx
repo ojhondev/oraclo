@@ -1,7 +1,7 @@
 import type { getSiteDetail } from "@/lib/sites";
 import type { Diagnosis } from "@/lib/diagnosis";
 import type { listSiteDrawings } from "@/lib/cad/queries";
-import type { laudoDefaults, resolveLaudo } from "@/lib/laudo-text";
+import type { laudoDefaults, resolveLaudo, TextField } from "@/lib/laudo-text";
 import { capturers, editors, type SessionUser } from "@/lib/auth";
 import Link from "next/link";
 import { ArrowRight, Box, CalendarClock, Camera, Download, Orbit, FileText, GitCompareArrows, ImagePlus, MapPin, Pencil, PenTool, ShieldCheck, Sparkles, Video } from "lucide-react";
@@ -47,7 +47,7 @@ export type ProjectViewProps = Detail & {
   /** Só na aba Laudo. */
   /** Link do laudo interativo desta vistoria (nulo = ainda não criado). */
   share?: Share | null;
-  laudo: { defaults: ReturnType<typeof laudoDefaults>; initial: ReturnType<typeof resolveLaudo> } | null;
+  laudo: { defaults: ReturnType<typeof laudoDefaults>; initial: ReturnType<typeof resolveLaudo>; previous?: Partial<Record<TextField, string>> | null } | null;
   /** Nuvens que o motor já está otimizando. */
   optimizing: Set<string | null>;
   siteDrawings: Awaited<ReturnType<typeof listSiteDrawings>>;
@@ -621,6 +621,8 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
               campaignId={dx.campaign?.id ?? null}
               defaults={laudo.defaults}
               initial={laudo.initial}
+              previous={laudo.previous ?? null}
+              damages={dx.damages.map((d) => ({ cause: d.cause, recommendation: d.recommendation }))}
               pdfHref={`/bens/${site.id}/laudo${qs}`}
               canEdit={canEdit}
             />

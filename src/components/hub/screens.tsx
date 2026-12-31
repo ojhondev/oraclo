@@ -1,3 +1,4 @@
+import { ScreenCloud, ScreenDrawing } from "./illustrations";
 import { ScreenShot, Shot, ShotPanel } from "./shot";
 
 /* Telas do site: prints reais da plataforma com o projeto de exemplo (src/lib/hub/demo.ts), refeitos por
@@ -7,10 +8,10 @@ import { ScreenShot, Shot, ShotPanel } from "./shot";
 export const ScreenAI = () => (
   <ScreenShot wide={{ name: "ia", outline: true, tags: true, sweep: true, eager: true, k: 1.15, cursor: { x: 505, y: 262, label: "Contornar" } }} tall={{ name: "ia-m", outline: true, sweep: true, eager: true, k: 0.7 }} />
 );
-/** 2. Modelo 3D e nuvem. */
-export const Screen3D = () => <ScreenShot wide={{ name: "3d" }} tall={{ name: "3d-m" }} />;
-/** 3. Editor de desenho técnico. */
-export const ScreenDraw = () => <ScreenShot wide={{ name: "desenho" }} tall={{ name: "desenho-m" }} />;
+/** 2 e 3. Em beta: ilustrações, não prints. */
+export const Screen3D = ScreenCloud;
+export const ScreenDraw = ScreenDrawing;
+export { PanelCloud, PanelDraw, PanelSheet } from "./illustrations";
 /** 4. Orçamento ligado ao mapa. */
 export const ScreenBudget = () => <ScreenShot wide={{ name: "orcamento" }} tall={{ name: "orcamento-m" }} />;
 /** 5. Laudo interativo, como o cliente abre. */
@@ -29,6 +30,3 @@ export const PanelCompare = () => <ShotPanel name="comparar" align="center" />;
 export const PanelBudget = () => <ShotPanel name="orcamento-c" />;
 export const PanelPriority = () => <ShotPanel name="prioridade" />;
 export const PanelReport = () => <ShotPanel name="laudo-c" align="center" />;
-export const PanelSheet = () => <ShotPanel name="prancha" align="center" />;
-export const PanelCloud = () => <ShotPanel name="nuvem" align="center" />;
-export const PanelDraw = () => <ShotPanel name="desenho-c" align="center" />;

@@ -10,8 +10,9 @@ import type { LaudoDraft, LaudoText } from "@/lib/laudo-text";
 import type { OutputMeta } from "@/lib/model-formats";
 import { compareDamages, mapPoints, type DiffStatus } from "@/lib/compare";
 import type { GeometryKind, Pt } from "@/lib/geometry";
-import { aiStatement, paragraphs } from "@/lib/laudo-text";
-import { protectionLevels, severities, siteKinds } from "@/lib/labels";
+import { aiStatement, lines, paragraphs } from "@/lib/laudo-text";
+import { accentOf, actionPlan, damageTags, docSections, type DocSection, type PlanRow } from "@/lib/laudo-doc";
+import { protectionLevels, purposes, severities, siteKinds } from "@/lib/labels";
 
 /** O que o escritório escolhe mostrar no link. Preço nasce desligado: só aparece se a pessoa ligar. */
 export type ShareOptions = { showPrices: boolean; show3d: boolean; showCompare: boolean; showPdf: boolean };
@@ -37,6 +38,10 @@ export type ReportDamage = {
   severity: keyof typeof severities;
   /** 1 imediata · 2 curto prazo · 3 médio prazo · 4 monitorar. */
   level: number;
+  /** Notas da matriz: urgência, tendência e o produto G × U × T. */
+  urgency: number;
+  trend: number;
+  gut: number;
   areaM2: number | null;
   lengthM: number | null;
   cause: string | null;
@@ -56,10 +61,22 @@ export type ReportCompare = {
   changes: { id: string; status: DiffStatus; name: string; ratio: number | null; points: Pt[]; geometry: GeometryKind }[];
 };
 export type ReportData = {
-  office: { name: string; logoUrl: string | null; contact: string | null; registry: string | null };
-  project: { name: string; kind: string; place: string | null; period: string | null; protection: string | null };
+  office: { name: string; logoUrl: string | null; contact: string | null; registry: string | null; document: string | null; accent: string };
+  sections: DocSection[];
+  doc: { number: string; revision: string; issued: string; conservation: string; revisions: string[]; team: string[]; deadlines: string[] };
+  client: { name: string; document: string; contact: string; companions: string };
+  /** Textos técnicos: parágrafos, ou itens de lista (documentos, equipamentos e normas). */
+  building: string[];
+  history: string[];
+  documents: string[];
+  conditions: string[];
+  equipment: string[];
+  references: string[];
+  maintenance: string[];
+  plan: PlanRow[];
+  project: { name: string; kind: string; address: string | null; process: string | null; place: string | null; period: string | null; protection: string | null };
   title: string;
-  inspection: { name: string; date: string } | null;
+  inspection: { name: string; date: string; purpose: string } | null;
   scope: string[];
   summary: string[];
   conclusion: string[];
@@ -81,8 +98,8 @@ export type ReportData = {
 type Output = Pick<InferSelectModel<(typeof schema)["outputs"]>, "id" | "name" | "kind" | "format" | "url" | "bytes" | "meta">;
 type Shot = ReportShot & { damages: { id: string; typeId: string; points: Pt[] }[] };
 export type ReportInput = {
-  site: Pick<InferSelectModel<(typeof schema)["sites"]>, "name" | "kind" | "city" | "state" | "period" | "protection">;
-  office: { name: string; legalName?: string | null; logoUrl: string | null; contact: string | null; registry: string | null };
+  site: Pick<InferSelectModel<(typeof schema)["sites"]>, "name" | "kind" | "address" | "protectionBody" | "processNumber" | "city" | "state" | "period" | "protection">;
+  office: { name: string; legalName?: string | null; document?: string | null; logoUrl: string | null; contact: string | null; registry: string | null };
   dx: Diagnosis;
   text: LaudoText;
   outputs: Output[];
@@ -114,9 +131,7 @@ export function pinOf(v: { heightPx: number; mmPerPixel: number | null; plane: {
 export function buildReport({ site, office, dx, text, outputs, compare, options }: ReportInput): ReportData {
   const prices = options.showPrices && text.includeBudget;
   const viewIds = new Set(dx.vistas.map((v) => v.id));
-  // mesma numeração do PDF: ordem dentro de cada vista
-  const tags = new Map<string, string>();
-  for (const v of dx.vistas) dx.damages.filter((d) => d.orthophotoId === v.id).forEach((d, i) => tags.set(d.id, `${d.type.code}-${i + 1}`));
+  const tags = damageTags(dx.vistas, dx.damages);
 
   const damages: ReportDamage[] = dx.priorities
     .filter((d) => d.orthophotoId && viewIds.has(d.orthophotoId))
@@ -134,6 +149,9 @@ export function buildReport({ site, office, dx, text, outputs, compare, options 
       area: d.elementName,
       severity: d.severity,
       level: d.priority.level,
+      urgency: d.urgency,
+      trend: d.trend,
+      gut: d.gut,
       areaM2: d.type.geometry === "area" ? d.areaM2 : null,
       lengthM: d.type.geometry === "linha" ? d.lengthM : null,
       cause: d.cause,
@@ -168,16 +186,37 @@ export function buildReport({ site, office, dx, text, outputs, compare, options 
     : [];
 
   return {
-    office: { name: office.legalName || office.name, logoUrl: office.logoUrl, contact: office.contact, registry: office.registry },
+    office: { name: office.legalName || office.name, logoUrl: office.logoUrl, contact: office.contact, registry: office.registry, document: office.document ?? null, accent: accentOf(text.accent) },
+    sections: docSections(text, { views: dx.vistas.length > 0, damages: damages.length > 0, budget: prices && dx.byType.length > 0 }),
+    doc: {
+      number: text.docNumber,
+      revision: text.revision,
+      issued: text.issueDate,
+      conservation: text.conservation,
+      revisions: lines(text.revisions),
+      team: lines(text.team),
+      deadlines: [text.deadline1, text.deadline2, text.deadline3, text.deadline4],
+    },
+    client: { name: text.clientName, document: text.clientDocument, contact: text.clientContact, companions: text.companions },
+    building: paragraphs(text.building),
+    history: paragraphs(text.history),
+    documents: lines(text.documents),
+    conditions: paragraphs(text.conditions),
+    equipment: lines(text.equipment),
+    references: lines(text.references),
+    maintenance: paragraphs(text.maintenance),
+    plan: actionPlan(damages),
     project: {
+      address: site.address,
+      process: site.processNumber,
       name: site.name,
       kind: siteKinds[site.kind],
       place: [site.city, site.state].filter(Boolean).join(" · ") || null,
       period: site.period,
-      protection: site.protection === "nenhuma" ? null : protectionLevels[site.protection],
+      protection: site.protection === "nenhuma" ? null : [protectionLevels[site.protection], site.protectionBody].filter(Boolean).join(" · "),
     },
     title: text.title,
-    inspection: dx.campaign ? { name: dx.campaign.name, date: dx.campaign.date } : null,
+    inspection: dx.campaign ? { name: dx.campaign.name, date: dx.campaign.date, purpose: purposes[dx.campaign.purpose] } : null,
     scope: paragraphs(text.scope),
     summary: paragraphs(text.summary),
     conclusion: paragraphs(text.conclusion),

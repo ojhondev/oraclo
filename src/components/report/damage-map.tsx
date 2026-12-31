@@ -11,7 +11,7 @@ const path = (p: Pt[]) => p.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).j
 type Camera = { s: number; tx: number; ty: number };
 
 /** Contornos dos danos sobre a vista. `unit` = 1 pixel de tela em pixels da imagem. */
-export function DamageShapes({ damages, unit, selected, onSelect }: { damages: ReportDamage[]; unit: number; selected?: string | null; onSelect?: (id: string) => void }) {
+export function DamageShapes({ damages, unit, selected, onSelect, outline }: { /** Só o contorno, para a foto do dano ficar visível. */ outline?: boolean; damages: ReportDamage[]; unit: number; selected?: string | null; onSelect?: (id: string) => void }) {
   const types = [...new Map(damages.map((d) => [d.typeId, d])).values()];
   return (
     <>
@@ -32,7 +32,7 @@ export function DamageShapes({ damages, unit, selected, onSelect }: { damages: R
             {d.geometry === "area" ? (
               <>
                 <polygon points={path(d.points)} fill="none" stroke="#fff" strokeOpacity={0.9} strokeWidth={(on ? 6 : 4) * unit} strokeLinejoin="round" />
-                <polygon points={path(d.points)} fill={`url(#r-${d.typeId})`} stroke={d.color} strokeWidth={(on ? 3.2 : 1.8) * unit} strokeLinejoin="round" pointerEvents="all" />
+                <polygon points={path(d.points)} fill={outline ? "none" : `url(#r-${d.typeId})`} stroke={d.color} strokeWidth={(on ? 3.2 : 1.8) * unit} strokeLinejoin="round" pointerEvents="all" />
               </>
             ) : d.geometry === "linha" ? (
               <>

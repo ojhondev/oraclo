@@ -26,6 +26,10 @@
 > - `src/lib/hub/plans.ts` é PROPOSTA: nomes, recursos e preços ainda não foram decididos.
 > - Marca oficial (usuário, 2026-12-31): traço laranja no chão + "HubScan" em preto (branco no escuro), em `src/components/hub/brand.tsx` (`HubLogo`, `HubMark` = traço + H) e
 >   `public/hub/logo.svg`. Os dois círculos (pêssego e vinho) foram aposentados. A faixa do topo do site continua vinho #73162F com os círculos nas pontas (o usuário prefere assim).
+> - **Print só para tela pronta** (usuário, 2026-12-31: "usar print para TUDO pode limitar a venda"): nuvem de pontos e desenho técnico usam ilustração viva (`src/components/hub/illustrations.tsx`): nuvem 3D que gira e fachada traçada sobre a foto, com as janelas no lugar certo. Nunca foto chapada fazendo papel de nuvem.
+> - **Símbolo = asterisco do favicon** (`HubMark`), nunca o "H". O traço + HubScan é só o logotipo por extenso (`HubLogo`).
+> - **Responsividade**: antes de publicar mudança no site, rodar o fiscal (`node scripts/responsivo.mjs`, com o `npm run dev` ligado) em celular, tablet, notebook baixo (1280×640) e tela grande.
+> - **Laudo = documento de engenharia** (usuário, 2026-12-31: "pode custar milhões"): `src/lib/laudo-doc.ts` define as seções numeradas, iguais na página `/r/[token]` e no PDF; códigos de dano únicos no laudo (`V2-BIO-1` com mais de uma vista); valores com centavos (`fmtMoney`); nada do texto do profissional é cortado. Estado de conservação, normas, prazos e ART são sempre digitados por quem assina: não calcular nem declarar conformidade com norma. Cor, contratante, prazos e seções extras ficam no rascunho (`report_drafts.content`), sem coluna nova.
 > - **Telas do site são prints reais** (pedido do usuário, 2026-12-31): `scripts/site-shots.mjs` (lista em `site-shots.lista.mjs`; precisa do `npm run dev`) e `scripts/site-shots-campo.mjs` (programa de Windows) gravam `public/hub/telas` e as posições em `src/lib/hub/telas.json`. `src/components/hub/shot.tsx` anima por cima (contorno, varredura, cursor). Mudou a interface: refazer os prints, poucos por vez.
 > - **Laudo interativo**: link privado `/r/[token]` (tabela `report_shares`), preços ocultos por padrão e removidos no servidor (`src/lib/report.ts`); painel na aba Laudo.
 > - Ajuda: `HelpButton` nas telas cheias e botão no topo nas demais; não existe mais o botão redondo flutuante.
@@ -34,7 +38,7 @@
 >   instalador novo: push + tag `campo-v0.4.0` e depois atualizar `src/lib/campo/release.ts` e o aviso da página. Mantidos de propósito: o
 >   identificador `br.com.archray.campo`, o IndexedDB `archray-campo` e o `format` do manifesto (quem já usa não perde projetos).
 > - Prints das aulas e da documentação: `node scripts/academy-shots.mjs` e `node scripts/academy-shots-celular.mjs` (usam /previa na 3035, sem login nem banco).
-> - Marca em fundo escuro: `HubMark onDark` (círculo de trás #B8395C). Prévia da área logada sem login: /previa (só em desenvolvimento).
+> - Prévia da área logada sem login: /previa (só em desenvolvimento).
 > - As regras abaixo sobre "site v2", "Anthropic" e "site vende o serviço" valem para o ArchRay no ar, não para o HubScan.
 > - `.env.local` daqui tem um banco falso de propósito: login e envio de formulário não funcionam nesta cópia.
 
@@ -93,7 +97,7 @@ As rotas continuam em `/bens/...` e `/ortofotos/...` (nomes internos antigos).
   ≥64/27/12). Preços do escritório em `treatment_prices` (`src/lib/prices.ts`, edição em /biblioteca).
 - **Painel e laudo**: `loadDiagnosis()` em `src/lib/diagnosis.ts` alimenta o painel do projeto
   (`/bens/[id]`, filtro `?vistoria=`) e o laudo A4 (`/bens/[id]/laudo`, `src/lib/exports/laudo.ts`).
-  IDs dos danos no laudo = código + ordem na vista (iguais aos da prancha A3).
+  IDs dos danos no laudo = código + ordem na vista (iguais aos da prancha A3), com `V<nº>-` na frente quando há mais de uma vista.
 - Datas sempre por `src/lib/format.ts` (fuso America/Sao_Paulo); servidor roda em UTC.
 - Rótulos dos enums em `src/lib/labels.ts`.
 - Tokens de convite e de nova senha: só o **hash** fica no banco (`src/lib/email.ts`, `src/lib/tokens.ts`).

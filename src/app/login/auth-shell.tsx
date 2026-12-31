@@ -19,7 +19,7 @@ export function AuthShell({
   return (
     <div className="grid min-h-svh lg:grid-cols-2">
       <main className="flex flex-col px-5 py-6 sm:px-10 lg:px-14 lg:py-9">
-        <Link href="/" aria-label="HubScan: página inicial" className="flex w-fit items-center gap-2.5 rounded-lg">
+        <Link href="/" aria-label="HubScan: página inicial" className="flex min-h-11 w-fit items-center gap-2.5 rounded-lg">
           <BrandLogo className="h-7" />
         </Link>
         <div className="mx-auto flex w-full max-w-[430px] flex-1 flex-col justify-center py-12">

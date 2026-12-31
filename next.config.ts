@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
   // endereços do site antigo (ArchRay) que mudaram no HubScan
   async redirects() {
     return [
+      { source: "/recursos", destination: "/plataforma", permanent: false },
       { source: "/tecnologia", destination: "/plataforma", permanent: false },
       { source: "/empresas", destination: "/para-quem", permanent: false },
       { source: "/empresa", destination: "/sobre", permanent: false },

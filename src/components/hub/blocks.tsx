@@ -43,7 +43,7 @@ export function SectionHead({ title, text, className }: { title: string; text?: 
   return (
     <div className={cn("mx-auto max-w-[860px] text-center", className)}>
       <h2 className="hub-serif hub-h2">{title}</h2>
-      {text && <p className="mx-auto mt-5 max-w-[54ch] text-[17.5px] leading-[1.45] font-medium sm:text-[20px]">{text}</p>}
+      {text && <p className="mx-auto mt-5 max-w-[54ch] text-balance text-[17.5px] leading-[1.45] font-medium sm:text-[20px]">{text}</p>}
     </div>
   );
 }

@@ -100,6 +100,9 @@ export function budget(list: DamageLike[], prices: Record<string, Price>) {
   return { rows: [...rows.values()].sort((a, b) => b.cents - a.cents), totalCents: total, missing };
 }
 
+/** Valor exato, com centavos: em laudo, o total tem de bater com a soma das linhas. */
+export const fmtMoney = (cents: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(cents / 100).replace(/\u00a0/g, " ");
+
 export const fmtBRL = (cents: number) =>
   (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: cents >= 100_000 ? 0 : 2 });
 

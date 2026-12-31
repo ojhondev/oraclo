@@ -204,7 +204,7 @@ export function drawDamages(
   bold: PDFFont,
   damages: DamageRow[],
   typeById: ExportData["typeById"],
-  { ix, iy, k, ih, H }: { ix: number; iy: number; k: number; ih: number; H: number },
+  { ix, iy, k, ih, H, prefix = "" }: { ix: number; iy: number; k: number; ih: number; H: number; /** Número da vista no código do dano (laudo com várias vistas). */ prefix?: string },
 ) {
   const PX = (x: number) => ix + x * k;
   const PY = (y: number) => iy + (H - y) * k;
@@ -219,16 +219,16 @@ export function drawDamages(
       page.drawSvgPath(path, { x: ix, y: iy + ih, color: c, opacity: 0.32, borderColor: c, borderWidth: 1, borderOpacity: 1 });
       const cx = p.reduce((a, q) => a + q[0], 0) / p.length;
       const cy = p.reduce((a, q) => a + q[1], 0) / p.length;
-      label(page, bold, `${t.code}-${i + 1}`, PX(cx), PY(cy), c);
+      label(page, bold, `${prefix}${t.code}-${i + 1}`, PX(cx), PY(cy), c);
     } else if (t.geometry === "linha" && p.length >= 2) {
       const path = `M ${p.map(([x, y]) => `${x * k} ${y * k}`).join(" L ")}`;
       const w = t.pattern === "linha-grossa" ? 2.4 : t.pattern === "linha-dupla" ? 1.8 : 1.2;
       page.drawSvgPath(path, { x: ix, y: iy + ih, borderColor: rgb(1, 1, 1), borderWidth: w + 1.4, borderOpacity: 0.7 });
       page.drawSvgPath(path, { x: ix, y: iy + ih, borderColor: c, borderWidth: w });
-      label(page, bold, `${t.code}-${i + 1}`, PX(p[0]![0]), PY(p[0]![1]) + 5, c);
+      label(page, bold, `${prefix}${t.code}-${i + 1}`, PX(p[0]![0]), PY(p[0]![1]) + 5, c);
     } else {
       page.drawCircle({ x: PX(p[0]![0]), y: PY(p[0]![1]), size: 3.5, color: c, borderColor: rgb(1, 1, 1), borderWidth: 0.8 });
-      label(page, bold, `${t.code}-${i + 1}`, PX(p[0]![0]) + 9, PY(p[0]![1]), c);
+      label(page, bold, `${prefix}${t.code}-${i + 1}`, PX(p[0]![0]) + 9, PY(p[0]![1]), c);
     }
   });
 }
@@ -236,6 +236,6 @@ export function drawDamages(
 function label(page: PDFPage, font: PDFFont, text: string, x: number, y: number, color: ReturnType<typeof rgb>) {
   const size = 6;
   const w = font.widthOfTextAtSize(text, size);
-  page.drawRectangle({ x: x - w / 2 - 2, y: y - 2.5, width: w + 4, height: size + 3, color: rgb(1, 1, 1), opacity: 0.85 });
-  page.drawText(text, { x: x - w / 2, y: y - 0.5, size, font, color });
+  page.drawRectangle({ x: x - w / 2 - 2, y: y - 2.5, width: w + 4, height: size + 3, color: rgb(1, 1, 1), opacity: 0.94, borderColor: color, borderWidth: 0.8 });
+  page.drawText(text, { x: x - w / 2, y: y - 0.5, size, font, color: INK });
 }

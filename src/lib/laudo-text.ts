@@ -5,7 +5,7 @@
  */
 import { z } from "zod";
 import { fmtArea, fmtLength } from "@/lib/geometry";
-import { fmtBRL } from "@/lib/pricing";
+import { fmtMoney } from "@/lib/pricing";
 
 export const LAUDO_TITLE = "Laudo de estado de conservação";
 
@@ -21,22 +21,48 @@ export const TEXT_FIELDS = {
   signerRole: 80,
   signerRegistry: 80,
   artRrt: 80,
+  // documento
+  docNumber: 40,
+  revision: 10,
+  issueDate: 10,
+  /** Cor do escritório no laudo (#rrggbb). */
+  accent: 7,
+  // contratante
+  clientName: 160,
+  clientDocument: 40,
+  clientContact: 200,
+  companions: 400,
+  // conteúdo técnico
+  building: 4000,
+  history: 4000,
+  documents: 4000,
+  conditions: 2000,
+  equipment: 2000,
+  references: 3000,
+  /** bom · regular · ruim · critico: escolha do profissional. */
+  conservation: 10,
+  maintenance: 4000,
+  // prazo de cada prioridade
+  deadline1: 60,
+  deadline2: 60,
+  deadline3: 60,
+  deadline4: 60,
+  team: 1000,
+  revisions: 2000,
 } as const;
+/** Seções livres que o escritório acrescenta ao laudo. */
+export const MAX_EXTRAS = 6;
+export type ExtraSection = { title: string; body: string };
 export type TextField = keyof typeof TEXT_FIELDS;
 
 const text = (max: number) => z.string().max(max).optional();
 
 export const laudoDraftSchema = z.object({
-  title: text(TEXT_FIELDS.title),
-  scope: text(TEXT_FIELDS.scope),
-  methodology: text(TEXT_FIELDS.methodology),
-  summary: text(TEXT_FIELDS.summary),
-  conclusion: text(TEXT_FIELDS.conclusion),
-  limitations: text(TEXT_FIELDS.limitations),
-  signerName: text(TEXT_FIELDS.signerName),
-  signerRole: text(TEXT_FIELDS.signerRole),
-  signerRegistry: text(TEXT_FIELDS.signerRegistry),
-  artRrt: text(TEXT_FIELDS.artRrt),
+  ...(Object.fromEntries(Object.entries(TEXT_FIELDS).map(([k, max]) => [k, text(max)])) as Record<TextField, ReturnType<typeof text>>),
+  accent: z.string().regex(/^#[0-9a-f]{6}$/i).optional(),
+  issueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  conservation: z.enum(["bom", "regular", "ruim", "critico"]).optional(),
+  extras: z.array(z.object({ title: z.string().max(100), body: z.string().max(6000) })).max(MAX_EXTRAS).optional(),
   /** false = o laudo sai sem a seção de orçamento. Padrão: incluir. */
   includeBudget: z.boolean().optional(),
 });
@@ -65,12 +91,12 @@ export function defaultMethodology() {
 export type SummaryFacts = { damages: number; vistas: number; areaM2: number; cracksM: number; urgent: number; totalCents: number; missing: number };
 
 export function defaultSummary(k: SummaryFacts, includeBudget = true) {
+  const sums = [k.areaM2 > 0 && `${fmtArea(k.areaM2)} de área afetada`, k.cracksM > 0 && `${fmtLength(k.cracksM)} de fissuras e elementos lineares`].filter(Boolean);
   return (
-    `Foram apontados ${plural(k.damages, "dano", "danos")} em ${plural(k.vistas, "vista", "vistas")}, somando ${fmtArea(k.areaM2)} de ` +
-    `área afetada e ${fmtLength(k.cracksM)} de fissuras e elementos lineares. ` +
+    `Foram apontados ${plural(k.damages, "dano", "danos")} em ${plural(k.vistas, "vista", "vistas")}${sums.length ? `, somando ${sums.join(" e ")}` : ""}. ` +
     (k.urgent ? `${plural(k.urgent, "dano exige", "danos exigem")} ação imediata (prioridade 1).` : "Nenhum dano exige ação imediata.") +
     (includeBudget
-      ? ` O tratamento completo está estimado em ${fmtBRL(k.totalCents)}` + (k.missing ? `, sem contar ${k.missing} dano(s) em vistas sem escala.` : ".")
+      ? ` O tratamento completo está estimado em ${fmtMoney(k.totalCents)}` + (k.missing ? `, sem contar ${k.missing} dano(s) em vistas sem escala.` : ".")
       : "")
   );
 }
@@ -93,10 +119,32 @@ export function laudoDefaults(base: LaudoBase, includeBudget = true): Record<Tex
     signerRole: "Responsável técnico",
     signerRegistry: base.author.professionalId ?? "",
     artRrt: "",
+    docNumber: "",
+    revision: "00",
+    issueDate: "",
+    accent: "#201515",
+    clientName: "",
+    clientDocument: "",
+    clientContact: "",
+    companions: "",
+    building: "",
+    history: "",
+    documents: "",
+    conditions: "",
+    equipment: "",
+    references: "",
+    conservation: "",
+    maintenance: "",
+    deadline1: "Imediato",
+    deadline2: "Curto prazo",
+    deadline3: "Médio prazo",
+    deadline4: "Acompanhar nas próximas vistorias",
+    team: "",
+    revisions: "",
   };
 }
 
-export type LaudoText = Record<TextField, string> & { includeBudget: boolean };
+export type LaudoText = Record<TextField, string> & { includeBudget: boolean; extras: ExtraSection[] };
 
 /** Texto final do laudo: o rascunho (quando preenchido) vale mais que o padrão. */
 export function resolveLaudo(draft: LaudoDraft | null | undefined, base: LaudoBase): LaudoText {
@@ -107,21 +155,23 @@ export function resolveLaudo(draft: LaudoDraft | null | undefined, base: LaudoBa
     const v = draft?.[k];
     if (typeof v === "string" && v.trim()) out[k] = v.trim();
   }
-  return { ...out, includeBudget };
+  return { ...out, includeBudget, extras: draft?.extras ?? [] };
 }
 
 /**
  * Do formulário para o rascunho: guarda só o que difere do padrão. Campo apagado de propósito (vazio) em
  * escopo, conclusões e ressalvas volta ao padrão (vazio); nos demais, vazio também volta ao padrão.
  */
-export function toDraft(values: Record<TextField, string> & { includeBudget: boolean }, defaults: Record<TextField, string>): LaudoDraft {
-  const draft: LaudoDraft = {};
+export function toDraft(values: Record<TextField, string> & { includeBudget: boolean; extras?: ExtraSection[] }, defaults: Record<TextField, string>): LaudoDraft {
+  const draft: Partial<Record<TextField, string>> & Omit<LaudoDraft, TextField> = {};
   for (const k of FIELD_KEYS) {
     const v = values[k].trim();
     if (v && v !== defaults[k].trim()) draft[k] = v;
   }
   if (!values.includeBudget) draft.includeBudget = false;
-  return draft;
+  const extras = (values.extras ?? []).map((e) => ({ title: e.title.trim(), body: e.body.trim() })).filter((e) => e.title || e.body);
+  if (extras.length) draft.extras = extras;
+  return draft as LaudoDraft;
 }
 
 /** Parágrafos de um texto: linha em branco separa; quebra simples vira espaço. */
@@ -131,6 +181,12 @@ export function paragraphs(t: string) {
     .map((p) => p.replace(/\s*\r?\n\s*/g, " ").trim())
     .filter(Boolean);
 }
+
+/** Lista de um texto: um item por linha. */
+export const lines = (t: string) => t.split(/\r?\n/).map((l) => l.replace(/^\s*[-•]\s*/, "").trim()).filter(Boolean);
+
+/** Campos que costumam se repetir entre laudos do mesmo escritório ("usar os textos do último laudo"). */
+export const REUSABLE: TextField[] = ["accent", "methodology", "equipment", "references", "limitations", "signerRole", "team", "deadline1", "deadline2", "deadline3", "deadline4"];
 
 /** Chave do rascunho: o laudo de uma vistoria ou o de todas ("all"). */
 export const campaignKey = (campaignId: string | null | undefined) => (campaignId ? campaignId : "all");

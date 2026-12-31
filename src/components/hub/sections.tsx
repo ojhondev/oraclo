@@ -11,7 +11,7 @@ import { HubMark } from "./brand";
 import { AppIcon, ProgramMarquee } from "./marquee";
 import { PainDeck } from "./pain-deck";
 import { PhoneCloud, PhoneFilm, PhoneMap } from "./phones";
-import { Shot } from "./shot";
+import { DrawingCard } from "./illustrations";
 import { PointCloud } from "./point-cloud";
 import { PanelBudget, PanelCompare, PanelCorners, PanelDetect, PanelDraw, PanelOutline } from "./screens";
 
@@ -32,8 +32,8 @@ export function CadObjection() {
         </div>
         <div>
           <div aria-hidden className="flex items-center">
-            <span className="grid size-16 place-items-center rounded-[14px] bg-(--hub-orange) text-white">
-              <HubMark className="h-6" />
+            <span className="grid size-16 place-items-center rounded-[14px] bg-white">
+              <HubMark className="h-9" />
             </span>
             <span className="h-[2px] w-6 bg-(--hub-ink)" />
             <span className="grid size-16 place-items-center rounded-[14px] bg-white">
@@ -127,7 +127,7 @@ function PainCard({ i, className }: { i: number; className?: string }) {
       </p>
       <p className="mt-5 text-[20px] leading-[1.3] font-semibold tracking-[-0.025em]">{p.scene}</p>
       <p className="mt-auto flex gap-3 border-t border-(--hub-line) pt-5 text-[16px] leading-[1.45] font-medium">
-        <HubMark className="mt-1.5 h-3 shrink-0" />
+        <HubMark className="mt-0.5 h-5 shrink-0" />
         <span>{p.fix}</span>
       </p>
     </div>
@@ -141,7 +141,7 @@ export function PainWall() {
       <div className="hub-wrap py-20 lg:py-28">
         <div className="relative mx-auto max-w-[820px] text-center">
           <h2 className="hub-serif hub-h2">A rotina do engenheiro ou arquiteto</h2>
-          <p className="mx-auto mt-5 max-w-[46ch] text-[17.5px] leading-[1.45] font-medium sm:text-[20px]">Oito cenas de quem faz laudo e o que muda em cada uma com o HubScan.</p>
+          <p className="mx-auto mt-5 max-w-[46ch] text-balance text-[17.5px] leading-[1.45] font-medium sm:text-[20px]">Oito cenas de quem faz laudo e o que muda em cada uma com o HubScan.</p>
         </div>
         <div className="mt-10 sm:hidden">
           <PainDeck cards={PAINS.map((p, i) => <PainCard key={p.scene} i={i} className="h-full border border-(--hub-line)" />)} />
@@ -219,7 +219,7 @@ export function DrawingBand() {
           </Link>
         </div>
         <div aria-hidden className="relative aspect-[720/615] overflow-hidden rounded-[14px]">
-          <Shot name="desenho-c" align="center" />
+          <DrawingCard />
         </div>
       </div>
       <a href="https://estudiorestaura.com.br" target="_blank" rel="noreferrer" className="relative flex w-fit items-center gap-4 rounded-r-[12px] bg-(--hub-orange) py-3 pr-7 pl-5 text-white lg:absolute lg:bottom-10 lg:left-0">
@@ -263,7 +263,7 @@ export function MobileBand() {
             Ver o HubScan no celular
           </Link>
         </div>
-        <div className="relative mx-auto h-[500px] w-full max-w-[720px] lg:h-[760px]">
+        <div className="relative mx-auto h-[640px] w-full max-sm:h-[500px] max-w-[720px] lg:h-[760px]">
           <PhoneFilm className="absolute top-14 -left-3 z-10 -rotate-6 max-sm:left-1/2 max-sm:-translate-x-[64%] lg:top-24" />
           <PhoneCloud className="absolute top-0 left-1/2 z-20 -translate-x-1/2 max-sm:hidden lg:top-14" />
           <PhoneMap className="absolute top-20 -right-3 z-10 rotate-6 max-sm:right-auto max-sm:left-1/2 max-sm:-translate-x-[22%] lg:top-28" />

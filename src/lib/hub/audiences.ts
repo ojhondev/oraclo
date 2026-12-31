@@ -67,7 +67,7 @@ export const AUDIENCES: Audience[] = [
       ["Preciso trocar o meu programa de projeto?", "Não. O HubScan cuida do diagnóstico e entrega arquivos para o programa que você já usa."],
     ],
     img: IMG.arquiteta,
-    pos: "60% 15%",
+    pos: "60% 0%",
     strip: [
       { src: IMG.planta, label: "Levantamento" },
       { src: IMG.escritorio, label: "Interiores", pos: "50% 60%" },

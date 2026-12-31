@@ -139,6 +139,11 @@
   .hub .hub-btn { height: 52px; padding-inline: 24px; }
   .hub .hub-btn-sm { height: 40px; padding-inline: 16px; font-size: 14.5px; }
 }
+/* celular estreito: o botão quebra a linha em vez de sair da tela */
+@media (max-width: 359px) {
+  .hub .hub-btn { height: auto; min-height: 52px; padding: 12px 20px; white-space: normal; text-align: center; line-height: 1.2; }
+  .hub .hub-btn-sm { min-height: 40px; padding: 8px 12px; white-space: nowrap; font-size: 14px; }
+}
 
 /* papel milimetrado do editor de desenho */
 .hub .hub-grid { background-color: #fbfcfc; background-image: linear-gradient(#e9eef0 1px, transparent 1px), linear-gradient(90deg, #e9eef0 1px, transparent 1px); background-size: 26px 26px; }
@@ -170,3 +175,14 @@
 .hub .hub-cursor { translate: 0 0; animation: hub-cursor 9s ease-in-out infinite; }
 @keyframes hub-cursor { 0%, 88%, 100% { translate: 46px 60px; opacity: 0; } 8%, 82% { translate: 0 0; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hub :is(.hub-trace, .hub-fillin, .hub-tag, .hub-cursor) { animation: none; stroke-dashoffset: 0; } .hub .hub-scan { display: none; } }
+
+/* desenho técnico: o traço percorre a fachada da esquerda para a direita, por cima da foto */
+@keyframes hub-trace-in { 0% { clip-path: inset(0 100% 0 0); } 45%, 100% { clip-path: inset(0 0 0 0); } }
+.hub .hub-trace-in { animation: hub-trace-in 7s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .hub .hub-trace-in { animation: none; } }
+
+/* logos dos programas na abertura */
+.hub .hub-strip-item { color: #8d989d; transition: color 0.2s; }
+.hub .hub-strip-item:hover { color: var(--hub-orange); }
+.hub .hub-strip .hub-marquee { animation-duration: 90s; }
+.hub .hub-strip .hub-marquee-box { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }

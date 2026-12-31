@@ -3,7 +3,7 @@ import { requireUser } from "@/lib/auth";
 import { getSite, getSiteDetail } from "@/lib/sites";
 import { loadDiagnosis } from "@/lib/diagnosis";
 import { listSiteDrawings } from "@/lib/cad/queries";
-import { getLaudoDraft } from "@/lib/laudo-draft";
+import { getLaudoDraft, lastDraftTexts } from "@/lib/laudo-draft";
 import { getShare } from "@/lib/report-share";
 import { laudoDefaults, resolveLaudo } from "@/lib/laudo-text";
 import { db, schema } from "@/lib/db";
@@ -32,12 +32,13 @@ export default async function SitePage({ params, searchParams }: PageProps<"/ben
   const laudo =
     tab === "laudo"
       ? await (async () => {
-          const [draft, me] = await Promise.all([
+          const [draft, me, previous] = await Promise.all([
             getLaudoDraft(site.id, dx.campaign?.id ?? null),
             db.select({ professionalId: schema.users.professionalId }).from(schema.users).where(eq(schema.users.id, user.id)).then((r) => r[0]),
+            lastDraftTexts(user.orgId, site.id),
           ]);
           const base = { author: { name: user.name, professionalId: me?.professionalId ?? null }, summaryFacts: { ...dx.kpis, vistas: dx.vistas.length } };
-          return { defaults: laudoDefaults(base), initial: resolveLaudo(draft, base) };
+          return { defaults: laudoDefaults(base), initial: resolveLaudo(draft, base), previous };
         })()
       : null;
   const clouds = outputs.filter((o) => o.kind === "nuvem");

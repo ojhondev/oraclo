@@ -2,10 +2,12 @@ import Link from "next/link";
 import { ArrowRight, Check, Sparkles, X } from "lucide-react";
 import { ACCESS } from "@/lib/hub/nav";
 import { IMG } from "@/lib/hub/demo";
+import { PROGRAMS } from "@/lib/hub/programs";
 import { AUDIENCES } from "@/lib/hub/audiences";
 import { Faq, PlanCards, SectionHead } from "./blocks";
 import { Carousel } from "./carousel";
 import { HeroTabs } from "./hero-tabs";
+import { ProgramStrip } from "./marquee";
 import { CadObjection, CloudBand, DrawingBand, FlowSection, MobileBand, PainWall, Testimonials } from "./sections";
 import { Screen3D, ScreenAI, ScreenBudget, ScreenDraw, ScreenReport } from "./screens";
 
@@ -30,12 +32,12 @@ export function HeroScreens({ light = false }: { light?: boolean }) {
 function Hero() {
   return (
     <section className="relative -mt-[14px] overflow-hidden bg-white pt-[14px]">
-      <img src={IMG.celular} alt="" fetchPriority="high" className="absolute top-[250px] -left-16 hidden h-[260px] w-[250px] rotate-[8deg] rounded-[16px] object-cover object-[62%_40%] xl:block min-[1700px]:left-10" />
-      <img src={IMG.arquiteta} alt="" fetchPriority="high" className="absolute top-[78px] -right-14 hidden h-[290px] w-[250px] -rotate-[8deg] rounded-[16px] object-cover object-[50%_18%] xl:block min-[1700px]:right-12" />
+      <img src={IMG.celular} alt="" fetchPriority="high" className="absolute top-[clamp(170px,14vw,230px)] left-[clamp(16px,calc(9vw-100px),40px)] hidden h-[clamp(200px,17vw,260px)] w-[clamp(190px,16.5vw,250px)] rotate-[8deg] rounded-[16px] object-cover object-[62%_40%] xl:block" />
+      <img src={IMG.arquiteta} alt="" fetchPriority="high" className="absolute top-[70px] right-[clamp(16px,calc(9vw-100px),48px)] hidden h-[clamp(220px,19vw,290px)] w-[clamp(190px,16.5vw,250px)] -rotate-[8deg] rounded-[16px] object-cover object-[50%_18%] xl:block" />
       <div className="hub-wrap">
-        <div className="mx-auto max-w-[980px] pt-14 text-center sm:pt-[72px]">
+        <div className="relative mx-auto max-w-[980px] pt-14 text-center sm:pt-[72px]">
           <p className="hub-eyebrow hub-eyebrow-sm">Da foto da fachada ao laudo</p>
-          <h1 className="hub-serif hub-h1 mt-4">IA para engenheiros e arquitetos</h1>
+          <h1 className="hub-serif hub-h1 mx-auto mt-4 max-w-[9.5em]">IA para engenheiros e arquitetos</h1>
           <p className="mx-auto mt-6 max-w-[44ch] text-balance text-[19px] leading-[1.35] font-medium tracking-[-0.03em] sm:text-[23px]">
             A foto da fachada vira mapa de danos, orçamento e laudo. Com nuvem de pontos, modelo 3D e desenho técnico na mesma plataforma
           </p>
@@ -44,12 +46,13 @@ function Hero() {
           </Link>
           <p className="mt-3 text-[15px] font-semibold">Entrada por convite nesta fase</p>
         </div>
-        <div className="mt-14 sm:mt-16">
+        <div className="relative mt-14 sm:mt-16">
           <HeroScreens light />
         </div>
         <p className="py-4 text-center text-[14px] font-semibold sm:pt-5 sm:pb-0">Projeto de exemplo, com medidas e valores ilustrativos</p>
       </div>
-      <div className="h-0 sm:h-14" />
+      <ProgramStrip programs={PROGRAMS} />
+      <div className="h-6 sm:h-10" />
     </section>
   );
 }

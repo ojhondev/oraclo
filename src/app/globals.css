@@ -76,7 +76,9 @@
    6 px em cartões), Inter na interface e uma grotesca de exibição nos títulos. Ação principal em berinjela;
    laranja #FF4400 só no botão Criar, no ícone ativo e no sublinhado das abas. Sem sombra em cartão.
    As cores da legenda de danos continuam sendo as do desenho técnico. O site público tem os próprios tokens. */
-:root {
+:root,
+/* documento do cliente: sempre claro, como papel, mesmo com o aparelho no modo escuro */
+.light-doc {
   --background: #fffefb;
   --foreground: #201515;
   --card: #fffefb;

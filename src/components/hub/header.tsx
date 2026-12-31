@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import type { NavItem } from "@/lib/hub/nav";
 import { cn } from "@/lib/utils";
+import { CAMPO_DOWNLOAD } from "@/lib/campo/release";
 import { HubLogo } from "./brand";
 
 /* eslint-disable @next/next/no-img-element */
@@ -52,8 +53,11 @@ export function HubHeader({ data: d }: { data: HeaderData }) {
     };
   }, [menu]);
 
+  const opened = useRef(0);
+
   const enter = (k: Key) => {
     clearTimeout(timer.current);
+    if (open !== k) opened.current = performance.now();
     setOpen(k);
   };
   // pequena folga para o mouse atravessar do botão ao painel
@@ -70,7 +74,8 @@ export function HubHeader({ data: d }: { data: HeaderData }) {
       aria-controls={`painel-${k}`}
       onMouseEnter={() => enter(k)}
       onMouseLeave={leave}
-      onClick={() => setOpen(open === k ? null : k)}
+      // o mouse já abriu ao passar: o clique logo em seguida não pode fechar
+      onClick={() => setOpen(open === k && performance.now() - opened.current > 500 ? null : k)}
       className={cn("flex items-center gap-1.5 rounded-full px-3 py-2 whitespace-nowrap transition-colors xl:px-4", open === k && "bg-(--hub-orange) text-white")}
     >
       {label} <ChevronDown className={cn("size-4 transition-transform", open === k && "rotate-180")} />
@@ -84,17 +89,25 @@ export function HubHeader({ data: d }: { data: HeaderData }) {
         <Circles className="right-0 -scale-x-100" />
         <p className="relative flex min-h-[52px] items-center justify-center gap-4 px-5 py-2.5 text-[14.5px] leading-snug font-semibold sm:text-[16.5px]">
           <span>
-            HubScan Campo para Windows<span className="max-sm:hidden">: leve a IA para a obra, mesmo sem internet</span>
-            <span className="block sm:hidden">IA na obra, sem internet</span>
+            <span className="max-sm:hidden">Sem internet na obra? Use o HubScan no Windows</span>
+            <span className="sm:hidden">
+              Sem internet na obra?
+              <br />
+              Use o HubScan no Windows
+            </span>
           </span>
-          <Link href="/campo" className="shrink-0 rounded-full bg-(--hub-peach) px-4 py-2 text-[14px] font-bold text-[#73162f] hover:bg-white">
-            Conhecer
+          {/* no computador baixa direto; no celular leva à página, porque o programa é de Windows */}
+          <a href={CAMPO_DOWNLOAD} className="shrink-0 rounded-full bg-(--hub-peach) px-4 py-2 text-[14px] font-bold text-[#73162f] hover:bg-white max-lg:hidden">
+            Baixar
+          </a>
+          <Link href="/campo" className="shrink-0 rounded-full bg-(--hub-peach) px-4 py-2 text-[14px] font-bold text-[#73162f] hover:bg-white lg:hidden">
+            Baixar
           </Link>
         </p>
       </div>
       <header className="sticky top-0 z-40 rounded-[14px] bg-white">
-        <div className="flex h-[72px] items-center justify-between gap-4 px-5 sm:px-6">
-          <Link href="/" aria-label="HubScan, página inicial" className="flex items-center gap-2.5 xl:w-[230px]">
+        <div className="flex h-[72px] items-center justify-between gap-4 px-5 max-[359px]:gap-2 max-[359px]:px-3 sm:px-6">
+          <Link href="/" aria-label="HubScan, página inicial" className="flex min-h-11 shrink-0 items-center gap-2.5 xl:w-[230px]">
             <HubLogo className="h-[20px] sm:h-[21px]" />
           </Link>
           <nav

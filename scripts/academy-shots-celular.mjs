@@ -48,7 +48,7 @@ const foto = async (nome) => {
 };
 
 await nav("/previa");
-console.log("mais", await click("Mais"));
+console.log("menu", await ev(`(() => { const e = document.querySelector('[aria-label="Abrir o menu"]'); e?.click(); return !!e })()`));
 await sleep(1200);
 await foto("celular-mais");
 

@@ -27,17 +27,17 @@ export function MapsView({ rows }: { rows: Awaited<ReturnType<typeof listAllMaps
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {rows.map((m) => (
               <li key={m.id} className="min-w-0">
-                <Link href={`/bens/${m.siteId}/ortofotos/${m.id}`} className="group block overflow-hidden rounded-3xl border bg-card transition-colors hover:border-foreground">
+                <Link href={`/bens/${m.siteId}/ortofotos/${m.id}`} className="group block overflow-hidden rounded-3xl border bg-card transition-colors hover:border-primary-line">
                   <div className="relative aspect-[4/3] bg-canvas">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={m.url} alt="" loading="lazy" className="size-full object-contain" />
-                    <span className="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-[13px] font-semibold text-[#142127]">
+                    <span className="absolute top-3 left-3 rounded-md bg-white px-3 py-1 text-[13px] font-semibold text-[#201515]">
                       {m.damageCount} {m.damageCount === 1 ? "dano" : "danos"}
                     </span>
                   </div>
                   <div className="grid gap-1 p-4">
-                    <span className="truncate text-[17px] leading-tight font-semibold tracking-[-0.025em]">{m.name}</span>
-                    <span className="truncate text-[14.5px] text-muted-foreground">
+                    <span className="truncate text-[15px] leading-tight font-semibold">{m.name}</span>
+                    <span className="truncate text-[14px] text-muted-foreground">
                       {m.siteName}
                       {m.elementName && ` · ${m.elementName}`}
                     </span>

@@ -18,10 +18,10 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <header className={cn("flex flex-col gap-5 px-4 pt-6 pb-6 sm:flex-row sm:flex-wrap sm:items-end sm:px-8 sm:pt-10 sm:pb-8 lg:px-10", className)}>
+    <header className={cn("flex flex-col gap-4 px-4 pt-6 pb-6 sm:flex-row sm:flex-wrap sm:items-start sm:px-8 lg:px-12 lg:pt-10", className)}>
       <div className="min-w-0 flex-1 sm:basis-[24rem]">
         {crumbs && (
-          <nav aria-label="Caminho" className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14.5px] text-muted-foreground max-lg:hidden">
+          <nav aria-label="Caminho" className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-muted-foreground">
             {crumbs.map((c, i) => (
               <span key={c.label} className="flex min-w-0 items-center gap-2">
                 {i > 0 && <span aria-hidden>›</span>}
@@ -39,8 +39,8 @@ export function PageHeader({
           </nav>
         )}
         {eyebrow && <p className="label mb-2">{eyebrow}</p>}
-        <h1 className="h-display text-[clamp(32px,3.4vw,48px)]">{title}</h1>
-        {description && <p className="mt-3 max-w-[68ch] text-[16px] leading-relaxed text-pretty text-muted-foreground">{description}</p>}
+        <h1 className="h-display text-[28px] lg:text-[32px]">{title}</h1>
+        {description && <p className="mt-2 max-w-[80ch] text-[16px] leading-6 text-pretty text-muted-foreground">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2 max-sm:[&_a]:flex-1 max-sm:[&_button]:flex-1 max-sm:[&>*]:flex-1">{actions}</div>}
     </header>
@@ -48,20 +48,16 @@ export function PageHeader({
 }
 
 export function PageBody({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cn("min-w-0 px-4 pb-16 sm:px-8 lg:px-10", className)}>{children}</div>;
+  return <div className={cn("min-w-0 px-4 pb-16 sm:px-8 lg:px-12", className)}>{children}</div>;
 }
 
-/** Estado vazio: diz o que falta e traz a ação que resolve, sobre papel milimetrado. */
+/** Estado vazio: diz o que falta e traz a ação que resolve,. */
 export function EmptyState({ icon: Icon, title, children }: { icon: React.ElementType; title: string; children?: React.ReactNode }) {
   return (
-    <div className="paper-grid grid rounded-3xl border p-4 sm:p-8">
-      <div className="mx-auto grid w-full max-w-md justify-items-center gap-3 rounded-2xl border bg-card px-6 py-9 text-center">
-        <span className="grid size-12 place-items-center rounded-full bg-peach text-foreground">
-          <Icon className="size-5.5" />
-        </span>
-        <p className="h-display text-[24px]">{title}</p>
-        {children && <div className="max-w-sm text-[15px] leading-relaxed text-muted-foreground">{children}</div>}
-      </div>
+    <div className="grid min-h-[300px] place-content-center justify-items-center gap-2 rounded-3xl bg-muted px-6 py-12 text-center">
+      <Icon className="mb-1 size-9 text-field" strokeWidth={1.5} />
+      <p className="h-display text-[24px]">{title}</p>
+      {children && <div className="max-w-md text-[14px] leading-5">{children}</div>}
     </div>
   );
 }

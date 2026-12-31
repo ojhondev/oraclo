@@ -121,27 +121,27 @@ export function VideoCamera({ total, pending, onFrame, onClose }: { total: numbe
       <video ref={videoRef} playsInline muted className="absolute inset-0 size-full object-cover" />
 
       {/* topo: fechar, instrução da vez e ajuda */}
-      <div className="relative z-10 grid gap-3 bg-[#142127] p-4 pt-[max(1rem,env(safe-area-inset-top))]">
+      <div className="relative z-10 grid gap-3 bg-[#201515] p-4 pt-[max(1rem,env(safe-area-inset-top))]">
         <div className="flex items-start gap-3">
-          <button onClick={onClose} disabled={recording} aria-label="Fechar câmera" className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-[#142127] disabled:opacity-30">
+          <button onClick={onClose} disabled={recording} aria-label="Fechar câmera" className="grid size-12 shrink-0 place-items-center rounded-md bg-white text-[#201515] disabled:opacity-30">
             <X className="size-6" />
           </button>
           <div className="min-w-0 flex-1" aria-live="polite">
             {recording ? (
               <>
-                <p className={cn("text-[20px] leading-tight font-semibold", tip.tone === "warn" && "text-amber-300", tip.tone === "done" && "text-emerald-300")}>{tip.title}</p>
-                {tip.hint && <p className="mt-1 text-[16px] leading-snug">{tip.hint}</p>}
+                <p className={cn("text-[18px] leading-tight font-semibold", tip.tone === "warn" && "text-amber-300", tip.tone === "done" && "text-emerald-300")}>{tip.title}</p>
+                {tip.hint && <p className="mt-1 text-[14px] leading-snug">{tip.hint}</p>}
               </>
             ) : (
               <>
-                <p className="text-[20px] leading-tight font-semibold">{kept ? "Gravação pausada" : "Pronto para gravar"}</p>
-                <p className="mt-1 text-[16px] leading-snug">
+                <p className="text-[18px] leading-tight font-semibold">{kept ? "Gravação pausada" : "Pronto para gravar"}</p>
+                <p className="mt-1 text-[14px] leading-snug">
                   {kept ? "Toque no botão laranja para continuar, ou feche para enviar." : "Fique numa ponta da fachada e toque no botão laranja."}
                 </p>
               </>
             )}
           </div>
-          <button onClick={() => setGuide(true)} disabled={recording} aria-label="Como capturar" className="grid size-12 shrink-0 place-items-center rounded-full bg-white/15 disabled:opacity-30">
+          <button onClick={() => setGuide(true)} disabled={recording} aria-label="Como capturar" className="grid size-12 shrink-0 place-items-center rounded-md bg-white/15 disabled:opacity-30">
             <CircleHelp className="size-6" />
           </button>
         </div>
@@ -163,7 +163,7 @@ export function VideoCamera({ total, pending, onFrame, onClose }: { total: numbe
         )}
       </div>
 
-      {error && <div className="relative z-10 m-4 rounded-2xl bg-white p-5 text-[16px] text-[#142127]">{error}</div>}
+      {error && <div className="relative z-10 m-4 rounded-2xl bg-white p-5 text-[14px] text-[#201515]">{error}</div>}
       <div className="flex-1" />
 
       {/* guia antes de gravar */}
@@ -171,24 +171,24 @@ export function VideoCamera({ total, pending, onFrame, onClose }: { total: numbe
         <div className="absolute inset-0 z-20 overflow-y-auto bg-background text-foreground">
           <div className="mx-auto grid max-w-2xl gap-5 p-5 pt-[max(1.25rem,env(safe-area-inset-top))] ">
             <div className="flex items-center justify-between">
-              <h2 className="h-display text-[34px]">Como capturar</h2>
-              <button onClick={closeGuide} aria-label="Fechar guia" className="grid size-12 place-items-center rounded-full bg-muted">
+              <h2 className="h-display text-[24px]">Como capturar</h2>
+              <button onClick={closeGuide} aria-label="Fechar guia" className="grid size-12 place-items-center rounded-md bg-muted">
                 <X className="size-6" />
               </button>
             </div>
             <ol className="grid gap-3">
               {GUIDE.map((g, i) => (
                 <li key={g.title} className="flex gap-4 rounded-2xl border bg-card p-4">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-peach">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl border bg-background text-brand">
                     <g.icon className="size-6" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[17px] font-semibold tracking-[-0.02em]">
+                    <span className="block text-[15px] font-semibold">
                       {i + 1}. {g.title}
                     </span>
-                    <span className="mt-0.5 block text-[16px] leading-snug text-muted-foreground">{g.text}</span>
+                    <span className="mt-0.5 block text-[14px] leading-snug text-muted-foreground">{g.text}</span>
                     {g.href && (
-                      <a href={g.href} target="_blank" rel="noreferrer" className="mt-1 inline-flex min-h-11 items-center text-[16px] font-semibold underline underline-offset-4">
+                      <a href={g.href} target="_blank" rel="noreferrer" className="mt-1 inline-flex min-h-11 items-center text-[14px] font-semibold underline underline-offset-4">
                         {g.link}
                       </a>
                     )}
@@ -196,9 +196,9 @@ export function VideoCamera({ total, pending, onFrame, onClose }: { total: numbe
                 </li>
               ))}
             </ol>
-            <p className="text-[15px] text-muted-foreground">Durante a gravação, o topo da tela diz o que fazer a cada momento.</p>
+            <p className="text-[14px] text-muted-foreground">Durante a gravação, o topo da tela diz o que fazer a cada momento.</p>
             <div className="sticky bottom-0 -mx-5 border-t bg-background px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-              <button onClick={closeGuide} className="h-14 w-full rounded-full bg-brand text-[18px] font-semibold text-white">
+              <button onClick={closeGuide} className="h-14 w-full rounded-md bg-brand text-[16px] font-semibold text-white">
                 Entendi
               </button>
             </div>
@@ -206,9 +206,9 @@ export function VideoCamera({ total, pending, onFrame, onClose }: { total: numbe
         </div>
       )}
 
-      <div className="relative z-10 flex items-center justify-between gap-4 bg-[#142127] px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      <div className="relative z-10 flex items-center justify-between gap-4 bg-[#201515] px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <div className="grid w-[72px] text-[14px] leading-tight tabular-nums">
-          <span className="text-[22px] font-semibold">{mmss(seconds)}</span>
+          <span className="text-[18px] font-semibold">{mmss(seconds)}</span>
           <span className="text-[14px]">{recording ? "gravando" : kept ? "pausado" : "pronto"}</span>
         </div>
         <button
@@ -220,7 +220,7 @@ export function VideoCamera({ total, pending, onFrame, onClose }: { total: numbe
           {recording ? <Square className="size-8 fill-brand text-brand" /> : <span className="size-[66px] rounded-full bg-brand" />}
         </button>
         <div className="grid w-[72px] justify-items-center text-center leading-tight">
-          <span className="text-[26px] font-semibold tabular-nums">{started ? kept : total}</span>
+          <span className="text-[20px] font-semibold tabular-nums">{started ? kept : total}</span>
           <span className="text-[14px]">{started ? `de ${TARGET_FRAMES}` : "quadros"}</span>
           {pending > 0 && (
             <span className="mt-1 flex items-center gap-1 text-[14px]">

@@ -85,13 +85,13 @@ export function ModelPanel({
   return (
     <section className="grid grid-cols-[minmax(0,1fr)] gap-5 rounded-3xl border bg-card p-5 sm:p-7">
       <div>
-        <h2 className="text-[20px] font-semibold tracking-[-0.03em]">Modelo 3D e nuvem de pontos</h2>
-        <p className="mt-1.5 text-[16px] leading-relaxed text-muted-foreground">O motor do HubScan transforma os quadros da captura em modelo 3D e nuvem de pontos.</p>
+        <h2 className="text-[18px] font-semibold">Modelo 3D e nuvem de pontos</h2>
+        <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">O motor do HubScan transforma os quadros da captura em modelo 3D e nuvem de pontos.</p>
       </div>
 
       {active && job && (
-        <div className="grid gap-3 rounded-2xl bg-sky p-4">
-          <div className="flex items-center gap-2.5 text-[17px] font-semibold">
+        <div className="grid gap-3 rounded-2xl border bg-info p-4">
+          <div className="flex items-center gap-2.5 text-[15px] font-semibold">
             <Loader2 className="size-5 animate-spin" />
             {job.status === "na_fila" ? "Na fila do motor" : STAGES[job.stage]}
             <span className="ml-auto tabular-nums">{job.progress}%</span>
@@ -99,7 +99,7 @@ export function ModelPanel({
           <div className="h-2.5 overflow-hidden rounded-full bg-background">
             <div className="h-full rounded-full bg-brand transition-[width] duration-500" style={{ width: `${job.progress}%` }} />
           </div>
-          <p className="text-[15px] leading-snug">
+          <p className="text-[14px] leading-snug">
             {online === false
               ? "O computador do motor está desligado ou com o programa fechado. O processamento continua quando ele voltar."
               : `${job.status === "rodando" && job.log ? `${job.log}. ` : ""}Pode fechar esta página: o resultado aparece aqui.`}
@@ -108,13 +108,13 @@ export function ModelPanel({
       )}
 
       {job?.status === "falhou" && (
-        <p className="flex gap-2 rounded-xl bg-peach px-4 py-3 text-[15px]">
+        <p className="flex gap-2 rounded-xl border border-peach bg-peach/25 px-4 py-3 text-[14px]">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" /> <span className="min-w-0 break-words">Não foi possível gerar o modelo. {job.error}</span>
         </p>
       )}
 
       {report && report.photosUsed + report.photosDiscarded > 0 && (
-        <p className="text-[15px] leading-relaxed text-muted-foreground">
+        <p className="text-[14px] leading-relaxed text-muted-foreground">
           {report.photosUsed} de {report.photosUsed + report.photosDiscarded} quadros aproveitados.
           {report.photosDiscarded > report.photosUsed && " Muitos ficaram de fora: se o modelo saiu incompleto, grave de novo mais devagar."}
         </p>
@@ -123,13 +123,13 @@ export function ModelPanel({
       {results.length > 0 && (
         <ul className="grid divide-y rounded-2xl border">
           {results.map((o) => (
-            <li key={o.id} className="flex items-center gap-3 p-3 text-[16px] sm:p-4">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-lilac">
+            <li key={o.id} className="flex items-center gap-3 p-3 text-[14px] sm:p-4">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl border bg-background text-brand">
                 <Box className="size-5" />
               </span>
               <span className="grid min-w-0 flex-1">
                 <span className="truncate font-semibold">{o.name}</span>
-                <span className="text-[14.5px] text-muted-foreground">{fmtBytes(o.bytes)}</span>
+                <span className="text-[14px] text-muted-foreground">{fmtBytes(o.bytes)}</span>
               </span>
               {(o.meta as OutputMeta | null)?.viewable && (
                 <Button variant="brand" asChild>
@@ -149,19 +149,19 @@ export function ModelPanel({
       )}
 
       {results.some((o) => (o.meta as OutputMeta | null)?.viewable) && (
-        <p className="text-[15px] leading-relaxed text-muted-foreground">Próximo passo: abra o modelo, informe uma medida real e gere a imagem da fachada.</p>
+        <p className="text-[14px] leading-relaxed text-muted-foreground">Próximo passo: abra o modelo, informe uma medida real e gere a imagem da fachada.</p>
       )}
 
       {canCapture && !active && (
         <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
-          <Button size="lg" variant={blocked || results.length ? "outline" : "brand"} className="h-14 text-[17px]" disabled={blocked || busy} onClick={() => send("rapido")}>
+          <Button size="lg" variant={blocked || results.length ? "outline" : "brand"} className="h-14 text-[15px]" disabled={blocked || busy} onClick={() => send("rapido")}>
             {busy ? <Loader2 className="animate-spin" /> : job ? <RotateCw /> : <Box />} {job ? "Gerar de novo" : "Gerar modelo 3D"}
           </Button>
           <Button size="lg" variant="ghost" className="h-auto min-h-12 whitespace-normal" disabled={blocked || busy} onClick={() => send("alta")}>
             Gerar em alta qualidade (bem mais lento)
           </Button>
           {blocked && (
-            <p className="text-center text-[15px] text-muted-foreground">
+            <p className="text-center text-[14px] text-muted-foreground">
               {pending > 0 ? "Aguarde o envio terminar." : `Faltam ${missing} quadros: grave mais um trecho da fachada.`}
             </p>
           )}

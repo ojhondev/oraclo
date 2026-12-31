@@ -42,7 +42,7 @@ export function OfficeForm({ orgId, office, canManage }: { orgId: string; office
   return (
     <section className="grid gap-4 rounded-3xl border bg-card p-5 sm:p-7">
       <div>
-        <h2 className="text-[20px] font-semibold tracking-[-0.03em]">Escritório no laudo</h2>
+        <h2 className="text-[18px] font-semibold">Escritório no laudo</h2>
         <p className="mt-1 text-[14px] text-muted-foreground">
           O laudo sai com a marca e os dados do seu escritório. O HubScan aparece só como &ldquo;gerado com HubScan&rdquo; no pé da capa.
         </p>

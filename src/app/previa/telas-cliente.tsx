@@ -16,6 +16,8 @@ import type { Pack } from "../(app)/bens/importar/import-form";
 import { GuidedCamera } from "../(app)/bens/[id]/capturas/[cid]/camera";
 import { VideoCamera } from "../(app)/bens/[id]/capturas/[cid]/video-camera";
 import { ModelViewer } from "../(app)/bens/[id]/modelos/[oid]/viewer";
+import { ReportView } from "@/components/report/report-view";
+import type { ReportData } from "@/lib/report";
 
 /* Telas da prévia que precisam do navegador para montar os dados fictícios. */
 
@@ -130,4 +132,18 @@ export function DemonstracaoExemplo({ missao }: { missao: number }) {
     };
   }, [missao]);
   return <DemoTour />;
+}
+
+/** Laudo interativo com a nuvem fictícia montada no navegador. */
+export function RelatorioExemplo({ data }: { data: ReportData }) {
+  const [report, setReport] = useState<ReportData | null>(null);
+  useEffect(() => {
+    let url = "";
+    void nuvem(IMG.matriz).then((b) => {
+      url = URL.createObjectURL(b);
+      setReport({ ...data, models: data.models.map((m) => ({ ...m, url })) });
+    });
+    return () => URL.revokeObjectURL(url);
+  }, [data]);
+  return report && <ReportView data={report} pdfHref="#" />;
 }

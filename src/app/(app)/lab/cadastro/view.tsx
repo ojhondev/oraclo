@@ -28,19 +28,19 @@ export function LabView({ rows, drawings }: { rows: Row[]; drawings: Drawing[] }
       />
       <PageBody>
         <section className="mb-12">
-          <h2 className="mb-4 text-[20px] font-semibold tracking-[-0.03em]">Seus desenhos</h2>
+          <h2 className="mb-4 text-[18px] font-semibold">Seus desenhos</h2>
           {drawings.length === 0 ? (
-            <p className="rounded-2xl bg-sand px-5 py-4 text-[15px]">Nenhum desenho ainda. Comece por uma vista abaixo (a foto entra como fundo, em escala) ou em branco.</p>
+            <p className="rounded-2xl bg-sand px-5 py-4 text-[14px]">Nenhum desenho ainda. Comece por uma vista abaixo (a foto entra como fundo, em escala) ou em branco.</p>
           ) : (
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {drawings.map((d) => (
                 <li key={d.id}>
-                  <Link href={`/editor/${d.id}`} className="flex h-full items-center gap-4 rounded-2xl border bg-card p-4 transition-colors hover:border-foreground">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-full bg-lilac">
+                  <Link href={`/editor/${d.id}`} className="flex h-full items-center gap-4 rounded-2xl border bg-card p-4 transition-colors hover:border-primary-line">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl border bg-background text-brand">
                       <PenTool className="size-5" />
                     </span>
                     <span className="grid min-w-0">
-                      <span className="truncate text-[17px] font-semibold tracking-[-0.025em]">{d.name}</span>
+                      <span className="truncate text-[15px] font-semibold">{d.name}</span>
                       <span className="truncate text-[14px] text-muted-foreground">
                         {d.vista ? `Sobre ${d.vista} · ` : ""}editado {fmtDate(d.updatedAt)}
                       </span>
@@ -52,7 +52,7 @@ export function LabView({ rows, drawings }: { rows: Row[]; drawings: Drawing[] }
           )}
         </section>
         <section>
-          <h2 className="mb-4 text-[20px] font-semibold tracking-[-0.03em]">Vistas em escala</h2>
+          <h2 className="mb-4 text-[18px] font-semibold">Vistas em escala</h2>
           {rows.length === 0 ? (
             <EmptyState icon={FlaskConical} title="Nenhuma vista em escala">
               Crie uma vista calibrada num projeto (fachada retificada ou gerada da nuvem) para testar aqui.
@@ -65,8 +65,8 @@ export function LabView({ rows, drawings }: { rows: Row[]; drawings: Drawing[] }
                   <img src={r.url} alt="" className="aspect-[4/3] w-full bg-canvas object-cover" loading="lazy" />
                   <div className="grid gap-4 p-5">
                     <div className="grid">
-                      <span className="truncate text-[17px] font-semibold tracking-[-0.025em]">{r.name}</span>
-                      <span className="text-[14.5px] text-muted-foreground">
+                      <span className="truncate text-[15px] font-semibold">{r.name}</span>
+                      <span className="text-[14px] text-muted-foreground">
                         {r.site} · {meters(r.w, r.mm)} × {meters(r.h, r.mm)} m{r.fromCloud ? " · da nuvem de pontos" : ""}
                       </span>
                     </div>

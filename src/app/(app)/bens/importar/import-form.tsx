@@ -27,7 +27,7 @@ async function toJpeg(blob: Blob) {
 
 function Icone({ icon: I, tint }: { icon: typeof Images; tint: string }) {
   return (
-    <span className={cn("grid size-10 shrink-0 place-items-center rounded-full", tint)}>
+    <span className={cn("grid size-10 shrink-0 place-items-center rounded-md", tint)}>
       <I className="size-[18px]" />
     </span>
   );
@@ -169,11 +169,11 @@ export function ImportForm({ sites, initial }: { sites: { id: string; name: stri
             const f = e.dataTransfer.files[0];
             if (f) void open(f);
           }}
-          className={cn("grid place-items-center gap-2 rounded-3xl border-2 border-dashed border-input px-6 py-24 text-center transition-colors hover:border-foreground", over && "border-brand bg-brand-soft")}
+          className={cn("grid place-items-center gap-2 rounded-3xl border-2 border-dashed border-input px-6 py-24 text-center transition-colors hover:border-primary-line", over && "border-brand bg-brand-soft")}
         >
-          {stage ? <Loader2 className="size-8 animate-spin" /> : <span className="mb-2 grid size-16 place-items-center rounded-full bg-peach"><FolderOpen className="size-7" /></span>}
-          <span className="h-display text-[30px]">{stage ?? "Escolha o arquivo de campo (.hubscan)"}</span>
-          <span className="max-w-xl text-[15.5px] leading-relaxed text-muted-foreground">Ou arraste para cá. É o arquivo que o programa de campo salva. Os antigos, .archray, também abrem.</span>
+          {stage ? <Loader2 className="size-8 animate-spin" /> : <span className="mb-2 grid size-10 place-items-center rounded-xl border bg-background text-brand"><FolderOpen className="size-7" /></span>}
+          <span className="h-display text-[24px]">{stage ?? "Escolha o arquivo de campo (.hubscan)"}</span>
+          <span className="max-w-xl text-[14px] leading-relaxed text-muted-foreground">Ou arraste para cá. É o arquivo que o programa de campo salva. Os antigos, .archray, também abrem.</span>
         </button>
       )}
 
@@ -182,13 +182,13 @@ export function ImportForm({ sites, initial }: { sites: { id: string; name: stri
           <div className="grid content-start gap-5">
             <div>
             <p className="label">{pack.fileName}</p>
-            <h2 className="h-display mt-2 text-[34px]">{pack.manifest.project.name}</h2>
+            <h2 className="h-display mt-2 text-[24px]">{pack.manifest.project.name}</h2>
             </div>
-            <ul className="grid gap-2 text-[16px]">
+            <ul className="grid gap-2 text-[14px]">
               {[
-                { icon: Images, tint: "bg-sky", text: plural(vistas.length, "vista", "vistas") },
-                { icon: MapPin, tint: "bg-peach", text: plural(n.aceito, "dano confirmado", "danos confirmados") },
-                ...(n.sugerido ? [{ icon: Sparkles, tint: "bg-lilac", text: plural(n.sugerido, "sugestão para revisar", "sugestões para revisar") }] : []),
+                { icon: Images, tint: "border bg-background text-brand", text: plural(vistas.length, "vista", "vistas") },
+                { icon: MapPin, tint: "border bg-background text-brand", text: plural(n.aceito, "dano confirmado", "danos confirmados") },
+                ...(n.sugerido ? [{ icon: Sparkles, tint: "border bg-background text-brand", text: plural(n.sugerido, "sugestão para revisar", "sugestões para revisar") }] : []),
               ].map((x) => (
                 <li key={x.text} className="flex items-center gap-3">
                   <Icone icon={x.icon} tint={x.tint} /> {x.text}
@@ -196,16 +196,16 @@ export function ImportForm({ sites, initial }: { sites: { id: string; name: stri
               ))}
             </ul>
             {noScale > 0 && (
-              <p className="flex gap-2.5 rounded-xl bg-peach px-4 py-3 text-[15px]">
+              <p className="flex gap-2.5 rounded-xl border border-peach bg-peach/25 px-4 py-3 text-[14px]">
                 <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                 <span>{noScale === 1 ? "1 foto está sem medidas e entra" : `${noScale} fotos estão sem medidas e entram`} como imagem sem escala. Dá para calibrar depois, no editor.</span>
               </p>
             )}
           </div>
           <div className="grid content-start gap-5">
-          <label className="grid gap-2 text-[15px]">
-            <span className="text-[17px] font-semibold tracking-[-0.025em]">Para qual projeto?</span>
-            <select value={target} disabled={!!stage} onChange={(e) => setTarget(e.target.value)} className="h-12 w-full rounded-xl border border-input bg-background px-3 text-[16px]">
+          <label className="grid gap-2 text-[14px]">
+            <span className="text-[15px] font-semibold">Para qual projeto?</span>
+            <select value={target} disabled={!!stage} onChange={(e) => setTarget(e.target.value)} className="h-11 lg:h-9 w-full rounded-xl border border-input bg-background px-3 text-[14px]">
               <option value={NEW}>Projeto novo: {pack.manifest.project.name}</option>
               {options.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -231,7 +231,7 @@ export function ImportForm({ sites, initial }: { sites: { id: string; name: stri
         </section>
       )}
       {error && (
-        <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-[15px] text-destructive">
+        <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-[14px] text-destructive">
           {error}
         </p>
       )}

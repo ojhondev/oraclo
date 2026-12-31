@@ -25,7 +25,7 @@ export default async function LoginPage() {
       }
     >
       <LoginForm />
-      <p className="mt-5 text-center text-[15px]">
+      <p className="mt-5 text-center text-[14px]">
         <Link href="/esqueci-senha" className="text-muted-foreground underline underline-offset-4 hover:text-foreground">Esqueci minha senha</Link>
       </p>
     </AuthShell>

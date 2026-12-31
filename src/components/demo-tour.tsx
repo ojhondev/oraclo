@@ -363,18 +363,18 @@ export function DemoTour() {
   if (!mission) {
     const mins = saved.finishedAt ? Math.max(1, Math.round((saved.finishedAt - saved.startedAt) / 60000)) : null;
     return (
-      <div className="fixed inset-0 z-[70] grid place-items-center overflow-y-auto bg-[#142127]/72 p-4" role="dialog" aria-modal="true" aria-label="Demonstração concluída">
+      <div className="fixed inset-0 z-[70] grid place-items-center overflow-y-auto bg-[#201515]/72 p-4" role="dialog" aria-modal="true" aria-label="Demonstração concluída">
         <div className="w-full max-w-xl rounded-3xl bg-popover p-6 text-popover-foreground sm:p-8">
-          <div className="mb-5 grid size-16 place-items-center rounded-full bg-mint">
+          <div className="mb-5 grid size-10 place-items-center rounded-xl border bg-background text-brand">
             <Trophy className="size-7" />
           </div>
           <p className="label">Demonstração concluída{mins ? ` em ${mins} min` : ""}</p>
-          <h2 className="h-display mt-2 text-[36px]">Você fez o fluxo inteiro do HubScan</h2>
-          <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">
+          <h2 className="h-display mt-2 text-[28px]">Você fez o fluxo inteiro do HubScan</h2>
+          <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">
             Da foto em perspectiva ao laudo: retificação com lente e conferência, danos à mão e com IA, prioridade GUT, orçamento e painel.{" "}
             <b className="font-medium text-foreground">{saved.xp} de {TOTAL_XP} XP.</b>
           </p>
-          <ul className="mt-5 hidden gap-x-4 gap-y-2 text-[15px] sm:grid sm:grid-cols-2">
+          <ul className="mt-5 hidden gap-x-4 gap-y-2 text-[14px] sm:grid sm:grid-cols-2">
             {MISSIONS.map((m) => (
               <li key={m.id} className="flex items-center gap-1.5">
                 <Check className="size-4 shrink-0" /> <span className="truncate">{m.title}</span>
@@ -412,7 +412,7 @@ export function DemoTour() {
 
       <div className="fixed bottom-[80px] z-[56] w-[min(380px,calc(100vw-32px))] lg:bottom-4" style={{ left }}>
         {celebrate && (
-          <div className="mb-2 flex items-center gap-2 rounded-2xl bg-mint px-4 py-3 text-[15px] font-semibold text-foreground animate-in fade-in slide-in-from-bottom-2">
+          <div className="mb-2 flex items-center gap-2 rounded-2xl bg-mint px-4 py-3 text-[14px] font-semibold text-foreground animate-in fade-in slide-in-from-bottom-2">
             <Sparkles className="size-4 shrink-0" />
             <span className="min-w-0 flex-1 truncate">Missão concluída: {celebrate.title}</span>
             <b className="tabular-nums">+{celebrate.xp} XP</b>
@@ -420,15 +420,15 @@ export function DemoTour() {
         )}
         <div className="overflow-hidden rounded-3xl border border-foreground/25 bg-popover text-popover-foreground">
           <div className="flex items-center gap-3 px-4 pt-4">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground text-[15px] font-semibold text-background tabular-nums">{saved.step + 1}</span>
+            <span className="grid size-9 shrink-0 place-items-center rounded-md bg-primary text-[14px] font-semibold text-primary-foreground tabular-nums">{saved.step + 1}</span>
             <div className="min-w-0 flex-1 leading-tight">
               <p className="truncate text-[13px] text-muted-foreground">Demonstração · Igreja do Carmo</p>
-              <p className="text-[17px] leading-tight font-semibold tracking-[-0.025em]">{mission.title}</p>
+              <p className="text-[15px] leading-tight font-semibold">{mission.title}</p>
             </div>
-            <button onClick={() => minimize(!saved.min)} aria-label={saved.min ? "Abrir missão" : "Minimizar missão"} className="grid size-10 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
+            <button onClick={() => minimize(!saved.min)} aria-label={saved.min ? "Abrir missão" : "Minimizar missão"} className="grid size-10 lg:size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground">
               {saved.min ? <ChevronUp className="size-5" /> : <ChevronDown className="size-5" />}
             </button>
-            <button onClick={quit} aria-label="Sair da demonstração" title="Sair (o projeto continua lá)" className="grid size-10 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
+            <button onClick={quit} aria-label="Sair da demonstração" title="Sair (o projeto continua lá)" className="grid size-10 lg:size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground">
               <X className="size-4" />
             </button>
           </div>
@@ -451,7 +451,7 @@ export function DemoTour() {
           </div>
           {!saved.min && (
             <div className="px-4 pt-4 pb-4">
-              <ol className="grid gap-2 text-[15.5px] leading-snug">
+              <ol className="grid gap-2 text-[14px] leading-snug">
                 {mission.how.map((h, i) => (
                   <li key={i} className="grid grid-cols-[20px_1fr] gap-1">
                     <span className="text-muted-foreground tabular-nums">{i + 1}.</span>
@@ -470,10 +470,10 @@ export function DemoTour() {
                 <span className="ml-auto text-[14px] font-semibold text-muted-foreground">+{mission.xp} XP</span>
               </div>
               <div className="mt-4 -mb-1 flex items-center justify-between gap-2 border-t pt-2 text-[14px] text-muted-foreground">
-                <button onClick={() => write({ ...saved, step: saved.step + 1 })} className="h-10 rounded-full px-2 hover:bg-muted hover:text-foreground">
+                <button onClick={() => write({ ...saved, step: saved.step + 1 })} className="h-10 lg:h-8 rounded-md px-2 hover:bg-muted hover:text-foreground">
                   Pular missão
                 </button>
-                <button onClick={() => run(true)} disabled={pending} className="inline-flex h-10 items-center gap-1.5 rounded-full px-2 hover:bg-muted hover:text-foreground">
+                <button onClick={() => run(true)} disabled={pending} className="inline-flex h-10 lg:h-8 items-center gap-1.5 rounded-md px-2 hover:bg-muted hover:text-foreground">
                   {pending ? <Loader2 className="size-4 animate-spin" /> : <RotateCcw className="size-4" />} Recomeçar do zero
                 </button>
               </div>
@@ -486,7 +486,7 @@ export function DemoTour() {
 }
 
 /** Cartão/botão para começar a demonstração (início do app e Ajuda). */
-export function DemoLauncher({ variant = "card" }: { variant?: "card" | "button" }) {
+export function DemoLauncher({ variant = "choice" }: { variant?: "choice" | "button" }) {
   const { run, pending } = useStartDemo();
   if (variant === "button")
     return (
@@ -498,14 +498,14 @@ export function DemoLauncher({ variant = "card" }: { variant?: "card" | "button"
     <button
       onClick={() => run(false)}
       disabled={pending}
-      className="group flex w-full items-center gap-4 rounded-2xl bg-sand px-5 py-4 text-left transition-colors hover:bg-peach"
+      className="flex min-h-[104px] w-full flex-col items-start justify-between gap-3 rounded-2xl border bg-background p-4 text-left shadow-(--shadow-soft) transition-colors hover:border-primary-line hover:bg-primary-soft sm:min-h-[124px]"
     >
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-foreground text-background">
-        {pending ? <Loader2 className="size-4 animate-spin" /> : <Play className="size-4" />}
+      <span className="grid size-9 shrink-0 place-items-center rounded-xl border bg-background text-brand text-foreground">
+        {pending ? <Loader2 className="size-5 animate-spin" /> : <Play className="size-5" />}
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-[17px] font-semibold tracking-[-0.02em]">Aprenda na prática: demonstração guiada</span>
-        <span className="block text-[13.5px] text-muted-foreground">13 missões com a Igreja do Carmo (Horta), da foto em perspectiva ao laudo, com retificação profissional. Dá para refazer quantas vezes quiser.</span>
+      <span className="grid gap-0.5">
+        <span className="text-[14px] leading-5 font-semibold">Aprender na prática</span>
+        <span className="text-[13px] leading-[18px] text-muted-foreground max-sm:hidden">13 missões com uma igreja real, da foto ao laudo</span>
       </span>
     </button>
   );

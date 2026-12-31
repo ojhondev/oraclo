@@ -33,19 +33,19 @@ export function LeadsView({ leads }: { leads: (typeof schema.leads.$inferSelect)
               <li key={l.id} className="grid gap-3 rounded-2xl border bg-card p-5 sm:grid-cols-[1fr_auto] sm:p-6">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <p className="text-[18px] font-semibold tracking-[-0.025em]">{l.name}</p>
-                    <a href={`mailto:${l.email}`} className="text-[15px] underline underline-offset-4">
+                    <p className="text-[16px] font-semibold">{l.name}</p>
+                    <a href={`mailto:${l.email}`} className="text-[14px] underline underline-offset-4">
                       {l.email}
                     </a>
-                    {l.phone && <span className="text-[15px] text-muted-foreground">{l.phone}</span>}
-                    <span className="text-[13.5px] text-muted-foreground">
+                    {l.phone && <span className="text-[14px] text-muted-foreground">{l.phone}</span>}
+                    <span className="text-[13px] text-muted-foreground">
                       {fmt.format(l.createdAt)} · {l.lang === "en" ? "inglês" : "português"}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-[14.5px] text-muted-foreground">
+                  <p className="mt-1.5 text-[14px] text-muted-foreground">
                     {[GOALS[l.goal ?? "outro"], l.building, l.city, l.company].filter(Boolean).join(" · ")}
                   </p>
-                  {l.message && <p className="mt-2 text-[15px] leading-6 whitespace-pre-line">{l.message}</p>}
+                  {l.message && <p className="mt-2 text-[14px] leading-6 whitespace-pre-line">{l.message}</p>}
                 </div>
                 <LeadStatus id={l.id} status={l.status} />
               </li>

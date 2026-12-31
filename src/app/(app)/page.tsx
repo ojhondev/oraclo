@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Início" };
 
 export default async function HomePage({ searchParams }: PageProps<"/">) {
   const user = await requireUser();
-  const { buscar } = await searchParams;
+  const { buscar, q } = await searchParams;
   const { orthophotos: o, sites: s, damages: d } = schema;
   const [rows, mapRows] = await Promise.all([
     listSites(user.orgId),
@@ -47,5 +47,5 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   }));
   const maps: HomeMap[] = mapRows;
 
-  return <HomeView orgName={user.orgName} sites={sites} maps={maps} canEdit={editors.includes(user.role)} autoFocus={buscar === "1"} />;
+  return <HomeView sites={sites} maps={maps} canEdit={editors.includes(user.role)} autoFocus={buscar === "1"} initialQuery={typeof q === "string" ? q : ""} />;
 }

@@ -1014,7 +1014,7 @@ export function DamageMapEditor({
         </Button>
         <div className="mr-auto grid min-w-0 leading-tight max-sm:basis-[calc(100%-5.5rem)]">
           <span className="truncate text-[13px] text-muted-foreground">{siteName} › Mapa de danos</span>
-          <span className="truncate text-[17px] font-semibold tracking-[-0.025em]">{ortho.name}</span>
+          <span className="truncate text-[15px] font-semibold">{ortho.name}</span>
         </div>
 
         <Popover open={calOpen} onOpenChange={setCalOpen}>
@@ -1026,7 +1026,7 @@ export function DamageMapEditor({
           <PopoverContent align="end" className="w-[min(22rem,calc(100vw-1.5rem))] p-4">
             <div className="grid gap-4 text-[14px]">
               <div>
-                <p className="text-[18px] font-semibold tracking-[-0.025em]">Escala da vista</p>
+                <p className="text-[16px] font-semibold">Escala da vista</p>
                 <p className="text-muted-foreground">
                   Sem escala não há áreas nem comprimentos. Calibre com uma medida de trena ou informe o mm/pixel.
                 </p>
@@ -1124,7 +1124,7 @@ export function DamageMapEditor({
             <span className="text-[12px] [writing-mode:vertical-rl] rotate-180">Biblioteca de danos</span>
           </button>
         )}
-        {sheet && <button aria-label="Fechar painel" onClick={() => setSheet(null)} className="fixed inset-0 z-30 bg-[#142127]/50 lg:hidden" />}
+        {sheet && <button aria-label="Fechar painel" onClick={() => setSheet(null)} className="fixed inset-0 z-30 bg-[#201515]/50 lg:hidden" />}
         <aside
           data-tour="biblioteca-danos"
           className={cn(
@@ -1138,13 +1138,13 @@ export function DamageMapEditor({
             <button type="button" aria-label="Fechar biblioteca" onClick={() => setSheet(null)} className="mx-auto mb-2 flex h-4 w-full items-center justify-center md:hidden">
               <span className="h-1 w-10 rounded-full bg-border" />
             </button>
-            <p className="mb-2.5 text-[17px] font-semibold tracking-[-0.025em]">Qual dano marcar?</p>
+            <p className="mb-2.5 text-[15px] font-semibold">Qual dano marcar?</p>
             <div className="relative">
               <Search className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
-              <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar dano" className="h-10 rounded-full pl-10 text-[14px]" />
+              <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar dano" className="h-10 rounded-md pl-10 text-[14px]" />
             </div>
           </div>
-          {!canEdit && <p className="p-3 text-[12.5px] text-muted-foreground">Você tem acesso só de leitura.</p>}
+          {!canEdit && <p className="p-3 text-[12px] text-muted-foreground">Você tem acesso só de leitura.</p>}
           {categories.map((c) => (
             <div key={c} className="px-2 py-2">
               <p className="px-2 pb-1 text-[13px] font-semibold text-muted-foreground">{c}</p>
@@ -1157,7 +1157,7 @@ export function DamageMapEditor({
                     onClick={() => pickType(t.id)}
                     className={cn(
                       "flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[14px] hover:bg-muted disabled:cursor-default disabled:hover:bg-transparent",
-                      typeId === t.id && (tool === "desenhar" || tool === "contorno") && "bg-brand font-bold text-white hover:bg-brand [&_span]:text-white",
+                      typeId === t.id && (tool === "desenhar" || tool === "contorno") && "bg-primary font-semibold text-primary-foreground hover:bg-primary [&_span]:text-primary-foreground",
                     )}
                   >
                     <Swatch type={t} />
@@ -1287,7 +1287,7 @@ export function DamageMapEditor({
           </div>
 
           {/* ferramentas flutuantes */}
-          <div className="absolute top-3 left-3 flex flex-col items-center gap-1 rounded-2xl bg-white p-1.5 text-[#142127] ring-1 ring-black/10 [@media(max-height:620px)]:flex-row">
+          <div className="absolute top-3 left-3 flex flex-col items-center gap-1 rounded-2xl bg-white p-1.5 text-[#201515] ring-1 ring-black/10 [@media(max-height:620px)]:flex-row">
             <ToolBtn active={tool === "mover"} onClick={() => { setTool("mover"); setDraft([]); clearAi(); }} label="Mover e selecionar (espaço + arrastar em qualquer modo)">
               <Hand className="size-4" />
             </ToolBtn>
@@ -1322,8 +1322,8 @@ export function DamageMapEditor({
           <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-col items-center gap-2">
           {tool === "contorno" && canEdit && (
             <div className="pointer-events-auto flex max-w-full justify-center">
-              <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-3xl bg-white p-1.5 text-[14px] text-[#142127] ring-1 ring-black/10">
-                <div className="flex rounded-full bg-[#eef2f3] p-1" role="radiogroup" aria-label="Modo do contorno">
+              <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-3xl bg-white p-1.5 text-[14px] text-[#201515] ring-1 ring-black/10">
+                <div className="flex rounded-md bg-[#f8f4f0] p-1" role="radiogroup" aria-label="Modo do contorno">
                   {(
                     [
                       ["mancha", "Mancha", "Pela cor: manchas, umidade, sujidade, biodeterioração"],
@@ -1337,7 +1337,7 @@ export function DamageMapEditor({
                       aria-checked={aiMode === m}
                       title={title}
                       onClick={() => aiMode !== m && changeMode(m)}
-                      className={cn("rounded-full px-3.5 py-1.5 font-semibold", aiMode === m ? "bg-[#142127] text-white" : "hover:bg-white")}
+                      className={cn("rounded-md px-3.5 py-1.5 font-semibold", aiMode === m ? "bg-[#201515] text-white" : "hover:bg-white")}
                     >
                       {label}
                     </button>
@@ -1345,7 +1345,7 @@ export function DamageMapEditor({
                 </div>
                 {aiMode === "mancha" ? (
                   <label className="flex items-center gap-2 px-1.5" title="Tolerância de cor (teclas − e +)">
-                    <span className="text-[#56636a]">Tolerância</span>
+                    <span className="text-[#695f5c]">Tolerância</span>
                     <input
                       type="range"
                       min={3}
@@ -1360,27 +1360,27 @@ export function DamageMapEditor({
                 ) : (
                   <>
                     {aiStatus !== "idle" && <Loader2 className="size-3.5 animate-spin opacity-80" />}
-                    <span className="px-1 text-[#56636a]">{aiInfo ?? "IA no navegador"}</span>
+                    <span className="px-1 text-[#695f5c]">{aiInfo ?? "IA no navegador"}</span>
                   </>
                 )}
                 {aiPoints.length > 0 && (
                   <>
                     {aiMasks.length > 1 && (
-                      <button type="button" onClick={cycleAi} className="rounded-full px-3.5 py-2 font-semibold hover:bg-[#eef2f3]" title="Tab">
+                      <button type="button" onClick={cycleAi} className="rounded-md px-3.5 py-2 font-semibold hover:bg-[#f8f4f0]" title="Tab">
                         Contorno: {["justo", "médio", "amplo"][aiIndex] ?? aiIndex + 1}
                       </button>
                     )}
-                    <button type="button" onClick={() => setAiMinus((m) => !m)} aria-pressed={aiMinus} className={cn("rounded-full px-3.5 py-2 font-semibold lg:hidden", aiMinus && "bg-[#142127] text-white")}>
+                    <button type="button" onClick={() => setAiMinus((m) => !m)} aria-pressed={aiMinus} className={cn("rounded-md px-3.5 py-2 font-semibold lg:hidden", aiMinus && "bg-[#201515] text-white")}>
                       Excluir parte
                     </button>
-                    <button type="button" onClick={clearAi} className="rounded-full px-3.5 py-2 font-semibold hover:bg-[#eef2f3]" title="Esc">
+                    <button type="button" onClick={clearAi} className="rounded-md px-3.5 py-2 font-semibold hover:bg-[#f8f4f0]" title="Esc">
                       Descartar
                     </button>
                     <button
                       type="button"
                       onClick={saveAi}
                       disabled={!aiPolygon || aiStatus !== "idle"}
-                      className="rounded-full bg-[#ff4400] px-4 py-2 font-bold text-white hover:bg-[#e63d00] disabled:opacity-40"
+                      className="rounded-md bg-[#451d3f] px-4 py-2 font-semibold text-white hover:bg-[#572d4e] disabled:opacity-40"
                       title="Enter"
                     >
                       Salvar dano
@@ -1393,21 +1393,21 @@ export function DamageMapEditor({
 
             {/* no toque não há Enter nem duplo clique: os comandos do desenho ficam à mão */}
             {tool === "desenhar" && draft.length > 0 && (
-              <div className="flex items-center gap-1 rounded-full bg-white p-1.5 text-[15px] font-semibold text-[#142127] ring-1 ring-black/10 lg:hidden">
-                <button type="button" onClick={() => setDraft((d) => d.slice(0, -1))} className="rounded-full px-3.5 py-2">
+              <div className="flex items-center gap-1 rounded-md bg-white p-1.5 text-[14px] font-semibold text-[#201515] ring-1 ring-black/10 lg:hidden">
+                <button type="button" onClick={() => setDraft((d) => d.slice(0, -1))} className="rounded-md px-3.5 py-2">
                   Desfazer
                 </button>
-                <button type="button" onClick={cancelDraft} className="rounded-full px-3.5 py-2">
+                <button type="button" onClick={cancelDraft} className="rounded-md px-3.5 py-2">
                   Cancelar
                 </button>
-                <button type="button" onClick={() => finishDraft(draft)} className="rounded-full bg-[#ff4400] px-4 py-2 font-bold text-white">
+                <button type="button" onClick={() => finishDraft(draft)} className="rounded-md bg-[#451d3f] px-4 py-2 font-semibold text-white">
                   Concluir
                 </button>
               </div>
             )}
 
             {/* dica de uso */}
-            <p className="max-w-full rounded-2xl bg-[#142127] px-4 py-2 text-center text-[13.5px] text-balance text-white">
+            <p className="max-w-full rounded-2xl bg-[#201515] px-4 py-2 text-center text-[13px] text-balance text-white">
               {detecting
                 ? `Detecção automática: ${detecting.toLowerCase()}… (roda no seu navegador)`
                 : tool === "calibrar"
@@ -1555,7 +1555,7 @@ export function DamageMapEditor({
                   }}
                 />
                 <span className="grid gap-0.5">
-                  <span className="text-[15px] font-semibold tracking-[-0.02em]">Mapeamento completo</span>
+                  <span className="text-[14px] font-semibold">Mapeamento completo</span>
                   <span className="text-[13px] leading-snug text-muted-foreground">
                     {mappedAt
                       ? `Todos os danos visíveis desta vista estão marcados (atestado em ${new Date(mappedAt).toLocaleDateString("pt-BR")}).`
@@ -1571,7 +1571,7 @@ export function DamageMapEditor({
                     {damages.length} {damages.length === 1 ? "dano" : "danos"}
                   </span>
                 </div>
-                <p className="h-display mt-1 text-[36px] tabular-nums">{fmtBRL(orc.totalCents)}</p>
+                <p className="h-display mt-1 text-[28px] tabular-nums">{fmtBRL(orc.totalCents)}</p>
                 <p className="mt-1 text-[13px] leading-snug text-muted-foreground">
                   {damages.length === 0
                     ? "Marque danos para orçar o tratamento."
@@ -1583,15 +1583,15 @@ export function DamageMapEditor({
                   <dl className="mt-3 grid grid-cols-3 gap-2 border-t pt-3 text-[13px]">
                     <div className="min-w-0">
                       <dt className="text-muted-foreground">Área</dt>
-                      <dd className="truncate text-[15px] font-semibold tabular-nums">{mm ? fmtArea(stats.area) : "—"}</dd>
+                      <dd className="truncate text-[14px] font-semibold tabular-nums">{mm ? fmtArea(stats.area) : "—"}</dd>
                     </div>
                     <div className="min-w-0">
                       <dt className="text-muted-foreground">Linhas</dt>
-                      <dd className="truncate text-[15px] font-semibold tabular-nums">{mm ? fmtLength(stats.length) : "—"}</dd>
+                      <dd className="truncate text-[14px] font-semibold tabular-nums">{mm ? fmtLength(stats.length) : "—"}</dd>
                     </div>
                     <div className="min-w-0">
                       <dt className="text-muted-foreground">Imediatos</dt>
-                      <dd className="truncate text-[15px] font-semibold tabular-nums">{stats.urgent}</dd>
+                      <dd className="truncate text-[14px] font-semibold tabular-nums">{stats.urgent}</dd>
                     </div>
                   </dl>
                 )}
@@ -1614,7 +1614,7 @@ export function DamageMapEditor({
                             <Swatch type={s.type} />
                           </span>
                           <div className="min-w-0 flex-1">
-                            <p className="line-clamp-2 text-[14.5px] leading-5 font-medium break-words" title={s.type.name}>
+                            <p className="line-clamp-2 text-[14px] leading-5 font-medium break-words" title={s.type.name}>
                               {s.type.name}
                             </p>
                             <p className="text-[13px] leading-[18px] text-muted-foreground tabular-nums">
@@ -1622,7 +1622,7 @@ export function DamageMapEditor({
                               {s.type.geometry !== "ponto" && ` · ${s.count} ${s.count === 1 ? "dano" : "danos"}`}
                             </p>
                           </div>
-                          <span className="shrink-0 text-[14.5px] leading-5 font-medium tabular-nums">{fmtBRL(costByType.get(s.type.id)?.cents ?? 0)}</span>
+                          <span className="shrink-0 text-[14px] leading-5 font-medium tabular-nums">{fmtBRL(costByType.get(s.type.id)?.cents ?? 0)}</span>
                           <button
                             aria-label={off ? `Mostrar ${s.type.name}` : `Ocultar ${s.type.name}`}
                             title={off ? "Mostrar na imagem" : "Ocultar na imagem"}
@@ -1634,7 +1634,7 @@ export function DamageMapEditor({
                                 return n;
                               })
                             }
-                            className="-mr-1 grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+                            className="-mr-1 grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
                           >
                             {off ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                           </button>
@@ -1670,7 +1670,7 @@ export function DamageMapEditor({
                               <Swatch type={t} />
                             </span>
                             <span className="min-w-0 flex-1">
-                              <span className="line-clamp-2 text-[14.5px] leading-5 font-medium break-words" title={t.name}>
+                              <span className="line-clamp-2 text-[14px] leading-5 font-medium break-words" title={t.name}>
                                 {t.name}
                               </span>
                               <span className="block truncate text-[13px] leading-[18px] text-muted-foreground tabular-nums">
@@ -1734,7 +1734,7 @@ function ToolBtn({ active, onClick, label, children, dataTour }: { active?: bool
       aria-label={label}
       aria-pressed={active}
       onClick={onClick}
-      className={cn("grid size-10 place-items-center rounded-xl transition-colors hover:bg-[#eef2f3] focus-visible:outline-[#142127]", active && "bg-[#ff4400] text-white hover:bg-[#ff4400]")}
+      className={cn("grid size-10 lg:size-8 place-items-center rounded-xl transition-colors hover:bg-[#f8f4f0] focus-visible:outline-[#201515]", active && "bg-[#451d3f] text-white hover:bg-[#451d3f]")}
     >
       {children}
     </button>
@@ -1780,7 +1780,7 @@ function DamagePanel({
   return (
     <div className="grid min-w-0 grid-cols-1 gap-4 p-4 pb-20">
       <div className="flex items-center gap-2">
-        <button onClick={onClose} className="rounded-full py-1 text-[14px] font-semibold text-muted-foreground hover:text-foreground">
+        <button onClick={onClose} className="rounded-md py-1 text-[14px] font-semibold text-muted-foreground hover:text-foreground">
           ← Todos os danos
         </button>
         {canEdit && (
@@ -1793,7 +1793,7 @@ function DamagePanel({
         <span className="mt-[3px] flex shrink-0">
           <Swatch type={type} />
         </span>
-        <span className="min-w-0 text-[21px] leading-tight font-semibold tracking-[-0.03em] break-words">{type.name}</span>
+        <span className="min-w-0 text-[18px] leading-tight font-semibold break-words">{type.name}</span>
       </div>
       <div className="flex flex-wrap gap-2">
         <Badge variant="outline">{geometryKinds[type.geometry]}</Badge>
@@ -1812,7 +1812,7 @@ function DamagePanel({
         </p>
       )}
       {crosses && (
-        <p className="rounded-lg bg-destructive/10 px-3 py-2 text-[12.5px] leading-snug text-destructive">
+        <p className="rounded-lg bg-destructive/10 px-3 py-2 text-[12px] leading-snug text-destructive">
           O contorno se cruza sozinho: a área calculada não é confiável. Arraste os vértices para desfazer o cruzamento.
         </p>
       )}
@@ -1854,7 +1854,7 @@ function DamagePanel({
       <div className="grid gap-1 rounded-2xl bg-sand p-4 text-[14px] [--border:color-mix(in_srgb,var(--foreground)_18%,transparent)]">
         <div className="flex items-baseline justify-between">
           <span className="text-muted-foreground">GUT</span>
-          <span className="text-[18px] font-semibold tabular-nums">{score}</span>
+          <span className="text-[16px] font-semibold tabular-nums">{score}</span>
         </div>
         <div className="text-[12px]">{prio.label}</div>
         <div className="mt-1 flex items-baseline justify-between border-t pt-1.5">
@@ -1947,18 +1947,18 @@ function SuggestionsCard({
   return (
     <div className="min-w-0" data-tour="sugestoes-ia">
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-[20px] font-semibold tracking-[-0.03em]">Sugestões da IA</p>
+        <p className="text-[18px] font-semibold">Sugestões da IA</p>
         <span className="text-[12px] text-muted-foreground tabular-nums">
           {visible.length} de {all}
         </span>
       </div>
-      <p className="mt-1 text-[13.5px] leading-snug text-muted-foreground">
+      <p className="mt-1 text-[13px] leading-snug text-muted-foreground">
         Revise uma a uma: nada entra no orçamento nem no laudo sem você aceitar.
       </p>
       {warnings.length > 0 && (
         <ul className="mt-2.5 grid gap-1.5">
           {warnings.map((w) => (
-            <li key={w} className="flex gap-1.5 rounded-xl bg-peach px-3 py-2 text-[13px] leading-snug">
+            <li key={w} className="flex gap-1.5 rounded-xl border border-peach bg-peach/25 px-3 py-2 text-[13px] leading-snug">
               <TriangleAlert className="mt-px size-3.5 shrink-0" />
               <span>{w}</span>
             </li>
@@ -1979,7 +1979,7 @@ function SuggestionsCard({
         <span className="w-8 shrink-0 text-right tabular-nums">{Math.round(minConf * 100)}%</span>
       </label>
       {visible.length === 0 ? (
-        <p className="mt-2 text-[12.5px] text-muted-foreground">Nenhuma sugestão acima desta confiança.</p>
+        <p className="mt-2 text-[12px] text-muted-foreground">Nenhuma sugestão acima desta confiança.</p>
       ) : (
         <ul className="mt-3 grid grid-cols-1 gap-2.5">
           {visible.map((s) => {
@@ -1993,7 +1993,7 @@ function SuggestionsCard({
                   <span className="grid min-w-0 flex-1 gap-1.5">
                     <span className="flex min-w-0 items-center gap-2">
                       <Swatch type={t} />
-                      <span className="min-w-0 truncate text-[15px] font-semibold tracking-[-0.02em]" title={t.name}>
+                      <span className="min-w-0 truncate text-[14px] font-semibold" title={t.name}>
                         {t.name}
                       </span>
                     </span>
@@ -2065,7 +2065,7 @@ function SuggestionPanel({
   return (
     <div className="grid min-w-0 grid-cols-1 gap-4 p-4 pb-20">
       <div className="flex items-center gap-2">
-        <button onClick={onClose} className="rounded-full py-1 text-[14px] font-semibold text-muted-foreground hover:text-foreground">
+        <button onClick={onClose} className="rounded-md py-1 text-[14px] font-semibold text-muted-foreground hover:text-foreground">
           ← Todos os danos
         </button>
         <span className="ml-auto text-[12px] text-muted-foreground tabular-nums">
@@ -2080,9 +2080,9 @@ function SuggestionPanel({
           <span className="mt-[3px] flex shrink-0">
             <Swatch type={type} />
           </span>
-          <span className="min-w-0 text-[21px] leading-tight font-semibold tracking-[-0.03em] break-words">{type.name}</span>
+          <span className="min-w-0 text-[18px] leading-tight font-semibold break-words">{type.name}</span>
         </div>
-        {hint && <p className="mt-1.5 text-[12.5px] leading-snug text-muted-foreground">{hint}</p>}
+        {hint && <p className="mt-1.5 text-[12px] leading-snug text-muted-foreground">{hint}</p>}
       </div>
       <div className="flex flex-wrap gap-2">
         <Badge variant="outline">{geometryKinds[type.geometry]}</Badge>

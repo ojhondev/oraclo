@@ -13,7 +13,7 @@ export function ImportView({ sites, initial }: { sites: { id: string; name: stri
       />
       <PageBody>
         <ImportForm sites={sites} initial={initial} />
-        <p className="mt-6 text-[15px] text-muted-foreground">
+        <p className="mt-6 text-[14px] text-muted-foreground">
           Ainda não tem o programa?{" "}
           <Link href="/campo" className="font-semibold text-foreground underline underline-offset-4">
             Baixar o programa de campo para Windows

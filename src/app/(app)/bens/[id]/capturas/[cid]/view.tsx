@@ -21,11 +21,11 @@ export function CaptureDetailView({ site, orgId, capture, campaign, elementName,
   return (
     <div className="px-4 pt-5 pb-16 sm:px-8 sm:pt-8 lg:px-10">
       <header className="mb-6 grid gap-2">
-        <Link href={`/bens/${site.id}`} className="-ml-2 inline-flex h-11 w-fit items-center gap-2 rounded-full px-2 text-[15px] font-medium hover:bg-muted">
+        <Link href={`/bens/${site.id}`} className="-ml-2 inline-flex h-10 lg:h-8 w-fit items-center gap-2 rounded-md px-2 text-[14px] font-medium hover:bg-muted">
           <ArrowLeft className="size-4" /> {site.name}
         </Link>
-        <h1 className="h-display text-[clamp(32px,4vw,48px)]">{elementName ?? (capture.mode === "laser" ? "Modelo 3D" : video ? "Captura em vídeo" : "Fotos de campo")}</h1>
-        <p className="text-[15.5px] text-muted-foreground">
+        <h1 className="h-display text-[28px] lg:text-[32px]">{elementName ?? (capture.mode === "laser" ? "Modelo 3D" : video ? "Captura em vídeo" : "Fotos de campo")}</h1>
+        <p className="text-[14px] text-muted-foreground">
           {campaign.name} · {fmtDate(campaign.date)} ·{" "}
           {capture.mode === "laser"
             ? "modelo 3D importado (laser, drone ou outro software)"

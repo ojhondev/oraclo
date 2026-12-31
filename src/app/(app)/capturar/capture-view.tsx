@@ -27,13 +27,13 @@ export function CaptureView({ sites }: { sites: { id: string; name: string; city
             {sites.map((s) => (
               <li key={s.id} className="min-w-0">
                 <form action={quickCapture.bind(null, s.id)}>
-                  <button type="submit" className="group flex w-full items-center gap-4 rounded-2xl border bg-card p-4 text-left transition-colors hover:border-foreground sm:p-5">
-                    <span className="grid size-14 shrink-0 place-items-center rounded-full bg-brand text-white">
+                  <button type="submit" className="group flex w-full items-center gap-4 rounded-2xl border bg-card p-4 text-left transition-colors hover:border-primary-line sm:p-5">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl border bg-background text-brand">
                       <Video className="size-6" />
                     </span>
                     <span className="grid min-w-0 flex-1 gap-0.5">
-                      <span className="truncate text-[18px] leading-tight font-semibold tracking-[-0.025em]">{s.name}</span>
-                      <span className="truncate text-[15px] text-muted-foreground">{s.city ?? "Filmar a fachada"}</span>
+                      <span className="truncate text-[16px] leading-tight font-semibold">{s.name}</span>
+                      <span className="truncate text-[14px] text-muted-foreground">{s.city ?? "Filmar a fachada"}</span>
                     </span>
                     <ArrowRight className="size-5 shrink-0 text-muted-foreground group-hover:text-foreground" />
                   </button>

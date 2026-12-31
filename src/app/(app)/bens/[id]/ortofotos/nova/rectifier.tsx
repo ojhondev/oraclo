@@ -443,21 +443,21 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
   return (
     <form action={submit} className={cn("grid gap-6", img && "lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8")}>
       <div className="grid min-w-0 content-start gap-4">
-        {!img && error && <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-[15px] text-destructive">{error}</p>}
+        {!img && error && <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-[14px] text-destructive">{error}</p>}
         {!img ? (
           <label
-            className="grid min-h-[340px] cursor-pointer place-content-center place-items-center gap-3 rounded-3xl border-2 border-dashed border-input px-6 py-14 text-center transition-colors focus-within:border-foreground hover:border-foreground"
+            className="grid min-h-[340px] cursor-pointer place-content-center place-items-center gap-3 rounded-3xl border-2 border-dashed border-input px-6 py-14 text-center transition-colors focus-within:border-ring hover:border-primary-line"
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               e.preventDefault();
               pick(e.dataTransfer.files[0]);
             }}
           >
-            <span className="grid size-16 place-items-center rounded-full bg-peach">
+            <span className="grid size-10 place-items-center rounded-xl border bg-background text-brand">
               <Camera className="size-7" />
             </span>
-            <span className="h-display text-[30px]">Escolha ou tire a foto da fachada</span>
-            <span className="max-w-xl text-[15.5px] leading-relaxed text-muted-foreground">
+            <span className="h-display text-[24px]">Escolha ou tire a foto da fachada</span>
+            <span className="max-w-xl text-[14px] leading-relaxed text-muted-foreground">
               Fotografe o mais de frente possível, com a parede inteira no quadro. Pode ser do celular: a perspectiva e a
               distorção da lente são corrigidas aqui.
             </span>
@@ -467,17 +467,17 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
           <>
             <StepTitle n={1}>Marque os quatro cantos</StepTitle>
             {demo ? (
-              <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-peach px-4 py-3 text-[15px]">
+              <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-peach bg-peach/25 px-4 py-3 text-[14px]">
                 <Target className="size-5 shrink-0" />
                 <span className="min-w-0 flex-1">
                   Arraste cada ponto branco até um <b className="font-semibold">alvo tracejado</b>, nos cantos da fachada da igreja. Ao chegar perto, ele encaixa.
                 </span>
-                <span className={hits === 4 ? "rounded-full bg-foreground px-3 py-1 text-[14px] font-semibold text-background" : "rounded-full bg-background px-3 py-1 text-[14px] font-semibold tabular-nums"}>
+                <span className={hits === 4 ? "rounded-md bg-primary px-3 py-1 text-[14px] font-semibold text-primary-foreground" : "rounded-md bg-background px-3 py-1 text-[14px] font-semibold tabular-nums"}>
                   {hits === 4 ? "4/4 cantos ✓" : `${hits}/4 cantos`}
                 </span>
               </div>
             ) : (
-              <p className="text-[15px] leading-relaxed text-muted-foreground">
+              <p className="text-[14px] leading-relaxed text-muted-foreground">
                 Arraste os 4 pontos brancos até os cantos de um retângulo real da parede (a fachada inteira, uma janela grande,
                 um painel) e informe a largura e a altura reais dele. A lupa mostra os pixels de perto.
               </p>
@@ -496,7 +496,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
                     pickTool(t.id);
                     setLineDraft([]);
                   }}
-                  className={cn("inline-flex h-10 items-center gap-2 rounded-xl px-3.5 text-[14.5px] font-medium transition-colors", tool === t.id ? "bg-foreground text-background" : "text-muted-foreground hover:bg-background hover:text-foreground")}
+                  className={cn("inline-flex h-10 lg:h-8 items-center gap-2 rounded-xl px-3.5 text-[14px] font-medium transition-colors", tool === t.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-background hover:text-foreground")}
                 >
                   <t.icon className="size-4" /> {t.label}
                 </button>
@@ -507,7 +507,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
                 </Button>
               )}
             </div>
-            <p className="text-[14.5px] text-muted-foreground">{TOOLS.find((t) => t.id === tool)!.hint}</p>
+            <p className="text-[14px] text-muted-foreground">{TOOLS.find((t) => t.id === tool)!.hint}</p>
 
             <div
               ref={boxRef}
@@ -588,12 +588,12 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
             {sol && (
               <section className="grid gap-4 rounded-3xl border bg-card p-4 sm:p-6">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-[20px] font-semibold tracking-[-0.03em]">Como a vista vai ficar</h2>
-                  <div className="ml-auto flex rounded-full bg-muted p-1 text-[14px]" role="radiogroup" aria-label="Recorte">
-                    <button type="button" role="radio" aria-checked={mode === "ref"} onClick={() => setMode("ref")} className={cn("h-9 rounded-full px-3.5 font-medium", mode === "ref" ? "bg-foreground text-background" : "text-muted-foreground")}>
+                  <h2 className="text-[18px] font-semibold">Como a vista vai ficar</h2>
+                  <div className="ml-auto flex rounded-md bg-muted p-1 text-[14px]" role="radiogroup" aria-label="Recorte">
+                    <button type="button" role="radio" aria-checked={mode === "ref"} onClick={() => setMode("ref")} className={cn("h-9 lg:h-8 rounded-md px-3.5 font-medium", mode === "ref" ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>
                       Só o retângulo
                     </button>
-                    <button type="button" role="radio" aria-checked={mode === "parede"} onClick={useWholeWall} className={cn("h-9 rounded-full px-3.5 font-medium", mode === "parede" ? "bg-foreground text-background" : "text-muted-foreground")}>
+                    <button type="button" role="radio" aria-checked={mode === "parede"} onClick={useWholeWall} className={cn("h-9 lg:h-8 rounded-md px-3.5 font-medium", mode === "parede" ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>
                       Parede inteira
                     </button>
                   </div>
@@ -653,7 +653,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
         <section className="grid gap-4 rounded-3xl border bg-card p-5">
         <StepTitle n={2}>Informe o tamanho real</StepTitle>
         {demo && (
-          <div className="rounded-xl bg-peach px-4 py-3 text-[14.5px]">
+          <div className="rounded-xl border border-peach bg-peach/25 px-4 py-3 text-[14px]">
             <p className="font-semibold">Medidas da fachada (trena)</p>
             <p>
               Largura <b className="font-semibold">{String(demo.widthM).replace(".", ",")} m</b> · altura{" "}
@@ -701,7 +701,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
           <section className="rounded-3xl border bg-card">
             <button type="button" onClick={() => setPro((v) => !v)} aria-expanded={pro} className="flex w-full items-start gap-3 rounded-3xl p-5 text-left">
               <span className="grid flex-1 gap-1">
-                <span className="text-[17px] font-semibold tracking-[-0.025em]">Precisão profissional <span className="font-normal text-muted-foreground">(opcional)</span></span>
+                <span className="text-[15px] font-semibold">Precisão profissional <span className="font-normal text-muted-foreground">(opcional)</span></span>
                 <span className="text-[14px] leading-snug text-muted-foreground">Recomendado para laudos: confere a escala, ajusta por mínimos quadrados e corrige a lente.</span>
               </span>
               <ChevronDown className={cn("mt-0.5 size-5 shrink-0 transition-transform", pro && "rotate-180")} />
@@ -712,7 +712,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
             {/* conferências */}
             <div className="grid gap-2 border-t pt-4">
               <div className="flex items-center justify-between">
-                <span className="text-[15px] font-semibold">Medidas de conferência</span>
+                <span className="text-[14px] font-semibold">Medidas de conferência</span>
                 <Button type="button" size="sm" variant="outline" onClick={() => setTool("conferencia")}>
                   <Plus /> Adicionar
                 </Button>
@@ -738,7 +738,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
                         </b>
                       </span>
                     )}
-                    <button type="button" aria-label="Remover conferência" onClick={() => setChecks((l) => l.filter((_, k) => k !== i))} className="ml-auto grid size-10 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
+                    <button type="button" aria-label="Remover conferência" onClick={() => setChecks((l) => l.filter((_, k) => k !== i))} className="ml-auto grid size-10 lg:size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground">
                       <X className="size-4" />
                     </button>
                   </div>
@@ -749,7 +749,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
             {/* pontos de controle */}
             <div className="grid gap-2 border-t pt-4">
               <div className="flex items-center justify-between">
-                <span className="text-[15px] font-semibold">Pontos de controle extras</span>
+                <span className="text-[14px] font-semibold">Pontos de controle extras</span>
                 <Button type="button" size="sm" variant="outline" onClick={() => setTool("controle")}>
                   <Plus /> Adicionar
                 </Button>
@@ -766,7 +766,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
                       {sol.suspects.includes(4 + controls.slice(0, i).filter((x) => x.x.trim() && x.y.trim()).length) ? " · confira" : ""}
                     </span>
                   )}
-                  <button type="button" aria-label="Remover ponto" onClick={() => setControls((l) => l.filter((_, k) => k !== i))} className="ml-auto grid size-10 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
+                  <button type="button" aria-label="Remover ponto" onClick={() => setControls((l) => l.filter((_, k) => k !== i))} className="ml-auto grid size-10 lg:size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground">
                     <X className="size-4" />
                   </button>
                 </div>
@@ -776,7 +776,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
             {/* lente */}
             <div className="grid gap-2 border-t pt-4">
               <div className="flex items-center justify-between">
-                <span className="text-[15px] font-semibold">Distorção da lente</span>
+                <span className="text-[14px] font-semibold">Distorção da lente</span>
                 <Button type="button" size="sm" variant="outline" onClick={() => setTool("linha")}>
                   <Plus /> Linha reta
                 </Button>
@@ -785,7 +785,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
                 <p className="text-[14px] leading-snug text-muted-foreground">Marque 2 ou 3 arestas retas, de preferência perto das bordas da foto, para corrigir o encurvamento da lente.</p>
               ) : (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px]">
-                  <label className="flex h-10 items-center gap-2 font-medium">
+                  <label className="flex h-10 lg:h-8 items-center gap-2 font-medium">
                     <input type="checkbox" className="size-4 accent-foreground" checked={lensOn} onChange={(e) => setLensOn(e.target.checked)} /> Corrigir
                   </label>
                   {lensEst && (
@@ -796,7 +796,7 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
                   <span className="text-muted-foreground">
                     {lines.length} {lines.length === 1 ? "linha" : "linhas"}
                   </span>
-                  <button type="button" onClick={() => setLines([])} className="ml-auto inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-muted-foreground hover:bg-muted hover:text-foreground">
+                  <button type="button" onClick={() => setLines([])} className="ml-auto inline-flex h-10 lg:h-8 items-center gap-1.5 rounded-md px-3 text-muted-foreground hover:bg-muted hover:text-foreground">
                     <Trash2 className="size-4" /> Limpar
                   </button>
                 </div>
@@ -809,10 +809,10 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
 
         {/* precisão */}
         {sol && q && (
-          <div className="grid gap-2 rounded-3xl bg-sky p-5 text-[14.5px]" data-tour="precisao">
+          <div className="grid gap-2 rounded-3xl border bg-(image:--promo) p-5 text-[14px]" data-tour="precisao">
             <div className="flex items-baseline justify-between gap-2">
               <span className="font-semibold">Precisão estimada</span>
-              <span className="text-[24px] font-semibold tracking-[-0.03em] tabular-nums">{fmtPrecision(sol.precisionMm)}</span>
+              <span className="text-[24px] font-semibold tabular-nums">{fmtPrecision(sol.precisionMm)}</span>
             </div>
             <p className="flex items-center gap-1.5">
               <span className={cn("inline-block size-2 rounded-full", q.level === "excelente" ? "bg-green-500" : q.level === "boa" ? "bg-lime-400" : q.level === "regular" ? "bg-yellow-500" : "bg-red-500")} />
@@ -833,8 +833,8 @@ export function Rectifier({ siteId, orgId, elements, campaigns, defaultCampaignI
             )}
           </div>
         )}
-        {solved.err && <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-[15px] text-destructive">{solved.err}</p>}
-        {error && <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-[15px] text-destructive">{error}</p>}
+        {solved.err && <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-[14px] text-destructive">{solved.err}</p>}
+        {error && <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-[14px] text-destructive">{error}</p>}
         <div className="flex flex-wrap items-center gap-2">
           <Button type="submit" size="lg" variant="brand" className="flex-1" disabled={pending || !ready} data-tour="retificar">
             {pending && <Loader2 className="animate-spin" />}
@@ -878,7 +878,7 @@ function Loupe({ img, p, right }: { img: HTMLImageElement; p: Pt; right: boolean
     ctx.stroke();
   }, [img, p]);
   return (
-    <div className={cn("pointer-events-none absolute top-2 overflow-hidden rounded-full border-2 border-white shadow-xl", right ? "right-2" : "left-2")}>
+    <div className={cn("pointer-events-none absolute top-2 overflow-hidden rounded-md border-2 border-white shadow-xl", right ? "right-2" : "left-2")}>
       <canvas ref={ref} width={SIZE} height={SIZE} className="block" />
       <span className="absolute inset-x-0 bottom-2 text-center text-[11px] text-white tabular-nums [text-shadow:0_0_3px_black]">
         {Math.round(p[0])}, {Math.round(p[1])}

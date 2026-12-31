@@ -27,7 +27,7 @@ export function AcceptInviteForm({ token, email }: { token: string; email: strin
       </div>
       <TextField id="name" label="Seu nome completo" autoComplete="name" />
       <TextField id="password" label="Crie uma senha" type="password" autoComplete="new-password" minLength={8} />
-      {state?.error && <p role="alert" className="text-[15px] font-medium text-destructive">{state.error}</p>}
+      {state?.error && <p role="alert" className="text-[14px] font-medium text-destructive">{state.error}</p>}
       <Submit pending={pending}>Entrar na equipe</Submit>
     </form>
   );
@@ -37,14 +37,14 @@ export function ForgotForm() {
   const [state, action, pending] = useActionState(requestPasswordReset, null);
   if (state?.ok)
     return (
-      <p role="status" className="flex gap-3 rounded-2xl bg-mint p-5 text-[16px] leading-relaxed">
+      <p role="status" className="flex gap-3 rounded-2xl bg-mint p-5 text-[14px] leading-relaxed">
         <MailCheck className="mt-0.5 size-5 shrink-0" /> {state.ok}
       </p>
     );
   return (
     <form action={action} className="grid gap-4">
       <TextField id="email" label="E-mail da sua conta" type="email" autoComplete="email" />
-      {state?.error && <p role="alert" className="text-[15px] font-medium text-destructive">{state.error}</p>}
+      {state?.error && <p role="alert" className="text-[14px] font-medium text-destructive">{state.error}</p>}
       <Submit pending={pending}>Enviar link</Submit>
     </form>
   );
@@ -56,7 +56,7 @@ export function ResetForm({ token }: { token: string }) {
     <form action={action} className="grid gap-4">
       <TextField id="password" label="Nova senha" type="password" autoComplete="new-password" minLength={8} />
       <TextField id="confirm" label="Repita a nova senha" type="password" autoComplete="new-password" minLength={8} />
-      {state?.error && <p role="alert" className="text-[15px] font-medium text-destructive">{state.error}</p>}
+      {state?.error && <p role="alert" className="text-[14px] font-medium text-destructive">{state.error}</p>}
       <Submit pending={pending}>Salvar e entrar</Submit>
     </form>
   );

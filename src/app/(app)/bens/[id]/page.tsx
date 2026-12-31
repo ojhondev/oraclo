@@ -4,6 +4,7 @@ import { getSite, getSiteDetail } from "@/lib/sites";
 import { loadDiagnosis } from "@/lib/diagnosis";
 import { listSiteDrawings } from "@/lib/cad/queries";
 import { getLaudoDraft } from "@/lib/laudo-draft";
+import { getShare } from "@/lib/report-share";
 import { laudoDefaults, resolveLaudo } from "@/lib/laudo-text";
 import { db, schema } from "@/lib/db";
 import { and, eq, inArray } from "drizzle-orm";
@@ -54,9 +55,10 @@ export default async function SitePage({ params, searchParams }: PageProps<"/ben
       : new Set<string | null>();
   const vistoriaId = dx.campaign?.id ?? null;
   // jornada: precisa saber se já há laudo começado e desenhos técnicos (RayCAD) do projeto
-  const [siteDrawings, laudoDraft] = await Promise.all([
+  const [siteDrawings, laudoDraft, share] = await Promise.all([
     listSiteDrawings(user.orgId, site.id),
     tab === "resumo" ? getLaudoDraft(site.id, vistoriaId) : Promise.resolve(null),
+    tab === "laudo" ? getShare(site.id, vistoriaId) : Promise.resolve(null),
   ]);
 
   return (
@@ -69,6 +71,7 @@ export default async function SitePage({ params, searchParams }: PageProps<"/ben
       outputs={outputs}
       dx={dx}
       laudo={laudo}
+      share={share}
       optimizing={optimizing}
       siteDrawings={siteDrawings}
       hasLaudoDraft={!!laudoDraft}

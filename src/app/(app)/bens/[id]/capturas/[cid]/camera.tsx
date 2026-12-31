@@ -108,15 +108,15 @@ export function GuidedCamera({
       <div className={cn("pointer-events-none absolute inset-0 bg-white transition-opacity duration-100", flash ? "opacity-70" : "opacity-0")} />
 
       {/* topo */}
-      <div className="relative z-10 flex items-start gap-3 bg-[#142127] p-4 pt-[max(1rem,env(safe-area-inset-top))]">
-        <button onClick={onClose} aria-label="Fechar câmera" className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-[#142127]">
+      <div className="relative z-10 flex items-start gap-3 bg-[#201515] p-4 pt-[max(1rem,env(safe-area-inset-top))]">
+        <button onClick={onClose} aria-label="Fechar câmera" className="grid size-12 shrink-0 place-items-center rounded-md bg-white text-[#201515]">
           <X className="size-6" />
         </button>
-        <p className="min-w-0 flex-1 text-[16px] leading-snug font-medium">{HINT}</p>
+        <p className="min-w-0 flex-1 text-[14px] leading-snug font-medium">{HINT}</p>
       </div>
 
       {error && (
-        <div className="relative z-10 m-4 rounded-2xl bg-white p-5 text-[16px] text-[#142127]">
+        <div className="relative z-10 m-4 rounded-2xl bg-white p-5 text-[14px] text-[#201515]">
           {error}
         </div>
       )}
@@ -126,20 +126,20 @@ export function GuidedCamera({
       {/* indicador de nitidez */}
       {ready && (
         <div className="relative z-10 flex justify-center pb-3">
-          <span className={cn("rounded-full px-4 py-2 text-[15px] font-semibold", liveBlurry ? "bg-white text-[#142127]" : "bg-[#142127] text-white")}>
+          <span className={cn("rounded-md px-4 py-2 text-[14px] font-semibold", liveBlurry ? "bg-white text-[#201515]" : "bg-[#201515] text-white")}>
             {liveBlurry ? "Imagem tremida ou desfocada: segure firme" : "Nítida"}
           </span>
         </div>
       )}
 
       {/* base */}
-      <div className="relative z-10 flex items-center justify-between gap-4 bg-[#142127] px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      <div className="relative z-10 flex items-center justify-between gap-4 bg-[#201515] px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <div className="relative size-16 overflow-hidden rounded-2xl bg-white/15">
           {last && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={last.url} alt="Última foto" className="size-full object-cover" />
           )}
-          {last?.blurry && <span className="absolute inset-x-0 bottom-0 bg-white text-center text-[13px] font-semibold text-[#142127]">tremida</span>}
+          {last?.blurry && <span className="absolute inset-x-0 bottom-0 bg-white text-center text-[13px] font-semibold text-[#201515]">tremida</span>}
         </div>
         <button
           onClick={shoot}
@@ -150,7 +150,7 @@ export function GuidedCamera({
           <span className="size-[66px] rounded-full bg-brand" />
         </button>
         <div className="grid w-16 justify-items-center text-center leading-tight">
-          <span className="text-[26px] font-semibold tabular-nums">{total}</span>
+          <span className="text-[20px] font-semibold tabular-nums">{total}</span>
           <span className="text-[14px]">fotos</span>
           {pending > 0 && (
             <span className="mt-1 flex items-center gap-1 text-[14px]">

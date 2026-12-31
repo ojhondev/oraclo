@@ -10,7 +10,7 @@ type Invite = { orgName: string; email: string; role: keyof typeof roles };
 export function InviteExpired() {
   return (
     <AuthShell eyebrow="Convite" title="Este convite não vale mais" description="O link expirou, já foi usado ou foi cancelado. Peça um novo convite ao administrador da equipe." footer={<Link href="/login" className="font-medium text-foreground underline underline-offset-4">Ir para o login</Link>}>
-      <p className="text-[15px] text-muted-foreground">Cada convite vale por 7 dias e só pode ser usado uma vez.</p>
+      <p className="text-[14px] text-muted-foreground">Cada convite vale por 7 dias e só pode ser usado uma vez.</p>
     </AuthShell>
   );
 }

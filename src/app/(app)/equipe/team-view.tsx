@@ -22,8 +22,8 @@ export function TeamView({ me, isAdmin, members, invites, org, emailOn }: {
         {isAdmin && (
           <section className="grid gap-3 rounded-3xl border bg-card p-5 sm:p-7">
             <div>
-              <h2 className="text-[20px] font-semibold tracking-[-0.03em]">Convidar pessoa</h2>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">
+              <h2 className="text-[18px] font-semibold">Convidar pessoa</h2>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">
                 A pessoa recebe um link para criar a senha e entra direto nesta organização.
                 {!emailOn && " O envio de e-mail ainda não está configurado: o link aparece aqui para você copiar e mandar (WhatsApp, por exemplo)."}
               </p>
@@ -39,7 +39,7 @@ export function TeamView({ me, isAdmin, members, invites, org, emailOn }: {
         )}
 
         <section className="overflow-hidden rounded-3xl border bg-card">
-          <h2 className="border-b px-5 py-5 text-[20px] font-semibold tracking-[-0.03em] sm:px-7">Membros ({members.filter((m) => m.active).length})</h2>
+          <h2 className="border-b px-5 py-5 text-[18px] font-semibold sm:px-7">Membros ({members.filter((m) => m.active).length})</h2>
           <ul className="divide-y">
             {members.map((m) => (
               <MemberRow key={m.id} member={m} isMe={m.id === me.id} canManage={isAdmin} />
@@ -63,7 +63,7 @@ export function TeamView({ me, isAdmin, members, invites, org, emailOn }: {
 
         {isAdmin && invites.length > 0 && (
           <section className="overflow-hidden rounded-3xl border bg-card">
-            <h2 className="border-b px-5 py-5 text-[20px] font-semibold tracking-[-0.03em] sm:px-7">Convites pendentes ({invites.length})</h2>
+            <h2 className="border-b px-5 py-5 text-[18px] font-semibold sm:px-7">Convites pendentes ({invites.length})</h2>
             <ul className="divide-y">
               {invites.map((i) => (
                 <InviteRow key={i.id} invite={{ id: i.id, email: i.email, role: i.role, daysLeft: daysUntil(i.expiresAt) }} />

@@ -38,11 +38,11 @@ export function ModelsView({ rows }: { rows: Awaited<ReturnType<typeof listAllMo
               const cloud = ["las", "laz", "ply", "xyz", "pts"].includes(m.format.toLowerCase());
               return (
                 <li key={m.id} className="min-w-0">
-                  <Link href={`/bens/${m.siteId}/modelos/${m.id}`} className="group flex h-full items-center gap-4 rounded-2xl border bg-card p-4 transition-colors hover:border-foreground">
-                    <span className={`grid size-14 shrink-0 place-items-center rounded-xl ${cloud ? "bg-peri" : "bg-lilac"}`}>{cloud ? <Orbit className="size-6" /> : <Box className="size-6" />}</span>
+                  <Link href={`/bens/${m.siteId}/modelos/${m.id}`} className="group flex h-full items-center gap-4 rounded-2xl border bg-card p-4 transition-colors hover:border-primary-line">
+                    <span className={`grid size-10 shrink-0 place-items-center rounded-xl border bg-background text-brand`}>{cloud ? <Orbit className="size-6" /> : <Box className="size-6" />}</span>
                     <span className="grid min-w-0 flex-1 gap-1">
-                      <span className="truncate text-[17px] leading-tight font-semibold tracking-[-0.025em]">{m.name}</span>
-                      <span className="truncate text-[14.5px] text-muted-foreground">{m.siteName}</span>
+                      <span className="truncate text-[15px] leading-tight font-semibold">{m.name}</span>
+                      <span className="truncate text-[14px] text-muted-foreground">{m.siteName}</span>
                       <span className="text-[14px] text-muted-foreground">
                         {m.format.toUpperCase()} · {fmtBytes(m.bytes)} · {scale ? "escala calibrada" : "sem calibração"} · {fmtDate(m.createdAt)}
                       </span>

@@ -96,7 +96,7 @@ export function ProjectItem({
       setConfirmDelete(false);
     });
 
-  const item = "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[15px] hover:bg-muted disabled:opacity-40";
+  const item = "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-[14px] hover:bg-muted disabled:opacity-40";
 
   if (renaming) {
     return (
@@ -113,7 +113,7 @@ export function ProjectItem({
           }
         }}
         aria-label="Novo nome do projeto"
-        className="h-8 w-full rounded-md border border-ring bg-background px-2 text-[15px] text-foreground outline-none"
+        className="h-8 w-full rounded-md border border-ring bg-background px-2 text-[14px] text-foreground outline-none"
       />
     );
   }
@@ -144,7 +144,7 @@ export function ProjectItem({
             }}
             draggable={false}
             className={cn(
-              "min-w-0 flex-1 touch-manipulation truncate rounded-lg py-1.5 pr-8 pl-2 text-[15px] text-sidebar-foreground/85 select-none hover:bg-sidebar-accent hover:text-sidebar-foreground [-webkit-touch-callout:none]",
+              "min-w-0 flex-1 touch-manipulation truncate rounded-md py-2 pr-8 pl-2 text-[14px] lg:py-1 text-sidebar-foreground/85 select-none hover:bg-sidebar-accent hover:text-sidebar-foreground [-webkit-touch-callout:none]",
               active && "text-sidebar-foreground",
             )}
           >
@@ -156,7 +156,7 @@ export function ProjectItem({
             aria-label={`Ações de ${site.name}`}
             onClick={() => setOpen((o) => !o)}
             className={cn(
-              "absolute right-1 grid size-7 place-items-center rounded-full text-sidebar-foreground/75 hover:bg-sidebar-foreground/15 hover:text-sidebar-foreground",
+              "absolute right-1 grid size-7 place-items-center rounded-md text-sidebar-foreground/75 hover:bg-sidebar-foreground/15 hover:text-sidebar-foreground",
               open ? "opacity-100" : "opacity-0 group-hover/item:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-60",
             )}
           >

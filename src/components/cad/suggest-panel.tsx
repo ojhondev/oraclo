@@ -16,8 +16,8 @@ export function SuggestPanel({ hasImage, busy, total, selected, onSearch, onAcce
   onReject: (scope: "sel" | "todas") => void;
 }) {
   return (
-    <section className="grid gap-2 border-b p-4 text-[14.5px]">
-      <p className="flex items-center gap-1.5 text-[15px] font-semibold tracking-[-0.02em]">
+    <section className="grid gap-2 border-b p-4 text-[14px]">
+      <p className="flex items-center gap-1.5 text-[14px] font-semibold">
         <Sparkles className="size-4 text-brand-ink" /> IA assistente
       </p>
       {!hasImage ? (
@@ -30,7 +30,7 @@ export function SuggestPanel({ hasImage, busy, total, selected, onSearch, onAcce
           <button
             onClick={onSearch}
             disabled={!!busy}
-            className="flex h-11 items-center justify-center gap-2 rounded-full bg-foreground font-semibold text-[14.5px] text-background hover:opacity-90 disabled:opacity-60"
+            className="flex h-10 lg:h-8 items-center justify-center gap-2 rounded-md bg-primary font-semibold text-[14px] text-primary-foreground hover:opacity-90 disabled:opacity-60"
           >
             {busy ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
             {busy ?? "Procurar parecidas na foto"}
@@ -38,13 +38,13 @@ export function SuggestPanel({ hasImage, busy, total, selected, onSearch, onAcce
         </>
       )}
       {selected > 0 && (
-        <div className="grid gap-2.5 rounded-2xl bg-peach p-3.5">
+        <div className="grid gap-2.5 rounded-2xl border border-peach bg-peach/25 p-3.5">
           <span className="text-[13px]">{selected === 1 ? "Sugestão da IA selecionada" : `${selected} sugestões selecionadas`}</span>
           <div className="grid grid-cols-2 gap-1.5">
-            <button onClick={() => onAccept("sel")} className="flex h-10 items-center justify-center gap-1 rounded-full bg-foreground font-semibold text-[13px] text-background">
+            <button onClick={() => onAccept("sel")} className="flex h-10 lg:h-8 items-center justify-center gap-1 rounded-md bg-primary font-semibold text-[13px] text-primary-foreground">
               <Check className="size-3.5" /> Aceitar
             </button>
-            <button onClick={() => onReject("sel")} className="flex h-10 items-center justify-center gap-1 rounded-full border border-input bg-background font-medium text-[13px] hover:bg-muted">
+            <button onClick={() => onReject("sel")} className="flex h-10 lg:h-8 items-center justify-center gap-1 rounded-md border border-input bg-background font-medium text-[13px] hover:bg-muted">
               <X className="size-3.5" /> Recusar
             </button>
           </div>
@@ -56,10 +56,10 @@ export function SuggestPanel({ hasImage, busy, total, selected, onSearch, onAcce
             {total} {total === 1 ? "sugestão" : "sugestões"} em laranja tracejado. Clique numa para revisar só ela, ou:
           </span>
           <div className="grid grid-cols-2 gap-1.5">
-            <button onClick={() => onAccept("todas")} className="h-10 rounded-full border border-input bg-background font-medium text-[13px] hover:bg-muted">
+            <button onClick={() => onAccept("todas")} className="h-10 rounded-md border border-input bg-background font-medium text-[13px] hover:bg-muted">
               Aceitar todas
             </button>
-            <button onClick={() => onReject("todas")} className="h-10 rounded-full border border-input font-medium text-[13px] text-destructive hover:bg-muted">
+            <button onClick={() => onReject("todas")} className="h-10 rounded-md border border-input font-medium text-[13px] text-destructive hover:bg-muted">
               Recusar todas
             </button>
           </div>

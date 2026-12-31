@@ -95,25 +95,25 @@ export function UploadForm({ siteId, orgId, elements, campaigns, defaultCampaign
   return (
     <form action={submit} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-8">
       <label
-        className="grid min-h-[340px] cursor-pointer place-content-center place-items-center gap-3 rounded-3xl border-2 border-dashed border-input px-6 py-14 text-center transition-colors focus-within:border-foreground hover:border-foreground"
+        className="grid min-h-[340px] cursor-pointer place-content-center place-items-center gap-3 rounded-3xl border-2 border-dashed border-input px-6 py-14 text-center transition-colors focus-within:border-ring hover:border-primary-line"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
           e.preventDefault();
           pick(e.dataTransfer.files[0]);
         }}
       >
-        <span className="grid size-16 place-items-center rounded-full bg-peach">
+        <span className="grid size-10 place-items-center rounded-xl border bg-background text-brand">
           <ImageUp className="size-7" />
         </span>
         {file && size ? (
-          <span className="text-[16px]">
+          <span className="text-[14px]">
             <b className="font-semibold">{file.name}</b>
             <span className="text-muted-foreground"> · {size.width} × {size.height} px · {fmtBytes(file.size)}</span>
           </span>
         ) : (
           <>
-            <span className="h-display text-[30px]">{kind === "planta" ? "Escolha a planta" : "Escolha a imagem"}</span>
-            <span className="max-w-xl text-[15.5px] leading-relaxed text-muted-foreground">
+            <span className="h-display text-[24px]">{kind === "planta" ? "Escolha a planta" : "Escolha a imagem"}</span>
+            <span className="max-w-xl text-[14px] leading-relaxed text-muted-foreground">
               {kind === "planta"
                 ? "Ou arraste para cá. JPG ou PNG, até 200 MB. Planta baixa, corte ou elevação exportada do CAD ou escaneada."
                 : "Ou arraste para cá. JPG ou PNG, até 200 MB. Imagem já sem perspectiva (ortofoto de drone, software de fotogrametria, laser)."}
@@ -149,7 +149,7 @@ export function UploadForm({ siteId, orgId, elements, campaigns, defaultCampaign
         </Field>
       </section>
 
-      {error && <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-[15px] text-destructive">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-[14px] text-destructive">{error}</p>}
       <div className="flex flex-wrap items-center gap-2">
         <Button type="submit" size="lg" variant="brand" className="flex-1" disabled={pending || !file}>
           {pending && <Loader2 className="animate-spin" />}

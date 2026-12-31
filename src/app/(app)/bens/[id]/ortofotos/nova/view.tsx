@@ -6,9 +6,9 @@ import { UploadForm } from "./upload-form";
 import { Rectifier, type RectifierDemo } from "./rectifier";
 
 export const TIPOS = [
-  { id: "fachada", label: "Foto da fachada", hint: "Uma foto comum vira imagem reta e em escala: 4 cantos e 2 medidas.", icon: ScanLine, tint: "bg-peach" },
-  { id: "planta", label: "Planta baixa", hint: "Planta, corte ou elevação em imagem. A escala sai de uma cota.", icon: MapIcon, tint: "bg-sky" },
-  { id: "imagem", label: "Imagem em escala", hint: "Ortofoto pronta de drone, fotogrametria ou laser.", icon: ImageIcon, tint: "bg-mint" },
+  { id: "fachada", label: "Foto da fachada", hint: "Uma foto comum vira imagem reta e em escala: 4 cantos e 2 medidas.", icon: ScanLine, tint: "border bg-background text-brand" },
+  { id: "planta", label: "Planta baixa", hint: "Planta, corte ou elevação em imagem. A escala sai de uma cota.", icon: MapIcon, tint: "border bg-background text-brand" },
+  { id: "imagem", label: "Imagem em escala", hint: "Ortofoto pronta de drone, fotogrametria ou laser.", icon: ImageIcon, tint: "border bg-background text-brand" },
 ] as const;
 type Opt = { id: string; name: string };
 
@@ -40,15 +40,15 @@ export function NovaVistaView({ site, orgId, tipo, vistoria, elements, campaigns
               href={`/bens/${site.id}/ortofotos/nova?tipo=${t.id}${qs}`}
               className={cn(
                 "flex flex-col items-center gap-2 rounded-2xl border px-2 py-3 text-center transition-colors md:flex-row md:items-start md:gap-4 md:p-5 md:text-left",
-                t.id === tipo ? "border-foreground ring-1 ring-foreground" : "hover:border-foreground",
+                t.id === tipo ? "border-primary-line bg-primary-soft" : "hover:border-primary-line",
               )}
             >
-              <span className={cn("grid size-11 shrink-0 place-items-center rounded-full", t.tint)}>
+              <span className={cn("grid size-11 shrink-0 place-items-center rounded-md", t.tint)}>
                 <t.icon className="size-5" />
               </span>
               <span>
-                <span className="block text-[14.5px] leading-tight font-semibold tracking-[-0.02em] md:text-[17px]">{t.label}</span>
-                <span className="mt-0.5 hidden text-[14.5px] leading-snug text-muted-foreground md:block">{t.hint}</span>
+                <span className="block text-[14px] leading-tight font-semibold md:text-[15px]">{t.label}</span>
+                <span className="mt-0.5 hidden text-[14px] leading-snug text-muted-foreground md:block">{t.hint}</span>
               </span>
             </Link>
           ))}

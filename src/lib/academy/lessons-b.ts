@@ -146,7 +146,7 @@ export const LESSONS_B: AcademyLesson[] = [
     blocks: [
       { p: "Em **Danos e preços**, cada tipo de dano tem um **tratamento** e um **preço unitário**. O orçamento é sempre a quantidade medida × esse preço." },
       { img: { src: "precos", alt: "Biblioteca de danos e preços", marks: ["Os tipos agrupados por categoria", "Tratamento", "Preço unitário e unidade", "Valor sugerido: ajuste para a sua realidade"] } },
-      { steps: ["Abra **Danos e preços** na barra lateral.", "Encontre o tipo de dano na sua categoria (1).", "Edite o **tratamento** (2): é o texto que sai no orçamento do laudo.", "Edite o **preço** e confira a unidade (3): m² para áreas, metro para linhas, unidade para pontos.", "Os valores com a marca **sugerido** (4) são só ponto de partida."] },
+      { steps: ["Abra **Danos e preços** no menu lateral.", "Encontre o tipo de dano na sua categoria (1).", "Edite o **tratamento** (2): é o texto que sai no orçamento do laudo.", "Edite o **preço** e confira a unidade (3): m² para áreas, metro para linhas, unidade para pontos.", "Os valores com a marca **sugerido** (4) são só ponto de partida."] },
       { warn: "A tabela vale para todos os projetos do escritório. Mudar um preço atualiza os orçamentos de todos eles." },
       { tip: "Os valores sugeridos não são tabela oficial (como SINAPI). Revise-os antes de mandar um orçamento a um cliente." },
     ],

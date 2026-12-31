@@ -17,7 +17,7 @@ export function LibraryView({ types, prices, canEdit }: { types: (typeof schema.
       <PageBody className="gap-4 lg:columns-2 2xl:columns-3">
         {categories.map((cat) => (
           <section key={cat} className="mb-4 break-inside-avoid rounded-3xl border bg-card">
-            <h2 className="px-5 pt-5 pb-2 text-[21px] font-semibold tracking-[-0.03em]">{cat}</h2>
+            <h2 className="px-5 pt-5 pb-2 text-[18px] font-semibold">{cat}</h2>
             <ul className="divide-y">
               {types
                 .filter((x) => x.category === cat)
@@ -29,11 +29,11 @@ export function LibraryView({ types, prices, canEdit }: { types: (typeof schema.
                       aria-hidden
                     />
                     <div className="grid min-w-0 flex-1 gap-0.5">
-                      <span className="flex flex-wrap items-center gap-2 text-[16px] font-semibold tracking-[-0.02em]">
+                      <span className="flex flex-wrap items-center gap-2 text-[14px] font-semibold">
                         {x.name}
-                        <code className="rounded bg-muted px-1.5 text-[12.5px] font-normal text-muted-foreground">{x.code}</code>
+                        <code className="rounded bg-muted px-1.5 text-[12px] font-normal text-muted-foreground">{x.code}</code>
                       </span>
-                      {x.description && <span className="text-[14.5px] text-muted-foreground">{x.description}</span>}
+                      {x.description && <span className="text-[14px] text-muted-foreground">{x.description}</span>}
                       <PriceRow typeId={x.id} price={prices[x.id]!} canEdit={canEdit} />
                     </div>
                     <Badge variant="outline" className="shrink-0">{geometryKinds[x.geometry]}</Badge>

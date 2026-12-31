@@ -1,10 +1,5 @@
 import { cn } from "@/lib/utils";
-import { HubMark, HubWordmark } from "@/components/hub/brand";
-
-/** Símbolo oficial, com cores próprias (mais largo que alto). */
-export function BrandMark({ className, onDark }: { className?: string; /** Símbolo sobre fundo escuro. */ onDark?: boolean }) {
-  return <HubMark className={className} onDark={onDark} />;
-}
+import { HubLogo, HubMark } from "@/components/hub/brand";
 
 /** Símbolo em superfície que muda com o tema: a versão certa aparece no claro e no escuro. */
 export function BrandMarkAuto({ className }: { className?: string }) {
@@ -16,7 +11,7 @@ export function BrandMarkAuto({ className }: { className?: string }) {
   );
 }
 
-/** Nome da marca em texto. */
+/** Logo completa da área logada; o nome fica branco no tema escuro. A altura vem de className. */
 export function BrandLogo({ className }: { className?: string }) {
-  return <HubWordmark className={cn("text-[24px]", className)} />;
+  return <HubLogo className={cn("h-5 dark:text-white", className)} />;
 }

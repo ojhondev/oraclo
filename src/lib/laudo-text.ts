@@ -134,3 +134,16 @@ export function paragraphs(t: string) {
 
 /** Chave do rascunho: o laudo de uma vistoria ou o de todas ("all"). */
 export const campaignKey = (campaignId: string | null | undefined) => (campaignId ? campaignId : "all");
+
+/** Rastreabilidade da IA (automática, não editável): quanto veio dela e que tudo foi validado. Nulo se não houve IA. */
+export function aiStatement(damages: { source?: "manual" | "ia_contorno" | "ia_deteccao" | null; aiDetector?: string | null }[]) {
+  const n = { manual: 0, ia_contorno: 0, ia_deteccao: 0 };
+  for (const d of damages) n[d.source ?? "manual"]++;
+  if (!n.ia_contorno && !n.ia_deteccao) return null;
+  const parts = [
+    n.ia_deteccao > 0 && `${n.ia_deteccao} ${n.ia_deteccao === 1 ? "foi sugerido" : "foram sugeridos"} pela detecção automática`,
+    n.ia_contorno > 0 && `${n.ia_contorno} ${n.ia_contorno === 1 ? "foi contornado" : "foram contornados"} com apoio da IA`,
+  ].filter(Boolean);
+  const engines = [...new Set(damages.map((d) => d.aiDetector).filter(Boolean))].join(", ");
+  return `Uso de inteligência artificial: dos ${damages.length} danos deste laudo, ${parts.join(" e ")}${engines ? ` (motor de detecção ${engines}, visão computacional executada localmente)` : ""}. Cada sugestão foi revisada individualmente e validada pelo profissional responsável, que pode ter corrigido a classe e o contorno. A IA mapeia apenas o que é visível na imagem e não substitui ensaios, prospecções nem análise estrutural.`;
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AppSidebar, MobileBar, MobileTabBar } from "@/components/app-nav";
+import { AppShell } from "@/components/app-nav";
 import { HelpCenter } from "@/components/help";
 import { PageBody, PageHeader } from "@/components/page-header";
 import { UpdatesBanner } from "@/components/updates-banner";
@@ -34,8 +34,9 @@ import { ResetExpired, ResetPassword } from "../../redefinir-senha/[token]/view"
 import { DEMO } from "@/lib/demo";
 import { GLOSSARY, LESSONS, findLesson } from "@/lib/academy";
 import { ConfirmButton } from "@/components/confirm-button";
-import { CameraExemplo, DemonstracaoExemplo, DesenhoExemplo, ImportarComArquivo, ModeloExemplo, PranchasExemplo, TourExemplo } from "../telas-cliente";
+import { CameraExemplo, DemonstracaoExemplo, DesenhoExemplo, ImportarComArquivo, ModeloExemplo, PranchasExemplo, RelatorioExemplo, TourExemplo } from "../telas-cliente";
 import * as d from "../dados";
+import { ReportUnavailable } from "@/components/report/unavailable";
 import { NoServer } from "../sem-servidor";
 
 export const metadata: Metadata = { title: "Prévia", robots: { index: false } };
@@ -45,7 +46,7 @@ export const metadata: Metadata = { title: "Prévia", robots: { index: false } }
  * /previa, /previa/bens/novo, /previa/projeto?aba=…, /previa/projeto-vazio, /previa/bens/exemplo/ortofotos/fachada, /previa/comparar, /previa/desenho…
  * Fase 2: /previa/nova-vista?tipo=…&foto=1, /previa/importar?arquivo=1, /previa/editar, /previa/captura?estado=inicial|gravado|gerando|pronto|falhou|laser|laser-vazio,
  * /previa/camera?tipo=video|foto, /previa/bens/exemplo/modelos/fachada?escala=0&pesado=1, /previa/laboratorio, /previa/laboratorio/vista, /previa/aula?id=…, /previa/glossario,
- * /previa/convite?estado=…, /previa/redefinir?estado=…, /previa/esqueci, /previa/pranchas, /previa/tour, /previa/demonstracao?missao=0…
+ * /previa/relatorio?precos=1&estado=vencido, /previa/projeto?aba=laudo&link=1, /previa/convite?estado=…, /previa/redefinir?estado=…, /previa/esqueci, /previa/pranchas, /previa/tour, /previa/demonstracao?missao=0…
  * ?vazio=1 mostra a tela sem dados, ?menu=0 a barra recolhida, ?aviso=1 a faixa de novidade.
  */
 export default async function PreviewPage({ params, searchParams }: { params: Promise<{ tela?: string[] }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -69,6 +70,8 @@ export default async function PreviewPage({ params, searchParams }: { params: Pr
     convite: () => (sp.estado === "expirado" ? <InviteExpired /> : sp.estado === "outra-conta" ? <InviteWrongAccount inv={convite} email={d.user.email} token="exemplo" /> : <InviteWelcome inv={convite} token="exemplo" />),
     redefinir: () => (sp.estado === "expirado" ? <ResetExpired /> : <ResetPassword r={d.user} token="exemplo" />),
     esqueci: () => <ForgotPage />,
+    // laudo interativo do cliente: ?precos=1 com valores, ?estado=vencido
+    relatorio: () => (sp.estado === "vencido" ? <ReportUnavailable /> : <RelatorioExemplo data={d.relatorio(sp.precos === "1")} />),
     camera: () => (
       <main>
         <CameraExemplo tipo={sp.tipo === "foto" ? "foto" : "video"} />
@@ -135,7 +138,7 @@ export default async function PreviewPage({ params, searchParams }: { params: Pr
     ),
     tour: () => (
       <>
-        <HomeView orgName={d.user.orgName} sites={d.home} maps={d.maps} canEdit autoFocus={false} />
+        <HomeView sites={d.home} maps={d.maps} canEdit autoFocus={false} />
         <TourExemplo />
       </>
     ),
@@ -148,7 +151,7 @@ export default async function PreviewPage({ params, searchParams }: { params: Pr
         </>
       );
     },
-    "": () => <HomeView orgName={d.user.orgName} sites={vazio ? [] : d.home} maps={vazio ? [] : d.maps} canEdit autoFocus={false} />,
+    "": () => <HomeView sites={vazio ? [] : d.home} maps={vazio ? [] : d.maps} canEdit autoFocus={false} />,
     "bens/novo": () => (
       <>
         <PageHeader title="Novo projeto" crumbs={[{ href: "/", label: "Projetos" }, { label: "Novo projeto" }]} description="Diga qual é o imóvel. Só o nome é obrigatório: o resto você completa quando quiser." />
@@ -160,7 +163,7 @@ export default async function PreviewPage({ params, searchParams }: { params: Pr
     projeto: () => {
       const { laudo, ...p } = d.project(vazio);
       const tab = parseTab(sp.aba);
-      return <ProjectView {...p} tab={tab} laudo={tab === "laudo" ? laudo() : null} />;
+      return <ProjectView {...p} tab={tab} laudo={tab === "laudo" ? laudo() : null} share={d.share(sp.link === "1")} />;
     },
     capturar: () => <CaptureView sites={vazio ? [] : d.sites} />,
     mapas: () => <MapsView rows={vazio ? [] : d.maps} />,
@@ -190,16 +193,12 @@ export default async function PreviewPage({ params, searchParams }: { params: Pr
   const tela_ = telas[tela];
   if (!tela_) notFound();
   return (
-    <div className="flex min-h-svh">
+    <>
       <NoServer />
-      <AppSidebar user={d.user} recent={d.recent} initialCollapsed={sp.menu === "0"} />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <MobileBar />
-        {sp.aviso === "1" && <UpdatesBanner slug={latestPost.slug} text={latestPost.banner} />}
-        <main className="flex min-w-0 flex-1 flex-col">{tela_()}</main>
-        <MobileTabBar user={d.user} recent={d.recent} />
-      </div>
+      <AppShell user={d.user} recent={d.recent} initialPinned={sp.menu === "1"} banner={sp.aviso === "1" && <UpdatesBanner slug={latestPost.slug} text={latestPost.banner} />}>
+        {tela_()}
+      </AppShell>
       <HelpCenter />
-    </div>
+    </>
   );
 }

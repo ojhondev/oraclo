@@ -26,8 +26,8 @@ export function LayersPanel({ doc, onLayer, onCurrent, onAdd, onRemove }: {
   return (
     <section className="border-b">
       <div className="flex items-center justify-between px-4 pt-4 pb-2">
-        <p className="text-[15px] font-semibold tracking-[-0.02em]">Camadas</p>
-        <button onClick={onAdd} className="grid size-9 place-items-center rounded-full hover:bg-muted" title="Nova camada">
+        <p className="text-[14px] font-semibold">Camadas</p>
+        <button onClick={onAdd} className="grid size-9 lg:size-8 place-items-center rounded-md hover:bg-muted" title="Nova camada">
           <Plus className="size-4" />
         </button>
       </div>
@@ -37,13 +37,13 @@ export function LayersPanel({ doc, onLayer, onCurrent, onAdd, onRemove }: {
           const current = doc.current === l.id;
           return (
             <li key={l.id} className={cn("group px-4", current && "bg-muted")}>
-              <div className="flex h-11 items-center gap-1" onClick={() => onCurrent(l.id)}>
+              <div className="flex h-10 lg:h-8 items-center gap-1" onClick={() => onCurrent(l.id)}>
                 <input
                   type="color"
                   value={l.color}
                   onClick={(e) => e.stopPropagation()}
                   onChange={(e) => onLayer(l.id, { color: e.target.value })}
-                  className="mr-1.5 size-5 shrink-0 cursor-pointer rounded-full border-0 bg-transparent p-0"
+                  className="mr-1.5 size-5 shrink-0 cursor-pointer rounded-md border-0 bg-transparent p-0"
                   title="Cor da camada"
                 />
                 {editing === l.id ? (
@@ -59,19 +59,19 @@ export function LayersPanel({ doc, onLayer, onCurrent, onAdd, onRemove }: {
                       if (e.target.value.trim()) onLayer(l.id, { name: e.target.value.trim() });
                       setEditing(null);
                     }}
-                    className="h-9 min-w-0 flex-1 rounded-lg border border-input bg-background px-1 text-[14.5px]"
+                    className="h-9 lg:h-8 min-w-0 flex-1 rounded-lg border border-input bg-background px-1 text-[14px]"
                   />
                 ) : (
-                  <span className="min-w-0 flex-1 truncate text-[14.5px]" onDoubleClick={() => setEditing(l.id)} title="Duplo clique renomeia; clique torna atual">
+                  <span className="min-w-0 flex-1 truncate text-[14px]" onDoubleClick={() => setEditing(l.id)} title="Duplo clique renomeia; clique torna atual">
                     {l.name}
                     <span className="ml-1 text-[13px] text-muted-foreground">{counts.get(l.id) ?? 0}</span>
                   </span>
                 )}
-                {current && <span className="rounded-full bg-foreground px-2 py-0.5 text-[12px] font-semibold text-background">atual</span>}
-                <button onClick={(e) => (e.stopPropagation(), onLayer(l.id, { visible: !l.visible }))} className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-muted" title={l.visible ? "Esconder" : "Mostrar"}>
+                {current && <span className="rounded-md bg-primary px-2 py-0.5 text-[12px] font-semibold text-primary-foreground">atual</span>}
+                <button onClick={(e) => (e.stopPropagation(), onLayer(l.id, { visible: !l.visible }))} className="grid size-9 lg:size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted" title={l.visible ? "Esconder" : "Mostrar"}>
                   {l.visible ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
                 </button>
-                <button onClick={(e) => (e.stopPropagation(), onLayer(l.id, { locked: !l.locked }))} className={cn("grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-muted", l.locked && "text-brand-ink")} title={l.locked ? "Destravar" : "Travar"}>
+                <button onClick={(e) => (e.stopPropagation(), onLayer(l.id, { locked: !l.locked }))} className={cn("grid size-9 lg:size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted", l.locked && "text-brand-ink")} title={l.locked ? "Destravar" : "Travar"}>
                   {l.locked ? <Lock className="size-4" /> : <LockOpen className="size-4" />}
                 </button>
                 <button
@@ -80,7 +80,7 @@ export function LayersPanel({ doc, onLayer, onCurrent, onAdd, onRemove }: {
                     const n = counts.get(l.id) ?? 0;
                     if (!n || window.confirm(`Apagar a camada "${l.name}" e os ${n} objetos dela?`)) onRemove(l.id);
                   }}
-                  className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-muted lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
+                  className="grid size-9 lg:size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
                   title="Apagar camada"
                 >
                   <Trash2 className="size-4" />
@@ -146,8 +146,8 @@ export function PropertiesPanel({ doc, selected, focus, onEntity, onLayerOf, onD
   const [arr, setArr] = useState({ cols: 3, rows: 1, dx: 1.5, dy: 3 });
   if (!selected.length)
     return (
-      <section className="grid gap-2 p-4 leading-relaxed text-[14.5px]">
-        <p className="text-[15px] font-semibold tracking-[-0.02em]">Propriedades</p>
+      <section className="grid gap-2 p-4 leading-relaxed text-[14px]">
+        <p className="text-[14px] font-semibold">Propriedades</p>
         <p className="text-muted-foreground">Nada selecionado. Clique num objeto, ou arraste uma área: para a direita pega só o que está inteiro dentro; para a esquerda, o que encostar.</p>
         <p className="text-muted-foreground">{doc.entities.length} objetos no desenho.</p>
       </section>
@@ -156,7 +156,7 @@ export function PropertiesPanel({ doc, selected, focus, onEntity, onLayerOf, onD
     <label className="grid gap-1">
       <span className="text-[13px] text-muted-foreground">Camada</span>
       <select
-        className="h-9 rounded-lg border border-input bg-background px-1.5 text-[14.5px]"
+        className="h-9 lg:h-8 rounded-lg border border-input bg-background px-1.5 text-[14px]"
         value={selected.every((e) => e.layer === selected[0]!.layer) ? selected[0]!.layer : ""}
         onChange={(e) => e.target.value && onLayerOf(e.target.value)}
       >
@@ -172,22 +172,22 @@ export function PropertiesPanel({ doc, selected, focus, onEntity, onLayerOf, onD
 
   if (selected.length > 1)
     return (
-      <section className="grid gap-3 p-4 text-[14.5px]">
-        <p className="text-[15px] font-semibold tracking-[-0.02em]">{selected.length} objetos selecionados</p>
+      <section className="grid gap-3 p-4 text-[14px]">
+        <p className="text-[14px] font-semibold">{selected.length} objetos selecionados</p>
         {layerSel}
         <div className="grid gap-3 rounded-2xl border p-3.5">
-          <p className="text-[15px] font-semibold tracking-[-0.02em]">Matriz (repetir)</p>
+          <p className="text-[14px] font-semibold">Matriz (repetir)</p>
           <div className="grid grid-cols-2 gap-2">
             <NumField label="Colunas" value={arr.cols} step={1} min={1} onCommit={(v) => setArr({ ...arr, cols: Math.round(v) })} />
             <NumField label="Linhas" value={arr.rows} step={1} min={1} onCommit={(v) => setArr({ ...arr, rows: Math.round(v) })} />
             <NumField label="Espaço X (m)" value={arr.dx} onCommit={(v) => setArr({ ...arr, dx: v })} />
             <NumField label="Espaço Y (m)" value={arr.dy} onCommit={(v) => setArr({ ...arr, dy: v })} />
           </div>
-          <button className="h-9 rounded-full bg-foreground text-[14px] font-semibold text-background" onClick={() => onArray(arr.cols, arr.rows, arr.dx, arr.dy)}>
+          <button className="h-9 rounded-md bg-primary text-[14px] font-semibold text-primary-foreground" onClick={() => onArray(arr.cols, arr.rows, arr.dx, arr.dy)}>
             Criar matriz
           </button>
         </div>
-        <button className="h-9 rounded-full border border-input font-medium text-[13px] text-destructive hover:bg-muted" onClick={onDelete}>
+        <button className="h-9 rounded-md border border-input font-medium text-[13px] text-destructive hover:bg-muted" onClick={onDelete}>
           Apagar ({selected.length})
         </button>
       </section>
@@ -264,7 +264,7 @@ export function PropertiesPanel({ doc, selected, focus, onEntity, onLayerOf, onD
           <>
             <label className="grid gap-1">
               <span className="text-[13px] text-muted-foreground">Texto</span>
-              <button className="h-9 truncate rounded-full border border-input font-medium px-2 text-left text-[14.5px] hover:bg-muted" onClick={() => onEditText(e)}>
+              <button className="h-9 lg:h-8 truncate rounded-md border border-input font-medium px-2 text-left text-[14px] hover:bg-muted" onClick={() => onEditText(e)}>
                 {e.s}
               </button>
             </label>
@@ -283,7 +283,7 @@ export function PropertiesPanel({ doc, selected, focus, onEntity, onLayerOf, onD
             <NumField key={`d${fk}`} autoFocus={focus?.id === e.id} label="Afastamento (m)" value={e.off} onCommit={(v) => onEntity(e.id, { off: v })} />
             <div className="grid gap-1">
               <span className="text-[13px] text-muted-foreground">Medida</span>
-              <span className="h-9 px-1 text-[14.5px] leading-9 tabular-nums">{fmtM(g.length, 3)} m</span>
+              <span className="h-9 lg:h-8 px-1 text-[14px] leading-9 tabular-nums">{fmtM(g.length, 3)} m</span>
             </div>
           </div>
         );
@@ -312,10 +312,10 @@ export function PropertiesPanel({ doc, selected, focus, onEntity, onLayerOf, onD
     }
   })();
   return (
-    <section className="grid gap-3 p-4 text-[14.5px]">
+    <section className="grid gap-3 p-4 text-[14px]">
       <div className="flex items-center justify-between">
-        <p className="text-[15px] font-semibold tracking-[-0.02em]">{e.t === "block" ? (e.params.kind === "porta" ? "Porta" : "Janela") : TYPE_LABEL[e.t]}</p>
-        <button className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-muted" onClick={onDelete} title="Apagar (Delete)">
+        <p className="text-[14px] font-semibold">{e.t === "block" ? (e.params.kind === "porta" ? "Porta" : "Janela") : TYPE_LABEL[e.t]}</p>
+        <button className="grid size-9 lg:size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted" onClick={onDelete} title="Apagar (Delete)">
           <Trash2 className="size-4" />
         </button>
       </div>

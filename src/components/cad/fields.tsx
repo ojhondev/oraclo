@@ -30,7 +30,7 @@ export function NumField({ label, value, onCommit, step = 0.01, min, suffix, cla
   return (
     <label className={cn("grid gap-0.5", className)}>
       <span className="text-[13px] text-muted-foreground">{label}</span>
-      <span className="flex items-center rounded-lg border border-input bg-background focus-within:border-foreground">
+      <span className="flex items-center rounded-lg border border-input bg-background focus-within:border-ring">
         <input
           autoFocus={autoFocus}
           value={text}
@@ -50,7 +50,7 @@ export function NumField({ label, value, onCommit, step = 0.01, min, suffix, cla
               if (min === undefined || v >= min) onCommit(Math.round(v * 10000) / 10000);
             }
           }}
-          className="h-9 w-full min-w-0 bg-transparent px-2.5 text-[14px] tabular-nums outline-none"
+          className="h-9 lg:h-8 w-full min-w-0 bg-transparent px-2.5 text-[14px] tabular-nums outline-none"
         />
         {suffix && <span className="pr-2 text-[13px] text-muted-foreground">{suffix}</span>}
       </span>

@@ -47,13 +47,13 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 
 /** Layout simples nas cores da marca, compatível com clientes de e-mail. */
 export function emailLayout({ title, intro, button, url, footer }: { title: string; intro: string; button: string; url: string; footer: string }) {
-  const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#ffffff;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#142127">
+  const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#ffffff;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#201515">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:40px 16px">
 <table role="presentation" width="100%" style="max-width:480px" cellpadding="0" cellspacing="0">
-<tr><td style="font-size:24px;font-weight:700;letter-spacing:-0.04em;color:#ff4400;padding-bottom:28px">HubScan</td></tr>
+<tr><td style="font-size:24px;font-weight:800;letter-spacing:-0.03em;color:#000000;padding-bottom:28px"><span style="color:#ff4400">_</span>HubScan</td></tr>
 <tr><td style="font-size:20px;font-weight:500;padding-bottom:12px">${esc(title)}</td></tr>
 <tr><td style="font-size:15px;line-height:1.55;color:#3a3a3a;padding-bottom:24px">${esc(intro)}</td></tr>
-<tr><td style="padding-bottom:24px"><a href="${esc(url)}" style="display:inline-block;background:#142127;color:#ffffff;text-decoration:none;font-size:15px;padding:12px 22px;border-radius:999px">${esc(button)}</a></td></tr>
+<tr><td style="padding-bottom:24px"><a href="${esc(url)}" style="display:inline-block;background:#201515;color:#ffffff;text-decoration:none;font-size:15px;padding:12px 22px;border-radius:999px">${esc(button)}</a></td></tr>
 <tr><td style="font-size:12.5px;line-height:1.5;color:#6b6b6b">${esc(footer)}<br><br>Se o botão não funcionar, copie este endereço:<br><span style="word-break:break-all">${esc(url)}</span></td></tr>
 </table></td></tr></table></body></html>`;
   const text = `${title}\n\n${intro}\n\n${button}: ${url}\n\n${footer}`;

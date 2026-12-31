@@ -16,11 +16,11 @@ export function Quiz({ questions }: { questions: AcademyQuestion[] }) {
   return (
     <section className="grid gap-7 rounded-3xl border bg-card p-5 sm:p-8" aria-labelledby="teste-rapido">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="teste-rapido" className="h-display text-[32px]">
+        <h2 id="teste-rapido" className="h-display text-[24px]">
           Teste rápido
         </h2>
         {answered === questions.length && (
-          <span className="rounded-full bg-mint px-4 py-1.5 text-[15px] font-semibold">
+          <span className="rounded-md bg-mint px-4 py-1.5 text-[14px] font-semibold">
             {right} de {questions.length} {right === 1 ? "acerto" : "acertos"}
           </span>
         )}
@@ -29,7 +29,7 @@ export function Quiz({ questions }: { questions: AcademyQuestion[] }) {
         const p = picked[qi];
         return (
           <fieldset key={q.q} className="grid gap-2">
-            <legend className="mb-3 text-[17px] font-semibold tracking-[-0.02em]">
+            <legend className="mb-3 text-[15px] font-semibold">
               {qi + 1}. {q.q}
             </legend>
             {q.options.map((o, oi) => {
@@ -42,20 +42,20 @@ export function Quiz({ questions }: { questions: AcademyQuestion[] }) {
                   disabled={p != null}
                   onClick={() => setPicked((arr) => arr.map((v, k) => (k === qi ? oi : v)))}
                   className={cn(
-                    "flex min-h-12 items-center gap-3 rounded-2xl border px-4 py-2.5 text-left text-[16px] transition-colors",
-                    p == null && "hover:border-foreground",
+                    "flex min-h-12 items-center gap-3 rounded-2xl border px-4 py-2.5 text-left text-[14px] transition-colors",
+                    p == null && "hover:border-primary-line",
                     p != null && correct && "border-success bg-mint",
                     chosen && !correct && "border-destructive bg-destructive/10",
                   )}
                 >
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full border border-current text-[14px] font-semibold">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-md border border-current text-[14px] font-semibold">
                     {p != null && correct ? <Check className="size-4" /> : chosen ? <X className="size-4" /> : String.fromCharCode(65 + oi)}
                   </span>
                   {o}
                 </button>
               );
             })}
-            {p != null && <p className={cn("rounded-2xl px-4 py-3 text-[15.5px] leading-relaxed", p === q.answer ? "bg-mint" : "bg-muted")}>{q.explain}</p>}
+            {p != null && <p className={cn("rounded-2xl px-4 py-3 text-[14px] leading-relaxed", p === q.answer ? "bg-mint" : "bg-muted")}>{q.explain}</p>}
           </fieldset>
         );
       })}

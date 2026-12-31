@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BrandMarkAuto } from "@/components/brand";
+import { BrandLogo } from "@/components/brand";
 import { markOnboarded } from "@/app/(app)/tour-actions";
 import { cn } from "@/lib/utils";
 import { TOUR_EVENT } from "@/components/help";
@@ -16,7 +16,7 @@ const STEPS: Step[] = [
     title: "Bem-vindo ao HubScan",
     body: "Mapa de danos com IA: o imóvel aparece na tela, você aponta os danos em cima e o HubScan mede, orça o tratamento, prioriza e gera o laudo. Vamos ver onde fica cada coisa. Leva 1 minuto.",
   },
-  { target: "novo", title: "Comece por um projeto", body: "Em Novo você cadastra o imóvel (casa, prédio, igreja, galpão) e divide em áreas: fachadas, pavimentos, cobertura." },
+  { target: "novo", title: "Comece por um projeto", body: "O botão laranja Criar cadastra o imóvel (casa, prédio, igreja, galpão), que você divide em áreas: fachadas, pavimentos, cobertura." },
   { target: "busca", title: "Encontre qualquer coisa", body: "Busque projetos por nome, cidade ou endereço, ou troque para Mapas de danos." },
   { target: "nav-mapas", title: "Mapas de danos", body: "Cada vista em escala (foto da fachada retificada, planta ou imagem) com os danos apontados. Áreas, comprimentos, custo e legenda saem sozinhos. Exporte a prancha em PDF e o DXF." },
   { target: "nav-biblioteca", title: "Danos e preços", body: "A legenda padronizada (fissuras, umidade, perda de reboco…) e a tabela de preços de tratamento do escritório, que vira o orçamento automático." },
@@ -103,18 +103,18 @@ export function Tour({ autoStart }: { autoStart: boolean }) {
       {rect ? (
         <div
           className="pointer-events-none fixed rounded-xl transition-all duration-200"
-          style={{ left: rect.left - pad, top: rect.top - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 3px #ff4400, 0 0 0 9999px rgb(20 33 39 / 0.72)" }}
+          style={{ left: rect.left - pad, top: rect.top - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 3px #ff4400, 0 0 0 9999px rgb(32 21 21 / 0.72)" }}
         />
       ) : (
-        <div className="fixed inset-0 bg-[#142127]/72" />
+        <div className="fixed inset-0 bg-[#201515]/72" />
       )}
       <div className="fixed max-h-[calc(100svh-32px)] overflow-y-auto rounded-3xl bg-popover p-6 text-popover-foreground" style={style}>
-        <button onClick={finish} aria-label="Fechar tour" className="absolute top-3 right-3 grid size-10 place-items-center rounded-full hover:bg-muted">
+        <button onClick={finish} aria-label="Fechar tour" className="absolute top-3 right-3 grid size-10 lg:size-8 place-items-center rounded-md hover:bg-muted">
           <X className="size-5" />
         </button>
-        {i === 0 && <BrandMarkAuto className="mb-5 h-9" />}
-        <h2 className="h-display mb-3 pr-10 text-[30px]">{step.title}</h2>
-        <p className="text-[16px] leading-relaxed text-muted-foreground">{step.body}</p>
+        {i === 0 && <BrandLogo className="mb-5 h-6" />}
+        <h2 className="h-display mb-3 pr-10 text-[24px]">{step.title}</h2>
+        <p className="text-[14px] leading-relaxed text-muted-foreground">{step.body}</p>
         <div className="mt-5 flex items-center gap-1.5">
           {STEPS.map((s, k) => (
             <span key={s.title} aria-hidden className={cn("h-1.5 rounded-full transition-all", k === i ? "w-6 bg-brand" : k < i ? "w-1.5 bg-foreground" : "w-1.5 bg-input")} />

@@ -22,7 +22,9 @@ import { deleteCampaign, deleteElement, deleteSite } from "../actions";
 import { AddCampaignForm, AddElementForm, NewCaptureForm } from "./panels";
 import { ImportModelForm } from "./import-model";
 import { LaudoEditor } from "./laudo-editor";
-import { Bar, Kpi, PriorityBar, Section, TabBar, tabHref, type TabId } from "./project-ui";
+import { SharePanel } from "./share-panel";
+import type { Share } from "@/lib/report-share";
+import { Bar, Kpi, PriorityBar, ProjectNav, Section, tabHref, type TabId } from "./project-ui";
 import { quickCapture, startCapture } from "./capturas/actions";
 import { OptimizeCloud } from "./modelos/optimize-cloud";
 import { Journey } from "./journey";
@@ -43,6 +45,8 @@ export type ProjectViewProps = Detail & {
   tab: TabId;
   dx: Diagnosis;
   /** Só na aba Laudo. */
+  /** Link do laudo interativo desta vistoria (nulo = ainda não criado). */
+  share?: Share | null;
   laudo: { defaults: ReturnType<typeof laudoDefaults>; initial: ReturnType<typeof resolveLaudo> } | null;
   /** Nuvens que o motor já está otimizando. */
   optimizing: Set<string | null>;
@@ -51,7 +55,7 @@ export type ProjectViewProps = Detail & {
 };
 
 /** Tela do projeto com todas as abas. Só apresentação: as consultas ficam em page.tsx. */
-export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx, laudo, optimizing, siteDrawings, hasLaudoDraft }: ProjectViewProps) {
+export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx, share, laudo, optimizing, siteDrawings, hasLaudoDraft }: ProjectViewProps) {
   const canCapture = capturers.includes(user.role);
   const elementName = Object.fromEntries(elements.map((e) => [e.id, e.name]));
   const qs = dx.campaign ? `?vistoria=${dx.campaign.id}` : "";
@@ -158,7 +162,7 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
     revistoria: (
       <div className="grid gap-3">
         {site.nextInspectionAt && (
-          <p className={cn("flex items-center gap-2 text-[15px]", insp.kind === "atrasada" && "text-destructive")}>
+          <p className={cn("flex items-center gap-2 text-[14px]", insp.kind === "atrasada" && "text-destructive")}>
             <CalendarClock className="size-4" />
             Próxima vistoria em {fmtDate(site.nextInspectionAt)}
             {insp.kind === "atrasada" ? ` · atrasada há ${-insp.days} dia${insp.days === -1 ? "" : "s"}` : insp.kind === "perto" ? ` · em ${insp.days} dia${insp.days === 1 ? "" : "s"}` : ""}
@@ -198,19 +202,19 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
         <li key={o.id} className="min-w-0">
           <Link
             href={`/bens/${site.id}/ortofotos/${o.id}`}
-            className="group block overflow-hidden rounded-2xl border bg-card transition-colors hover:border-foreground"
+            className="group block overflow-hidden rounded-2xl border bg-card transition-colors hover:border-primary-line"
           >
             <div className="relative aspect-[4/3] bg-canvas">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={o.url} alt="" loading="lazy" className="size-full object-contain" />
-              <Badge variant="secondary" className="absolute top-3 left-3 bg-white text-[#142127]">
+              <Badge variant="secondary" className="absolute top-3 left-3 bg-white text-[#201515]">
                 {vistaKinds[o.kind]}
               </Badge>
             </div>
             <div className="grid gap-1 p-4">
               <span className="flex items-baseline gap-2">
-                <span className="min-w-0 flex-1 truncate text-[16px] font-semibold tracking-[-0.02em]">{o.name}</span>
-                <span className="shrink-0 text-[15px] font-semibold tabular-nums">{fmtBRL(o.costCents)}</span>
+                <span className="min-w-0 flex-1 truncate text-[14px] font-semibold">{o.name}</span>
+                <span className="shrink-0 text-[14px] font-semibold tabular-nums">{fmtBRL(o.costCents)}</span>
               </span>
               <span className="truncate text-[13px] text-muted-foreground">
                 {[o.elementName, `${o.damageCount} ${o.damageCount === 1 ? "dano" : "danos"}`, o.mmPerPixel ? fmtMmPerPixel(o.mmPerPixel) : "sem escala"]
@@ -244,9 +248,16 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
   );
 
   return (
-    <>
+    <div className="flex min-w-0 flex-1 max-lg:flex-col">
+      <ProjectNav
+        name={site.name}
+        siteId={site.id}
+        active={tab}
+        vistoria={vistoriaId}
+        counts={{ vistas: dx.vistas.length, danos: dx.kpis.damages, vistorias: campaigns.length, areas: elements.length }}
+      />
+      <div className="flex min-w-0 flex-1 flex-col">
       <PageHeader
-        className="pb-5 max-lg:gap-0 sm:pt-7 sm:pb-6"
         crumbs={[{ href: "/", label: "Projetos" }, { label: site.name }]}
         title={site.name}
         description={
@@ -289,14 +300,7 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
         }
       />
 
-      <TabBar
-        siteId={site.id}
-        active={tab}
-        vistoria={vistoriaId}
-        counts={{ vistas: dx.vistas.length, danos: dx.kpis.damages, vistorias: campaigns.length, areas: elements.length }}
-      />
-
-      <PageBody className="grid grid-cols-1 gap-5 pt-6">
+      <PageBody className="grid grid-cols-1 gap-5">
         {/* filtro por vistoria: só faz sentido com mais de uma, e só nas abas que dependem dele */}
         {dx.campaigns.length > 1 && (tab === "resumo" || tab === "vistas" || tab === "danos" || tab === "laudo") && (
           <nav className="no-scrollbar -mx-4 flex items-center gap-1.5 overflow-x-auto px-4 text-[14px] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" aria-label="Filtrar por vistoria">
@@ -308,8 +312,8 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
                   key={c.id ?? "all"}
                   href={tabHref(site.id, tab, c.id)}
                   className={cn(
-                    "shrink-0 rounded-full border px-4 py-2 font-medium whitespace-nowrap transition-colors",
-                    active ? "border-foreground bg-foreground text-background" : "hover:border-foreground/40",
+                    "shrink-0 rounded-md border px-3 py-2 font-medium lg:py-1 whitespace-nowrap transition-colors",
+                    active ? "border-primary-line bg-primary-soft text-primary" : "hover:bg-muted",
                   )}
                 >
                   {c.name}
@@ -342,18 +346,18 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
             </Journey>
 
             {dx.kpis.damages > 0 && (
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-6 xl:grid-cols-[1fr_1fr_1fr_1.5fr_1fr]" data-tour="kpis">
-              <Kpi tone="sky" className="md:col-span-2 xl:col-span-1" label="Danos apontados" value={String(dx.kpis.damages)} hint={`em ${dx.vistas.length} vista${dx.vistas.length === 1 ? "" : "s"}`} />
-              <Kpi tone="lilac" className="md:col-span-2 xl:col-span-1" label="Área afetada" value={fmtArea(dx.kpis.areaM2)} />
-              <Kpi tone="mint" className="md:col-span-2 xl:col-span-1" label="Fissuras e linhas" value={fmtLength(dx.kpis.cracksM)} />
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-6 xl:grid-cols-[1fr_1fr_1fr_1.4fr_1fr]" data-tour="kpis">
+              <Kpi className="md:col-span-2 xl:col-span-1" label="Danos apontados" value={String(dx.kpis.damages)} hint={`em ${dx.vistas.length} vista${dx.vistas.length === 1 ? "" : "s"}`} />
+              <Kpi className="md:col-span-2 xl:col-span-1" label="Área afetada" value={fmtArea(dx.kpis.areaM2)} />
+              <Kpi className="md:col-span-2 xl:col-span-1" label="Fissuras e linhas" value={fmtLength(dx.kpis.cracksM)} />
               <Kpi
-                tone="sand"
+               
                 className="md:col-span-3 xl:col-span-1"
                 label="Orçamento estimado"
                 value={fmtBRL(dx.kpis.totalCents)}
                 hint={dx.kpis.missing ? `${dx.kpis.missing} dano(s) sem escala, fora da soma` : "tratamento de todos os danos"}
               />
-              <Kpi tone="peach" className="col-span-2 md:col-span-3 xl:col-span-1" label="Prioridade imediata" value={String(dx.kpis.urgent)} hint="GUT ≥ 64" />
+              <Kpi className="col-span-2 md:col-span-3 xl:col-span-1" label="Prioridade imediata" value={String(dx.kpis.urgent)} hint="GUT ≥ 64" />
             </div>
             )}
 
@@ -371,7 +375,7 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
                   <ul className="grid divide-y rounded-xl border">
                     {dx.priorities.slice(0, 5).map((d) => (
                       <li key={d.id} className="flex min-w-0 items-center gap-3 px-3 py-2 text-[14px]">
-                        <span className="inline-flex min-w-11 shrink-0 justify-center rounded-full bg-muted px-2 py-1 text-[13.5px] font-semibold tabular-nums">{d.gut}</span>
+                        <span className="inline-flex min-w-11 shrink-0 justify-center rounded-md bg-muted px-2 py-1 text-[13px] font-semibold tabular-nums">{d.gut}</span>
                         <Link href={`/bens/${site.id}/ortofotos/${d.orthophotoId}?dano=${d.id}`} className="flex min-w-0 flex-1 items-center gap-2 hover:underline">
                           <span className="size-3 shrink-0 rounded-full" style={{ background: d.type.color }} />
                           <span className="truncate">{d.type.name}</span>
@@ -455,7 +459,7 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
 
               <Section title="Lista de prioridades" description="Danos ordenados pelo GUT (gravidade × urgência × tendência). Clique para abrir na vista.">
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[640px] text-[15px]">
+                  <table className="w-full min-w-[640px] text-[14px]">
                     <thead className="text-left text-[13px] text-muted-foreground">
                       <tr className="border-b">
                         <th className="py-2.5 pr-3 font-semibold">GUT</th>
@@ -469,7 +473,7 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
                       {dx.priorities.slice(0, 100).map((d) => (
                         <tr key={d.id} className="border-b last:border-0 hover:bg-muted/50">
                           <td className="py-3 pr-3">
-                            <span className="inline-flex min-w-11 shrink-0 justify-center rounded-full bg-muted px-2 py-1 text-[13.5px] font-semibold tabular-nums">{d.gut}</span>
+                            <span className="inline-flex min-w-11 shrink-0 justify-center rounded-md bg-muted px-2 py-1 text-[13px] font-semibold tabular-nums">{d.gut}</span>
                           </td>
                           <td className="py-3 pr-3">
                             <Link href={`/bens/${site.id}/ortofotos/${d.orthophotoId}?dano=${d.id}`} className="inline-flex items-center gap-2 hover:underline">
@@ -498,11 +502,11 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
         {/* ───────── Vistorias ───────── */}
         {tab === "vistorias" && (
           <div className="grid gap-5">
-          <section className="flex flex-wrap items-center gap-4 rounded-3xl bg-sky p-5 sm:p-6" data-tour="comparar-vistorias">
+          <section className="flex flex-wrap items-center gap-4 rounded-3xl border bg-(image:--promo) p-5 sm:p-6" data-tour="comparar-vistorias">
             <GitCompareArrows className="size-6 shrink-0" />
             <div className="min-w-0 flex-1 max-sm:basis-[70%]">
-              <h2 className="text-[20px] font-semibold tracking-[-0.03em]">Comparar vistorias</h2>
-              <p className="mt-1 text-[15px] text-foreground/80">
+              <h2 className="text-[18px] font-semibold">Comparar vistorias</h2>
+              <p className="mt-1 text-[14px] text-foreground/80">
                 Coloque a mesma fachada em duas datas lado a lado e veja o que surgiu, cresceu ou não aparece mais.
               </p>
             </div>
@@ -528,11 +532,11 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
                 campaigns.map((c) => (
                   <section key={c.id} className="min-w-0 rounded-3xl border bg-card p-5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Link href={tabHref(site.id, "resumo", c.id)} className="text-[18px] font-semibold tracking-[-0.025em] hover:underline">
+                      <Link href={tabHref(site.id, "resumo", c.id)} className="text-[16px] font-semibold hover:underline">
                         {c.name}
                       </Link>
                       <Badge variant="secondary">{purposes[c.purpose]}</Badge>
-                      <span className="text-[13.5px] text-muted-foreground">{fmtDate(c.date)}</span>
+                      <span className="text-[13px] text-muted-foreground">{fmtDate(c.date)}</span>
                       {canEdit && (
                         <span className="ml-auto">
                           <ConfirmButton
@@ -550,7 +554,7 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
                           <li key={k.id}>
                             <Link
                               href={`/bens/${site.id}/capturas/${k.id}`}
-                              className="-mx-2 flex flex-wrap items-center gap-2 rounded-lg px-2 py-1.5 text-[13.5px] hover:bg-muted"
+                              className="-mx-2 flex flex-wrap items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] hover:bg-muted"
                             >
                               {k.mode === "laser" ? <Box className="size-3.5 text-muted-foreground" /> : <Camera className="size-3.5 text-muted-foreground" />}
                               <span>{k.mode === "laser" ? "Modelo 3D" : k.elementId ? elementName[k.elementId] : "Fotos de campo"}</span>
@@ -582,7 +586,7 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
             {elements.length > 0 && (
               <ul className="grid divide-y rounded-xl border">
                 {elements.map((e) => (
-                  <li key={e.id} className="flex items-center gap-2 px-3 py-2 text-[14.5px]">
+                  <li key={e.id} className="flex items-center gap-2 px-3 py-2 text-[14px]">
                     <span className="min-w-0 flex-1 truncate">{e.name}</span>
                     <span className="text-[13px] text-muted-foreground">{elementKinds[e.kind]}</span>
                     {canEdit && <ConfirmButton action={deleteElement.bind(null, site.id, e.id)} title={`Excluir "${e.name}"?`} size="icon-sm" />}
@@ -596,8 +600,17 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
         {/* ───────── Laudo ───────── */}
         {tab === "laudo" && laudo && (
           <div className="grid gap-4">
-            <div className="flex flex-wrap items-start gap-3">
-              <p className="min-w-0 flex-1 text-[14.5px] text-muted-foreground">
+            <SharePanel
+              key={`${dx.campaign?.id ?? "all"}-${share?.token ?? "novo"}`}
+              siteId={site.id}
+              campaignId={dx.campaign?.id ?? null}
+              campaignName={dx.campaign?.name ?? null}
+              manyCampaigns={dx.campaigns.length > 1}
+              share={share ?? null}
+              canEdit={canEdit}
+            />
+            <div className="mt-4 flex flex-wrap items-start gap-3">
+              <p className="min-w-0 flex-1 text-[14px] text-muted-foreground">
                 Edite o texto do laudo antes de gerar o PDF. Cada campo já vem com o texto padrão; só o que você mudar fica salvo
                 {dx.campaign ? <> para a vistoria <b className="font-medium text-foreground">{dx.campaign.name}</b></> : " para o laudo de todas as vistorias"}.
               </p>
@@ -625,11 +638,11 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
               <ul className="grid divide-y rounded-xl border">
                 {siteDrawings.map((d) => (
                   <li key={d.id}>
-                    <Link href={`/editor/${d.id}`} className="flex min-w-0 items-center gap-3 px-3 py-2.5 text-[14.5px] hover:bg-muted/50">
+                    <Link href={`/editor/${d.id}`} className="flex min-w-0 items-center gap-3 px-3 py-2.5 text-[14px] hover:bg-muted/50">
                       <PenTool className="size-4 shrink-0 text-muted-foreground" />
                       <span className="min-w-0 flex-1 truncate font-medium">{d.name}</span>
-                      <span className="hidden shrink-0 truncate text-[13.5px] text-muted-foreground sm:inline">sobre {d.vista}</span>
-                      <span className="shrink-0 text-[13.5px] text-muted-foreground">{fmtDate(d.updatedAt.toISOString())}</span>
+                      <span className="hidden shrink-0 truncate text-[13px] text-muted-foreground sm:inline">sobre {d.vista}</span>
+                      <span className="shrink-0 text-[13px] text-muted-foreground">{fmtDate(d.updatedAt.toISOString())}</span>
                     </Link>
                   </li>
                 ))}
@@ -675,7 +688,7 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
                 <ul className="grid divide-y rounded-xl border">
                   {meshes.map((o) => {
                     return (
-                      <li key={o.id} className="flex min-w-0 items-center gap-3 px-3 py-2.5 text-[14.5px]">
+                      <li key={o.id} className="flex min-w-0 items-center gap-3 px-3 py-2.5 text-[14px]">
                         <Box className="size-4 shrink-0 text-muted-foreground" />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate">{o.name}</span>
@@ -737,7 +750,7 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
                   const viewable = !!meta?.viewable;
                   const points = o.pointCount ?? meta?.points ?? null;
                   return (
-                    <li key={o.id} className="flex min-w-0 flex-wrap items-center gap-3 px-3 py-3 text-[14.5px]">
+                    <li key={o.id} className="flex min-w-0 flex-wrap items-center gap-3 px-3 py-3 text-[14px]">
                       <Orbit className="size-4 shrink-0 text-muted-foreground" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate">{o.name}</span>
@@ -783,7 +796,7 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
               )
             }
           >
-            <dl className="grid text-[16px]">
+            <dl className="grid text-[14px]">
               {facts.map(([k, v]) => (
                 <div key={k} className="grid gap-0.5 border-b py-3 last:border-0 sm:grid-cols-[200px_1fr] sm:gap-3">
                   <dt className="text-muted-foreground">{k}</dt>
@@ -791,10 +804,11 @@ export function ProjectView({ user, tab, site, elements, campaigns, outputs, dx,
                 </div>
               ))}
             </dl>
-            {site.description && <p className="border-t pt-3 text-[14.5px] whitespace-pre-line text-foreground/85">{site.description}</p>}
+            {site.description && <p className="border-t pt-3 text-[14px] whitespace-pre-line text-foreground/85">{site.description}</p>}
           </Section>
         )}
       </PageBody>
-    </>
+      </div>
+    </div>
   );
 }

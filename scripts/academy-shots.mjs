@@ -132,14 +132,15 @@ const mouse = (type, x, y, buttons = 1) => send("Input.dispatchMouseEvent", { ty
 // ═══ Fundamentos ═══
 await nav("/previa", 4500);
 await shot("inicio", [
-  { n: 1, text: "Novo", tag: "a" },
+  { n: 1, css: "[data-app-sidebar] [data-tour=novo]" },
   { n: 2, css: "textarea, input[placeholder^='Busque']" },
-  { n: 3, text: "Seus projetos", up: 1 },
-  { n: 4, text: "Aprenda na prática: demonstração guiada", up: 2 },
-  { n: 5, text: "Projetos recentes", up: 1 },
-  { n: 6, text: "Ajuda", tag: "button" },
+  { n: 3, css: "main ul:has(a[href*='/bens/'], a[href*='/previa/projeto'])", nth: 1 },
+  { n: 4, has: "Aprender na prática", tag: "button" },
+  { n: 5, css: "[data-app-sidebar]", pad: -2 },
+  { n: 6, css: "[data-tour=ajuda]" },
 ]);
 await doc("01-inicio");
+await nav("/previa?menu=1", 3500);
 await shot("navegacao", [
   { n: 1, text: "Projetos", tag: "a" },
   { n: 2, text: "Mapas de danos", tag: "a" },
@@ -147,9 +148,9 @@ await shot("navegacao", [
   { n: 4, text: "Danos e preços", tag: "a" },
   { n: 5, text: "Equipe", tag: "a" },
   { n: 6, text: "Novidades", tag: "a" },
-  { n: 7, aria: "Buscar" },
+  { n: 7, aria: "Buscar projetos e telas" },
 ]);
-await click({ has: "Marina Prado", tag: "button" });
+await click({ aria: "Sua conta" });
 await sleep(900);
 await shot("menu-conta", [
   { n: 1, text: "Aparência", up: 1 },
@@ -157,7 +158,7 @@ await shot("menu-conta", [
   { n: 3, text: "Sair", tag: "button" },
 ]);
 await nav("/previa", 3500);
-await click({ text: "Ajuda", tag: "button" });
+await click({ css: "[data-tour=ajuda]" });
 await sleep(1500);
 await shot("ajuda", []);
 
@@ -173,7 +174,7 @@ await shot("novo-projeto", [
 await doc("02-novo-projeto");
 await nav(`/previa/projeto`, 5000);
 await shot("projeto-resumo", [
-  { n: 1, text: "Resumo", tag: "a", up: 1 },
+  { n: 1, css: "[data-tour=project-tabs]", pad: -3 },
   { n: 2, text: "Danos apontados", up: 2 },
   { n: 3, text: "O que tratar primeiro", up: 1 },
   { n: 4, text: "Custo por tipo de dano", up: 1 },
@@ -181,7 +182,7 @@ await shot("projeto-resumo", [
   { n: 6, text: "Gerar laudo", tag: "a" },
 ]);
 await doc("03-painel");
-await doc("11-painel-acoes", { clip: { x: 1000, y: 90, w: 440, h: 80 } });
+await doc("11-painel-acoes", { clip: { x: 1000, y: 70, w: 440, h: 64 } });
 await nav(`/previa/projeto?aba=danos`, 5000);
 await shot("projeto-danos", [
   { n: 1, text: "Por prazo", up: 1 },

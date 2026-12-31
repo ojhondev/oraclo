@@ -1,39 +1,42 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
-  ChevronDown,
-  ChevronsUpDown,
+  ArrowRight,
+  BookOpen,
   Box,
   Building2,
+  CircleHelp,
+  CloudUpload,
+  FlaskConical,
+  FolderOpen,
+  GraduationCap,
+  House,
+  ImageIcon,
+  Inbox,
   Layers,
   LogOut,
   Menu,
-  PanelLeft,
   Plus,
-  Video,
-  CloudUpload,
-  FlaskConical,
   Search,
   Sparkles,
-  GraduationCap,
-  ChevronLeft,
-  CircleHelp,
-  Inbox,
-  ImageIcon,
+  UserPlus,
   UserRound,
   Users,
+  Video,
+  X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { BrandLogo, BrandMark, BrandMarkAuto } from "@/components/brand";
+import { BrandLogo } from "@/components/brand";
 import { ThemeSwitcher } from "@/components/theme";
 import { BetaBadge } from "@/components/beta-badge";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { HELP_EVENT } from "@/components/help";
 import { initials } from "@/lib/format";
 import { roles } from "@/lib/labels";
@@ -41,25 +44,39 @@ import { logout } from "@/app/login/actions";
 import type { SessionUser } from "@/lib/auth";
 import type { Recent } from "@/lib/recent";
 import { ProjectItem } from "@/components/project-item";
+import { SubNav } from "@/components/sub-nav";
 import { usePendingUploads } from "@/lib/use-pending-uploads";
-
-
-const ITEMS: { href: string; label: string; icon: React.ElementType; match: (p: string) => boolean; beta?: boolean }[] = [
-  { href: "/", label: "Projetos", icon: Building2, match: (p: string) => p === "/" || (p.startsWith("/bens") && !p.includes("/ortofotos/") && !p.includes("/modelos/")) },
-  { href: "/capturar", label: "Capturar", icon: Video, match: (p: string) => p.startsWith("/capturar") },
-  { href: "/envios", label: "Envios", icon: CloudUpload, match: (p: string) => p.startsWith("/envios") },
-  { href: "/mapas", label: "Mapas de danos", icon: ImageIcon, match: (p: string) => p.startsWith("/mapas") || p.includes("/ortofotos/") },
-  { href: "/modelos", label: "Modelo 3D", icon: Box, beta: true, match: (p: string) => p.startsWith("/modelos") || p.includes("/modelos/") },
-  { href: "/biblioteca", label: "Danos e preços", icon: Layers, match: (p: string) => p.startsWith("/biblioteca") },
-  { href: "/equipe", label: "Equipe", icon: Users, match: (p: string) => p.startsWith("/equipe") },
-  { href: "/academy", label: "Academy", icon: GraduationCap, match: (p: string) => p.startsWith("/academy") },
-  { href: "/index", label: "Novidades", icon: Sparkles, match: (p: string) => p.startsWith("/index") },
-];
-
-/** Nome curto embaixo do ícone, com a barra recolhida. */
-const SHORT: Record<string, string> = { "/mapas": "Mapas", "/modelos": "3D", "/biblioteca": "Preços", "/lab/cadastro": "Lab", "/solicitacoes": "Pedidos" };
-
 import { COLLAPSE_COOKIE } from "@/lib/ui-prefs";
+
+type Item = { href: string; label: string; icon: React.ElementType; match: (p: string) => boolean; beta?: boolean };
+
+const starts = (h: string) => (p: string) => p.startsWith(h);
+
+/** O trabalho do dia a dia. */
+const WORK: Item[] = [
+  { href: "/", label: "Projetos", icon: House, match: (p) => p === "/" || p.startsWith("/projeto") || (p.startsWith("/bens") && !p.includes("/ortofotos/") && !p.includes("/modelos/")) },
+  { href: "/mapas", label: "Mapas de danos", icon: ImageIcon, match: (p) => p.startsWith("/mapas") || p.includes("/ortofotos/") },
+  { href: "/modelos", label: "Modelo 3D", icon: Box, beta: true, match: (p) => p.startsWith("/modelos") || p.includes("/modelos/") },
+  { href: "/capturar", label: "Capturar", icon: Video, match: starts("/capturar") },
+  { href: "/envios", label: "Envios", icon: CloudUpload, match: starts("/envios") },
+];
+/** O escritório e o apoio. */
+const OFFICE: Item[] = [
+  { href: "/biblioteca", label: "Danos e preços", icon: Layers, match: starts("/biblioteca") },
+  { href: "/equipe", label: "Equipe", icon: Users, match: starts("/equipe") },
+  { href: "/academy", label: "Academy", icon: GraduationCap, match: starts("/academy") },
+  { href: "/index", label: "Novidades", icon: Sparkles, match: starts("/index") },
+];
+const itemsFor = (user: SessionUser): [Item[], Item[]] => [
+  WORK,
+  [
+    ...OFFICE,
+    // laboratório (módulos experimentais, como o levantamento cadastral): só admin
+    ...(user.role === "admin" ? [{ href: "/lab/cadastro", label: "Laboratório", icon: FlaskConical, beta: true, match: (p: string) => p.startsWith("/lab") }] : []),
+    // pedidos de diagnóstico do site: só para a equipe do HubScan
+    ...(user.platformRole === "operador" ? [{ href: "/solicitacoes", label: "Solicitações", icon: Inbox, match: starts("/solicitacoes") }] : []),
+  ],
+];
 
 /** Rota da tela. Na prévia de desenvolvimento (/previa/...), devolve a rota que ela imita. */
 const useScreenPath = () => {
@@ -67,101 +84,267 @@ const useScreenPath = () => {
   return process.env.NODE_ENV !== "production" && p.startsWith("/previa") ? p.slice(7) || "/" : p;
 };
 
-function IconButton({ label, children, ...props }: { label: string } & React.ComponentProps<"button">) {
+/** Telas de tela cheia: têm barra própria e dispensam o menu e o topo. */
+const isImmersive = (p: string) => /\/ortofotos\/(?!nova)[^/]+$|\/comparar$|^\/bens\/[^/]+\/modelos\/[^/]+$|^\/app-captura|^\/lab\/cadastro\/[^/]+|^\/laboratorio\/vista/.test(p);
+
+const openHelp = () => window.dispatchEvent(new Event(HELP_EVENT));
+
+/* ───────── Criar ───────── */
+
+const CREATE = [
+  { href: "/bens/novo", icon: Building2, title: "Projeto", body: "Cadastre o imóvel que vai ser diagnosticado" },
+  { href: "/capturar", icon: Video, title: "Captura em campo", body: "Filme ou fotografe a fachada com o celular" },
+  { href: "/bens/importar", icon: FolderOpen, title: "Arquivo de campo", body: "Abra um .hubscan feito no programa de Windows" },
+  { href: "/equipe", icon: UserPlus, title: "Convite", body: "Chame alguém do escritório ou da obra" },
+];
+
+function CreateMenu({ wide, onOpenChange, onNavigate }: { wide: boolean; onOpenChange?: (o: boolean) => void; onNavigate?: () => void }) {
+  const [open, setOpenState] = useState(false);
+  const setOpen = (o: boolean) => {
+    setOpenState(o);
+    onOpenChange?.(o);
+  };
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
         <button
           type="button"
-          aria-label={label}
-          className="grid size-9 place-items-center rounded-full text-sidebar-foreground/75 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground"
-          {...props}
+          data-tour="novo"
+          aria-label="Criar"
+          className={cn("flex h-10 items-center rounded-md bg-brand text-[14px] font-semibold text-white transition-colors hover:bg-brand-hover lg:h-8", wide ? "w-full gap-2 px-2" : "w-8 justify-center")}
         >
-          {children}
+          <Plus className="size-4 shrink-0" />
+          {wide && "Criar"}
         </button>
-      </TooltipTrigger>
-      <TooltipContent side="bottom">{label}</TooltipContent>
-    </Tooltip>
+      </PopoverTrigger>
+      <PopoverContent side="right" align="start" sideOffset={8} collisionPadding={12} className="w-[320px] gap-0 p-2 max-lg:w-[calc(100vw-5rem)]">
+        {CREATE.map(({ href, icon: Icon, title, body }) => (
+          <Link
+            key={href}
+            href={href}
+            onClick={() => {
+              setOpen(false);
+              onNavigate?.();
+            }}
+            className="flex items-center gap-3 rounded-md p-2 hover:bg-muted"
+          >
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl border bg-background text-brand">
+              <Icon className="size-[18px]" />
+            </span>
+            <span className="grid min-w-0">
+              <span className="text-[14px] leading-5 font-medium">{title}</span>
+              <span className="text-[13px] leading-[18px] text-muted-foreground">{body}</span>
+            </span>
+          </Link>
+        ))}
+      </PopoverContent>
+    </Popover>
   );
 }
 
-function Group({ title, empty, children, collapsed }: { title: string; empty: string; children: React.ReactNode[]; collapsed: boolean }) {
-  const [open, setOpen] = useState(true);
-  if (collapsed) return null;
-  return (
-    <div className={`mt-6 px-3 [@media(max-height:860px)]:mt-3`}>
-      <button
-        onClick={() => setOpen((o) => !o)}
-        className={`flex w-full items-center justify-between rounded-md px-2 py-1 text-[13.5px] font-semibold text-sidebar-foreground/65 hover:text-sidebar-foreground [@media(max-height:860px)]:text-[13px]`}
+/* ───────── Menu lateral ───────── */
+
+function NavList({ user, recent, wide, onNavigate, onMenu }: { user: SessionUser; recent: Recent; wide: boolean; onNavigate?: () => void; onMenu?: (o: boolean) => void }) {
+  const pathname = useScreenPath();
+  const { total: pendingUploads } = usePendingUploads();
+  const [work, office] = itemsFor(user);
+  const row = ({ href, label, icon: Icon, match, beta }: Item) => {
+    const active = match(pathname);
+    const pending = href === "/envios" && pendingUploads > 0;
+    return (
+      <Link
+        key={href}
+        href={href}
+        onClick={onNavigate}
+        aria-current={active ? "page" : undefined}
+        aria-label={wide ? undefined : label}
+        title={wide ? undefined : label}
+        data-tour={href === "/" ? "nav-bens" : `nav-${href.slice(1)}`}
+        className={cn(
+          "relative flex h-10 items-center rounded-md text-[14px] whitespace-nowrap transition-colors lg:h-8",
+          wide ? "w-full gap-2 px-2" : "w-8 justify-center",
+          active ? "bg-background font-semibold text-foreground" : "text-foreground/85 hover:bg-accent",
+        )}
       >
-        {title}
-        <ChevronDown className={cn("size-4 transition-transform", !open && "-rotate-90")} />
-      </button>
-      {open && (
-        <div className="mt-1 grid gap-0.5">
-          {children.length ? children : <p className="px-2 py-1 text-[13.5px] text-sidebar-foreground/65">{empty}</p>}
+        <Icon className={cn("size-[18px] shrink-0", active ? "fill-brand/20 text-brand" : "text-muted-foreground")} />
+        {wide && (
+          <>
+            <span className="min-w-0 flex-1 truncate">{label}</span>
+            {beta && <BetaBadge />}
+            {pending && (
+              <span className="rounded-sm bg-peach px-1.5 text-[12px] leading-5 font-medium tabular-nums" title="Quadros guardados neste aparelho, esperando envio">
+                {pendingUploads}
+              </span>
+            )}
+          </>
+        )}
+        {!wide && pending && <span className="absolute top-1 right-1 size-2 rounded-full bg-brand" />}
+      </Link>
+    );
+  };
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="shrink-0 px-2 pt-4 pb-1">
+        <CreateMenu wide={wide} onOpenChange={onMenu} onNavigate={onNavigate} />
+      </div>
+      <nav aria-label="Navegação principal" className="no-scrollbar grid min-h-0 flex-1 content-start gap-1 overflow-x-hidden overflow-y-auto px-2 py-2">
+        {work.map(row)}
+        <div className="my-1.5 border-t" />
+        {office.map(row)}
+        {wide && recent.sites.length > 0 && (
+          <div className="mt-2 grid gap-0.5 border-t pt-3">
+            <p className="px-2 pb-1 text-[13px] font-medium text-muted-foreground">Projetos recentes</p>
+            {recent.sites.map((s) => (
+              <ProjectItem key={s.id} site={s} role={user.role} active={pathname === `/bens/${s.id}`} onNavigate={onNavigate} />
+            ))}
+          </div>
+        )}
+      </nav>
+      {wide && (
+        <div className="shrink-0 p-2 [@media(max-height:700px)]:hidden">
+          <Link href="/academy" onClick={onNavigate} className="group flex items-center gap-2 rounded-2xl bg-[#451d3f] p-3 text-white hover:bg-[#572d4e]">
+            <span className="grid min-w-0 flex-1 gap-0.5">
+              <span className="text-[14px] leading-5 font-semibold">Aprenda no Academy</span>
+              <span className="text-[13px] leading-[18px] whitespace-normal text-white/80">Aulas curtas, com passo a passo e prints</span>
+            </span>
+            <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
       )}
     </div>
   );
 }
 
-function AccountMenu({ user, collapsed, onNavigate }: { user: SessionUser; collapsed: boolean; onNavigate?: () => void }) {
-  const [open, setOpen] = useState(false);
-  const go = () => {
+/** Barra de ícones de 48 px. Abre por cima do conteúdo ao passar o mouse; o botão do topo a deixa fixa. */
+function Rail({ user, recent, pinned }: { user: SessionUser; recent: Recent; pinned: boolean }) {
+  const [hover, setHover] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const wide = pinned || hover || menu;
+  return (
+    <div data-app-sidebar className={cn("sticky top-12 z-30 hidden h-[calc(100svh-3rem)] shrink-0 lg:block print:hidden", pinned ? "w-60" : "w-12")}>
+      <aside
+        onMouseEnter={() => setHover(true)}
+        onMouseLeave={() => setHover(false)}
+        className={cn("absolute inset-y-0 left-0 overflow-hidden bg-chrome transition-[width] duration-150", wide ? "w-60" : "w-12", wide && !pinned && "border-r shadow-(--shadow-float)")}
+      >
+        <NavList user={user} recent={recent} wide={wide} onNavigate={() => setHover(false)} onMenu={setMenu} />
+      </aside>
+    </div>
+  );
+}
+
+/* ───────── Topo ───────── */
+
+const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+/** Busca geral (Ctrl K): telas e projetos recentes; o que não estiver aqui segue para a busca de projetos. */
+function SearchDialog({ open, setOpen, user, recent }: { open: boolean; setOpen: (o: boolean) => void; user: SessionUser; recent: Recent }) {
+  const router = useRouter();
+  const [q, setQ] = useState("");
+  const [at, setAt] = useState(0);
+  const t = norm(q.trim());
+  const has = (s: string) => !t || norm(s).includes(t);
+  const [work, office] = itemsFor(user);
+  const rows = [
+    ...recent.sites.filter((s) => has(s.name)).map((s) => ({ href: `/bens/${s.id}`, label: s.name, group: "Projetos recentes", icon: Building2 as React.ElementType })),
+    ...[...work, ...office].filter((i) => has(i.label)).map((i) => ({ href: i.href, label: i.label, group: "Telas", icon: i.icon })),
+    ...(t ? [{ href: `/?buscar=1&q=${encodeURIComponent(q.trim())}`, label: `Buscar “${q.trim()}” em todos os projetos`, group: "Busca", icon: Search as React.ElementType }] : []),
+  ];
+  const cur = Math.min(at, rows.length - 1);
+  const close = () => {
     setOpen(false);
-    onNavigate?.();
+    setQ("");
+    setAt(0);
   };
+  return (
+    <Dialog open={open} onOpenChange={(o) => (o ? setOpen(true) : close())}>
+      <DialogContent showCloseButton={false} className="top-[12vh] max-w-[600px] translate-y-0 gap-0 p-0 sm:max-w-[600px]">
+        <DialogTitle className="sr-only">Buscar</DialogTitle>
+        <DialogDescription className="sr-only">Digite para achar um projeto ou uma tela.</DialogDescription>
+        <div className="flex items-center gap-3 border-b px-4">
+          <Search className="size-[18px] shrink-0 text-muted-foreground" aria-hidden />
+          <input
+            autoFocus
+            value={q}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setAt(0);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                e.preventDefault();
+                setAt(Math.max(0, Math.min(rows.length - 1, cur + (e.key === "ArrowDown" ? 1 : -1))));
+              }
+              if (e.key === "Enter" && rows[cur]) {
+                close();
+                router.push(rows[cur].href);
+              }
+            }}
+            aria-label="Buscar projeto ou tela"
+            placeholder="Busque um projeto ou uma tela"
+            className="h-12 min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted-foreground"
+          />
+          <button type="button" onClick={close} aria-label="Fechar busca" className="grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted">
+            <X className="size-4" />
+          </button>
+        </div>
+        <div className="thin-scroll max-h-[50vh] overflow-y-auto p-2">
+          {rows.map((r, i) => (
+            <div key={r.href}>
+              {rows[i - 1]?.group !== r.group && <p className="px-2 pt-2 pb-1 text-[13px] font-medium text-muted-foreground">{r.group}</p>}
+              <Link href={r.href} onClick={close} onMouseMove={() => setAt(i)} className={cn("flex h-9 items-center gap-2.5 rounded-md px-2 text-[14px]", i === cur && "bg-accent")}>
+                <r.icon className="size-4 shrink-0 text-muted-foreground" />
+                <span className="truncate">{r.label}</span>
+              </Link>
+            </div>
+          ))}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function MenuLink({ href, icon: Icon, children, onClick }: { href: string; icon: React.ElementType; children: React.ReactNode; onClick: () => void }) {
+  return (
+    <Link href={href} onClick={onClick} className="flex h-10 items-center gap-2.5 rounded-md px-2 text-[14px] hover:bg-muted lg:h-8">
+      <Icon className="size-4 text-muted-foreground" /> {children}
+    </Link>
+  );
+}
+
+function AccountMenu({ user }: { user: SessionUser }) {
+  const [open, setOpen] = useState(false);
+  const go = () => setOpen(false);
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button
-          className={cn(
-            "flex w-full items-center gap-2.5 rounded-2xl p-2 text-left transition-colors hover:bg-sidebar-accent",
-            open && "bg-sidebar-accent",
-            collapsed && "justify-center",
-          )}
-        >
+        <button type="button" aria-label="Sua conta" className="shrink-0 rounded-full">
           <Avatar className="size-8 after:hidden">
-            <AvatarFallback className="bg-[#ffd9c8] text-[11px] font-bold text-[#142127]">{initials(user.name)}</AvatarFallback>
+            <AvatarFallback className="bg-lilac text-[12px] font-semibold text-foreground">{initials(user.name)}</AvatarFallback>
           </Avatar>
-          {!collapsed && (
-            <>
-              <span className="grid min-w-0 flex-1 leading-tight">
-                <span className="truncate text-[14px]">{user.name}</span>
-                <span className="truncate text-[12px] text-sidebar-foreground/70">{user.orgName}</span>
-              </span>
-              <ChevronsUpDown className="size-4 text-sidebar-foreground/70" />
-            </>
-          )}
         </button>
       </PopoverTrigger>
-      <PopoverContent side="top" align="start" sideOffset={8} className="w-[280px] rounded-2xl p-2 shadow-lg">
-        <div className="flex items-center gap-2.5 px-2.5 py-2">
-          <Avatar className="size-9">
-            <AvatarFallback className="bg-peach text-[12px] font-bold text-foreground">{initials(user.name)}</AvatarFallback>
-          </Avatar>
-          <span className="grid min-w-0 leading-tight">
-            <span className="truncate text-[14px] font-medium">{user.name}</span>
-            <span className="truncate text-[12.5px] text-muted-foreground">{user.email}</span>
-          </span>
+      <PopoverContent side="bottom" align="end" sideOffset={8} className="w-[300px] gap-0 p-2">
+        <div className="grid px-2 pt-1 pb-2">
+          <span className="truncate text-[14px] font-semibold">{user.name}</span>
+          <span className="truncate text-[13px] text-muted-foreground">{user.email}</span>
         </div>
-        <div className="mx-1 my-1 border-t" />
-        <div className="px-2.5 py-1.5 text-[12.5px] text-muted-foreground">
-          {user.orgName} · {roles[user.role]}
+        <div className="mb-2 flex items-center gap-2 rounded-md bg-primary-soft px-2 py-2">
+          <Building2 className="size-4 shrink-0 text-primary" />
+          <span className="min-w-0 flex-1 truncate text-[14px] font-medium">{user.orgName}</span>
+          <span className="text-[13px] text-muted-foreground">{roles[user.role]}</span>
         </div>
-        <div className="mx-1 my-1 border-t" />
-        <div className="px-2.5 pt-1.5 pb-2">
-          <p className="mb-1.5 text-[12.5px] text-muted-foreground">Aparência</p>
-          <ThemeSwitcher />
-        </div>
-        <div className="mx-1 my-1 border-t" />
         <MenuLink href="/perfil" icon={UserRound} onClick={go}>Meu perfil</MenuLink>
         <MenuLink href="/equipe" icon={Users} onClick={go}>Equipe</MenuLink>
-        <MenuLink href="/biblioteca" icon={Layers} onClick={go}>Biblioteca de danos</MenuLink>
-        <div className="mx-1 my-1 border-t" />
+        <MenuLink href="/biblioteca" icon={Layers} onClick={go}>Danos e preços</MenuLink>
+        <div className="my-2 border-t" />
+        <div className="px-2 pb-1">
+          <p className="mb-1.5 text-[13px] text-muted-foreground">Aparência</p>
+          <ThemeSwitcher />
+        </div>
+        <div className="my-2 border-t" />
         <form action={logout}>
-          <button className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[14.5px] hover:bg-muted">
+          <button className="flex h-10 w-full items-center gap-2.5 rounded-md px-2 text-[14px] hover:bg-muted lg:h-8">
             <LogOut className="size-4 text-muted-foreground" /> Sair
           </button>
         </form>
@@ -170,298 +353,118 @@ function AccountMenu({ user, collapsed, onNavigate }: { user: SessionUser; colla
   );
 }
 
-function MenuLink({ href, icon: Icon, children, onClick }: { href: string; icon: React.ElementType; children: React.ReactNode; onClick: () => void }) {
+function Topbar({ user, recent, pinned, onPin }: { user: SessionUser; recent: Recent; pinned: boolean; onPin: () => void }) {
+  const [search, setSearch] = useState(false);
+  const [drawer, setDrawer] = useState(false);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearch(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  const icon = "grid size-10 shrink-0 place-items-center rounded-md text-foreground hover:bg-accent lg:size-8";
   return (
-    <Link href={href} onClick={onClick} className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[14.5px] hover:bg-muted">
-      <Icon className="size-4 text-muted-foreground" /> {children}
-    </Link>
-  );
-}
-
-function NavContent({
-  user,
-  recent,
-  collapsed,
-  onToggle,
-  onNavigate,
-}: {
-  user: SessionUser;
-  recent: Recent;
-  collapsed: boolean;
-  onToggle?: () => void;
-  onNavigate?: () => void;
-}) {
-  const pathname = useScreenPath();
-  const { total: pendingUploads } = usePendingUploads();
-  return (
-    <div className="flex h-full flex-col">
-      <div className={cn(`flex items-center px-3 pt-3.5 pb-4 [@media(max-height:860px)]:pt-2.5 [@media(max-height:860px)]:pb-2`, collapsed ? "flex-col gap-2" : "justify-between")}>
-        <Link
-          href="/"
-          onClick={onNavigate}
-          aria-label="HubScan: início"
-          className={cn("flex h-9 items-center rounded-lg hover:bg-sidebar-accent", collapsed ? "w-12 justify-center" : "gap-2 px-2")}
-        >
-          <BrandMark onDark className={collapsed ? "h-6" : "h-4"} />
-          {!collapsed && <BrandLogo className="text-[19px]" />}
-        </Link>
-        <div className={cn("flex items-center gap-0.5", collapsed && "flex-col")}>
-          <Link href="/?buscar=1" onClick={onNavigate} aria-label="Buscar" className="grid size-9 place-items-center rounded-full text-sidebar-foreground/75 hover:bg-sidebar-accent hover:text-sidebar-foreground">
-            <Search className="size-[18px]" />
-          </Link>
-          {onToggle && (
-            <IconButton label={collapsed ? "Expandir barra lateral" : "Recolher barra lateral"} onClick={onToggle}>
-              <PanelLeft className="size-[18px]" />
-            </IconButton>
-          )}
-        </div>
-      </div>
-
-      <nav className="grid gap-0.5 px-3">
-        <Link
-          href="/bens/novo"
-          onClick={onNavigate}
-          data-tour="novo"
-          className={cn(
-            `mb-2 flex h-11 items-center justify-center gap-2 rounded-full bg-white px-4 text-[15px] font-semibold text-[#142127] hover:bg-[#e0e5e7] [@media(max-height:860px)]:h-9 [@media(max-height:860px)]:text-[14px]`,
-            collapsed && "mx-auto size-11 px-0",
-          )}
-          title="Novo projeto"
-        >
-          <Plus className="size-[18px]" />
-          {!collapsed && "Novo projeto"}
-        </Link>
-        {[
-          ...ITEMS,
-          // laboratório (módulos experimentais, como o levantamento cadastral): só admin
-          ...(user.role === "admin"
-            ? [{ href: "/lab/cadastro", label: "Laboratório", icon: FlaskConical, match: (p: string) => p.startsWith("/lab"), beta: true }]
-            : []),
-          // pedidos de diagnóstico do site: só para a equipe do HubScan
-          ...(user.platformRole === "operador"
-            ? [{ href: "/solicitacoes", label: "Solicitações", icon: Inbox, match: (p: string) => p.startsWith("/solicitacoes"), beta: false }]
-            : []),
-        ].map(({ href, label, icon: Icon, match, beta }) => {
-          const active = match(pathname);
-          return (
-            <Link
-              key={href}
-              href={href}
-              onClick={onNavigate}
-              aria-current={active ? "page" : undefined}
-              title={label}
-              data-tour={href === "/" ? "nav-bens" : `nav-${href.slice(1)}`}
-              className={cn(
-                "flex items-center rounded-xl transition-colors",
-                collapsed
-                  ? `min-h-[52px] flex-col justify-center gap-1 px-1 py-1.5 text-center text-[11px] leading-[1.1] font-semibold [@media(max-height:860px)]:min-h-[42px]`
-                  : `h-10 gap-3 px-3 text-[15px] font-medium [@media(max-height:860px)]:h-[33px] [@media(max-height:860px)]:text-[14px]`,
-                active ? "bg-sidebar-primary font-bold text-white" : "text-sidebar-foreground/85 hover:bg-sidebar-accent hover:text-white",
-              )}
-            >
-              <span className="relative">
-                <Icon className={cn(collapsed ? "size-5" : "size-[18px]")} />
-                {href === "/envios" && pendingUploads > 0 && collapsed && <span className="absolute -top-1 -right-1 size-2 rounded-full bg-brand" />}
-              </span>
-              {collapsed ? (
-                <span>{SHORT[href] ?? label}</span>
-              ) : (
-                <>
-                  <span className="flex-1">{label}</span>
-                  {beta && <BetaBadge />}
-                  {href === "/envios" && pendingUploads > 0 && (
-                    <span className="rounded-full bg-white px-1.5 text-[12px] leading-[18px] font-bold text-[#142127] tabular-nums" title="Quadros guardados neste aparelho, esperando envio">
-                      {pendingUploads}
-                    </span>
-                  )}
-                </>
-              )}
-            </Link>
-          );
-        })}
-      </nav>
-
-      <div className="thin-scroll min-h-0 flex-1 overflow-y-auto pb-4">
-        <Group title="Projetos recentes" empty="Nenhum projeto" collapsed={collapsed}>
-          {recent.sites.map((s) => (
-            <ProjectItem key={s.id} site={s} role={user.role} active={pathname === `/bens/${s.id}`} onNavigate={onNavigate} />
-          ))}
-        </Group>
-      </div>
-
-      <div className={`p-2 [@media(max-height:860px)]:p-1.5`}>
-        <AccountMenu user={user} collapsed={collapsed} onNavigate={onNavigate} />
-      </div>
-    </div>
-  );
-}
-
-export function AppSidebar({ user, recent, initialCollapsed }: { user: SessionUser; recent: Recent; initialCollapsed: boolean }) {
-  const [collapsed, setCollapsed] = useState(initialCollapsed);
-  const toggle = () =>
-    setCollapsed((c) => {
-      // cookie lido no servidor para a barra já renderizar no estado certo
-      document.cookie = `${COLLAPSE_COOKIE}=${c ? "0" : "1"}; path=/; max-age=31536000; samesite=lax`;
-      return !c;
-    });
-  return (
-    <aside
-      data-app-sidebar
-      className={cn(
-        "sticky top-0 hidden h-svh shrink-0 bg-sidebar text-sidebar-foreground transition-[width] duration-200 lg:block",
-        collapsed ? "w-[88px]" : "w-[248px]",
-      )}
-    >
-      <NavContent user={user} recent={recent} collapsed={collapsed} onToggle={toggle} />
-    </aside>
-  );
-}
-
-/** Telas de tela cheia: têm barra própria e no celular não usam as barras do app. */
-const isImmersive = (p: string) => /\/ortofotos\/(?!nova)[^/]+$|\/comparar$|^\/bens\/[^/]+\/modelos\/[^/]+$|^\/app-captura/.test(p);
-
-/** Título e destino do "voltar" da barra superior, nas telas internas. */
-function screenOf(p: string): { title: string; back: string } | null {
-  if (p === "/bens/novo") return { title: "Novo projeto", back: "/" };
-  if (p === "/academy/glossario") return { title: "Glossário", back: "/academy" };
-  if (p.startsWith("/academy/")) return { title: "Aula", back: "/academy" };
-  const m = p.match(/^\/bens\/([^/]+)(\/.*)?$/);
-  if (!m) return null;
-  if (!m[2]) return { title: "Projeto", back: "/" };
-  const back = `/bens/${m[1]}`;
-  if (m[2].startsWith("/ortofotos/nova")) return { title: "Nova vista", back };
-  if (m[2] === "/editar") return { title: "Editar projeto", back };
-  if (m[2].startsWith("/capturas")) return { title: "Fotos de campo", back };
-  return { title: "Projeto", back };
-}
-
-/** Barra superior do celular: marca nas telas principais, voltar e título nas internas. */
-export function MobileBar() {
-  const pathname = useScreenPath();
-  if (isImmersive(pathname)) return null;
-  const screen = screenOf(pathname);
-  const iconBtn = "grid size-11 place-items-center rounded-full text-foreground hover:bg-muted";
-  return (
-    <div className="sticky top-0 z-30 border-b bg-background pt-[env(safe-area-inset-top)] lg:hidden print:hidden">
-      <div className="flex h-14 items-center gap-1 px-2">
-        {screen ? (
-          <>
-            <Link href={screen.back} aria-label="Voltar" className={iconBtn}>
-              <ChevronLeft className="size-6" />
-            </Link>
-            <span className="min-w-0 flex-1 truncate text-[17px] font-semibold">{screen.title}</span>
-          </>
-        ) : (
-          <Link href="/" aria-label="HubScan: início" className="flex min-w-0 flex-1 items-center gap-2 px-2">
-            <BrandMarkAuto className="h-4" />
-            <BrandLogo className="text-[18px]" />
-          </Link>
-        )}
-        <Link href="/?buscar=1" aria-label="Buscar" className={iconBtn}>
-          <Search className="size-5" />
-        </Link>
-        <button aria-label="Ajuda" onClick={() => window.dispatchEvent(new Event(HELP_EVENT))} className={iconBtn}>
-          <CircleHelp className="size-5" />
+    <header className="sticky top-0 z-40 bg-chrome pt-[env(safe-area-inset-top)] print:hidden">
+      <div className="flex h-14 items-center gap-1 px-2 lg:h-12 lg:gap-2 lg:pr-6">
+        <button type="button" onClick={onPin} aria-label={pinned ? "Recolher o menu" : "Fixar o menu aberto"} aria-expanded={pinned} className={cn(icon, "max-lg:hidden")}>
+          {pinned ? <X className="size-[18px]" /> : <Menu className="size-[18px]" />}
         </button>
-      </div>
-    </div>
-  );
-}
-
-/** Barra de abas do celular, como nos apps nativos; o resto do menu fica em "Mais". */
-export function MobileTabBar({ user, recent }: { user: SessionUser; recent: Recent }) {
-  const pathname = useScreenPath();
-  const [more, setMore] = useState(false);
-  if (isImmersive(pathname)) return null;
-  const close = () => setMore(false);
-  const tabs = [
-    { href: "/", label: "Projetos", icon: Building2, on: pathname === "/" || (pathname.startsWith("/bens") && pathname !== "/bens/novo") },
-    { href: "/mapas", label: "Mapas", icon: ImageIcon, on: pathname.startsWith("/mapas") },
-    { href: "/academy", label: "Academy", icon: GraduationCap, on: pathname.startsWith("/academy") },
-  ];
-  const tabClass = "flex min-w-0 flex-col items-center justify-center gap-1 text-[11.5px] font-semibold";
-  const tab = (t: (typeof tabs)[number]) => (
-    <Link key={t.href} href={t.href} aria-current={t.on ? "page" : undefined} className={cn(tabClass, t.on ? "text-foreground" : "text-muted-foreground")}>
-      <span className={cn("grid h-7 w-12 place-items-center rounded-full", t.on && "bg-brand text-white")}>
-        <t.icon className="size-5" />
-      </span>
-      {t.label}
-    </Link>
-  );
-  const extra = [
-    { href: "/bens/novo", label: "Novo projeto", icon: Plus },
-    { href: "/biblioteca", label: "Danos e preços", icon: Layers },
-    { href: "/modelos", label: "Modelo 3D", icon: Box },
-    { href: "/equipe", label: "Equipe", icon: Users },
-    { href: "/perfil", label: "Meu perfil", icon: UserRound },
-    { href: "/index", label: "Novidades", icon: Sparkles },
-    ...(user.platformRole === "operador" ? [{ href: "/solicitacoes", label: "Solicitações", icon: Inbox }] : []),
-  ];
-  return (
-    <>
-      {/* reserva o espaço da barra no fim da página */}
-      <div className="h-[calc(3.75rem+env(safe-area-inset-bottom))] shrink-0 lg:hidden print:hidden" />
-      <nav aria-label="Navegação principal" className="fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden">
-        <div className="grid h-[3.75rem] grid-cols-5">
-          {tabs.slice(0, 2).map(tab)}
-          <Link href="/capturar" aria-label="Capturar" className={tabClass}>
-            <span className={cn("grid size-11 place-items-center rounded-full bg-foreground text-background", pathname === "/capturar" && "bg-brand text-white")}>
-              <Video className="size-6" />
+        <button type="button" onClick={() => setDrawer(true)} aria-label="Abrir o menu" className={cn(icon, "lg:hidden")}>
+          <Menu className="size-5" />
+        </button>
+        <Link href="/" aria-label="HubScan: início" className="flex h-10 shrink-0 items-center rounded-md px-1 lg:h-8">
+          <BrandLogo className="h-[18px] lg:h-5" />
+        </Link>
+        <div className="flex min-w-0 flex-1 justify-end lg:justify-center lg:px-4">
+          <button
+            type="button"
+            onClick={() => setSearch(true)}
+            aria-label="Buscar projetos e telas"
+            className="flex h-10 w-full max-w-[600px] items-center gap-2.5 rounded-md border bg-background px-3 text-left text-[14px] text-muted-foreground hover:border-input max-lg:ml-2 max-sm:w-10 max-sm:justify-center max-sm:border-transparent max-sm:bg-transparent max-sm:px-0 max-sm:text-foreground lg:h-8"
+          >
+            <Search className="size-4 shrink-0 max-sm:size-5" />
+            <span className="min-w-0 flex-1 truncate max-sm:hidden">Buscar projetos e telas</span>
+            <span aria-hidden className="flex gap-1 font-mono text-[12px] leading-5 max-lg:hidden">
+              <kbd className="rounded-sm bg-accent px-1">Ctrl</kbd>
+              <kbd className="rounded-sm bg-accent px-1">K</kbd>
             </span>
-          </Link>
-          {tab(tabs[2]!)}
-          <button onClick={() => setMore(true)} className={cn(tabClass, more ? "text-foreground" : "text-muted-foreground")}>
-            <span className="grid h-7 w-12 place-items-center">
-              <Menu className="size-5" />
-            </span>
-            Mais
           </button>
         </div>
-      </nav>
-      <Sheet open={more} onOpenChange={setMore}>
-        <SheetContent side="bottom" className="[--sidebar-accent:var(--muted)] [--sidebar-foreground:var(--foreground)] max-h-[85svh] gap-0 rounded-t-3xl p-0">
-          <SheetTitle className="sr-only">Mais opções</SheetTitle>
-          <div className="thin-scroll grid gap-5 overflow-y-auto px-4 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
-            <div className="flex items-center gap-3 pr-8">
-              <Avatar className="size-10">
-                <AvatarFallback className="bg-peach text-[13px] font-bold text-foreground">{initials(user.name)}</AvatarFallback>
-              </Avatar>
-              <span className="grid min-w-0 leading-tight">
-                <span className="truncate text-[15px] font-medium">{user.name}</span>
-                <span className="truncate text-[13px] text-muted-foreground">
-                  {user.orgName} · {roles[user.role]}
-                </span>
-              </span>
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              {extra.map(({ href, label, icon: Icon }) => (
-                <Link key={href} href={href} onClick={close} className="grid justify-items-center gap-1.5 rounded-2xl border px-1 py-3.5 text-center text-[13px] font-medium leading-tight">
-                  <Icon className="size-5 text-foreground/80" />
-                  {label}
-                </Link>
-              ))}
-            </div>
-            {recent.sites.length > 0 && (
-              <div className="grid gap-1">
-                <p className="label px-1">Projetos recentes</p>
-                {recent.sites.slice(0, 6).map((s) => (
-                  <ProjectItem key={s.id} site={s} role={user.role} active={false} onNavigate={close} className="[&_a]:py-2.5 [&_a]:text-[15px]" />
-                ))}
-                <p className="px-1 text-[12px] text-muted-foreground">Segure um projeto para renomear, duplicar ou excluir.</p>
-              </div>
-            )}
-            <div className="grid gap-2">
-              <p className="label px-1">Aparência</p>
-              <ThemeSwitcher />
-            </div>
-            <form action={logout}>
-              <button className="flex h-11 w-full items-center justify-center gap-2 rounded-full border border-input text-[15px] font-semibold">
-                <LogOut className="size-4 text-muted-foreground" /> Sair
-              </button>
-            </form>
+        <button type="button" onClick={openHelp} aria-label="Ajuda" className={cn(icon, "xl:flex xl:w-auto xl:gap-1.5 xl:px-2 xl:text-[14px] xl:font-medium")}>
+          <CircleHelp className="size-5 lg:size-[18px]" />
+          <span className="max-xl:hidden">Ajuda</span>
+        </button>
+        <Link href="/academy" className="flex h-8 items-center gap-1.5 rounded-md px-2 text-[14px] font-medium hover:bg-accent max-xl:hidden">
+          <GraduationCap className="size-[18px]" /> Academy
+        </Link>
+        <Button variant="outline" asChild className="text-primary max-lg:hidden">
+          <Link href="/bens/importar">Abrir arquivo</Link>
+        </Button>
+        <Button variant="outline" asChild className="text-primary max-lg:hidden">
+          <Link href="/capturar">Capturar</Link>
+        </Button>
+        <div className="flex px-1 lg:pl-1">
+          <AccountMenu user={user} />
+        </div>
+      </div>
+      <SearchDialog open={search} setOpen={setSearch} user={user} recent={recent} />
+      <Sheet open={drawer} onOpenChange={setDrawer}>
+        <SheetContent side="left" className="w-[min(300px,85vw)] gap-0 bg-chrome p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+          <SheetTitle className="flex h-14 shrink-0 items-center px-4">
+            <BrandLogo className="h-[18px]" />
+            <span className="sr-only">Menu do HubScan</span>
+          </SheetTitle>
+          <div className="min-h-0 flex-1">
+            <NavList user={user} recent={recent} wide onNavigate={() => setDrawer(false)} />
           </div>
         </SheetContent>
       </Sheet>
-    </>
+    </header>
+  );
+}
+
+/* ───────── Moldura ───────── */
+
+/** Áreas que têm segunda coluna fixa. A tela de projeto monta a própria, com as seções do imóvel. */
+function SectionColumn() {
+  const p = useScreenPath();
+  const item = (href: string, label: string, Icon: React.ElementType, extra?: { beta?: boolean; on?: boolean }) => ({ href, label, icon: <Icon />, active: extra?.on ?? p.startsWith(href), beta: extra?.beta });
+  if (/^\/(mapas|modelos|capturar|envios)/.test(p))
+    return <SubNav title="Levantamentos" items={[item("/mapas", "Mapas de danos", ImageIcon), item("/modelos", "Modelo 3D", Box, { beta: true }), item("/capturar", "Capturar", Video), item("/envios", "Envios", CloudUpload)]} />;
+  if (/^\/(perfil|equipe|biblioteca)/.test(p))
+    return <SubNav title="Configurações" items={[item("/perfil", "Meu perfil", UserRound), item("/equipe", "Equipe", Users), item("/biblioteca", "Danos e preços", Layers)]} />;
+  if (/^\/(academy|aula|glossario)/.test(p)) {
+    const gloss = p.includes("glossario");
+    return <SubNav title="Academy" items={[item("/academy", "Aulas", GraduationCap, { on: !gloss }), item("/academy/glossario", "Glossário", BookOpen, { on: gloss }), item("/index", "Novidades", Sparkles)]} />;
+  }
+  return null;
+}
+
+/** Moldura da área logada: topo de 48 px, barra de ícones e conteúdo. */
+export function AppShell({ user, recent, initialPinned, banner, children }: { user: SessionUser; recent: Recent; initialPinned: boolean; banner?: React.ReactNode; children: React.ReactNode }) {
+  const pathname = useScreenPath();
+  const [pinned, setPinned] = useState(initialPinned);
+  const pin = () => {
+    // cookie lido no servidor para o menu já renderizar no estado certo
+    document.cookie = `${COLLAPSE_COOKIE}=${pinned ? "1" : "0"}; path=/; max-age=31536000; samesite=lax`;
+    setPinned(!pinned);
+  };
+  if (isImmersive(pathname)) return <main className="flex min-h-svh min-w-0 flex-col">{children}</main>;
+  return (
+    <div className="flex min-h-svh flex-col bg-chrome">
+      {banner}
+      <Topbar user={user} recent={recent} pinned={pinned} onPin={pin} />
+      <div className="flex min-w-0 flex-1">
+        <Rail user={user} recent={recent} pinned={pinned} />
+        <div className="flex min-w-0 flex-1 bg-background max-lg:flex-col lg:rounded-tl-md">
+          <SectionColumn />
+          <main className="flex min-w-0 flex-1 flex-col">{children}</main>
+        </div>
+      </div>
+    </div>
   );
 }

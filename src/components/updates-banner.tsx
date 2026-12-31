@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight, Info, X } from "lucide-react";
 
 const KEY = "archray:atualizacao-vista";
 
@@ -37,13 +37,13 @@ export function UpdatesBanner({ slug, text }: { slug: string; text: string }) {
   }
 
   return (
-    <div className="flex items-center gap-3 bg-sand px-4 py-2 text-[14px] sm:px-6">
-      <span className="shrink-0 rounded-full bg-foreground px-2.5 py-0.5 text-[12px] font-semibold text-background">Novidade</span>
-      <Link href={`/index/${slug}`} onClick={dismiss} className="group flex min-w-0 items-center gap-1.5 hover:underline hover:underline-offset-4">
+    <div className="flex items-center gap-3 bg-info px-4 py-1.5 text-[14px] sm:px-6">
+      <Info className="size-4 shrink-0 fill-[#3960c1] text-white" aria-label="Novidade" />
+      <Link href={`/index/${slug}`} onClick={dismiss} className="group flex min-w-0 items-center gap-1.5 underline decoration-foreground/40 hover:decoration-foreground hover:underline-offset-4">
         <span className="truncate">{text}</span>
         <ArrowRight className="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
       </Link>
-      <button onClick={dismiss} aria-label="Fechar aviso de atualizações" className="ml-auto grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-foreground/10 hover:text-foreground">
+      <button onClick={dismiss} aria-label="Fechar aviso de atualizações" className="ml-auto grid size-9 lg:size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-foreground/10 hover:text-foreground">
         <X className="size-4" />
       </button>
     </div>

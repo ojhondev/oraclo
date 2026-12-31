@@ -68,7 +68,7 @@ export default function CampoPage() {
               <ScreenCampo />
             </div>
           </div>
-          <div className="-mx-[3%] h-4 rounded-t-[4px] bg-[#73162f] sm:h-5" />
+          <div className="-mx-[3%] h-4 rounded-t-[4px] bg-black sm:h-5" />
         </div>
         <p className="mt-4 text-center text-[14px] font-medium text-(--hub-mute)">Imagem ilustrativa, com medidas de exemplo</p>
       </PageHero>

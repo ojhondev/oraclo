@@ -28,7 +28,7 @@ export function SiteForm({ action, site, cancelHref }: { action: Action; site?: 
   return (
     <form action={formAction} className="grid items-start gap-4 xl:grid-cols-2">
       <section className="grid gap-5 rounded-3xl border p-5 sm:grid-cols-2 sm:p-7">
-        <h2 className="text-[20px] font-semibold tracking-[-0.03em] sm:col-span-2">O imóvel</h2>
+        <h2 className="text-[18px] font-semibold sm:col-span-2">O imóvel</h2>
         <Field label="Nome do projeto" htmlFor="name" className="sm:col-span-2">
           <Input id="name" name="name" required defaultValue={site?.name} placeholder="Ex.: Retrofit do edifício sede, Galpão logístico 3, Loja Centro" />
         </Field>
@@ -41,7 +41,7 @@ export function SiteForm({ action, site, cancelHref }: { action: Action; site?: 
       </section>
 
       <section className="grid gap-5 rounded-3xl border p-5 sm:grid-cols-[1fr_1fr_120px] sm:p-7">
-        <h2 className="text-[20px] font-semibold tracking-[-0.03em] sm:col-span-3">Onde fica</h2>
+        <h2 className="text-[18px] font-semibold sm:col-span-3">Onde fica</h2>
         <Field label="Endereço" htmlFor="address" className="sm:col-span-3">
           <Input id="address" name="address" defaultValue={site?.address ?? ""} />
         </Field>
@@ -55,7 +55,7 @@ export function SiteForm({ action, site, cancelHref }: { action: Action; site?: 
 
       {heritage && (
         <section className="grid gap-5 rounded-3xl border p-5 sm:grid-cols-2 sm:p-7">
-          <h2 className="text-[20px] font-semibold tracking-[-0.03em] sm:col-span-2">Proteção legal (patrimônio)</h2>
+          <h2 className="text-[18px] font-semibold sm:col-span-2">Proteção legal (patrimônio)</h2>
           <Field label="Nível de proteção">
             <SimpleSelect name="protection" options={toOptions(protectionLevels)} defaultValue={site?.protection ?? "nenhuma"} />
           </Field>
@@ -77,7 +77,7 @@ export function SiteForm({ action, site, cancelHref }: { action: Action; site?: 
         <Textarea id="description" name="description" rows={4} defaultValue={site?.description ?? ""} placeholder="Escopo do levantamento, área aproximada, contatos no local…" />
       </Field>
 
-      {state?.error && <p role="alert" className="text-[15px] font-medium text-destructive xl:col-span-2">{state.error}</p>}
+      {state?.error && <p role="alert" className="text-[14px] font-medium text-destructive xl:col-span-2">{state.error}</p>}
       <div className="flex flex-wrap gap-2 pt-2 xl:col-span-2">
         <Button type="submit" size="lg" variant={site ? "default" : "brand"} disabled={pending}>
           {pending && <Loader2 className="animate-spin" />}

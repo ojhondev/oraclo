@@ -8,8 +8,8 @@ import { Field } from "@/components/form";
 import { changePassword, updateProfile } from "./actions";
 
 function Feedback({ state }: { state: { error?: string; ok?: string } | null }) {
-  if (state?.error) return <p className="text-[15px] text-destructive">{state.error}</p>;
-  if (state?.ok) return <p className="text-[15px] text-success">{state.ok}</p>;
+  if (state?.error) return <p className="text-[14px] text-destructive">{state.error}</p>;
+  if (state?.ok) return <p className="text-[14px] text-success">{state.ok}</p>;
   return null;
 }
 

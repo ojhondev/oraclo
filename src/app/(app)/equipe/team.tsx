@@ -20,7 +20,7 @@ function CopyLink({ link }: { link: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <div className="flex items-center gap-2 rounded-xl bg-sand p-2 pl-4">
-      <code className="min-w-0 flex-1 truncate text-[13.5px]">{link}</code>
+      <code className="min-w-0 flex-1 truncate text-[13px]">{link}</code>
       <Button
         size="sm"
         variant="secondary"
@@ -38,10 +38,10 @@ function CopyLink({ link }: { link: string }) {
 
 function Feedback({ r }: { r: Result }) {
   if (!r) return null;
-  if (r.error) return <p className="text-[15px] text-destructive">{r.error}</p>;
+  if (r.error) return <p className="text-[14px] text-destructive">{r.error}</p>;
   return (
     <div className="grid gap-2">
-      {r.ok && <p className="text-[15px]">{r.ok}</p>}
+      {r.ok && <p className="text-[14px]">{r.ok}</p>}
       {r.link && <CopyLink link={r.link} />}
     </div>
   );
@@ -82,12 +82,12 @@ export function MemberRow({ member, isMe, canManage }: { member: Member; isMe: b
           <AvatarFallback className="bg-peach text-[13px] font-bold text-foreground">{initials(member.name)}</AvatarFallback>
         </Avatar>
         <div className="grid min-w-0 flex-1 leading-tight max-sm:basis-[calc(100%-3rem)]">
-          <span className="flex items-center gap-2 truncate text-[16px] font-semibold tracking-[-0.02em]">
+          <span className="flex items-center gap-2 truncate text-[14px] font-semibold">
             {member.name}
             {isMe && <span className="text-[13px] text-muted-foreground">(você)</span>}
             {!member.active && <Badge variant="outline">desativado</Badge>}
           </span>
-          <span className="truncate text-[13.5px] text-muted-foreground">
+          <span className="truncate text-[13px] text-muted-foreground">
             {member.email}
             {member.professionalId && ` · ${member.professionalId}`}
           </span>
@@ -136,8 +136,8 @@ export function InviteRow({ invite }: { invite: { id: string; email: string; rol
     <li className="grid gap-2 px-5 py-4 sm:px-7">
       <div className="flex flex-wrap items-center gap-3">
         <div className="grid min-w-0 flex-1 leading-tight max-sm:basis-[calc(100%-3rem)]">
-          <span className="truncate text-[16px] font-semibold tracking-[-0.02em]">{invite.email}</span>
-          <span className="text-[13.5px] text-muted-foreground">
+          <span className="truncate text-[14px] font-semibold">{invite.email}</span>
+          <span className="text-[13px] text-muted-foreground">
             {roles[invite.role]} · expira em {days} dia{days === 1 ? "" : "s"}
           </span>
         </div>

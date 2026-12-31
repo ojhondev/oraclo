@@ -14,26 +14,26 @@ export type StepLinks = Partial<Record<JourneyId, string>>;
 export function Journey({ steps, current, done, links, children }: { steps: JourneyStep[]; current: JourneyId; done: number; links: StepLinks; children?: React.ReactNode }) {
   const cur = steps.find((s) => s.id === current)!;
   return (
-    <section className="overflow-hidden rounded-3xl border bg-card" aria-label="Jornada do projeto">
-      <div className="grid gap-6 bg-sand p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+    <section className="overflow-hidden rounded-2xl border bg-card" aria-label="Jornada do projeto">
+      <div className="grid gap-5 bg-(image:--promo) p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
-          <p className="text-[15px] font-semibold">
+          <p className="text-[14px] font-semibold">
             Próximo passo <span className="font-normal text-foreground/75">· {done} de {steps.length} etapas feitas</span>
           </p>
-          <h2 className="h-display mt-2 text-[clamp(30px,3.2vw,44px)]">{cur.title}</h2>
-          <p className="mt-3 max-w-[60ch] text-[16.5px] leading-relaxed text-pretty text-foreground/80">{cur.body}</p>
+          <h2 className="h-display mt-1 text-[24px]">{cur.title}</h2>
+          <p className="mt-2 max-w-[68ch] text-[14px] leading-5 text-pretty">{cur.body}</p>
         </div>
         {children && <div className="lg:max-w-md">{children}</div>}
       </div>
-      <ol className="relative no-scrollbar flex gap-1 overflow-x-auto p-3 xl:grid xl:grid-cols-8 xl:overflow-visible">
+      <ol className="relative no-scrollbar flex gap-1 overflow-x-auto border-t p-2 xl:grid xl:grid-cols-8 xl:overflow-visible">
         {steps.map((s, i) => {
           const href = s.status === "indisponivel" ? undefined : links[s.id];
           const body = (
             <>
               <span
                 className={cn(
-                  "grid size-7 shrink-0 place-items-center rounded-full border text-[13px] font-semibold tabular-nums",
-                  s.status === "feito" && "border-primary bg-primary text-primary-foreground",
+                  "grid size-7 shrink-0 place-items-center rounded-sm border text-[13px] font-semibold tabular-nums",
+                  s.status === "feito" && "border-transparent bg-lilac text-foreground",
                   s.status === "agora" && "border-brand bg-brand font-bold text-white",
                 )}
               >
@@ -45,7 +45,7 @@ export function Journey({ steps, current, done, links, children }: { steps: Jour
                 {s.status === "feito" && <span className="sr-only"> (feita)</span>}
               </span>
               {s.flag && (
-                <span className="flex items-start gap-1 text-[12.5px] leading-tight text-muted-foreground">
+                <span className="flex items-start gap-1 text-[12px] leading-tight text-muted-foreground">
                   <AlertTriangle className="mt-px size-3.5 shrink-0 text-warning" /> {s.flag}
                 </span>
               )}

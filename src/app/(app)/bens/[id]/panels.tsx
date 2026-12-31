@@ -34,7 +34,7 @@ export function AddElementForm({ siteId, empty }: { siteId: string; empty: boole
           {pending ? <Loader2 className="animate-spin" /> : <Plus />} Adicionar
         </Button>
       </form>
-      {state?.error && <p className="text-[15px] text-destructive">{state.error}</p>}
+      {state?.error && <p className="text-[14px] text-destructive">{state.error}</p>}
       {empty && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]">
           <span className="flex items-center gap-1.5 text-muted-foreground">
@@ -51,7 +51,7 @@ export function AddElementForm({ siteId, empty }: { siteId: string; empty: boole
               type="button"
               disabled={tplPending}
               onClick={() => start(() => addAreaTemplate(siteId, k))}
-              className="rounded-full border px-3.5 py-1.5 font-medium text-foreground hover:border-foreground"
+              className="rounded-md border px-3.5 py-1.5 font-medium text-foreground hover:border-primary-line"
             >
               {label}
             </button>
@@ -75,7 +75,7 @@ export function AddCampaignForm({ siteId, today }: { siteId: string; today: stri
           {pending ? <Loader2 className="animate-spin" /> : <Plus />} Nova vistoria
         </Button>
       </form>
-      {state?.error && <p className="text-[15px] text-destructive">{state.error}</p>}
+      {state?.error && <p className="text-[14px] text-destructive">{state.error}</p>}
     </div>
   );
 }

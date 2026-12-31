@@ -19,10 +19,10 @@ export function AcademyView({ done }: { done: Set<string> }) {
       />
       <PageBody className="grid grid-cols-1 gap-4">
         {/* progresso geral e próxima aula */}
-        <section className="grid gap-6 rounded-3xl bg-lilac p-6 [--muted:rgb(255_255_255/0.55)] [--muted-foreground:var(--foreground)] sm:p-8 dark:[--muted:rgb(0_0_0/0.3)] lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+        <section className="grid gap-6 rounded-3xl border bg-(image:--promo) p-6 [--muted:rgb(255_255_255/0.55)] [--muted-foreground:var(--foreground)] dark:[--muted:rgb(0_0_0/0.3)] lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <div className="grid gap-3">
             <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <p className="h-display text-[30px]">
+              <p className="h-display text-[24px]">
                 {doneCount === total ? "Você concluiu todas as aulas" : `${doneCount} de ${total} aulas concluídas`}
               </p>
               <p className="flex items-center gap-1.5 text-[14px] text-muted-foreground">
@@ -42,7 +42,7 @@ export function AcademyView({ done }: { done: Set<string> }) {
               </Link>
               </Button>
             )}
-            <Button size="lg" variant="outline" className="border-foreground bg-transparent max-lg:w-full" asChild>
+            <Button size="lg" variant="outline" className="max-lg:w-full" asChild>
               <Link href="/academy/glossario">
               <BookOpen className="size-4" /> Glossário
             </Link>
@@ -59,13 +59,13 @@ export function AcademyView({ done }: { done: Set<string> }) {
               <section key={t.id} id={t.id} className="flex min-w-0 flex-col overflow-hidden rounded-3xl border bg-card">
                 <div className="grid gap-2 border-b p-5">
                   <div className="flex items-center gap-3">
-                    <span className="grid size-9 place-items-center rounded-full bg-peach text-[15px] font-semibold tabular-nums">{ti + 1}</span>
-                    <h2 className="min-w-0 flex-1 text-[20px] font-semibold tracking-[-0.03em]">{t.title}</h2>
-                    <span className="text-[13.5px] text-muted-foreground tabular-nums">
+                    <span className="grid size-9 place-items-center rounded-xl border bg-background text-brand text-[14px] font-semibold tabular-nums">{ti + 1}</span>
+                    <h2 className="min-w-0 flex-1 text-[18px] font-semibold">{t.title}</h2>
+                    <span className="text-[13px] text-muted-foreground tabular-nums">
                       {n}/{lessons.length}
                     </span>
                   </div>
-                  <p className="text-[14.5px] text-muted-foreground">{t.description}</p>
+                  <p className="text-[14px] text-muted-foreground">{t.description}</p>
                   <Progress value={n / lessons.length} className="mt-1" />
                 </div>
                 <ol className="divide-y">
@@ -76,8 +76,8 @@ export function AcademyView({ done }: { done: Set<string> }) {
                         <Link href={`/academy/${l.id}`} className="flex items-center gap-3 px-5 py-3.5 hover:bg-muted">
                           {ok ? <CheckCircle2 className="size-4.5 shrink-0 text-success" /> : <Circle className="size-4.5 shrink-0 text-muted-foreground/60" />}
                           <span className="min-w-0 flex-1">
-                            <span className="block text-[15.5px] leading-snug">{l.title}</span>
-                            <span className="block truncate text-[13.5px] text-muted-foreground">{l.summary}</span>
+                            <span className="block text-[14px] leading-snug">{l.title}</span>
+                            <span className="block truncate text-[13px] text-muted-foreground">{l.summary}</span>
                           </span>
                           <span className="shrink-0 text-[13px] text-muted-foreground tabular-nums">{l.minutes} min</span>
                         </Link>
@@ -88,15 +88,15 @@ export function AcademyView({ done }: { done: Set<string> }) {
               </section>
             );
           })}
-          <section className="flex flex-col justify-between gap-4 rounded-3xl bg-sand p-6">
+          <section className="flex flex-col justify-between gap-4 rounded-3xl border bg-(image:--promo) p-6">
             <div className="grid gap-2">
               <GraduationCap className="size-5 text-muted-foreground" />
-              <h2 className="text-[20px] font-semibold tracking-[-0.03em]">Prefere aprender fazendo?</h2>
-              <p className="text-[14.5px] text-muted-foreground">
+              <h2 className="text-[18px] font-semibold">Prefere aprender fazendo?</h2>
+              <p className="text-[14px] text-muted-foreground">
                 A demonstração guiada leva você pelo fluxo inteiro num caso real, a Igreja do Carmo, em 13 missões, sem mexer nos seus projetos.
               </p>
             </div>
-            <Link href="/academy/demonstracao" className="inline-flex items-center gap-1.5 text-[16px] font-semibold underline underline-offset-4">
+            <Link href="/academy/demonstracao" className="inline-flex items-center gap-1.5 text-[14px] font-semibold underline underline-offset-4">
               Como funciona a demonstração <ArrowRight className="size-4" />
             </Link>
           </section>

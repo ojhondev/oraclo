@@ -9,7 +9,7 @@ import type { schema } from "@/lib/db";
 import { col, drawDamages, fit, wrap } from "./pdf";
 import { fmtPrecision } from "@/lib/rectify";
 import { LOGO_PNG_BASE64 } from "./logo";
-import { paragraphs, type LaudoText } from "@/lib/laudo-text";
+import { aiStatement, paragraphs, type LaudoText } from "@/lib/laudo-text";
 
 const A4: [number, number] = [595.28, 841.89];
 const M = 48;
@@ -222,21 +222,8 @@ export async function buildLaudo({ site, dx, author, orgName, office, images, te
   /* ───────────── Metodologia ───────────── */
   heading(nextSec(), "Metodologia");
   for (const p of paragraphs(t.methodology)) para(p);
-  // rastreabilidade da IA (automático, não editável): quanto veio dela e que tudo foi validado
-  {
-    const bySource = { manual: 0, ia_contorno: 0, ia_deteccao: 0 };
-    for (const d of dx.damages) bySource[d.source ?? "manual"]++;
-    if (bySource.ia_contorno + bySource.ia_deteccao > 0) {
-      const parts = [
-        bySource.ia_deteccao > 0 && `${bySource.ia_deteccao} ${bySource.ia_deteccao === 1 ? "foi sugerido" : "foram sugeridos"} pela detecção automática`,
-        bySource.ia_contorno > 0 && `${bySource.ia_contorno} ${bySource.ia_contorno === 1 ? "foi contornado" : "foram contornados"} com apoio da IA`,
-      ].filter(Boolean);
-      const engines = [...new Set(dx.damages.map((d) => d.aiDetector).filter(Boolean))].join(", ");
-      para(
-        `Uso de inteligência artificial: dos ${dx.damages.length} danos deste laudo, ${parts.join(" e ")}${engines ? ` (motor de detecção ${engines}, visão computacional executada localmente)` : ""}. Cada sugestão foi revisada individualmente e validada pelo profissional responsável, que pode ter corrigido a classe e o contorno. A IA mapeia apenas o que é visível na imagem e não substitui ensaios, prospecções nem análise estrutural.`,
-      );
-    }
-  }
+  const ai = aiStatement(dx.damages);
+  if (ai) para(ai);
   y -= 10;
 
   /* ───────────── 3. Resumo ───────────── */

@@ -5,7 +5,7 @@ export function BetaBadge({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex h-5 items-center rounded-full bg-lilac px-2 text-[11px] font-semibold text-[#142127] dark:text-white",
+        "inline-flex h-[18px] shrink-0 items-center rounded-sm border border-input bg-background px-1 text-[11px] font-medium text-muted-foreground",
         className,
       )}
     >

@@ -14,7 +14,7 @@ export default async function NewSitePage() {
       <PageHeader title="Novo projeto" crumbs={[{ href: "/", label: "Projetos" }, { label: "Novo projeto" }]} description="Diga qual é o imóvel. Só o nome é obrigatório: o resto você completa quando quiser." />
       <PageBody>
         <SiteForm action={createSite} cancelHref="/" />
-        <p className="mt-8 max-w-3xl rounded-2xl bg-sand px-5 py-4 text-[15px]">
+        <p className="mt-8 max-w-3xl rounded-2xl bg-sand px-5 py-4 text-[14px]">
           Fez o levantamento no notebook?{" "}
           <Link href="/bens/importar" className="font-semibold underline underline-offset-4">
             Abrir arquivo de campo (.hubscan)

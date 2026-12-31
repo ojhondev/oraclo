@@ -36,7 +36,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     blocks: [
       {
         steps: [
-          "Crie o projeto em Novo (nome, tipo, endereço) e cadastre as áreas — há atalhos com as áreas típicas.",
+          "Crie o projeto em Criar (o botão laranja; nome, tipo, endereço) e cadastre as áreas — há atalhos com as áreas típicas.",
           "Crie a vistoria (ex.: Vistoria inicial) com a data da visita.",
           "Em Nova vista, fotografe a fachada e retifique: marque os 4 cantos e informe largura e altura reais.",
           "Aponte os danos na vista; ajuste gravidade, urgência e tendência de cada um.",

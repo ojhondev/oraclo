@@ -32,7 +32,7 @@ export function InspectionForm({ siteId, current, interval }: { siteId: string; 
             type="date"
             name="date"
             defaultValue={current ?? ""}
-            className="h-10 rounded-xl border border-input bg-background px-3 text-[14px] text-foreground"
+            className="h-10 lg:h-8 rounded-xl border border-input bg-background px-3 text-[14px] text-foreground"
           />
         </label>
         <Button type="submit" size="sm" variant="outline" disabled={pending}>

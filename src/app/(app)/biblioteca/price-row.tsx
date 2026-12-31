@@ -40,12 +40,12 @@ export function PriceRow({ typeId, price, canEdit }: { typeId: string; price: Pr
   }
 
   return (
-    <div className="mt-2 grid gap-2">
+    <div className="mt-2 grid min-w-0 gap-2">
       <Input
         value={treatment}
         onChange={(e) => setTreatment(e.target.value)}
         placeholder="Tratamento (ex.: recomposição de reboco)"
-        className="h-10 text-[15px]"
+        className="h-10 text-[14px]"
         aria-label="Tratamento"
       />
       <div className="flex items-center gap-1.5">
@@ -54,14 +54,14 @@ export function PriceRow({ typeId, price, canEdit }: { typeId: string; price: Pr
           value={value}
           onChange={(e) => setValue(e.target.value)}
           inputMode="decimal"
-          className="h-10 w-28 text-right text-[15px] tabular-nums"
+          className="h-10 w-24 text-right sm:w-28 text-[14px] tabular-nums"
           aria-label="Preço unitário"
           onKeyDown={(e) => e.key === "Enter" && dirty && save()}
         />
         <select
           value={unit}
           onChange={(e) => setUnit(e.target.value as PriceUnit)}
-          className="h-10 rounded-xl border border-input bg-background px-2 text-[15px]"
+          className="h-10 lg:h-8 rounded-xl border border-input bg-background px-2 text-[14px]"
           aria-label="Unidade"
         >
           {(Object.keys(unitLabels) as PriceUnit[]).map((u) => (
@@ -70,7 +70,7 @@ export function PriceRow({ typeId, price, canEdit }: { typeId: string; price: Pr
             </option>
           ))}
         </select>
-        {price.suggested && !dirty && <span className="text-[12.5px] text-muted-foreground">sugerido</span>}
+        {price.suggested && !dirty && <span className="text-[12px] text-muted-foreground">sugerido</span>}
         <div className="ml-auto flex gap-1">
           {!price.suggested && !dirty && (
             <Button

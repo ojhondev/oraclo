@@ -421,6 +421,28 @@ export const reportDrafts = pgTable("report_drafts", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [uniqueIndex("report_drafts_site_campaign_idx").on(t.siteId, t.campaignKey)]);
 
+/**
+ * Laudo interativo: link privado que o cliente do escritório abre sem login. Um por projeto e vistoria
+ * ("all" = todas). O token fica guardado para o escritório copiar o link de novo; trocar o link gera outro token.
+ */
+export const reportShares = pgTable("report_shares", {
+  id: id(),
+  siteId: uuid("site_id").notNull().references(() => sites.id, { onDelete: "cascade" }),
+  campaignKey: text("campaign_key").notNull().default("all"),
+  token: text("token").notNull(),
+  /** Preço nasce oculto: o cliente só vê se o escritório ligar. */
+  showPrices: boolean("show_prices").notNull().default(false),
+  show3d: boolean("show_3d").notNull().default(true),
+  showCompare: boolean("show_compare").notNull().default(true),
+  showPdf: boolean("show_pdf").notNull().default(true),
+  /** Nulo = sem prazo. */
+  expiresAt: timestamp("expires_at", { withTimezone: true }),
+  views: integer("views").notNull().default(0),
+  lastViewedAt: timestamp("last_viewed_at", { withTimezone: true }),
+  createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+  createdAt: createdAt(),
+}, (t) => [uniqueIndex("report_shares_site_campaign_idx").on(t.siteId, t.campaignKey), uniqueIndex("report_shares_token_idx").on(t.token)]);
+
 /** Unidade de cobrança do tratamento de um dano. */
 export const priceUnitEnum = pgEnum("price_unit", ["m2", "m", "un"]);
 export type PriceUnit = (typeof priceUnitEnum.enumValues)[number];

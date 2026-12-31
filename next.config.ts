@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
     return [
       // domínio antigo → novo: links de laudo já enviados continuam abrindo. /api fica de fora para não cortar o
       // envio de quem está com uma aba antiga aberta
-      ...["archray.com.br", "www.archray.com.br"].map((value) => ({
+      ...["archray.com.br", "www.archray.com.br", "www.hubscan.app.br"].map((value) => ({
         source: "/:path((?!api/|_next/).*)",
         has: [{ type: "host" as const, value }],
         destination: "https://hubscan.app.br/:path",

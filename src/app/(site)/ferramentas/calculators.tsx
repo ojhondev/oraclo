@@ -12,7 +12,7 @@ function Range({ label, value, min = 0, max, step = 1, onChange, text }: { label
     <label className="block border-t border-(--hub-line) py-5">
       <span className="flex items-baseline justify-between gap-4">
         <span className="text-[16.5px] font-semibold">{label}</span>
-        <span className="text-right text-[16.5px] tabular-nums">{text}</span>
+        <span className="text-right text-[16.5px] shrink-0 whitespace-nowrap tabular-nums">{text}</span>
       </span>
       <input type="range" min={min} max={max} step={step} value={value} aria-valuetext={text} onChange={(e) => onChange(Number(e.target.value))} className="mt-4 block w-full cursor-pointer accent-(--hub-orange)" />
     </label>
@@ -36,7 +36,7 @@ export function GutCalculator() {
       <div aria-live="polite" className="hub-on-orange flex flex-col justify-between p-8 sm:p-10">
         <p className="text-[18px] font-bold">Nota de prioridade</p>
         <div>
-          <p className="hub-serif text-[clamp(90px,10vw,150px)] leading-[0.85] tabular-nums">{score}</p>
+          <p className="hub-serif text-[clamp(90px,10vw,150px)] leading-none tabular-nums">{score}</p>
           <p className="mt-5 text-[24px] leading-tight font-bold tracking-[-0.03em]">{BANDS[level - 1]}</p>
         </div>
         <p className="mt-6 text-[16px] font-semibold">De 2 a 125. A partir de 64, trate já.</p>
@@ -64,8 +64,8 @@ export function HoursCalculator() {
       </div>
       <div aria-live="polite" className="flex flex-col justify-between bg-(--hub-green) p-8 sm:p-10">
         <p className="text-[17px] font-semibold">Horas por ano nessas três tarefas</p>
-        <div>
-          <p className="hub-serif text-[clamp(76px,8vw,128px)] leading-[0.85] tabular-nums">{year.toLocaleString("pt-BR")}</p>
+        <div className="mt-7">
+          <p className="hub-serif text-[clamp(76px,8vw,128px)] leading-none tabular-nums">{year.toLocaleString("pt-BR")}</p>
           <p className="mt-5 text-[21px] leading-tight font-semibold tracking-[-0.03em]">{Math.round(year / 8).toLocaleString("pt-BR")} dias de trabalho de 8 horas</p>
         </div>
         <p className="mt-6 text-[14.5px] leading-snug font-medium">Conta feita só com os números que você informou.</p>

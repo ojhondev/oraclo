@@ -46,13 +46,6 @@ export function HubFooter() {
               </nav>
             ))}
           </div>
-          <p className="border-t border-(--hub-line) pt-6 text-[13.5px] leading-6 text-(--hub-mute) lg:col-span-2">
-            O HubScan nasceu dentro do{" "}
-            <a href="https://estudiorestaura.com.br" target="_blank" rel="noreferrer" className="font-semibold text-(--hub-ink) underline underline-offset-4">
-              Estúdio Restaura
-            </a>
-            , escritório de arquitetura e restauro. Fotos de igrejas, prédios e pessoas: Pexels, meramente ilustrativas, sem relação com clientes. As telas mostram um projeto de exemplo, com medidas e valores fictícios. Nomes e marcas de programas pertencem aos seus donos e não indicam parceria.
-          </p>
         </div>
         <div className="mt-7 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[13.5px] text-white/70">© {new Date().getFullYear()} HubScan</p>

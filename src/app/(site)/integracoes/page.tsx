@@ -118,7 +118,10 @@ export default function IntegracoesPage() {
 
       <section className="hub-wrap grid gap-10 py-20 lg:grid-cols-[1fr_1.6fr] lg:gap-20 lg:pt-28 lg:pb-10">
         <h2 className="hub-serif hub-h2">Sim, mas e o meu programa?</h2>
-        <Faq items={FAQ} />
+        <div>
+          <Faq items={FAQ} />
+          <p className="mt-6 text-[14px] text-(--hub-mute)">Nomes e marcas de programas pertencem aos seus donos e não indicam parceria.</p>
+        </div>
       </section>
       <KeepExploring
         items={[

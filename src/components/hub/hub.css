@@ -148,3 +148,12 @@
 @media (prefers-reduced-motion: reduce) { .hub .hub-sweep { animation: none; opacity: 0; } }
 @keyframes hub-rec { 50% { opacity: 0.25; } }
 .hub .hub-rec { animation: hub-rec 1.4s ease-in-out infinite; }
+
+/* Cartões que empilham ao rolar, no celular e no tablet (em telas baixas a lista fica normal) */
+@media (max-width: 1023px) and (min-height: 600px) {
+  .hub .hub-stack {
+    position: sticky; top: calc(82px + var(--i, 0) * 46px);
+    box-shadow: 0 0 0 1.5px #ffffff, 0 -8px 22px rgb(20 33 39 / 0.12);
+  }
+  .hub .hub-stack:not(:last-child) { margin-bottom: 28px; }
+}

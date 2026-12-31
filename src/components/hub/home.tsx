@@ -29,23 +29,23 @@ export function HeroScreens({ light = false }: { light?: boolean }) {
 
 function Hero() {
   return (
-    <section className="relative -mt-[14px] overflow-hidden hub-on-orange pt-[14px]">
+    <section className="relative -mt-[14px] overflow-hidden bg-white pt-[14px]">
       <img src={IMG.celular} alt="" fetchPriority="high" className="absolute top-[250px] -left-16 hidden h-[260px] w-[250px] rotate-[8deg] rounded-[16px] object-cover object-[62%_40%] xl:block min-[1700px]:left-10" />
       <img src={IMG.arquiteta} alt="" fetchPriority="high" className="absolute top-[78px] -right-14 hidden h-[290px] w-[250px] -rotate-[8deg] rounded-[16px] object-cover object-[50%_18%] xl:block min-[1700px]:right-12" />
       <div className="hub-wrap">
         <div className="mx-auto max-w-[980px] pt-14 text-center sm:pt-[72px]">
-          <p className="hub-eyebrow hub-eyebrow-sm">IA para diagnóstico de edificações</p>
-          <h1 className="hub-serif hub-h1 mt-4">A IA que transforma a foto da fachada em mapa de danos e laudo</h1>
-          <p className="mx-auto mt-6 max-w-[44ch] text-[19px] leading-[1.35] font-medium tracking-[-0.03em] sm:text-[23px]">
-            Com nuvem de pontos, modelo 3D, desenho técnico e orçamento na mesma plataforma, no computador e no celular
+          <p className="hub-eyebrow hub-eyebrow-sm">Da foto da fachada ao laudo</p>
+          <h1 className="hub-serif hub-h1 mt-4">IA para engenheiros e arquitetos</h1>
+          <p className="mx-auto mt-6 max-w-[44ch] text-balance text-[19px] leading-[1.35] font-medium tracking-[-0.03em] sm:text-[23px]">
+            A foto da fachada vira mapa de danos, orçamento e laudo. Com nuvem de pontos, modelo 3D e desenho técnico na mesma plataforma
           </p>
-          <Link href={ACCESS.href} className="hub-btn mt-9">
+          <Link href={ACCESS.href} className="hub-btn mt-9 border-(--hub-orange)! bg-(--hub-orange)! hover:brightness-95">
             {ACCESS.label}
           </Link>
           <p className="mt-3 text-[15px] font-semibold">Entrada por convite nesta fase</p>
         </div>
         <div className="mt-14 sm:mt-16">
-          <HeroScreens />
+          <HeroScreens light />
         </div>
         <p className="py-4 text-center text-[14px] font-semibold sm:pt-5 sm:pb-0">Projeto de exemplo, com medidas e valores ilustrativos</p>
       </div>
@@ -100,8 +100,9 @@ function Versus() {
           <span className="px-7 pb-2 text-(--hub-mute)">Como é hoje</span>
           <span className="px-7 pb-2">Como será com o HubScan</span>
         </div>
-        {rows.map(([a, b, c, ai]) => (
-          <div key={a} className="grid overflow-hidden rounded-[18px] lg:grid-cols-[0.62fr_1fr_1.1fr] lg:gap-3 lg:overflow-visible lg:rounded-none">
+        {/* no celular cada cartão gruda no topo e o seguinte sobe por cima, deixando o título à mostra */}
+        {rows.map(([a, b, c, ai], i) => (
+          <div key={a} style={{ "--i": i } as React.CSSProperties} className="hub-stack grid overflow-hidden rounded-[18px] lg:grid-cols-[0.62fr_1fr_1.1fr] lg:gap-3 lg:overflow-visible lg:rounded-none">
             <h3 className="hub-serif flex items-center bg-(--hub-mist) px-6 pt-5 text-[25px] leading-[1.05] lg:bg-transparent lg:px-0 lg:pt-0 lg:text-[28px]">{a}</h3>
             <p className="flex gap-3.5 bg-(--hub-mist) px-6 py-4 text-[16.5px] leading-[1.4] font-medium text-(--hub-mute) lg:items-center lg:rounded-[18px] lg:px-7 lg:py-6 lg:text-[17.5px]">
               <X aria-hidden className="mt-0.5 size-5 shrink-0 lg:mt-0" strokeWidth={2.4} />

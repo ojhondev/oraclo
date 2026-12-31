@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   // código do Google Search Console (Configurações → Propriedade → Verificação por tag HTML)
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   description:
-    "IA que transforma a foto da fachada em mapa de danos, orçamento e laudo, com nuvem de pontos e desenho técnico na mesma plataforma.",
+    "IA para engenheiros e arquitetos: a foto da fachada vira mapa de danos, orçamento e laudo, com nuvem de pontos e desenho técnico na mesma plataforma.",
   appleWebApp: { capable: true, title: "HubScan", statusBarStyle: "default" },
 };
 
